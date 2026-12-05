@@ -27,7 +27,7 @@ export const Header = () => {
   const closeTimer = useRef<ReturnType<typeof setTimeout>>();
   const location = useLocation();
   const isMeridian = location.pathname === "/meridian";
-  const lightPage = ["/book", "/contact"].includes(location.pathname) || location.pathname.startsWith("/blog/");
+  const lightPage = ["/book", "/contact"].includes(location.pathname);
 
   useEffect(() => {
     const onScroll = () => {

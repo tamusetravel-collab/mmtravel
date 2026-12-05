@@ -48,12 +48,12 @@ const trekkingSEO = {
 
 export const blogSEO = {
   en: {
-    title: "Georgia Adventure & Trekking Blog | MM Travel Georgia",
-    description: "Practical guides, trail tips, and seasonal advice from GMGA-certified local mountain guides in Kutaisi.",
+    title: "Stories & Trail Guides from the Caucasus | MM Travel Georgia",
+    description: "Seasonal itineraries, packing advice, and hidden routes from GMGA-certified local mountain guides.",
   },
   ka: {
-    title: "ბლოგი - ლაშქრობა და თავგადასავლები საქართველოში | MM Travel Georgia",
-    description: "პრაქტიკული რჩევები, მარშრუტების გიდები და სეზონური რეკომენდაციები GMGA გიდებისგან.",
+    title: "ისტორიები და სალაშქრო გიდები კავკასიონიდან | MM Travel Georgia",
+    description: "სეზონური მარშრუტები, პრაქტიკული რჩევები და დაფარული ბილიკები GMGA გიდებისგან.",
   },
 };
 

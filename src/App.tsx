@@ -38,7 +38,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Header />
-          <main className="min-h-screen overflow-x-hidden pb-16 md:pb-0">
+          <main className="min-h-screen overflow-x-clip pb-16 md:pb-0">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/adventures" element={<Adventures />} />

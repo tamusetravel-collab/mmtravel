@@ -4,7 +4,11 @@ import { useLang } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/Reveal";
 import { Seo } from "@/components/Seo";
 import { TourImage } from "@/components/TourImage";
-import { BlogCard } from "@/components/BlogCard";
+import {
+  BlogCard,
+  EDITORIAL_SERIF,
+  FeaturedBlogCard,
+} from "@/components/BlogCard";
 import { images } from "@/data/images";
 import {
   blogCategories,
@@ -14,18 +18,15 @@ import {
 
 type FilterValue = "all" | BlogCategory;
 
-const blogHero = {
-  eyebrow: {
-    en: "MM Travel Journal",
-    ka: "MM Travel ჟურნალი",
-  },
+const journalHero = {
+  kicker: "MM TRAVEL JOURNAL",
   title: {
-    en: "Georgia Adventure & Trekking Blog",
-    ka: "ბლოგი - ლაშქრობა და თავგადასავლები საქართველოში",
+    en: "Stories & Trail Guides from the Caucasus",
+    ka: "ისტორიები და სალაშქრო გიდები კავკასიონიდან",
   },
   subtitle: {
-    en: "Practical guides, trail tips, and seasonal advice from GMGA-certified local mountain guides in Kutaisi.",
-    ka: "პრაქტიკული რჩევები, მარშრუტების გიდები და სეზონური რეკომენდაციები GMGA გიდებისგან.",
+    en: "Seasonal itineraries, packing advice, and hidden routes from GMGA-certified local mountain guides.",
+    ka: "სეზონური მარშრუტები, პრაქტიკული რჩევები და დაფარული ბილიკები GMGA გიდებისგან.",
   },
 };
 
@@ -49,53 +50,62 @@ const Blog = () => {
     return sorted.filter((post) => post.category === activeCategory);
   }, [activeCategory]);
 
+  const featuredPost = filteredPosts[0];
+  const secondaryPosts = filteredPosts.slice(1);
+
   return (
-    <div className="pb-4">
+    <div className="bg-[#FAF9F6] text-[#1C1917] pb-16">
       <Seo
         title={t({
-          en: "Georgia Adventure & Trekking Blog | MM Travel Georgia",
-          ka: "ბლოგი - ლაშქრობა და თავგადასავლები საქართველოში | MM Travel Georgia",
+          en: "Stories & Trail Guides from the Caucasus | MM Travel Georgia",
+          ka: "ისტორიები და სალაშქრო გიდები კავკასიონიდან | MM Travel Georgia",
         })}
-        description={t(blogHero.subtitle)}
-        image={images.categoryTrekking}
+        description={t(journalHero.subtitle)}
+        image={images.svanetiPanorama}
         path="/blog"
         locale={lang === "ka" ? "ka_GE" : "en_US"}
       />
 
-      {/* Hero */}
-      <section className="relative min-h-[38vh] md:min-h-[42vh] flex items-end overflow-hidden">
+      {/* Editorial Hero */}
+      <section className="relative min-h-[48vh] md:min-h-[54vh] flex items-end overflow-hidden bg-[#161412]">
         <TourImage
-          src={images.categoryTrekking}
-          alt={t(blogHero.title)}
+          src={images.svanetiPanorama}
+          alt={t(journalHero.title)}
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/55 to-foreground/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#141210]/94 via-[#141210]/60 to-[#141210]/45"
           aria-hidden
         />
-        <div className="container-luxe relative z-10 pb-10 pt-32 md:pt-36">
+        <div className="container-luxe relative z-10 pb-12 md:pb-16 pt-36 md:pt-44">
           <Reveal>
-            <p className="text-[11px] uppercase tracking-[0.32em] text-gold mb-4">
-              {t(blogHero.eyebrow)}
-            </p>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-background leading-[1.08] max-w-4xl">
-              {t(blogHero.title)}
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-[1px] w-8 bg-[#D6C7B2]" aria-hidden />
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#E7DED0] font-medium">
+                {journalHero.kicker}
+              </p>
+            </div>
+            <h1
+              style={{ fontFamily: EDITORIAL_SERIF }}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-semibold text-[#FAF9F6] leading-[1.06] tracking-[-0.015em] max-w-4xl"
+            >
+              {t(journalHero.title)}
             </h1>
-            <p className="mt-5 max-w-2xl text-background/85 text-base md:text-lg leading-relaxed">
-              {t(blogHero.subtitle)}
+            <p className="mt-5 max-w-2xl text-[#E7E5E4] text-base md:text-lg leading-relaxed font-normal">
+              {t(journalHero.subtitle)}
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Category Filter Tabs */}
-      <section className="border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="container-luxe py-4">
+      {/* Pill-style Category Filter Bar */}
+      <section className="border-b border-[#E7E5E4] bg-[#FAF9F6]">
+        <div className="container-luxe py-5">
           <div
-            className="flex gap-2 overflow-x-auto pb-1"
+            className="flex items-center gap-2.5 overflow-x-auto pb-1"
             role="tablist"
-            aria-label={t({ en: "Blog categories", ka: "ბლოგის კატეგორიები" })}
+            aria-label={t({ en: "Journal categories", ka: "ჟურნალის კატეგორიები" })}
           >
             {filterTabs.map((tab) => {
               const active = activeCategory === tab.id;
@@ -106,10 +116,10 @@ const Blog = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`shrink-0 inline-flex items-center px-4 md:px-5 py-2.5 rounded-full text-[11px] md:text-[12px] uppercase tracking-[0.18em] transition-all border ${
+                  className={`shrink-0 inline-flex items-center px-5 py-2.5 rounded-full text-[11px] md:text-[12px] font-medium uppercase tracking-[0.16em] transition-all border ${
                     active
-                      ? "bg-gold text-white border-gold shadow-[0_4px_16px_-6px_hsl(var(--gold)/0.5)]"
-                      : "bg-card text-foreground/75 border-border hover:border-gold/40 hover:text-gold"
+                      ? "bg-[#1F4B38] text-[#FAF9F6] border-[#1F4B38] shadow-[0_6px_18px_-8px_rgba(31,75,56,0.55)]"
+                      : "bg-white text-[#44403C] border-[#E7E5E4] hover:border-[#1F4B38]/40 hover:text-[#1F4B38]"
                   }`}
                 >
                   {t(tab.label)}
@@ -120,41 +130,70 @@ const Blog = () => {
         </div>
       </section>
 
-      {/* Article Grid */}
+      {/* Featured Story + Magazine Grid */}
       <section className="container-luxe pt-12 md:pt-16">
-        {filteredPosts.length > 0 ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.map((post, idx) => (
-              <Reveal key={post.slug} delay={idx * 70}>
-                <BlogCard post={post} />
-              </Reveal>
-            ))}
-          </div>
+        {featuredPost ? (
+          <>
+            <Reveal>
+              <FeaturedBlogCard post={featuredPost} />
+            </Reveal>
+
+            {secondaryPosts.length > 0 && (
+              <div className="mt-16 md:mt-20">
+                <div className="flex items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E7E5E4]">
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-[#1F4B38] font-semibold">
+                    {t({
+                      en: "More Stories & Field Guides",
+                      ka: "მეტი სტატია და სალაშქრო გიდი",
+                    })}
+                  </p>
+                  <span className="text-xs text-[#78716C]">
+                    {secondaryPosts.length}{" "}
+                    {t({
+                      en: secondaryPosts.length === 1 ? "more story" : "more stories",
+                      ka: "სტატია",
+                    })}
+                  </span>
+                </div>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {secondaryPosts.map((post, idx) => (
+                    <Reveal key={post.slug} delay={idx * 70}>
+                      <BlogCard post={post} />
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
         ) : (
-          <div className="rounded-lg border border-border bg-card p-10 md:p-14 text-center max-w-xl mx-auto">
+          <div className="rounded-xl border border-[#E7E5E4] bg-white p-10 md:p-16 text-center max-w-xl mx-auto">
             <BookOpen
               size={30}
               strokeWidth={1.3}
-              className="mx-auto text-gold mb-4"
+              className="mx-auto text-[#1F4B38] mb-4"
             />
-            <h2 className="font-serif text-2xl text-foreground">
+            <h2
+              style={{ fontFamily: EDITORIAL_SERIF }}
+              className="text-3xl font-semibold text-[#1C1917]"
+            >
               {t({
-                en: "New articles coming soon",
+                en: "New stories coming soon",
                 ka: "ამ კატეგორიაში სტატიები მალე დაემატება",
               })}
             </h2>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+            <p className="mt-3 text-sm text-[#57534E] leading-relaxed">
               {t({
-                en: "Our guides are preparing fresh stories and trail advice for this topic. Browse all published guides in the meantime.",
-                ka: "ჩვენი გიდები ამ თემაზე ახალ გზამკვლევებს ამზადებენ. მანამდე შეგიძლიათ გაეცნოთ ყველა გამოქვეყნებულ სტატიას.",
+                en: "Our GMGA guides are preparing field notes and seasonal guides for this topic. Browse all published stories in the meantime.",
+                ka: "ჩვენი GMGA გიდები ამ თემაზე ახალ ჩანაწერებს ამზადებენ. მანამდე შეგიძლიათ გაეცნოთ ყველა გამოქვეყნებულ სტატიას.",
               })}
             </p>
             <button
               type="button"
               onClick={() => setActiveCategory("all")}
-              className="btn-ghost-gold mt-6"
+              className="mt-6 inline-flex items-center justify-center rounded-full border border-[#1F4B38] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1F4B38] hover:bg-[#1F4B38] hover:text-[#FAF9F6] transition-colors"
             >
-              {t({ en: "Show All Articles", ka: "ყველა სტატიის ნახვა" })}
+              {t({ en: "Show All Stories", ka: "ყველა სტატიის ნახვა" })}
             </button>
           </div>
         )}
