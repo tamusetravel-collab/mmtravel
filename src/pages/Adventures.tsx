@@ -86,7 +86,7 @@ const Adventures = () => {
                     <h2 className="font-serif text-2xl md:text-[27px] text-background leading-tight">{t(cat.title)}</h2>
                     <p className="mt-2 text-sm text-background/85 leading-relaxed">{t(cat.description)}</p>
                     <span className="mt-4 inline-flex items-center gap-2 text-gold text-[11px] uppercase tracking-[0.24em] group-hover:gap-3.5 transition-all">
-                      {t({ en: "Explore Tours", ka: "ნახე ტურები" })} <ArrowRight size={13} />
+                      {t({ en: "View tours", ka: "ტურების ნახვა" })} <ArrowRight size={13} />
                     </span>
                   </div>
                 </Link>

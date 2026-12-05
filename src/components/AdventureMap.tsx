@@ -21,18 +21,32 @@ const catColor: Record<string, string> = {
 const pinIcon = (color: string, active: boolean) =>
   L.divIcon({
     className: "",
-    iconSize: [30, 30],
-    iconAnchor: [15, 28],
-    html: `<span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px 999px 999px 4px;transform:rotate(45deg) scale(${
-      active ? 1.15 : 1
-    });background:${color};border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .2s">
-      <span style="width:9px;height:9px;border-radius:50%;background:#fff"></span></span>`,
+    iconSize: [20, 20],
+    iconAnchor: [10, 19],
+    html: `<span style="display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px 999px 999px 3px;transform:rotate(45deg) scale(${
+      active ? 1.25 : 1
+    });background:${color};border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.32);transition:transform .2s">
+      <span style="width:6px;height:6px;border-radius:50%;background:#fff"></span></span>`,
   });
+
+const createTileLayer = (lang: "en" | "ka") =>
+  lang === "en"
+    ? L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: "abcd",
+        maxZoom: 19,
+      })
+    : L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 17,
+      });
 
 export const AdventureMap = () => {
   const { t, lang } = useLang();
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersRef = useRef<Record<string, L.Marker>>({});
   const [filter, setFilter] = useState<string>("all");
   const [active, setActive] = useState<Pin | null>(mapPins[0] ?? null);
@@ -60,10 +74,7 @@ export const AdventureMap = () => {
       attributionControl: true,
     });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 17,
-    }).addTo(map);
+    tileLayerRef.current = createTileLayer(lang).addTo(map);
 
     // Mask everything outside Georgia using the site background tone (no black box).
     const pageBg =
@@ -109,7 +120,6 @@ export const AdventureMap = () => {
     ro.observe(mapEl.current);
     const el = mapEl.current;
 
-
     mapRef.current = map;
 
     return () => {
@@ -117,11 +127,22 @@ export const AdventureMap = () => {
       el.removeEventListener("wheel", onWheel);
       map.remove();
       mapRef.current = null;
+      tileLayerRef.current = null;
       markersRef.current = {};
     };
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // swap tile layer when language changes (English Voyager vs Georgian OSM)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    tileLayerRef.current = createTileLayer(lang).addTo(map);
+    tileLayerRef.current.bringToBack();
+  }, [lang]);
 
   // sync markers
   useEffect(() => {
@@ -132,9 +153,11 @@ export const AdventureMap = () => {
     markersRef.current = {};
 
     visible.forEach((p) => {
+      const isSelected = active?.id === p.id;
       const marker = L.marker([p.lat, p.lon], {
-        icon: pinIcon(catColor[p.category] ?? "#8a6a2b", active?.id === p.id),
+        icon: pinIcon(catColor[p.category] ?? "#8a6a2b", isSelected),
         title: `${t(p.region.name)} - ${t(p.categoryTitle)}`,
+        zIndexOffset: isSelected ? 1000 : 0,
       })
         .addTo(map)
         .on("click", () => setActive(p));

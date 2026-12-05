@@ -31,10 +31,10 @@ const whyItems = [
   },
   {
     icon: Users,
-    title: { en: "Small & Intimate Groups", ka: "მცირე ჯგუფები" },
+    title: { en: "Private & Small-Group Tours", ka: "ინდივიდუალური და მცირე ჯგუფები" },
     body: {
-      en: "Authentic local connection - never a crowded bus tour.",
-      ka: "ცოცხალი ურთიერთობა ადგილობრივებთან, გადატვირთული ავტობუსების გარეშე.",
+      en: "Tailored to your pace with authentic local connection — never a crowded bus tour.",
+      ka: "თქვენს ტემპზე მორგებული მოგზაურობა და ცოცხალი ურთიერთობა ადგილობრივებთან — გადატვირთული ავტობუსების გარეშე.",
     },
   },
   {
@@ -49,8 +49,8 @@ const whyItems = [
     icon: Sparkles,
     title: { en: "Seamless & Secure Booking", ka: "მარტივი და საიმედო ჯავშანი" },
     body: {
-      en: "Hassle-free reservations with fully transparent pricing.",
-      ka: "ჯავშანი რამდენიმე წუთში, ფასები - ფარული ხარჯების გარეშე.",
+      en: "Direct booking with local guides — clear pricing and fast WhatsApp support.",
+      ka: "პირდაპირი ჯავშანი ადგილობრივ გიდებთან — გამჭვირვალე ფასები და სწრაფი მხარდაჭერა WhatsApp-ზე.",
     },
   },
 ];
@@ -92,23 +92,20 @@ const Home = () => {
           <div className="max-w-2xl">
             <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white/85 md:text-xs">
               {t({
-                en: "GMGA Certified Guides - 3000m+ Expeditions - Kutaisi",
-                ka: "GMGA-ს სერტიფიცირებული გიდები - 3000მ+ ექსპედიციები - ქუთაისი",
+                en: "GMGA CERTIFIED GUIDES · 3000M+ EXPEDITIONS · CAUCASUS MOUNTAINS",
+                ka: "GMGA-ს სერტიფიცირებული გიდები · 3000მ+ ექსპედიციები · კავკასიონი",
               })}
             </p>
             <h1 className="break-words text-[32px] font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {lang === "ka" ? (
-                <>დაუვიწყარი <span className="whitespace-nowrap">თავგადასავლები</span></>
-              ) : (
-                "Unforgettable Adventures"
-              )}
-              <br />
-              {t({ en: "Across Georgia", ka: "საქართველოს გარშემო" })}
+              {t({
+                en: "Guided Mountain Adventures Across Georgia",
+                ka: "სათავგადასავლო და სამთო ტურები საქართველოში",
+              })}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
               {t({
-                en: "Trekking, peak expeditions, 4x4 overland journeys and whitewater rafting - led by certified local mountain guides.",
-                ka: "ტრეკინგი, სამთო ექსპედიციები, 4x4 ავტოტურები და რაფტინგი - სერტიფიცირებულ ადგილობრივ მთის გიდებთან ერთად.",
+                en: "Trekking, 3000m+ summits, 4x4 overland routes, rafting, and canyoning — led by GMGA-certified local guides.",
+                ka: "ტრეკინგი, 3000მ+ მწვერვალები, 4x4 ავტოტურები, რაფტინგი და კანიონინგი — GMGA-ს სერტიფიცირებულ ადგილობრივ გიდებთან ერთად.",
               })}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -116,16 +113,14 @@ const Home = () => {
                 to="/tours"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-background px-7 text-sm font-semibold text-foreground transition-opacity hover:opacity-90"
               >
-                {t(T.hero.cta2)}
+                {t({ en: "Explore Tours", ka: "ტურების ნახვა" })}
               </Link>
-              <a
-                href={siteConfig.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/book"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/60 px-7 text-sm font-medium text-white transition-colors hover:bg-white/10"
               >
-                {t({ en: "Ask on WhatsApp", ka: "მოგვწერეთ WhatsApp-ზე" })}
-              </a>
+                {t({ en: "Plan a Custom Tour", ka: "ინდივიდუალური ტური" })}
+              </Link>
             </div>
           </div>
         </div>
@@ -139,7 +134,7 @@ const Home = () => {
               <div className="max-w-2xl">
                 <p className="eyebrow mb-4">{t({ en: "Explore by category", ka: "აირჩიეთ კატეგორია" })}</p>
                 <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
-                  {t({ en: "Five ways to experience the Caucasus", ka: "კავკასია ხუთი მიმართულებით" })}
+                  {t({ en: "Six ways to experience the Caucasus", ka: "კავკასია ექვსი მიმართულებით" })}
                 </h2>
               </div>
               <Link
@@ -179,9 +174,9 @@ const Home = () => {
                                                     {count} {t({ en: "tours", ka: "ტური" })}
                         </span>
                         <h3 className="mt-4 font-serif text-2xl leading-tight text-white">{t(cat.title)}</h3>
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">{t(cat.description)}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-white/80">{t(cat.description)}</p>
                         <span className="mt-4 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-gold transition-all group-hover:gap-3">
-                          {t(T.toursSection.learnMore)} <ArrowRight size={12} />
+                          {t({ en: "View tours", ka: "ტურების ნახვა" })} <ArrowRight size={12} />
                         </span>
                       </div>
                     </div>
@@ -329,30 +324,29 @@ const Home = () => {
         </div>
       </section>
 
-      {/* MERIDIAN BANNER */}
-      <section className="py-16 md:py-24">
-        <div className="container-luxe">
-          <div className="grid items-center gap-6 rounded-3xl border border-meridian-forest/20 bg-meridian-forest/5 p-8 md:grid-cols-[1fr_auto] md:p-10">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-meridian-orange/15 px-3 py-1 text-xs font-medium text-meridian-orange">
-                <Compass size={14} /> {t({ en: "New school program", ka: "ახალი სასკოლო პროგრამა" })}
-              </span>
-              <h2 className="mt-3 font-serif text-3xl text-meridian-forest md:text-4xl">
-                {t({ en: "Meridian (for students aged 8-15)", ka: "მერიდიანი (8-15 წლის მოსწავლეებისთვის)" })}
-              </h2>
-              <p className="mt-2 max-w-2xl text-muted-foreground">
-                {t({
-                  en: "A safe 4-hour outdoor adventure where kids learn maps, compass, nature and safety through play.",
-                  ka: "4-საათიანი უსაფრთხო გარე თავგადასავალი, სადაც ბავშვები თამაშით ეცნობიან რუკას, კომპასს, ბუნებასა და უსაფრთხოებას.",
-                })}
-              </p>
+      {/* MERIDIAN BANNER (Georgian version only) */}
+      {lang === "ka" && (
+        <section className="py-16 md:py-24">
+          <div className="container-luxe">
+            <div className="grid items-center gap-6 rounded-3xl border border-meridian-forest/20 bg-meridian-forest/5 p-8 md:grid-cols-[1fr_auto] md:p-10">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-meridian-orange/15 px-3 py-1 text-xs font-medium text-meridian-orange">
+                  <Compass size={14} /> ახალი სასკოლო პროგრამა
+                </span>
+                <h2 className="mt-3 font-serif text-3xl text-meridian-forest md:text-4xl">
+                  მერიდიანი (8-15 წლის მოსწავლეებისთვის)
+                </h2>
+                <p className="mt-2 max-w-2xl text-muted-foreground">
+                  4-საათიანი უსაფრთხო გარე თავგადასავალი, სადაც ბავშვები თამაშით ეცნობიან რუკას, კომპასს, ბუნებასა და უსაფრთხოებას.
+                </p>
+              </div>
+              <Link to="/meridian" className="inline-flex items-center justify-center rounded-full bg-meridian-forest px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90">
+                გაიცანით მერიდიანი
+              </Link>
             </div>
-            <Link to="/meridian" className="inline-flex items-center justify-center rounded-full bg-meridian-forest px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90">
-              {t({ en: "Explore Meridian", ka: "გაიცანით მერიდიანი" })}
-            </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* DYNAMIC CTA */}
       <section className="relative overflow-hidden py-16 md:py-24">

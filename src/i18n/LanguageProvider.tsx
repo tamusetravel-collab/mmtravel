@@ -13,9 +13,9 @@ const STORAGE_KEY = "mmtravel-lang";
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "ka";
+    if (typeof window === "undefined") return "en";
     const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
-    return saved === "ka" || saved === "en" ? saved : "ka";
+    return saved === "ka" || saved === "en" ? saved : "en";
   });
 
   useEffect(() => {

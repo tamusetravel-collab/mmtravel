@@ -43,9 +43,9 @@ export interface MapPin {
 /** Small radial offsets so several category pins in one region stay readable. */
 const offset = (index: number, total: number) => {
   if (total <= 1) return { dLat: 0, dLon: 0 };
-  const r = 0.14;
+  const r = 0.17;
   const a = (index / total) * Math.PI * 2 - Math.PI / 2;
-  return { dLat: Math.sin(a) * r * 0.7, dLon: Math.cos(a) * r };
+  return { dLat: Math.sin(a) * r * 0.72, dLon: Math.cos(a) * r };
 };
 
 export const mapPins: MapPin[] = (() => {

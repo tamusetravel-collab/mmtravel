@@ -57,11 +57,11 @@ export const translations = {
     },
   },
   about: {
-    eyebrow: { en: "About MM Travel", ka: "MM Travel-ის შესახებ" },
+    eyebrow: { en: "About Us", ka: "ჩვენ შესახებ" },
     title: { en: "Your gateway to real Georgia", ka: "ნამდვილი საქართველო - ახლოდან" },
     body: {
-      en: "MM Travel Georgia is a Kutaisi-based tour company specializing in private adventures across the Caucasus. From snowshoeing in Kazbegi and freeride skiing in Svaneti to overland journeys through Imereti, Kakheti and the Black Sea coast - we craft fully guided experiences with GMGA-certified mountain guides, flexible itineraries and genuine local hospitality.",
-      ka: "MM Travel Georgia  ტურისტული კომპანიაა, რომელიც საქართველოში ინდივიდუალურ სათავგადასავლო ტურებს აწყობს. ყაზბეგში თოვლფეხსაცმლით ლაშქრობა, სვანეთში ფრირაიდი, ავტოტურები იმერეთში, კახეთსა და შავი ზღვის სანაპიროზე - ყველა ტურს GMGA-ს სერტიფიცირებული მთის გიდები უძღვებიან. მარშრუტი თქვენს სურვილს ერგება, სტუმართმოყვარეობა კი ნამდვილი და  ადგილობრივია.",
+      en: "We are a team of GMGA-certified local mountain guides based in Georgia, leading private and small-group adventures across the Caucasus. From multi-day treks in Svaneti and winter snowshoeing in Bakhmaro to 4x4 overland routes, rafting, and canyoning, we shape every itinerary around your pace with genuine Georgian hospitality.",
+      ka: "ჩვენ საქართველოში მოქმედი GMGA-ს სერტიფიცირებული ადგილობრივი მთის გიდების გუნდი ვართ და კავკასიონზე ინდივიდუალურ და მცირე ჯგუფის სათავგადასავლო ტურებს ვუძღვებით. სვანეთის მრავალდღიანი ტრეკინგიდან და ზამთრის ბახმაროდან 4x4 ავტოტურებამდე, რაფტინგამდე და კანიონინგამდე - თითოეულ მარშრუტს თქვენს ტემპს ვარგებთ, ნამდვილი ქართული სტუმართმოყვარეობით.",
     },
     cta: { en: "Learn more about us", ka: "მეტი ჩვენ შესახებ" },
   },
@@ -234,8 +234,8 @@ export const translations = {
     whoWeAre: {
       heading: { en: "Who We Are", ka: "ჩვენ შესახებ" },
       body: {
-        en: "MM Travel is a Georgian travel company founded in 2009, with a strong background in domestic tourism. For many years, we explored Georgia deeply - its mountains, trails, remote regions, and local communities. Since 2019, we have been actively working in inbound tourism, welcoming travelers from different countries and sharing the real Georgia with them - beyond the usual tourist routes. Today, MM Travel specializes in trekking, mountain, and adventure tours, designed and led by certified local professionals who know the Caucasus Mountains firsthand and truly love what they do.",
-        ka: "MM Travel ქართული სამოგზაურო კომპანიაა, დაარსებული 2009 წელს, ძლიერი გამოცდილებით შიდა ტურიზმში. მრავალი წლის განმავლობაში ღრმად გავეცანით საქართველოს: მის მთებს, ბილიკებს, მოშორებულ რეგიონებსა და ადგილობრივ თემებს. 2019 წლიდან აქტიურად ვმუშაობთ შემოსულ ტურიზმში, ვხვდებით სხვადასხვა ქვეყნის მოგზაურებს და ვუზიარებთ მათ ნამდვილ საქართველოს ჩვეულებრივი ტურისტული მარშრუტების მიღმა. დღეს MM Travel სპეციალიზდება ტრეკინგის, მთისა და თავგადასავლებით აღსავსე ტურებზე, რომლებსაც სერტიფიცირებული ადგილობრივი პროფესიონალები ქმნიან, ხელმძღვანელობენ ადამიანები, რომლებიც კავკასიის მთებს თავად იცნობენ და ნამდვილად უყვართ ის, რასაც აკეთებენ.",
+        en: "We are a team of GMGA-certified local mountain guides based in Georgia. We started exploring and leading domestic trips in 2009 — getting to know every mountain pass, trail, remote village, and local family firsthand. Since 2019, we have been welcoming international travelers for trekking, mountaineering, 4x4 overland journeys, rafting, and canyoning across the Caucasus.",
+        ka: "ჩვენ საქართველოში მოქმედი GMGA-ს სერტიფიცირებული ადგილობრივი მთის გიდების გუნდი ვართ. 2009 წლიდან შიდა ტურებზე ღრმად შევისწავლეთ საქართველოს ყველა უღელტეხილი, ბილიკი, შორეული სოფელი და ადგილობრივი თემი. 2019 წლიდან კი უცხოელ მოგზაურებს ვუძღვებით ტრეკინგის, სამთო ექსპედიციების, 4x4 ავტოტურების, რაფტინგისა და კანიონინგის მარშრუტებზე კავკასიონზე.",
       },
     },
     whyTravel: {

@@ -174,10 +174,14 @@ export const tours: Tour[] = [
   "slug": "overland-guria-to-upper-adjara",
   "title": "Overland from Guria to Upper Adjara",
   "excerpt": "Bakhmaro, Khulo, Tago, alpine lakes and Chirukhi - an off-road journey from Guria to Upper Adjara.",
-  "overview": "This journey is for those who enjoy spending time outdoors, discovering new places and taking beautiful photos. Join us for an Adjarian adventure starting in Guria.\nBakhmaro - a resort above the clouds, with impressive sea and mountain views.\nKhulo - the heart of mountainous Adjara, with traditions and beautiful landscapes.\nTago - a village tucked into green mountains and a memorable cable-car adventure.\nKaragoli Lakes - lakes hidden in alpine nature, with mountain views.\nMareti - green valleys and authentic mountain villages of Adjara.\nChirukhi - alpine meadows, mountain air and wide-open spaces.\nShuamta Lakes - lakes between the mountains and unspoilt nature.\nAbastumani - coniferous forests, healing waters and star-filled skies.\nBehind this list is a real off-road adventure: old villages, local traditions, Adjarian dishes, Tago blending tradition with modern life, and beautiful views. There will be plenty of photo stops along the way. Ordinary cars cannot travel these roads, so we use high-clearance vehicles.\n\nOvernight in Chirukhi: tents or a tourist shelter (+30 GEL). Choosing the shelter adds 30 GEL to the tour price.\nMeals are not included. Each participant brings their own food, which we can cook and eat together if desired.\nThe price applies to departure from Kutaisi.\n\nWhat to bring\nComfortable clothing\nComfortable closed shoes\nSun hat\nSunglasses\nRaincoat\nChange of clothes\nWarm layer for the evening\nSmall backpack\nPersonal hygiene items\nEnough drinking water\nFood\nSleeping bag - recommended\nDifficulty - Easy\nThere is no walking distance, but comfortable shoes and suitable clothing are needed. Listen to nature and follow the organiser’s instructions.",
+  "overview": "This journey is for those who enjoy spending time outdoors, discovering new places and taking beautiful photos. Join us for an Adjarian adventure starting in Guria.\nBakhmaro - a resort above the clouds, with impressive sea and mountain views.\nKhulo - the heart of mountainous Adjara, with traditions and beautiful landscapes.\nTago - a village tucked into green mountains and a memorable cable-car adventure.\nKaragoli Lakes - lakes hidden in alpine nature, with mountain views.\nMareti - green valleys and authentic mountain villages of Adjara.\nChirukhi - alpine meadows, mountain air and wide-open spaces.\nShuamta Lakes - lakes between the mountains and unspoilt nature.\nAbastumani - coniferous forests, healing waters and star-filled skies.\nBehind this list is a real off-road adventure: old villages, local traditions, Adjarian dishes, Tago blending tradition with modern life, and beautiful views. There will be plenty of photo stops along the way. Ordinary cars cannot travel these roads, so we use high-clearance vehicles.\n\nOvernight in Chirukhi: tents or a tourist shelter (+USD 11). Choosing the shelter adds USD 11 to the tour price.\nMeals are not included. Each participant brings their own food, which we can cook and eat together if desired.\nThe price applies to departure from Kutaisi.\n\nWhat to bring\nComfortable clothing\nComfortable closed shoes\nSun hat\nSunglasses\nRaincoat\nChange of clothes\nWarm layer for the evening\nSmall backpack\nPersonal hygiene items\nEnough drinking water\nFood\nSleeping bag - recommended\nDifficulty - Easy\nThere is no walking distance, but comfortable shoes and suitable clothing are needed. Listen to nature and follow the organiser’s instructions.",
   "duration": "2 days, 1 night",
   "price": 200,
   "currency": "GEL",
+  "priceLabel": {
+    "en": "From USD 75",
+    "ka": "200 ლარიდან"
+  },
   "minPax": "",
   "maxPax": "",
   "destinations": [
@@ -218,12 +222,12 @@ export const tours: Tour[] = [
   "costExcludes": [
     "Personal meals",
     "Personal expenses",
-    "Tourist shelter supplement - +30 GEL"
+    "Tourist shelter supplement - +USD 11"
   ],
   "faqs": [
     {
       "q": "Where do we stay overnight?",
-      "a": "In Chirukhi, in tents or a tourist shelter (+30 GEL). Choosing the shelter adds 30 GEL to the tour price."
+      "a": "In Chirukhi, in tents or a tourist shelter (+USD 11). Choosing the shelter adds USD 11 to the tour price."
     },
     {
       "q": "Are meals included?",
@@ -235,7 +239,7 @@ export const tours: Tour[] = [
     },
     {
       "q": "Where does the priced departure start?",
-      "a": "The 200 GEL price applies to departure from Kutaisi."
+      "a": "The USD 75 price applies to departure from Kutaisi."
     }
   ],
   "featuredImage": "/images/logo-mark.png",
@@ -251,6 +255,10 @@ export const tours: Tour[] = [
   "duration": "2 days, 1 night",
   "price": 350,
   "currency": "GEL",
+  "priceLabel": {
+    "en": "From USD 130",
+    "ka": "350 ლარიდან"
+  },
   "minPax": "",
   "maxPax": "",
   "destinations": [
@@ -273,7 +281,7 @@ export const tours: Tour[] = [
     "Semi-desert",
     "Camping"
   ],
-  "itinerary": "Kutaisi - Tbilisi - Dedoplistskaro - Pantishara - Datvis Khevi: We depart from Kutaisi, pass through Tbilisi and drive to Dedoplistskaro, where we switch to high-clearance vehicles. We explore the Pantishara gorge and Datvis Khevi, with plenty of photo stops along the way.\nOvernight: tents (cottage optional, +50 GEL, pre-booking required)\n\nSamukhi Valley - Usakhelo Viewpoint - Mijniskure - Tbilisi - Kutaisi: We continue to the Samukhi Valley, enjoy the panorama from the Usakhelo viewpoint and visit Mijniskure on the Alazani river, then return via Tbilisi to Kutaisi.",
+  "itinerary": "Kutaisi - Tbilisi - Dedoplistskaro - Pantishara - Datvis Khevi: We depart from Kutaisi, pass through Tbilisi and drive to Dedoplistskaro, where we switch to high-clearance vehicles. We explore the Pantishara gorge and Datvis Khevi, with plenty of photo stops along the way.\nOvernight: tents (cottage optional, +USD 18, pre-booking required)\n\nSamukhi Valley - Usakhelo Viewpoint - Mijniskure - Tbilisi - Kutaisi: We continue to the Samukhi Valley, enjoy the panorama from the Usakhelo viewpoint and visit Mijniskure on the Alazani river, then return via Tbilisi to Kutaisi.",
   "costIncludes": [
     "Transportation Kutaisi - Vashlovani - Kutaisi",
     "Entry fee to Vashlovani Protected Areas",
@@ -286,12 +294,12 @@ export const tours: Tour[] = [
   "costExcludes": [
     "Personal meals",
     "Personal expenses",
-    "Cottage supplement - +50 GEL, if chosen"
+    "Cottage supplement - +USD 18, if chosen"
   ],
   "faqs": [
     {
       "q": "Can I stay in a cottage instead of a tent?",
-      "a": "Yes, for an extra 50 GEL. Please tell us when registering or in advance, so we can book the cottage in time."
+      "a": "Yes, for an extra USD 18. Please tell us when registering or in advance, so we can book the cottage in time."
     },
     {
       "q": "Do I need a sleeping bag?",
@@ -358,7 +366,7 @@ export const tours: Tour[] = [
     "id": "6666",
     "slug": "one-day-ski-tour-in-gudauri",
     "title": "One Day Ski Tour in Gudauri",
-    "excerpt": "",
+    "excerpt": "Private one-day guided ski and freeride session in Gudauri, tailored to your skill level.",
     "overview": "Private Ski Experience in the Caucasus Mountains \nExperience a perfect winter escape to Gudauri - Georgia’s premier ski resort - on a fully guided, private day tour led by GMGA-certified mountain and ski guides . Designed for all levels, from first-timers to confident skiers, this trip combines alpine adventure, breathtaking scenery, and cultural highlights in one seamless day.\nWhy Choose This Gudauri Ski Day? \nGuided by GMGA-certified ski & mountain guides \nSuitable for beginners, intermediates & advanced skiers \nPrivate tour with dedicated guide & driver\nFlexible pace, personalized assistance on slopes\nStunning Caucasus Mountain landscapes\nOptional ski lessons & full equipment rental arranged by us\nSki Levels & Terrain \nGudauri features:\nBeginner-friendly wide slopes\nIntermediate cruising runs\nAdvanced and freeride terrain for experienced skiers\nYour guide will help choose the best areas based on your skill level and snow conditions.",
     "duration": "1 day",
     "price": null,
@@ -689,10 +697,14 @@ export const tours: Tour[] = [
     "slug": "everest-base-camp-trek-see-the-majestic-mt-everest",
     "title": "Tusheti Overland: 4-Day Adventure",
     "excerpt": "Four unhurried days in Tusheti - tower villages, Abano Pass and the highest inhabited settlement in Europe.",
-    "overview": "Tusheti is one of the last corners of Georgia where mountain life still follows its own rhythm. This four-day overland journey is built for travellers who want time rather than speed: two full days are spent inside the region, so you can walk the old tower villages, sit down to a slow guesthouse dinner and watch the light move across the ridges instead of chasing the next stop.\nWe cross Abano Pass at 2,826 m - the highest driveable pass in the Caucasus - in a 4x4 with a driver-guide who knows every bend of the road. From our base in Omalo we visit Shenako, Diklo, Dartlo, Kvavlo and Bochorna, mixing short scenic hikes with village walks and local food.\nThe walking is gentle and optional; the long off-road drives on day one and day four are the demanding part of the trip. Groups of any size are welcome, and pick-up and drop-off are arranged wherever suits you.\nSeason: June to October. Distance covered: around 450 km. Accommodation: shared twin, double or single rooms in traditional family guesthouses.\nPricing starts from 920 GEL per person for groups of five or more; smaller groups are quoted individually, so contact us for an exact price.",
+    "overview": "Tusheti is one of the last corners of Georgia where mountain life still follows its own rhythm. This four-day overland journey is built for travellers who want time rather than speed: two full days are spent inside the region, so you can walk the old tower villages, sit down to a slow guesthouse dinner and watch the light move across the ridges instead of chasing the next stop.\nWe cross Abano Pass at 2,826 m - the highest driveable pass in the Caucasus - in a 4x4 with a driver-guide who knows every bend of the road. From our base in Omalo we visit Shenako, Diklo, Dartlo, Kvavlo and Bochorna, mixing short scenic hikes with village walks and local food.\nThe walking is gentle and optional; the long off-road drives on day one and day four are the demanding part of the trip. Groups of any size are welcome, and pick-up and drop-off are arranged wherever suits you.\nSeason: June to October. Distance covered: around 450 km. Accommodation: shared twin, double or single rooms in traditional family guesthouses.\nPricing starts from USD 340 per person for groups of five or more; smaller groups are quoted individually, so contact us for an exact price.",
     "duration": "4 days, 3 nights",
     "price": 920,
     "currency": "GEL",
+    "priceLabel": {
+      "en": "From USD 340",
+      "ka": "920 ლარიდან"
+    },
     "minPax": "1",
     "maxPax": "12",
     "destinations": [
@@ -735,7 +747,7 @@ export const tours: Tour[] = [
       },
       {
         "q": "How much does it cost?",
-        "a": "The price depends on group size and starts from 920 GEL per person for groups of five or more. Contact us with your dates and number of travellers for an exact quote."
+        "a": "The price depends on group size and starts from USD 340 per person for groups of five or more. Contact us with your dates and number of travellers for an exact quote."
       },
       {
         "q": "What is the accommodation like?",
@@ -1552,7 +1564,7 @@ export const tours: Tour[] = [
     "price": 65,
     "currency": "GEL",
     "priceLabel": {
-      "en": "From 65 GEL",
+      "en": "From USD 25",
       "ka": "65 ლარიდან"
     },
     "minPax": "",
@@ -1595,7 +1607,7 @@ export const tours: Tour[] = [
     "price": 250,
     "currency": "GEL",
     "priceLabel": {
-      "en": "From 250 GEL",
+      "en": "From USD 95",
       "ka": "250 ლარიდან"
     },
     "minPax": "",
@@ -1620,7 +1632,7 @@ export const tours: Tour[] = [
     ],
     "costExcludes": [
       "Overnight accommodation",
-      "Barbecue picnic at camp (optional - 50 GEL per person)",
+      "Barbecue picnic at camp (optional - USD 18 per person)",
       "Alcoholic drinks and additional services"
     ],
     "faqs": [],
