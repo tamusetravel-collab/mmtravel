@@ -27,6 +27,16 @@ export const TourGallery = ({ images, title, expanded = false }: TourGalleryProp
   };
 
   useEffect(() => {
+    if (!isOpen || activeIndex === null || images.length < 2) return;
+    const nextUrl = images[(activeIndex + 1) % images.length];
+    const prevUrl = images[(activeIndex - 1 + images.length) % images.length];
+    for (const url of [nextUrl, prevUrl]) {
+      const pre = new window.Image();
+      pre.src = url;
+    }
+  }, [isOpen, activeIndex, images]);
+
+  useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") showPrevious();
@@ -62,7 +72,8 @@ export const TourGallery = ({ images, title, expanded = false }: TourGalleryProp
               <TourImage
                 src={getTourPreview(image)}
                 alt={`${title} - ${t({ en: "photo", ka: "ფოტო" })} ${index + 1}`}
-                loading="lazy"
+                loading={index < 2 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : undefined}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute inset-0 bg-foreground/0 transition-colors group-hover:bg-foreground/20" />

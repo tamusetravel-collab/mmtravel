@@ -146,6 +146,18 @@ const BlogPost = () => {
     [allLightboxPhotos.length],
   );
 
+  // Preload adjacent lightbox photos for instant next/prev navigation
+  useEffect(() => {
+    if (lightboxIndex === null || allLightboxPhotos.length < 2) return;
+    const nextPhoto = allLightboxPhotos[(lightboxIndex + 1) % allLightboxPhotos.length];
+    const prevPhoto =
+      allLightboxPhotos[(lightboxIndex - 1 + allLightboxPhotos.length) % allLightboxPhotos.length];
+    for (const item of [nextPhoto, prevPhoto]) {
+      const pre = new window.Image();
+      pre.src = item.src;
+    }
+  }, [lightboxIndex, allLightboxPhotos]);
+
   // Keyboard controls for lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -348,7 +360,7 @@ const BlogPost = () => {
                   src={block.src}
                   fallback={post.coverImageFallback ?? images.hero}
                   alt={block.alt}
-                  loading="lazy"
+                  loading={index <= 5 ? "eager" : "lazy"}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   width={1400}
                   height={788}
