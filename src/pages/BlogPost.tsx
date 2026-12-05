@@ -258,15 +258,17 @@ const BlogPost = () => {
 
   const primaryTour = relatedTours[0];
   const primaryTourLocalized = primaryTour ? localizeTour(primaryTour, lang) : undefined;
-  const primaryTourPrice = primaryTour
-    ? primaryTour.priceLabel?.[lang] ??
-      formatTourCardPrice(
-        primaryTour.price,
-        primaryTour.currency,
-        lang,
-        t(T.toursSection.onRequest),
-      )
-    : undefined;
+  const primaryTourPrice =
+    post.priceHighlight?.[lang] ??
+    (primaryTour
+      ? primaryTour.priceLabel?.[lang] ??
+        formatTourCardPrice(
+          primaryTour.price,
+          primaryTour.currency,
+          lang,
+          t(T.toursSection.onRequest),
+        )
+      : undefined);
 
   const relatedPosts = getRelatedBlogPosts(post.slug, 3);
   const galleryLandscape = (post.gallery ?? []).filter(
@@ -342,6 +344,22 @@ const BlogPost = () => {
               </li>
             ))}
           </ul>
+        );
+      case "ol":
+        return (
+          <ol key={index} className="space-y-3.5 my-6 pl-0">
+            {block.items.map((item, itemIdx) => (
+              <li
+                key={itemIdx}
+                className="flex gap-3.5 text-[#292524] text-[16px] leading-[1.8]"
+              >
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EDF3F0] border border-[#D4E2DB] text-xs font-semibold text-[#1F4B38]">
+                  {itemIdx + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
         );
       case "image":
         return (
@@ -812,15 +830,22 @@ const BlogPost = () => {
                   ka: "MM Travel Georgia - GMGA სერტიფიცირებული გიდები",
                 })}
               </p>
-              <h2
-                style={{ fontFamily: EDITORIAL_SERIF }}
-                className="text-3xl sm:text-4xl md:text-[42px] font-semibold leading-[1.12] text-[#FAF9F6]"
-              >
-                {t({
-                  en: "Ready for the Trail?",
-                  ka: "მზად ხარ ბილიკისთვის?",
-                })}
-              </h2>
+              <div className="flex flex-wrap items-center gap-3">
+                <h2
+                  style={{ fontFamily: EDITORIAL_SERIF }}
+                  className="text-3xl sm:text-4xl md:text-[42px] font-semibold leading-[1.12] text-[#FAF9F6]"
+                >
+                  {t({
+                    en: "Ready for the Trail?",
+                    ka: "მზად ხარ ბილიკისთვის?",
+                  })}
+                </h2>
+                {post.priceHighlight && (
+                  <span className="inline-flex items-center rounded-full bg-[#FAF9F6]/15 border border-[#FAF9F6]/30 px-4 py-1 text-sm font-semibold text-[#FAF9F6]">
+                    {post.priceHighlight[lang]}
+                  </span>
+                )}
+              </div>
               <p className="mt-4 text-sm sm:text-base text-[#E2ECE7] leading-relaxed">
                 {primaryTourLocalized
                   ? t({

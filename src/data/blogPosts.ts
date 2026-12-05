@@ -22,6 +22,7 @@ export type BlogBlock =
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] }
   | { type: "callout"; title: string; text: string }
   | { type: "image"; src: string; alt: string; caption?: string }
   | {
@@ -61,6 +62,7 @@ export interface BlogPost {
     ka: string;
   };
   relatedTourSlugs: string[];
+  priceHighlight?: { en: string; ka: string };
   galleryTitle?: { en: string; ka: string };
   gallery?: BlogGalleryPhoto[];
   en: BlogLocalizedContent;
@@ -85,6 +87,440 @@ export const blogCategories: { id: BlogCategory; label: { en: string; ka: string
  * generates BlogPosting JSON-LD metadata, and is added to public/sitemap.xml.
  */
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "winter-racha-and-sairme-day-trips-from-kutaisi",
+    category: "winter",
+    publishedAt: "2026-12-05",
+    readingTimeMinutes: 5,
+    author: { ...BLOG_DEFAULT_AUTHOR },
+    coverImage: "/images/blog/winter-racha-sairme/racha-01.webp",
+    coverImageFallback: images.svanetiSki,
+    coverImageAlt: {
+      en: "Frozen snow-covered Shaori Lake and snowy Racha mountains under crisp winter blue sky in Georgia",
+      ka: "ყინულით დაფარული შაორის ტბა და თოვლიანი რაჭის მთები ზამთრის მოწმენდილი ცის ქვეშ",
+    },
+    relatedTourSlugs: ["winter-activities-in-georgia"],
+    priceHighlight: {
+      en: "From $55",
+      ka: "55$-დან",
+    },
+    galleryTitle: {
+      en: "More Moments from Winter Racha & Sairme",
+      ka: "ზამთრის რაჭისა და საირმის ფოტოგალერეა",
+    },
+    gallery: [
+      {
+        src: "/images/blog/winter-racha-sairme/racha-02.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Traveler overlooking partially frozen Shaori Lake and snow-dusted evergreen ridges at dusk",
+          ka: "მოგზაური თოვლიანი შაორის ტბისა და წიწვოვანი ტყეების ფონზე",
+        },
+        caption: {
+          en: "Quiet winter reflections along the icy shoreline of Shaori Lake.",
+          ka: "ზამთრის სიმშვიდე და ანარეკლები შაორის ტბის ნაპირზე.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-12.webp",
+        orientation: "landscape",
+        alt: {
+          en: "MM Travel group smiling along the lakeside embankment in Racha",
+          ka: "MM Travel-ის ჯგუფი შაორის ტბის ნაპირთან",
+        },
+        caption: {
+          en: "Small-group day trip stop along the scenic lakeside viewpoint in Racha.",
+          ka: "ჯგუფური გაჩერება შაორის ტბის პანორამულ ხედთან.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-05.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Snow-covered ice sheet on Shaori Lake beneath towering pine forest slopes",
+          ka: "ყინულითა და თოვლით დაფარული შაორის ტბის ნაპირი ნაძვნარის ქვეშ",
+        },
+        caption: {
+          en: "Frozen ice shelf meeting the snowy forest edge at Shaori Lake.",
+          ka: "გაყინული ტბის ზედაპირი და თოვლიანი ტყე რაჭაში.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-07.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Mirror reflection of snowy conifers and winter clouds on calm Shaori Lake",
+          ka: "თოვლიანი ნაძვნარისა და ღრუბლების ანარეკლი შაორის ტბაში",
+        },
+        caption: {
+          en: "Still winter water mirroring Racha's snow-dusted slopes.",
+          ka: "მშვიდი ტბის ზედაპირი და თოვლიანი ფერდობების ანარეკლი.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-09.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Silver twilight clouds reflected in icy Shaori Lake framed by snowbanks",
+          ka: "ზამთრის ღრუბლები და ყინულიანი სანაპირო შაორის ტბაზე",
+        },
+        caption: {
+          en: "Late-afternoon winter light across Shaori Lake.",
+          ka: "საღამოს ზამთრის შუქი შაორის ტბაზე.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-08.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Group of friends posing by the lakeside viewpoint in Racha under dramatic sky",
+          ka: "მოგზაურები შაორის ტბის ხედის ფონზე",
+        },
+        caption: {
+          en: "Relaxed photo stop overlooking the open expanse of Shaori Lake.",
+          ka: "შესვენება და ფოტოსესია შაორის ტბის სანაპიროზე.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-10.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Travelers celebrating on the scenic mountain bridge surrounded by forest in Racha",
+          ka: "მოგზაურები რაჭის ხიდზე ტყიანი მთების ფონზე",
+        },
+        caption: {
+          en: "Scenic bridge stop along the picturesque Racha mountain road.",
+          ka: "გაჩერება რაჭის თვალწარმტაც ხიდზე.",
+        },
+      },
+      {
+        src: "/images/blog/winter-racha-sairme/racha-11.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Full tour group posing along the mountain bridge in Racha under clear blue sky",
+          ka: "ტურის მონაწილეები რაჭის ხიდზე მოწმენდილი ცის ქვეშ",
+        },
+        caption: {
+          en: "Unforgettable day-trip memories just over an hour from Kutaisi.",
+          ka: "დაუვიწყარი ერთდღიანი გასვლა ქუთაისიდან სულ ერთ საათში.",
+        },
+      },
+    ],
+    en: {
+      seoTitle: "Winter Racha & Sairme: Best 1-Day Trips from Kutaisi | MM Travel Georgia",
+      seoDescription:
+        "Nakerala Pass, Tskhrajvari, frozen Shaori Lake, Nikortsminda Cathedral, and Sairme thermal pools - complete winter 1-day trip guide from Kutaisi starting from $55.",
+      title: "Winter Racha & Sairme: Best 1-Day Routes from Kutaisi",
+      excerpt:
+        "Nakerala Pass, Tskhrajvari, Shaori Lake, Nikortsminda Cathedral, and Sairme's outdoor thermal pools - your complete guide to the best winter day trips from Kutaisi.",
+      quickFacts: [
+        { label: "Departure", value: "Kutaisi (1 - 1.5 hours drive)" },
+        { label: "Format", value: "1-Day Winter Trip (08:00 - 18:00)" },
+        { label: "Top Stops", value: "Nakerala, Tskhrajvari, Shaori, Nikortsminda, Sairme" },
+        { label: "Price", value: "From $55" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "Kutaisi is the best starting point in western Georgia for winter day trips. Even when high-mountain resort roads close due to heavy snowfall, Racha and Sairme remain accessible, safe, and breathtaking all winter long. Both destinations are just 1 to 1.5 hours from Kutaisi and deliver a complete winter adventure in a single day.",
+        },
+        {
+          type: "h2",
+          text: "Route 1: Winter Racha - Nakerala Pass, Tskhrajvari, Shaori Lake & Nikortsminda",
+        },
+        {
+          type: "p",
+          text: "This route is ideal if you love snow-draped coniferous forests, sweeping panoramic views, and a quiet, fairytale winter atmosphere.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Nakerala Pass: As soon as you climb past Tkibuli from Kutaisi, the landscape transforms completely - in winter, Nakerala feels like a tunnel carved through snow-laden spruce trees.",
+            "Tskhrajvari: Above the pass at roughly 1,569 meters above sea level stands the Tskhrajvari shrine. On clear days, the panorama stretches across the entire Colchis Lowland all the way to the Black Sea horizon. In deep snow, reaching the ridge requires a 4x4 vehicle or a short snowy walk.",
+            "Shaori Lake: In winter, Shaori often freezes over while snowy mountain peaks rise all around it. The shoreline is the ideal spot for a warm break with hot tea or mulled wine.",
+            "Nikortsminda Cathedral: This 11th-century architectural masterpiece looks extraordinary surrounded by snow. Its intricate stone carvings and peaceful courtyard bring the route to a memorable close.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Best for: Travelers of all ages, photography lovers, and relaxed family day trips.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/winter-racha-sairme/racha-04.webp",
+          alt: "Snow-blanketed evergreen mountainside along Nakerala Pass in winter Racha",
+          caption:
+            "Climbing Nakerala Pass reveals dense coniferous slopes blanketed in fresh winter snow.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "portrait",
+          images: [
+            {
+              src: "/images/blog/winter-racha-sairme/racha-03.webp",
+              alt: "Snowy 4x4 mountain road winding up toward Tskhrajvari in winter Racha",
+              caption: "Snowy mountain track climbing above Nakerala Pass.",
+            },
+            {
+              src: "/images/blog/winter-racha-sairme/racha-13.webp",
+              alt: "Travelers walking toward the 11th-century Nikortsminda Cathedral in Racha",
+              caption: "Approaching the 11th-century Nikortsminda Cathedral.",
+            },
+          ],
+          caption:
+            "From snowy mountain tracks near Tskhrajvari to the timeless stone reliefs of Nikortsminda Cathedral.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/winter-racha-sairme/racha-06.webp",
+          alt: "Partially frozen Shaori Lake reflecting winter clouds and snow-covered forests in Racha",
+          caption:
+            "Frozen edges and mirror-still water make Shaori Lake a highlight of every winter Racha itinerary.",
+        },
+        {
+          type: "h2",
+          text: "Route 2: Winter Sairme - Snowy Forests & Outdoor Thermal Pool",
+        },
+        {
+          type: "p",
+          text: "If you prefer the contrast of crisp winter air and steaming hot mineral water over active hiking, Sairme is the ultimate choice.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Drive & Scenery: Sairme sits about 1 hour from Kutaisi via Baghdati. Tucked inside a deep forested gorge, the resort offers pure mountain air and total winter tranquility.",
+            "Sairme Thermal Waters (Sairme Thermal Spa & Wellness): The highlight that makes winter Sairme unforgettable is its outdoor thermal pool. Soaking in warm mineral water while snow falls or frost coats the trees is a magical experience. (Be sure to check outdoor pool hours and entry rates ahead of your visit.)",
+            "Towards Zekari Pass: In good weather with a 4x4 vehicle, you can also drive a short stretch up from Sairme toward Zekari Pass for sweeping views across the snowy valley.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Best for: Relaxation seekers, thermal spa lovers, and gentle winter forest walks.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/winter-racha-sairme/sairme-05.webp",
+          alt: "Sairme Resort illuminated warmly amid fresh winter snow in a forested mountain valley",
+          caption:
+            "Warm lights glowing across snow-covered Sairme Resort nestled deep in its forested valley.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-03.webp",
+              alt: "Nighttime winter lights reflecting across fresh snow at Sairme Resort",
+              caption: "Atmospheric winter evening lights at Sairme Resort.",
+            },
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-01.webp",
+              alt: "Snow-streaked mountain ridges above Sairme along the Zekari Pass direction",
+              caption: "Snowy mountain peaks rising toward Zekari Pass above Sairme.",
+            },
+          ],
+          caption:
+            "Combine cozy evening lights in the resort gorge with snowy alpine panoramas above Sairme.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "portrait",
+          images: [
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-04.webp",
+              alt: "Red-roofed church along the forested mountain road near Sairme",
+              caption: "Scenic church nestled along the forested road to Sairme.",
+            },
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-02.webp",
+              alt: "Illuminated deer statues surrounded by evergreen trees in winter Sairme park",
+              caption: "Peaceful winter evening stroll through Sairme's wooded park.",
+            },
+          ],
+          caption:
+            "Quiet forested roads, mountain landmarks, and peaceful winter walks in Sairme.",
+        },
+        {
+          type: "h2",
+          text: "Practical Tips for a Winter Day Trip",
+        },
+        {
+          type: "ol",
+          items: [
+            "Transport: Ice is common on Nakerala Pass and in the Sairme gorge during winter. Reliable winter tires are essential, and a 4x4 vehicle is needed for Tskhrajvari or deeper snow sections.",
+            "Clothing: Dress in layers - thermal base layer, warm fleece, and a windproof/waterproof jacket. Bring waterproof hiking boots, a warm hat, and gloves.",
+            "For Sairme: Pack a swimsuit, towel, and flip-flops for the outdoor thermal pool.",
+            "Timing: Winter daylight is short (sunset is around 17:30), so departing Kutaisi early between 08:00 and 09:00 gives you the most out of the day.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "Travel With MM Travel Georgia",
+        },
+        {
+          type: "p",
+          text: "Want to experience winter Racha or Sairme completely stress-free with reliable 4x4 transport and an experienced local guide, starting from $55? Message us on WhatsApp or explore our upcoming winter tours from Kutaisi.",
+        },
+      ],
+    },
+    ka: {
+      seoTitle: "ზამთრის რაჭა და საირმე: საუკეთესო 1-დღიანი მარშრუტები ქუთაისიდან | MM Travel Georgia",
+      seoDescription:
+        "ნაქერალას უღელტეხილი, ცხრაჯვარი, შაორის ტბა, ნიკორწმინდა და საირმის თერმული წყლები - სრული გზამკვლევი, სად წავიდეთ ზამთარში ერთი დღით ქუთაისიდან. ფასი 55$-დან.",
+      title: "ზამთრის რაჭა და საირმე: საუკეთესო 1-დღიანი მარშრუტები ქუთაისიდან",
+      excerpt:
+        "ნაქერალას უღელტეხილი, ცხრაჯვარი, შაორის ტბა, ნიკორწმინდა და საირმის თერმული წყლები - სრული გზამკვლევი, სად წავიდეთ ზამთარში ერთი დღით ქუთაისიდან.",
+      quickFacts: [
+        { label: "საწყისი წერტილი", value: "ქუთაისი (1 - 1.5 სთ სავალზე)" },
+        { label: "ფორმატი", value: "1-დღიანი ზამთრის გასვლა (08:00 - 18:00)" },
+        { label: "ლოკაციები", value: "ნაქერალა, ცხრაჯვარი, შაორი, ნიკორწმინდა, საირმე" },
+        { label: "ფასი", value: "55$-დან" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "ქუთაისი ზამთრის ერთდღიანი გასვლებისთვის დასავლეთ საქართველოს საუკეთესო საწყისი წერტილია. მაშინაც კი, როცა მაღალმთიანი კურორტებისკენ მიმავალი გზები დიდთოვლობის გამო იკეტება, რაჭა და საირმე მთელი ზამთარი ხელმისაწვდომი, უსაფრთხო და შთამბეჭდავი რჩება. ორივე მიმართულება ქუთაისიდან სულ 1-1.5 საათის სავალზეა და ერთ დღეში სრულფასოვან ზამთრის თავგადასავალს გთავაზობთ.",
+        },
+        {
+          type: "h2",
+          text: "მარშრუტი 1: ზამთრის რაჭა - ნაქერალა, ცხრაჯვარი, შაორი და ნიკორწმინდა",
+        },
+        {
+          type: "p",
+          text: "ეს მარშრუტი იდეალურია მათთვის, ვისაც თოვლიანი წიწვოვანი ტყეები, პანორამული ხედები და მშვიდი, ზღაპრული ატმოსფერო უყვარს.",
+        },
+        {
+          type: "ul",
+          items: [
+            "ნაქერალას უღელტეხილი: ქუთაისიდან ტყიბულის გავლით ასვლისთანავე პეიზაჟი რადიკალურად იცვლება - ზამთარში ნაქერალა თოვლით დაფარული ნაძვნარის გვირაბს ჰგავს.",
+            "ცხრაჯვარი: უღელტეხილიდან ზემოთ, ზღვის დონიდან დაახლოებით 1,569 მეტრზე მდებარეობს ცხრაჯვარის სალოცავი. მოწმენდილ ამინდში აქედან მთელი კოლხეთის დაბლობი და შავი ზღვის ჰორიზონტიც კი ჩანს. დიდთოვლობისას მწვერვალზე ასასვლელად 4x4 ტრანსპორტი ან მოკლე ფეხით გასეირნებაა საჭირო.",
+            "შაორის ტბა: ზამთარში შაორი ხშირად ყინულით იფარება, გარშემო კი თოვლიანი მთები აკრავს. ტბის ნაპირი საუკეთესო ადგილია მცირე შესვენებისთვის, ცხელი ჩაისა თუ გლინტვეინის დასალევად.",
+            "ნიკორწმინდის ტაძარი: XI საუკუნის ეს შედევრი თოვლიან გარემოში განსაკუთრებით შთამბეჭდავია. ტაძრის უნიკალური ჩუქურთმები და ეზოს სიჩუმე მარშრუტს იდეალურ დასასრულს აძლევს.",
+          ],
+        },
+        {
+          type: "p",
+          text: "ვისთვისაა: ყველა ასაკის მოგზაურისთვის, ფოტოგრაფიის მოყვარულებისთვის და ოჯახური გასვლებისთვის.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/winter-racha-sairme/racha-04.webp",
+          alt: "თოვლით დაფარული წიწვოვანი ტყე ნაქერალას უღელტეხილზე ზამთრის რაჭაში",
+          caption:
+            "ნაქერალას უღელტეხილის თოვლიანი წიწვოვანი ფერდობები ზამთრის რაჭაში.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "portrait",
+          images: [
+            {
+              src: "/images/blog/winter-racha-sairme/racha-03.webp",
+              alt: "თოვლიანი მთის გზა ცხრაჯვარისა და ნაქერალას მიმართულებით",
+              caption: "თოვლიანი 4x4 გზა ცხრაჯვარის მიმართულებით.",
+            },
+            {
+              src: "/images/blog/winter-racha-sairme/racha-13.webp",
+              alt: "XI საუკუნის ნიკორწმინდის ტაძარი რაჭაში",
+              caption: "XI საუკუნის ნიკორწმინდის ტაძარი.",
+            },
+          ],
+          caption:
+            "ნაქერალასა და ცხრაჯვარის თოვლიანი გზებიდან XI საუკუნის ნიკორწმინდის ტაძრამდე.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/winter-racha-sairme/racha-06.webp",
+          alt: "ყინულით ნაწილობრივ დაფარული შაორის ტბა და თოვლიანი ნაძვნარი",
+          caption:
+            "ზამთრის შაორის ტბა - ყინულიანი სანაპირო და თოვლიანი მთების ანარეკლი.",
+        },
+        {
+          type: "h2",
+          text: "მარშრუტი 2: ზამთრის საირმე - თოვლიანი ტყეები და ღია თერმული აუზი",
+        },
+        {
+          type: "p",
+          text: "თუ აქტიური სიარულის ნაცვლად ზამთრის სუსხისა და ცხელი თერმული წყლების კონტრასტი გირჩევნიათ, საირმე საუკეთესო არჩევანია.",
+        },
+        {
+          type: "ul",
+          items: [
+            "გზა და ბუნება: ქუთაისიდან ბაღდათის გავლით საირმემდე დაახლოებით 1 საათია. კურორტი ღრმა, ტყიან ხეობაშია მოქცეული, სადაც ზამთარში სუფთა მთის ჰაერი და სრული სიმშვიდეა.",
+            "საირმის თერმული წყლები (Sairme Thermal Spa & Wellness): მთავარი მიზეზი, რის გამოც საირმე ზამთარში განსაკუთრებულია, ღია თერმული აუზია. როცა გარეთ თოვს ან ყინვაა, თბილ მინერალურ წყალში ბანაობა დაუვიწყარი გამოცდილებაა. (გასვლამდე სასურველია წინასწარ გადაამოწმოთ ღია აუზის სამუშაო საათები და ფასები.)",
+            "ზეკარის მიმართულება: თუ კარგი ამინდია და 4x4 ავტომობილით ხართ, საირმიდან ზეკარის უღელტეხილისკენ მცირე მონაკვეთზე ასვლაც შეიძლება, საიდანაც ულამაზესი თოვლიანი ხეობა იშლება.",
+          ],
+        },
+        {
+          type: "p",
+          text: "ვისთვისაა: განტვირთვის, სპა-დასვენების და მსუბუქი ზამთრის გასეირნების მოყვარულებისთვის.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/winter-racha-sairme/sairme-05.webp",
+          alt: "ზამთრის თოვლში განათებული კურორტი საირმე ტყიან ხეობაში",
+          caption:
+            "თოვლიან ხეობაში განათებული საირმის კურორტი ზამთრის საღამოს.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-03.webp",
+              alt: "საირმის კურორტის ზამთრის საღამოს განათება თოვლზე",
+              caption: "ზამთრის საღამოს განათებული ეზო საირმეში.",
+            },
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-01.webp",
+              alt: "თოვლიანი მწვერვალები საირმის ზემოთ, ზეკარის უღელტეხილის მიმართულებით",
+              caption: "თოვლიანი ქედები ზეკარის მიმართულებით.",
+            },
+          ],
+          caption:
+            "საირმის მშვიდი ტყიანი ხეობა და თოვლიანი მთები ზეკარის უღელტეხილისკენ.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "portrait",
+          images: [
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-04.webp",
+              alt: "ეკლესია საირმისკენ მიმავალ ტყიან გზაზე",
+              caption: "ტყიანი გზა და ეკლესია საირმის ხეობაში.",
+            },
+            {
+              src: "/images/blog/winter-racha-sairme/sairme-02.webp",
+              alt: "განათებული ირმის სკულპტურები საირმის ზამთრის პარკში",
+              caption: "საღამოს გასეირნება საირმის ზამთრის პარკში.",
+            },
+          ],
+          caption:
+            "ზამთრის სეირნობა საირმის ნაძვნარსა და მშვიდ ხეობაში.",
+        },
+        {
+          type: "h2",
+          text: "პრაქტიკული რჩევები ზამთრის გასვლისთვის",
+        },
+        {
+          type: "ol",
+          items: [
+            "ტრანსპორტი: ნაქერალას უღელტეხილზე და საირმის ხეობაში ზამთარში ხშირია მოყინვა. აუცილებელია გამართული ზამთრის საბურავები, ხოლო ცხრაჯვარზე ან თოვლიან მონაკვეთებზე გადასასვლელად - 4x4 ავტომობილი.",
+            "ჩაცმულობა: ჩაიცვით ფენებად - თერმოტანსაცმელი, თბილი ფლისი და ქარგაუმტარი/წყალგაუმტარი ქურთუკი. არ დაგავიწყდეთ წყალგაუმტარი სალაშქრო ფეხსაცმელი, ქუდი და ხელთათმანები.",
+            "საირმისთვის: თან იქონიეთ საცურაო კოსტიუმი, პირსახოცი და ჩუსტები თერმული აუზისთვის.",
+            "დროის დაგეგმვა: ზამთარში დღე მოკლეა (მზე 17:30-ისთვის ჩადის), ამიტომ ქუთაისიდან დილით ადრე - 08:00-09:00 საათზე გასვლა საუკეთესოა.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "იმოგზაურე MM Travel-თან ერთად",
+        },
+        {
+          type: "p",
+          text: "გინდა ზამთრის რაჭა ან საირმე ზედმეტი საზრუნავის გარეშე, გამართული 4x4 ტრანსპორტითა და გამოცდილი გიდით ნახო? დაგვიკავშირდი WhatsApp-ზე ან დაათვალიერე ჩვენი უახლოესი ზამთრის ტურები ქუთაისიდან.",
+        },
+      ],
+    },
+  },
   {
     slug: "bakhmaro-in-winter-snowshoeing-guide",
     category: "winter",
