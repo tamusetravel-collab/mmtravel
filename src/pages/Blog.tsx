@@ -61,7 +61,7 @@ const Blog = () => {
           ka: "თავგადასავლები, მარშრუტები და სალაშქრო გზამკვლევები კავკასიონიდან | MM Travel Georgia",
         })}
         description={t(journalHero.subtitle)}
-        image={images.svanetiPanorama}
+        image="/images/blog/journal-hero.webp"
         path="/blog"
         locale={lang === "ka" ? "ka_GE" : "en_US"}
       />
@@ -69,13 +69,14 @@ const Blog = () => {
       {/* Editorial Hero */}
       <section className="relative min-h-[48vh] md:min-h-[54vh] flex items-end overflow-hidden bg-[#161412]">
         <TourImage
-          src={images.svanetiPanorama}
+          src="/images/blog/journal-hero.webp"
+          fallback={images.svanetiPanorama}
           alt={t(journalHero.title)}
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_42%] opacity-90"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#141210]/94 via-[#141210]/60 to-[#141210]/45"
+          className="absolute inset-0 bg-gradient-to-t from-[#141210]/92 via-[#141210]/55 to-[#141210]/45"
           aria-hidden
         />
         <div className="container-luxe relative z-10 pb-12 md:pb-16 pt-36 md:pt-44">
