@@ -4,12 +4,27 @@ import type { Lang } from "@/i18n/translations";
 
 export type BlogCategory = "winter" | "trekking" | "canyoning-rafting" | "travel-tips";
 
+export interface BlogPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface BlogGalleryPhoto {
+  src: string;
+  orientation: "landscape" | "portrait";
+  alt: { en: string; ka: string };
+  caption: { en: string; ka: string };
+}
+
 export type BlogBlock =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "callout"; title: string; text: string };
+  | { type: "callout"; title: string; text: string }
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "photo-grid"; images: BlogPhoto[]; caption?: string };
 
 export interface QuickFactItem {
   label: string;
@@ -41,6 +56,7 @@ export interface BlogPost {
     ka: string;
   };
   relatedTourSlugs: string[];
+  gallery?: BlogGalleryPhoto[];
   en: BlogLocalizedContent;
   ka: BlogLocalizedContent;
 }
@@ -69,13 +85,111 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-12-05",
     readingTimeMinutes: 5,
     author: { ...BLOG_DEFAULT_AUTHOR },
-    coverImage: bakhmaroSnowshoeingImages[0],
-    coverImageFallback: images.svanetiSki,
+    coverImage: "/images/blog/bakhmaro/bakhmaro-03.webp",
+    coverImageFallback: bakhmaroSnowshoeingImages[0] ?? images.svanetiSki,
     coverImageAlt: {
-      en: "Snowshoeing in deep winter powder towards Sunset Hill in Bakhmaro, Georgia",
-      ka: "თხილმარის ტური ზამთრის ბახმაროში, მზის ჩასვლის გორისკენ",
+      en: "Golden-hour sunset over Sunset Hill ridge with fresh snowcat tracks in winter Bakhmaro, Georgia",
+      ka: "მზის ჩასვლა ზამთრის ბახმაროში, მზის ჩასვლის გორის ქედზე თოვლმავლის კვალთან ერთად",
     },
     relatedTourSlugs: ["snowshoeing-bakhmaro-sunset-hill"],
+    gallery: [
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-11.webp",
+        orientation: "landscape",
+        alt: {
+          en: "High panoramic dawn view overlooking the entire snow-blanketed Bakhmaro valley",
+          ka: "ზამთრის ბახმაროს ხეობის პანორამული ხედი ნაძვნარიდან",
+        },
+        caption: {
+          en: "Dawn light over the entire Bakhmaro amphitheater, blanketed in winter snow.",
+          ka: "ზამთრის ბახმაროს თოვლიანი ხეობა დილის შუქზე.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-01.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Wooden A-frame cottages in Bakhmaro surrounded by deep winter snowdrifts and evergreens",
+          ka: "ბახმაროს ხის კოტეჯები ღრმა თოვლსა და ნაძვნარში მზიან ზამთრის დღეს",
+        },
+        caption: {
+          en: "Sunny winter morning in Bakhmaro village beneath the evergreen treeline.",
+          ka: "მზიანი ზამთრის დილა ბახმაროს დასახლებაში.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-17.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Close-up of the blue Bakhmaro 2,050m above sea level sign in deep winter snow",
+          ka: "ბახმაროს 2050 მეტრის ნიშნული ღრმა თოვლში",
+        },
+        caption: {
+          en: "2,050 meters above sea level - where Guria's mountain air meets the Black Sea.",
+          ka: "2050 მეტრი ზღვის დონიდან - ბახმაროს ზამთრის ნიშნული.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-12.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Three hikers standing on a wide snow-covered alpine plateau under clear blue skies",
+          ka: "მოლაშქრეების ჯგუფი ბახმაროს თოვლიან პლატოზე მოწმენდილი ცის ქვეშ",
+        },
+        caption: {
+          en: "Crisp bluebird skies across the upper plateau above Bakhmaro.",
+          ka: "მოწმენდილი ცა და თოვლიანი სივრცე ბახმაროს პლატოზე.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-16.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Two travelers on the snowcat-tracked ridge surrounded by winter peaks",
+          ka: "ორი მოგზაური თოვლიან ქედზე კავკასიონის ხედების ფონზე",
+        },
+        caption: {
+          en: "Pausing on the ridge for 360-degree views of the surrounding peaks.",
+          ka: "შესვენება ქედზე ზამთრის პანორამული ხედებით.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-18.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Traveler with arms outstretched enjoying the winter silence on the Bakhmaro plateau",
+          ka: "მოგზაური გაშლილი ხელებით ზამთრის ბახმაროს თოვლიან პლატოზე",
+        },
+        caption: {
+          en: "Wide open snowfields and total alpine quiet - far from busy ski resorts.",
+          ka: "გაშლილი თოვლიანი სივრცე და სრული სიჩუმე - ხალხმრავალი კურორტების მიღმა.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-15.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Golden-hour sunset straight down the snowcat tracks on the ridge",
+          ka: "ოქროსფერი მზის ჩასვლა თოვლმავლის კვალის გასწვრივ",
+        },
+        caption: {
+          en: "Walking straight toward the setting sun along the ridge track.",
+          ka: "ბილიკი პირდაპირ მზის ჩასვლისკენ.",
+        },
+      },
+      {
+        src: "/images/blog/bakhmaro/bakhmaro-04.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Hiker standing beside a snow-buried wooden cabin roof under bright afternoon sun",
+          ka: "მოლაშქრე თოვლში ჩაფლული ხის კოტეჯის სახურავთან მზიან დღეს",
+        },
+        caption: {
+          en: "Standing eye-level with cottage rooftops buried under winter snow.",
+          ka: "თოვლში ჩაფლული ხის კოტეჯების სახურავები მზის შუქზე.",
+        },
+      },
+    ],
     en: {
       seoTitle: "Bakhmaro in Winter: Snowshoeing, Snowcats & Sunset Hill Guide | MM Travel Georgia",
       seoDescription:
@@ -115,6 +229,13 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         {
+          type: "image",
+          src: "/images/blog/bakhmaro/bakhmaro-10.webp",
+          alt: "Sunlit wooden A-frame cottages nestled among snow-covered pines in Bakhmaro, Georgia",
+          caption:
+            "At 2,050 m, deep snowdrifts surround Bakhmaro's wooden cottages while clear winter days stay bright and mild.",
+        },
+        {
           type: "h2",
           text: "How to Reach Bakhmaro in Winter",
         },
@@ -130,12 +251,46 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-14.webp",
+              alt: "Orange snowcat parked behind the snow-buried Bakhmaro 2,050 m elevation sign",
+              caption: "Arriving by snowcat at the iconic 2,050 m Bakhmaro sign.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-09.webp",
+              alt: "Snow-covered village road curving up toward wooden houses in winter Bakhmaro",
+              caption: "Winter tracks wind past signs half-buried in fresh snow.",
+            },
+          ],
+          caption:
+            "Once the winter road closes above Chkhakoura, snowcats become the only lifeline into the snowy settlement.",
+        },
+        {
           type: "h2",
           text: "What Is Snowshoeing & Who Can Join?",
         },
         {
           type: "p",
           text: "Snowshoes attach directly to winter hiking boots, distributing your weight so you can walk smoothly across deep powder without sinking. This tour is ideal if you do not ski or snowboard, do not own ski-touring gear, or simply want a peaceful, scenic winter hike in the Georgian mountains. No technical skills are required.",
+        },
+        {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-06.webp",
+              alt: "Two hikers climbing a tracked snowy ridge trail in Bakhmaro under clear blue sky",
+              caption: "Steady, unhurried pace along the sunlit ridge trail.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-08.webp",
+              alt: "Hikers descending a wide snowy path overlooking wooden cottages and alpine peaks",
+              caption: "Descending back toward the wooden cottages in the valley below.",
+            },
+          ],
+          caption:
+            "Guided snowshoeing opens Bakhmaro's winter ridges to hikers with basic fitness - no ski skills needed.",
         },
         {
           type: "h2",
@@ -155,6 +310,30 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         {
+          type: "image",
+          src: "/images/blog/bakhmaro/bakhmaro-13.webp",
+          alt: "Wide golden sunset glowing over snow-covered mountain ridges from Sunset Hill in Bakhmaro",
+          caption:
+            "Evening light spills across the snowy ridges from Sunset Hill (2,148 m) looking west toward the Black Sea.",
+        },
+        {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-02.webp",
+              alt: "Snowcat-tracked ridge trail leading directly toward the glowing winter sun",
+              caption: "The final ridge approach as the sun drops toward the horizon.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-07.webp",
+              alt: "Silhouette of the Sunset Hill summit cross backlit by golden evening sunlight",
+              caption: "Backlit summit cross atop Sunset Hill at golden hour.",
+            },
+          ],
+          caption:
+            "Catching the golden hour on Little Bakhmaro is the unforgettable climax of the 2.8 km trail.",
+        },
+        {
           type: "h2",
           text: "Overnight Stay & Practical Tips",
         },
@@ -169,6 +348,30 @@ export const blogPosts: BlogPost[] = [
             "Food & Supplies: No shops operate in Bakhmaro during winter and water is stored from nearby sources, so all food and supplies must be brought in advance.",
             "What to Pack: Waterproof high-ankle winter boots, gaiters, thermal base layers, warm insulated jacket, gloves, hat, and sunglasses (snow glare is strong).",
           ],
+        },
+        {
+          type: "image",
+          src: "/images/blog/bakhmaro/bakhmaro-20.webp",
+          alt: "Traveler sitting on a massive snowdrift ramping right onto the roof of a weathered wooden Bakhmaro cottage",
+          caption:
+            "Real 4-5 meter winter snowpack - snowdrifts slope straight onto the rooftops of Bakhmaro's wooden cottages.",
+        },
+        {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-05.webp",
+              alt: "Pink and lavender twilight alpenglow behind pine trees and snow-buried cottage roofs",
+              caption: "Alpenglow twilight settling over the silent village after sunset.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-19.webp",
+              alt: "Late-afternoon sun filtering through tall pines above snow-covered wooden cottages",
+              caption: "Quiet winter light among Bakhmaro's evergreen slopes and cabins.",
+            },
+          ],
+          caption:
+            "Staying overnight lets you witness twilight alpenglow, starry alpine skies, and a hushed winter morning.",
         },
         {
           type: "callout",
@@ -216,6 +419,13 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         {
+          type: "image",
+          src: "/images/blog/bakhmaro/bakhmaro-10.webp",
+          alt: "მზიან ზამთრის დღეს ღრმა თოვლსა და ნაძვნარში ჩაფლული ბახმაროს ხის კოტეჯები",
+          caption:
+            "ზღვის დონიდან 2050 მეტრზე, ნაძვნარში ჩაფლული ბახმაროს ხის კოტეჯები მზიან ზამთრის დღეს.",
+        },
+        {
           type: "h2",
           text: "როგორ მოვხვდეთ ბახმაროში ზამთარში?",
         },
@@ -231,12 +441,46 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-14.webp",
+              alt: "ნარინჯისფერი თოვლმავალი ბახმაროს 2050 მეტრის ნიშნულთან ღრმა თოვლში",
+              caption: "თოვლმავლით ასვლა ბახმაროს 2050 მეტრის ნიშნულთან.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-09.webp",
+              alt: "თოვლში ჩაფლული ბახმაროს ქუჩა ხის სახლებისკენ",
+              caption: "თოვლიანი გზა ბახმაროს დასახლებაში.",
+            },
+          ],
+          caption:
+            "ჩხაკოურას ზემოთ გზის ჩაკეტვის შემდეგ ბახმაროში ასვლის ერთადერთი გზა თოვლმავალია.",
+        },
+        {
           type: "h2",
           text: "რა არის თხილმარის ტური და ვისთვის არის განკუთვნილი?",
         },
         {
           type: "p",
           text: "თხილმარი (Snowshoes) ფეხსაცმელზე დასამაგრებელი მოწყობილობაა, რომელიც ღრმა, გაუკვალავ თოვლში ჩაფლობის გარეშე სიარულის საშუალებას იძლევა. იდეალურია მათთვის, ვინც არ სრიალებს თხილამურებით, არ აქვს სკიტურის აღჭურვილობა და სურს უსაფრთხოდ, მშვიდ ტემპში დაათვალიეროს ზამთრის მაღალმთიანი საქართველო.",
+        },
+        {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-06.webp",
+              alt: "ორი მოლაშქრე ბახმაროს მზიან თოვლიან ქედზე",
+              caption: "მშვიდი ტემპი ბახმაროს მზიან თოვლიან ბილიკზე.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-08.webp",
+              alt: "მოლაშქრეები თოვლიანი ბილიკით ხეობაში მდებარე ხის კოტეჯებისკენ ეშვებიან",
+              caption: "დაშვება ხეობაში ჩაფლული ხის კოტეჯებისკენ.",
+            },
+          ],
+          caption:
+            "თხილმარით ლაშქრობა ხელმისაწვდომია ნებისმიერი საბაზისო ფიზიკური მომზადების მქონე მოგზაურისთვის.",
         },
         {
           type: "h2",
@@ -256,6 +500,30 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         {
+          type: "image",
+          src: "/images/blog/bakhmaro/bakhmaro-13.webp",
+          alt: "მზის ჩასვლის პანორამული ხედი მზის ჩასვლის გორიდან თოვლიან ქედებზე",
+          caption:
+            "ოქროსფერი მზის ჩასვლა მზის ჩასვლის გორიდან (2148 მ) შავი ზღვის მიმართულებით.",
+        },
+        {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-02.webp",
+              alt: "თოვლმავლის კვალი ქედზე პირდაპირ მზის ჩასვლისკენ",
+              caption: "ქედის ბილიკი მზის ჩასვლის წინ.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-07.webp",
+              alt: "მზის ჩასვლის გორის ჯვრის სილუეტი მზის შუქზე",
+              caption: "მზის ჩასვლის გორის ჯვარი საღამოს შუქზე.",
+            },
+          ],
+          caption:
+            "2.8-კილომეტრიანი ბილიკის კულმინაცია - საღამოს მზის ჩასვლა პატარა ბახმაროს მწვერვალზე.",
+        },
+        {
           type: "h2",
           text: "ღამისთევა და პრაქტიკული რჩევები",
         },
@@ -270,6 +538,30 @@ export const blogPosts: BlogPost[] = [
             "მაღაზიები და წყალი: ზამთარში სავაჭრო ობიექტები არ მუშაობს, ამიტომ საკვები და სასმელი წინასწარ მიგვაქვს.",
             "რა ჩაიცვა: წყალგაუმტარი მაღალყელიანი ზამთრის ფეხსაცმელი, გამაშები, თერმოტანსაცმელი, თბილი ქურთუკი, ხელთათმანი, ქუდი და მზის სათვალე.",
           ],
+        },
+        {
+          type: "image",
+          src: "/images/blog/bakhmaro/bakhmaro-20.webp",
+          alt: "4-5 მეტრიან თოვლის ნამქერზე ასული მოგზაური ხის კოტეჯის სახურავთან ბახმაროში",
+          caption:
+            "ნამდვილი 4-5 მეტრიანი თოვლის საფარი - ნამქერები პირდაპირ ხის კოტეჯების სახურავებამდე ადის.",
+        },
+        {
+          type: "photo-grid",
+          images: [
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-05.webp",
+              alt: "ვარდისფერი საღამოს ცა ნაძვნარისა და თოვლში ჩაფლული კოტეჯების თავზე",
+              caption: "საღამოს შუქი და სიმშვიდე ბახმაროს კოტეჯებთან.",
+            },
+            {
+              src: "/images/blog/bakhmaro/bakhmaro-19.webp",
+              alt: "ზამთრის მზის სხივები მაღალ ნაძვებსა და თოვლიან სახურავებს შორის",
+              caption: "ზამთრის ნაძვნარი და თოვლიანი ბილიკები დასახლებაში.",
+            },
+          ],
+          caption:
+            "ღამისთევა საშუალებას გაძლევს ნახო ბახმაროს საღამოს ფერები, ვარსკვლავებიანი ცა და თოვლიანი დილა.",
         },
         {
           type: "callout",

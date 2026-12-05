@@ -1,16 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
   Calendar,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Compass,
+  Expand,
   List,
   MessageCircle,
   Mountain,
   ShieldAlert,
   User,
+  X,
 } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { translations as T } from "@/i18n/translations";
@@ -39,6 +44,12 @@ interface TocItem {
   text: string;
 }
 
+interface LightboxPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 const BlogPost = () => {
   const { slug = "" } = useParams();
   const { lang, t } = useLang();
@@ -46,6 +57,7 @@ const BlogPost = () => {
 
   const [progress, setProgress] = useState(0);
   const [activeHeading, setActiveHeading] = useState<string>("");
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const content = post?.[lang];
 
@@ -71,6 +83,84 @@ const BlogPost = () => {
         .map((entry) => ({ id: entry.id, text: entry.block.text })),
     [blocksWithIds],
   );
+
+  // Collect every unique photo in the article (inline + gallery) for seamless lightbox browsing
+  const allLightboxPhotos: LightboxPhoto[] = useMemo(() => {
+    if (!post || !content) return [];
+    const list: LightboxPhoto[] = [];
+    const seen = new Set<string>();
+    const add = (photo: LightboxPhoto) => {
+      if (seen.has(photo.src)) return;
+      seen.add(photo.src);
+      list.push(photo);
+    };
+
+    add({
+      src: post.coverImage,
+      alt: post.coverImageAlt[lang],
+      caption: post.coverImageAlt[lang],
+    });
+
+    for (const block of content.blocks) {
+      if (block.type === "image") {
+        add({ src: block.src, alt: block.alt, caption: block.caption ?? block.alt });
+      } else if (block.type === "photo-grid") {
+        for (const item of block.images) {
+          add({
+            src: item.src,
+            alt: item.alt,
+            caption: item.caption ?? block.caption ?? item.alt,
+          });
+        }
+      }
+    }
+
+    for (const item of post.gallery ?? []) {
+      add({
+        src: item.src,
+        alt: item.alt[lang],
+        caption: item.caption[lang],
+      });
+    }
+
+    return list;
+  }, [post, content, lang]);
+
+  const openLightboxBySrc = useCallback(
+    (src: string) => {
+      const idx = allLightboxPhotos.findIndex((item) => item.src === src);
+      setLightboxIndex(idx >= 0 ? idx : 0);
+    },
+    [allLightboxPhotos],
+  );
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      setLightboxIndex((current) => {
+        if (current === null || allLightboxPhotos.length === 0) return null;
+        return (current + delta + allLightboxPhotos.length) % allLightboxPhotos.length;
+      });
+    },
+    [allLightboxPhotos.length],
+  );
+
+  // Keyboard controls for lightbox
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeLightbox();
+      else if (event.key === "ArrowRight") stepLightbox(1);
+      else if (event.key === "ArrowLeft") stepLightbox(-1);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxIndex, closeLightbox, stepLightbox]);
 
   // Reading progress bar + active TOC section tracking
   useEffect(() => {
@@ -167,6 +257,12 @@ const BlogPost = () => {
     : undefined;
 
   const relatedPosts = getRelatedBlogPosts(post.slug, 3);
+  const galleryLandscape = (post.gallery ?? []).filter(
+    (item) => item.orientation === "landscape",
+  );
+  const galleryPortrait = (post.gallery ?? []).filter(
+    (item) => item.orientation === "portrait",
+  );
 
   const whatsappMessage =
     lang === "ka"
@@ -235,6 +331,79 @@ const BlogPost = () => {
             ))}
           </ul>
         );
+      case "image":
+        return (
+          <figure key={index} className="my-8 md:my-10">
+            <button
+              type="button"
+              onClick={() => openLightboxBySrc(block.src)}
+              className="group relative block w-full overflow-hidden rounded-xl border border-[#E7E5E4] bg-[#E7E5E4] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4B38]"
+              aria-label={t({
+                en: `Open photo: ${block.alt}`,
+                ka: `ფოტოს გახსნა: ${block.alt}`,
+              })}
+            >
+              <div className="aspect-[16/9] w-full overflow-hidden">
+                <TourImage
+                  src={block.src}
+                  fallback={post.coverImageFallback ?? images.hero}
+                  alt={block.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  width={1400}
+                  height={788}
+                />
+              </div>
+              <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#141210]/65 text-[#FAF9F6] backdrop-blur-sm opacity-85 group-hover:opacity-100 group-hover:bg-[#1F4B38] transition-all">
+                <Expand size={15} />
+              </span>
+            </button>
+            {block.caption && (
+              <figcaption className="mt-3 text-[13px] leading-relaxed text-[#57534E] italic">
+                {block.caption}
+              </figcaption>
+            )}
+          </figure>
+        );
+      case "photo-grid":
+        return (
+          <figure key={index} className="my-8 md:my-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {block.images.map((photo, pIdx) => (
+                <button
+                  key={pIdx}
+                  type="button"
+                  onClick={() => openLightboxBySrc(photo.src)}
+                  className="group relative block w-full overflow-hidden rounded-xl border border-[#E7E5E4] bg-[#E7E5E4] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4B38]"
+                  aria-label={t({
+                    en: `Open photo: ${photo.alt}`,
+                    ka: `ფოტოს გახსნა: ${photo.alt}`,
+                  })}
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden">
+                    <TourImage
+                      src={photo.src}
+                      fallback={post.coverImageFallback ?? images.hero}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      width={787}
+                      height={1050}
+                    />
+                  </div>
+                  <span className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#141210]/65 text-[#FAF9F6] backdrop-blur-sm opacity-80 group-hover:opacity-100 group-hover:bg-[#1F4B38] transition-all">
+                    <Expand size={14} />
+                  </span>
+                </button>
+              ))}
+            </div>
+            {block.caption && (
+              <figcaption className="mt-3 text-[13px] leading-relaxed text-[#57534E] italic">
+                {block.caption}
+              </figcaption>
+            )}
+          </figure>
+        );
       case "callout":
         return (
           <aside
@@ -260,6 +429,9 @@ const BlogPost = () => {
         return null;
     }
   };
+
+  const activeLightboxPhoto =
+    lightboxIndex !== null ? allLightboxPhotos[lightboxIndex] : null;
 
   return (
     <div className="bg-[#FAF9F6] text-[#1C1917] pb-16">
@@ -503,6 +675,108 @@ const BlogPost = () => {
         </div>
       </div>
 
+      {/* Editorial Photo Essay Gallery (for posts with gallery photos) */}
+      {(galleryLandscape.length > 0 || galleryPortrait.length > 0) && (
+        <section
+          aria-label={t({
+            en: "Photo Gallery from the Trail",
+            ka: "ფოტოგალერეა ბილიკიდან",
+          })}
+          className="container-luxe mt-16 md:mt-20 pt-14 border-t border-[#E7E5E4]"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#1F4B38] mb-3">
+                <Camera size={14} />
+                {t({ en: "Field Photography", ka: "ფოტორეპორტაჟი" })}
+              </p>
+              <h2
+                style={{ fontFamily: EDITORIAL_SERIF }}
+                className="text-3xl sm:text-4xl font-semibold text-[#1C1917]"
+              >
+                {t({
+                  en: "More Moments from Winter Bakhmaro",
+                  ka: "ზამთრის ბახმაროს ფოტოგალერეა",
+                })}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(0)}
+              className="inline-flex items-center gap-2 rounded-full border border-[#1F4B38]/35 bg-white px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1F4B38] hover:bg-[#1F4B38] hover:text-[#FAF9F6] transition-colors"
+            >
+              <Expand size={13} />
+              {t({
+                en: `View All ${allLightboxPhotos.length} Photos`,
+                ka: `ყველა ${allLightboxPhotos.length} ფოტოს ნახვა`,
+              })}
+            </button>
+          </div>
+
+          {galleryLandscape.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              {galleryLandscape.map((item, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => openLightboxBySrc(item.src)}
+                  className="group relative block w-full overflow-hidden rounded-xl border border-[#E7E5E4] bg-[#E7E5E4] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4B38]"
+                  aria-label={item.alt[lang]}
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <TourImage
+                      src={item.src}
+                      fallback={post.coverImageFallback ?? images.hero}
+                      alt={item.alt[lang]}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      width={960}
+                      height={600}
+                    />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141210]/80 via-[#141210]/30 to-transparent p-4 pt-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <p className="text-xs text-[#FAF9F6] leading-snug">
+                      {item.caption[lang]}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {galleryPortrait.length > 0 && (
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {galleryPortrait.map((item, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => openLightboxBySrc(item.src)}
+                  className="group relative block w-full overflow-hidden rounded-xl border border-[#E7E5E4] bg-[#E7E5E4] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4B38]"
+                  aria-label={item.alt[lang]}
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden">
+                    <TourImage
+                      src={item.src}
+                      fallback={post.coverImageFallback ?? images.hero}
+                      alt={item.alt[lang]}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      width={600}
+                      height={800}
+                    />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141210]/80 via-[#141210]/30 to-transparent p-3.5 pt-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <p className="text-xs text-[#FAF9F6] leading-snug line-clamp-2">
+                      {item.caption[lang]}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Bottom Full-Width "Ready for the Trail?" CTA Banner */}
       <section className="container-luxe mt-16 md:mt-20">
         <div className="rounded-2xl bg-[#163829] text-[#FAF9F6] p-8 sm:p-10 md:p-12 relative overflow-hidden">
@@ -597,6 +871,74 @@ const BlogPost = () => {
           </Link>
         </div>
       </section>
+
+      {/* Full-Screen Editorial Photo Lightbox */}
+      {activeLightboxPhoto && lightboxIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t({ en: "Photo lightbox", ka: "ფოტოგალერეა" })}
+          onClick={closeLightbox}
+          className="fixed inset-0 z-[70] bg-[#141210]/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            className="absolute top-4 inset-x-4 sm:top-6 sm:inset-x-8 flex items-center justify-between text-[#FAF9F6]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="text-xs uppercase tracking-[0.22em] text-[#D6C7B2]">
+              {lightboxIndex + 1} / {allLightboxPhotos.length}
+            </span>
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label={t({ en: "Close photo viewer", ka: "დახურვა" })}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-[#FAF9F6] transition-colors"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              stepLightbox(-1);
+            }}
+            aria-label={t({ en: "Previous photo", ka: "წინა ფოტო" })}
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-[#FAF9F6] transition-colors"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          <figure
+            className="max-w-5xl max-h-[82vh] flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeLightboxPhoto.src}
+              alt={activeLightboxPhoto.alt}
+              className="max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-2xl"
+            />
+            {activeLightboxPhoto.caption && (
+              <figcaption className="mt-4 text-center text-sm text-[#E7E5E4] max-w-2xl leading-relaxed">
+                {activeLightboxPhoto.caption}
+              </figcaption>
+            )}
+          </figure>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              stepLightbox(1);
+            }}
+            aria-label={t({ en: "Next photo", ka: "შემდეგი ფოტო" })}
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-[#FAF9F6] transition-colors"
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };
