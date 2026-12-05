@@ -49,7 +49,7 @@ export const FeaturedBlogCard = ({ post }: { post: BlogPost }) => {
       className="group relative grid lg:grid-cols-12 bg-white rounded-2xl overflow-hidden border border-[#E4DFD7] hover:border-[#1F4B38]/45 shadow-[0_20px_56px_-32px_rgba(28,25,23,0.22)] hover:shadow-[0_30px_76px_-32px_rgba(22,56,41,0.3)] hover:-translate-y-1 transition-all duration-500"
     >
       {/* Visual side */}
-      <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[470px] overflow-hidden bg-[#161412]">
+      <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[390px] overflow-hidden bg-[#161412]">
         <TourImage
           src={getTourPreview(post.coverImage)}
           fallback={post.coverImageFallback ?? images.hero}
@@ -64,7 +64,7 @@ export const FeaturedBlogCard = ({ post }: { post: BlogPost }) => {
           aria-hidden
         />
 
-        <div className="absolute top-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+        <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full bg-[#1F4B38] border border-[#2F6A50] px-3.5 py-1.5 text-[11px] font-semibold text-[#FAF9F6] shadow-sm ${
               isKa ? "tracking-[0.04em]" : "uppercase tracking-[0.2em]"
@@ -81,7 +81,7 @@ export const FeaturedBlogCard = ({ post }: { post: BlogPost }) => {
           )}
         </div>
 
-        <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
+        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141210]/70 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] text-[#FAF9F6]">
             <Camera size={12} className="text-[#D6C7B2]" />
             <span>
@@ -96,7 +96,7 @@ export const FeaturedBlogCard = ({ post }: { post: BlogPost }) => {
       </div>
 
       {/* Editorial copy side */}
-      <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 xl:p-11 flex flex-col justify-between bg-white">
+      <div className="lg:col-span-5 p-6 sm:p-7 lg:p-8 xl:p-9 flex flex-col justify-between bg-white">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-[11px] font-semibold tabular-nums text-[#A8A29E] tracking-[0.18em]">
