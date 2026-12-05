@@ -535,7 +535,11 @@ const BlogPost = () => {
 
               <h1
                 style={{ fontFamily: EDITORIAL_SERIF }}
-                className="text-3xl sm:text-5xl md:text-[56px] font-semibold text-[#FAF9F6] leading-[1.08] tracking-[-0.015em]"
+                className={`text-3xl sm:text-5xl md:text-[54px] font-semibold text-[#FAF9F6] ${
+                  lang === "ka"
+                    ? "leading-[1.22] tracking-normal"
+                    : "leading-[1.08] tracking-[-0.015em]"
+                }`}
               >
                 {content.title}
               </h1>
@@ -642,16 +646,24 @@ const BlogPost = () => {
             {primaryTour && primaryTourLocalized && (
               <div className="rounded-xl border border-[#E7E5E4] bg-white overflow-hidden shadow-[0_14px_38px_-24px_rgba(28,25,23,0.18)]">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#E7E5E4]">
-                  <TourImage
-                    src={getTourPreview(
+                  {(() => {
+                    const tourImg = getTourPreview(
                       getTourImage(primaryTour.slug, primaryTour.featuredImage),
-                    )}
-                    fallback={post.coverImageFallback ?? images.hero}
-                    alt={primaryTourLocalized.title}
-                    className="w-full h-full object-cover"
-                    width={400}
-                    height={250}
-                  />
+                    );
+                    const safeTourImg = tourImg.includes("/__l5e/")
+                      ? post.coverImage
+                      : tourImg;
+                    return (
+                      <TourImage
+                        src={safeTourImg}
+                        fallback={post.coverImage}
+                        alt={primaryTourLocalized.title}
+                        className="w-full h-full object-cover"
+                        width={400}
+                        height={250}
+                      />
+                    );
+                  })()}
                   <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#1F4B38] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#FAF9F6]">
                     <Compass size={11} />
                     {t({
@@ -849,7 +861,7 @@ const BlogPost = () => {
               <p className="mt-4 text-sm sm:text-base text-[#E2ECE7] leading-relaxed">
                 {primaryTourLocalized
                   ? t({
-                      en: `Join our local GMGA guides on "${primaryTourLocalized.title}" - snowcat logistics, route safety, and authentic hospitality handled from start to finish.`,
+                      en: `Join our local GMGA guides on "${primaryTourLocalized.title}" - transport, route safety, and authentic hospitality handled from start to finish.`,
                       ka: `გამოგვყევი ტურზე "${primaryTourLocalized.title}" GMGA გიდებთან ერთად - ტრანსპორტი, მარშრუტის უსაფრთხოება და სრული ორგანიზება ჩვენზეა.`,
                     })
                   : t({
@@ -896,7 +908,13 @@ const BlogPost = () => {
             >
               {t({ en: "More From the Journal", ka: "მეტი ჟურნალიდან" })}
             </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              className={`grid gap-7 ${
+                relatedPosts.length === 2
+                  ? "md:grid-cols-2"
+                  : "md:grid-cols-2 lg:grid-cols-3"
+              }`}
+            >
               {relatedPosts.map((related) => (
                 <BlogCard key={related.slug} post={related} />
               ))}

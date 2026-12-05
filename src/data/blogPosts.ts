@@ -1,5 +1,4 @@
 import { images } from "@/data/images";
-import { bakhmaroSnowshoeingImages } from "@/data/bakhmaroSnowshoeingTourImages";
 import type { Lang } from "@/i18n/translations";
 
 export type BlogCategory = "winter" | "trekking" | "canyoning-rafting" | "travel-tips";
@@ -528,7 +527,7 @@ export const blogPosts: BlogPost[] = [
     readingTimeMinutes: 5,
     author: { ...BLOG_DEFAULT_AUTHOR },
     coverImage: "/images/blog/bakhmaro/bakhmaro-03.webp",
-    coverImageFallback: bakhmaroSnowshoeingImages[0] ?? images.svanetiSki,
+    coverImageFallback: images.svanetiSki,
     coverImageAlt: {
       en: "Golden-hour sunset over Sunset Hill ridge with fresh snowcat tracks in winter Bakhmaro, Georgia",
       ka: "მზის ჩასვლა ზამთრის ბახმაროში, მზის ჩასვლის გორის ქედზე თოვლმავლის კვალთან ერთად",
@@ -830,7 +829,7 @@ export const blogPosts: BlogPost[] = [
       seoTitle: "ზამთრის ბახმარო: თხილმარის ტური, თოვლმავალი და მზის ჩასვლის გორა | MM Travel Georgia",
       seoDescription:
         "სრული გიდი ზამთრის ბახმაროში მოგზაურობისთვის - როგორ ახვიდე ჩხაკოურადან თოვლმავლით, თხილმარის მარშრუტი მზის ჩასვლის გორაზე (2148 მ) და რა წაიღო თან.",
-      title: "ზამთრის ბახმარო: სრული გზამკვლევი — სათხილამურო ტური, თოვლმავალი და მზის ჩასვლის გორა",
+      title: "ზამთრის ბახმარო: სრული გზამკვლევი - თხილმარის ტური, თოვლმავალი და მზის ჩასვლის გორა",
       excerpt:
         "4-5 მეტრიან თოვლში ჩაფლული ხის კოტეჯები, სრული სიჩუმე და შავ ზღვაში მზის ჩასვლის ხედი - როგორ იმოგზაურო ზამთრის ბახმაროში თხილამურების გარეშე.",
       quickFacts: [
