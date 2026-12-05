@@ -39,7 +39,7 @@ import { RelatedTours } from "@/components/RelatedTours";
 import { TourPricing } from "@/components/TourPricing";
 import { getPricingTable, isHorseItem } from "@/data/pricing";
 
-const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი" };
+const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი", Ghebi: "ღები" };
 import NotFound from "./NotFound";
 
 const TourDetail = () => {
@@ -204,6 +204,11 @@ const TourDetail = () => {
           </nav>
 
           <div className="flex flex-wrap gap-2 mb-4">
+            {tour.badge && (
+              <span className="rounded-full border border-gold/60 bg-gold/25 backdrop-blur-md px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-white whitespace-nowrap">
+                {t(tour.badge)}
+              </span>
+            )}
             {meta.categories.map((c) => (
               <Link
                 key={c}

@@ -104,6 +104,11 @@ export const badgeLabels = {
  * ------------------------------------------------------------------ */
 
 const categoryOverrides: Record<string, CategorySlug[]> = {
+  "authentic-racha-village-life-in-ghebi": [
+    "cultural-wine-tours",
+    "trekking",
+    "overland-tours",
+  ],
   "kakhisi-lake-trek": ["trekking"],
   "snowshoeing-bakhmaro-sunset-hill": ["trekking"],
   // Trekking - hiking / trekking tours
@@ -178,7 +183,7 @@ const regionKeywords: Record<string, string[]> = {
   Tusheti: ["tusheti", "omalo"],
   Khevsureti: ["khevsureti", "abudelauri", "roshka"],
   Kakheti: ["kakheti", "signagi", "sighnaghi", "telavi"],
-  Racha: ["racha", "shovi", "oni"],
+  Racha: ["racha", "shovi", "oni", "ghebi", "chiora", "gona", "rioni"],
   Imereti: ["imereti", "kutaisi", "gelati", "prometheus", "sataplia", "okatse", "kinchkha"],
   Samegrelo: ["samegrelo", "martvili", "zugdidi"],
   Adjara: ["adjara", "batumi", "adjarian"],
@@ -430,6 +435,20 @@ if (guriaAdjaraMeta) {
   guriaAdjaraMeta.groupSize = "";
   guriaAdjaraMeta.seasons = [];
   guriaAdjaraMeta.tourType = [];
+}
+
+// The Authentic Racha Ghebi brief specifies 7 days, Upper Racha (Ghebi, 1,350 m), 6-30 group size, light trekking, and private/semi-private format, without restricting seasons.
+const ghebiMeta = tourMetaMap["authentic-racha-village-life-in-ghebi"];
+if (ghebiMeta) {
+  ghebiMeta.difficulty = "easy";
+  ghebiMeta.days = 7;
+  ghebiMeta.durationKey = "5-plus-days";
+  ghebiMeta.regions = ["Racha"];
+  ghebiMeta.seasons = [];
+  ghebiMeta.tourType = ["private", "group"];
+  ghebiMeta.groupSize = "6-30";
+  ghebiMeta.startEnd = "Ghebi";
+  ghebiMeta.familyFriendly = true;
 }
 
 export const getTourMeta = (slug: string): TourMeta =>

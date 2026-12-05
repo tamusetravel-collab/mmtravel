@@ -17,6 +17,7 @@ export interface Tour {
   price: number | null;
   currency: string;
   priceLabel?: { en: string; ka: string };
+  badge?: { en: string; ka: string };
   seo?: {
     en: { title: string; description: string };
     ka: { title: string; description: string };
@@ -53,6 +54,78 @@ export const siteConfig = {
 } as const;
 
 export const tours: Tour[] = [
+{
+  "id": "9406",
+  "slug": "authentic-racha-village-life-in-ghebi",
+  "title": "Authentic Racha: Village Life in Ghebi - 7-Day Upper Racha Tour",
+  "badge": {
+    "en": "Slow Travel / Exclusive",
+    "ka": "Slow Travel / ექსკლუზიური"
+  },
+  "seo": {
+    "en": {
+      "title": "Authentic Racha: Village Life in Ghebi - 7-Day Trekking & 4x4 Overland Tour | MM Travel Georgia",
+      "description": "Join a 7-day Authentic Racha slow travel and agritourism tour in Ghebi, Upper Racha. Combine trekking in Georgia, a 4x4 off-road tour, horseback riding, and Full Board hospitality from $870."
+    },
+    "ka": {
+      "title": "Authentic Racha: სოფელი ღები - 7-დღიანი ტური ზემო რაჭაში | MM Travel Georgia",
+      "description": "7-დღიანი ექსკლუზიური ტური ზემო რაჭაში, სოფელ ღებში - ავთენტური სოფლის ცხოვრება, მთის ტრეკინგი, 4x4 ოვერლენდი, ცხენებით გასეირნება და სრული კვება (Full Board) 870 USD-დან."
+    }
+  },
+  "excerpt": "7-day exclusive slow travel and agritourism journey in Ghebi, Upper Racha - combining authentic village life, light mountain trekking in Georgia, 4x4 overland Georgia routes, horseback riding, and local gastronomy.",
+  "overview": "Authentic Racha is a 7-day exclusive tour in Ghebi, Upper Racha (1,350 m above sea level) - one of the most unique and least-touristed high-mountain regions of Georgia. Designed as a private or semi-private Full Board journey for groups of 6 to 30 travelers, this program blends slow travel, agritourism, light mountain trekking in Georgia, and 4x4 off-road tour adventures.\n\nSet in the Rioni River valley across a homeland with 50 centuries of history, Ghebi brings together Bronze Age mines, 10th-11th century stone churches, alpine meadows, and natural healing mineral springs. This rich setting makes Upper Racha an extraordinary base for cultural immersion, scenic trekking in Georgia, and overland Georgia exploration.\n\nGuests here are never passive observers - you join local families in everyday village life, discover Upper Racha's untamed landscapes, and experience true simple luxury far from crowded routes.\n\nHighlights\n- Authentic village life in Ghebi: cook traditional Rachian dishes, bake bread in a tone oven, forage wild mushrooms and mountain herbs, blend alpine herbal teas, and join daily agritourism life with local hosts.\n- Trekking in Georgia and mountain nature: guided walks along Upper Racha forest trails and alpine meadows, exploring the Rioni River valley with scenic outdoor picnics.\n- 4x4 overland Georgia and hidden villages: thrilling 4x4 off-road tour routes visiting historic Upper Racha hamlets including Gona, Tevresho, Chiora, and Notsara.\n- Horseback riding: scenic equestrian rides across alpine meadows and quiet pine forest trails.\n- Cultural heritage: ancient churches and medieval stone towers of Ghebi alongside natural mineral water springs.",
+  "duration": "7 days, 6 nights",
+  "price": 870,
+  "currency": "USD",
+  "pricingTiers": [
+    { "minParticipants": 6, "maxParticipants": 6, "perPersonUsd": 1090 },
+    { "minParticipants": 12, "maxParticipants": 12, "perPersonUsd": 940 },
+    { "minParticipants": 18, "maxParticipants": 18, "perPersonUsd": 900 },
+    { "minParticipants": 24, "maxParticipants": 24, "perPersonUsd": 880 },
+    { "minParticipants": 30, "maxParticipants": 30, "perPersonUsd": 870 }
+  ],
+  "minPax": "6",
+  "maxPax": "30",
+  "destinations": [
+    "Racha"
+  ],
+  "activities": [
+    "Cultural & Wine Tours",
+    "Trekking",
+    "4WD Off-Road Adventures",
+    "Horseback Riding"
+  ],
+  "tripTypes": [
+    "Cultural & Wine Tours",
+    "Trekking",
+    "Overland and Off-road tours",
+    "Private Journeys"
+  ],
+  "difficulty": "Easy",
+  "tags": [
+    "Slow Travel / Exclusive",
+    "Authentic Racha",
+    "Ghebi",
+    "Upper Racha",
+    "Agritourism",
+    "Trekking in Georgia",
+    "Overland Georgia",
+    "4x4 Off-Road Tour"
+  ],
+  "itinerary": "",
+  "costIncludes": [
+    "Accommodation in handpicked local family homestays (6 nights)",
+    "Full Board meals: breakfast, lunch, and dinner prepared with local seasonal ingredients",
+    "Regional transfers and all local transportation",
+    "Dedicated 4x4 off-road / overland transport",
+    "Horseback riding and all cultural and culinary workshops"
+  ],
+  "costExcludes": [],
+  "faqs": [],
+  "featuredImage": "/images/tours/authentic-racha-ghebi/ghebi-01.webp",
+  "images": [],
+  "url": "https://mmtravelgeorgia.com/tours/authentic-racha-village-life-in-ghebi"
+},
 {
   "id": "9405",
   "slug": "kakhisi-lake-trek",

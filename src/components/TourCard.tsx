@@ -45,6 +45,11 @@ export const TourCard = ({ tour, className = "" }: TourCardProps) => {
           width={600}
           height={450}
         />
+        {tour.badge && (
+          <span className="absolute top-3.5 left-3.5 inline-flex items-center rounded-full border border-gold/40 bg-foreground/75 backdrop-blur-md px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-background">
+            {t(tour.badge)}
+          </span>
+        )}
       </div>
       <div className="p-6">
         <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground">{L.title}</h3>
