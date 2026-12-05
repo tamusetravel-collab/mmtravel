@@ -22,7 +22,7 @@ const journalHero = {
   kicker: "MM TRAVEL JOURNAL",
   title: {
     en: "Stories & Trail Guides from the Caucasus",
-    ka: "ისტორიები და სალაშქრო გიდები კავკასიონიდან",
+    ka: "თავგადასავლები, მარშრუტები და სალაშქრო გზამკვლევები კავკასიონიდან",
   },
   subtitle: {
     en: "Seasonal itineraries, packing advice, and hidden routes from GMGA-certified local mountain guides.",
@@ -58,7 +58,7 @@ const Blog = () => {
       <Seo
         title={t({
           en: "Stories & Trail Guides from the Caucasus | MM Travel Georgia",
-          ka: "ისტორიები და სალაშქრო გიდები კავკასიონიდან | MM Travel Georgia",
+          ka: "თავგადასავლები, მარშრუტები და სალაშქრო გზამკვლევები კავკასიონიდან | MM Travel Georgia",
         })}
         description={t(journalHero.subtitle)}
         image={images.svanetiPanorama}

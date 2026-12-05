@@ -70,7 +70,7 @@ describe("blog technical SEO & sitemap", () => {
     const en = resolvePageSEO(base, "/blog");
     const ka = resolvePageSEO({ ...base, locale: "ka_GE" }, "/blog");
     expect(en.title).toBe("Stories & Trail Guides from the Caucasus | MM Travel Georgia");
-    expect(ka.title).toBe("ისტორიები და სალაშქრო გიდები კავკასიონიდან | MM Travel Georgia");
+    expect(ka.title).toBe("თავგადასავლები, მარშრუტები და სალაშქრო გზამკვლევები კავკასიონიდან | MM Travel Georgia");
     expect(en.path).toBe("/blog");
   });
 

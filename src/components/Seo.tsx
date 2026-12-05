@@ -52,7 +52,7 @@ export const blogSEO = {
     description: "Seasonal itineraries, packing advice, and hidden routes from GMGA-certified local mountain guides.",
   },
   ka: {
-    title: "ისტორიები და სალაშქრო გიდები კავკასიონიდან | MM Travel Georgia",
+    title: "თავგადასავლები, მარშრუტები და სალაშქრო გზამკვლევები კავკასიონიდან | MM Travel Georgia",
     description: "სეზონური მარშრუტები, პრაქტიკული რჩევები და დაფარული ბილიკები GMGA გიდებისგან.",
   },
 };
