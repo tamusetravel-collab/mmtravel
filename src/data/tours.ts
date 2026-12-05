@@ -766,85 +766,83 @@ export const tours: Tour[] = [
   {
     "id": "6233",
     "slug": "tbilisi-kakheti",
-    "title": "Tbilisi - Kakheti",
-    "excerpt": "",
-    "overview": "Tbilisi - Tbilisi is a city of diverse culture. While walking through its streets, you will discover galleries, small shops, bakeries, and street cafés where you can taste wine and listen to local musicians who reflect the spirit of the city.\nMtskheta - Mtskheta is the spiritual capital of Christianity in Georgia. In 337, King Mirian declared Christianity the state religion in Mtskheta. The preaching of St. Nino and the traditions of Samtavro and Svetitskhoveli are closely linked to the country’s spiritual identity. The monasteries located here are UNESCO World Heritage Sites. For centuries, Mtskheta was the capital of the Kingdom of Kartli (Iberia).\nSighnagi - Sighnagi is considered the most romantic town in the Kakheti region and is often called the “City of Love.” Here you will find colorful houses with Italian-style balconies and narrow, staircase-like streets. In the 18th century, King Erekle II built a massive defensive wall around the town, stretching 4.5 kilometers. It includes 23 towers and 6 entrance gates. It is one of the largest surviving fortification walls in the region.\nKvareli - Winery Khareba “Wine Tunnel” - A unique 7 km-long complex of tunnels carved under the mountain, where the temperature naturally remains stable throughout the year, creating ideal conditions for wine storage. Here you will find a wide variety of award-winning wines available for tasting. The large and beautiful garden is designed to accommodate many visitors.",
-    "duration": "4 days, 3 nights",
-    "price": null,
+    "title": "Tbilisi, Mtskheta & Kakheti: 4-Day Heritage and Wine Journey",
+    "excerpt": "From Old Tbilisi's carved balconies and UNESCO-listed Mtskheta to Sighnaghi's hilltop walls and Kakheti's subterranean wine tunnels.",
+    "overview": "Discover the cultural soul of eastern Georgia on a thoughtfully paced 4-day journey blending cosmopolitan charm, ancient spiritual heritage, and the country's 8,000-year winemaking tradition. Based comfortably in Tbilisi throughout your stay, you can explore the capital's layered architecture, journey across the sunlit hills of Kakheti, and stand where Georgia's Christian story began in Mtskheta without constantly unpacking.\n\nIn Tbilisi, wander between golden-domed cathedrals, modern glass landmarks, cobblestone lanes, and hilltop parks overlooking the Mtkvari River. In Kakheti - the cradle of Georgian wine - stroll the terracotta alleys and 18th-century defensive walls of Sighnaghi, visit peaceful Bodbe Monastery above the Alazani Valley, and step inside Kvareli's remarkable 7-kilometer Khareba Wine Tunnel carved deep into the Caucasus mountainside. Complete your journey at the monumental Chronicle of Georgia and UNESCO-listed Mtskheta, where Jvari Monastery and Svetitskhoveli Cathedral watch over the confluence of the Mtkvari and Aragvi rivers.\n\nHighlights\n- Panoramic views of Old Tbilisi from Sameba Cathedral, Narikala Fortress, and Mtatsminda Park\n- Scenic stroll through Rike Park, across the Bridge of Peace, and a cable car ride to Mother of Georgia\n- Peaceful gardens of Bodbe Monastery overlooking the Alazani Valley and the Greater Caucasus\n- Romantic hilltop walk through Sighnaghi, the \"City of Love\", and its 4.5 km 18th-century fortification wall\n- Visit to Winery Khareba's famous 7 km rock-carved Wine Tunnel in Kvareli (wine tasting optional)\n- Monumental Chronicle of Georgia and UNESCO World Heritage sites in ancient Mtskheta (Jvari and Svetitskhoveli)",
+    "duration": "4 days / 3 nights",
+    "price": 330,
+    "priceLabel": {
+      "en": "From $330",
+      "ka": "330$-დან"
+    },
     "currency": "USD",
     "minPax": "1",
     "maxPax": "10",
     "destinations": [
-      "Kakheti",
-      "Tbilisi"
+      "Tbilisi",
+      "Kakheti"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "Wine Tasting"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
+    "difficulty": "Easy",
     "tags": [
-      "Multi-Day Tours"
+      "Multi-Day Tours",
+      "Cultural & Wine"
     ],
-    "itinerary": "Tbilisi > Sameba Cathedral > Rike Park > Mother of Georgia > Mtatsminda Park > Turtle Lake > Overnight Tbilisi: In the morning, after breakfast at the hotel, we will head to visit the Holy Trinity Cathedral (Sameba), where the Patriarch of the Georgian Orthodox Church - Ilia II - serves. The cathedral area offers a beautiful panoramic view of Tbilisi. Next, we will take a walk through Rike Park, where one of Tbilisi’s main symbols - the Bridge of Peace - is located. From Rike, we will take the cable car up to see the Mother of Kartli, also known as the Mother of Georgia (the monument), and Narikala Fortress. We will explore the historic stronghold and then return to our transport to continue toward Mtatsminda Park, Tbilisi’s oldest amusement park, which also offers an amazing panoramic view of the city. After this, we will visit Turtle Lake, known for its romantic atmosphere and peaceful natural surroundings.\nOvernight stay in Tbilisi.\n\nTbilisi > Bodbe>Sighnagi > Khareba Winery Kvareli > Overnight Tbilisi: After breakfast at the hotel, we will head to the Bodbe Monastery, where St. Nino - who brought Christianity to Georgia - is buried. For centuries, the monastery served as an important spiritual and educational center. Its most recent restoration took place in the 19th century. The monastery has a beautiful garden that offers a panoramic view of the Kakheti region. Our next stop is Sighnagi, the ‘City of Love,’ where we will explore the town and visit a local restaurant. After that, we will continue to Kvareli for a wine-tasting experience.\nOvernight Tbilisi.\n\nTbilisi > Chronicle of Georgia > Mtskheta > Overnight Tbilisi: In the morning, after breakfast at the hotel, we will visit the Chronicle of Georgia, one of the most impressive examples of contemporary architecture in Georgia. The complex consists of several enormous columns and sculptures, intertwining depictions of Georgian history, images of kings and heroes, scenes representing Christianity, and the cultural path of the entire nation.\nNext, we will visit Jvari Monastery, a 6th-century monastery that offers a breathtaking view of the confluence of the Mtkvari and Aragvi rivers.\nOur following stop is the Svetitskhoveli Cathedral, considered one of the most important Christian holy sites in the world, as it houses the Mantle of Christ.\nOvernight Tbilisi.\n\nTbilisi -Transfer to Airport: Breakfast at the hotel>  Hotel - Transfer to Tbilisi Airport",
+    "itinerary": "Old Tbilisi Panorama, Historic Landmarks & Mtatsminda Heights: After breakfast at your hotel, begin your exploration of Georgia's capital at the Holy Trinity Cathedral (Sameba), rising above the city with sweeping views across Tbilisi's rooftops. Stroll through Rike Park and cross the futuristic glass-and-steel Bridge of Peace before gliding up by cable car to the Mother of Georgia monument and ancient Narikala Fortress. After soaking in views of Old Tbilisi's domes and sulfur-bath quarter, continue to Mtatsminda Park - the city's oldest hilltop park - for elevated panoramas, and finish the afternoon with a relaxing walk around wooded Turtle Lake.\nOvernight in Tbilisi.\n\nKakheti Wine Country - Bodbe, Sighnaghi & Khareba Wine Tunnel: After breakfast, head east into Kakheti, Georgia's premier wine region. Your first stop is Bodbe Monastery, the tranquil resting place of St. Nino, who brought Christianity to Georgia in the 4th century. Take in expansive views over the Alazani Valley from the monastery's terraced gardens before continuing to Sighnaghi, fondly known as the \"City of Love\". Wander its pastel balconies, stepped lanes, and 4.5 km 18th-century defensive walls built under King Erekle II, with time for lunch at a local Kakhetian restaurant. In the afternoon, drive to Kvareli to explore Winery Khareba's extraordinary 7 km Wine Tunnel carved into the Caucasus foothills, where natural year-round coolness preserves award-winning Georgian vintages (optional wine tasting).\nOvernight in Tbilisi.\n\nChronicle of Georgia & Sacred Mtskheta (UNESCO Heritage): After breakfast, visit the towering Chronicle of Georgia overlooking the Tbilisi Sea - a monumental sculpture complex whose bronze pillars depict Georgia's kings, heroes, and Christian heritage. Continue to Mtskheta, the ancient capital of the Kingdom of Kartli and spiritual heart of the nation. Stand at 6th-century Jvari Monastery for the iconic postcard view of the turquoise Aragvi and Mtkvari rivers merging below, then descend into town to visit 11th-century Svetitskhoveli Cathedral, a UNESCO World Heritage masterpiece revered as the burial site of the Robe of Christ.\nOvernight in Tbilisi.\n\nFarewell Breakfast & Tbilisi Airport Transfer: Enjoy a relaxed final breakfast at your hotel, followed by free time before your comfortable private transfer to Tbilisi International Airport.",
     "costIncludes": [
-      "Pick-up or Drop-off service from and to Airport",
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Guide service for whole the trip"
+      "Pick-up and drop-off transfers at Tbilisi International Airport",
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach depending on group size)",
+      "3 nights hotel accommodation in Tbilisi (twin or double room)",
+      "Daily breakfast at the hotel",
+      "Professional local guide throughout the tour"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Wine tasting at Winery Khareba (optional, tailored to your preferred tasting package)",
+      "Lunches and dinners",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "What is the pace and difficulty level of this tour?",
+        "a": "This is an easy, comfortably paced cultural and wine tour with private or small-group transport between every stop. Expect light walking along cobblestone streets, monastery gardens, and scenic viewpoints, making it suitable for couples, friends, and families."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What does the starting price of $330 per person depend on?",
+        "a": "Prices start from $330 per person, with the final rate depending on your group size, preferred hotel category in Tbilisi, and travel season. Reach out with your dates and number of travelers for an exact quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "Is wine tasting at Winery Khareba included?",
+        "a": "The visit to Winery Khareba's famous Wine Tunnel in Kvareli is part of the itinerary, while wine tasting itself is optional so you can choose your preferred package on-site or in advance, from classic European-style wines to traditional Georgian qvevri vintages."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What should I pack for Tbilisi, Mtskheta, and Kakheti?",
+        "a": "Pack comfortable walking shoes for the cobblestones of Old Tbilisi and Sighnaghi, light layers suited to the season, sunglasses, and a scarf or modest attire for entering Orthodox churches and monasteries."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
+        "q": "Can we customize the itinerary or add food and wine experiences?",
+        "a": "Yes, the schedule is flexible. We can easily add a traditional family wine cellar visit, a Georgian culinary masterclass (khinkali, churchkhela, and shoti bread baking), or adjust sightseeing times around your flight arrival and departure."
       },
       {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "When is the best time of year to take this tour?",
+        "a": "Tbilisi, Mtskheta, and Kakheti can be enjoyed year-round. Spring (April-June) and autumn (September-November, especially during the Rtveli grape harvest) offer the mildest temperatures and most vibrant vineyard scenery."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/sighnaghi3.jpg",
+    "featuredImage": "/images/tours/tbilisi-kakheti/tbilisi-kakheti-01.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/sighnaghi3.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/khareba.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/bodbe.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/1.-Khareba-Wine-Tunnel-Kakheti-region-1024x683.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2025/12/476836013_639724375070568_4527812820965105970_n.jpg"
+      "/images/tours/tbilisi-kakheti/tbilisi-kakheti-01.webp",
+      "/images/tours/tbilisi-kakheti/tbilisi-kakheti-02.webp",
+      "/images/tours/tbilisi-kakheti/tbilisi-kakheti-03.webp",
+      "/images/tours/tbilisi-kakheti/tbilisi-kakheti-04.webp",
+      "/images/tours/tbilisi-kakheti/tbilisi-kakheti-05.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/tbilisi-kakheti/"
   },

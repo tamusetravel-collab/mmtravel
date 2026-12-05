@@ -20,6 +20,7 @@ import { winterActivitiesImages } from "@/data/winterActivitiesTourImages";
 import { shkhmeriCanyoningImages } from "@/data/shkhmeriCanyoningTourImages";
 import { bakhmaroSnowshoeingImages } from "@/data/bakhmaroSnowshoeingTourImages";
 import { authenticRachaGhebiImages } from "@/data/authenticRachaGhebiImages";
+import { tbilisiKakhetiImages } from "@/data/tbilisiKakhetiImages";
 
 export const images = {
   logo: "/images/logo-mark.png",
@@ -67,7 +68,7 @@ export const tourImageMap: Record<string, string> = {
   "trek-to-kelitsadi-lake": kelitsadiLakeImages[0],
   "trek-to-tobavarchkhili-lake": tobavarchkhiliImages[0],
   "everest-base-camp-trek-see-the-majestic-mt-everest": tushetiImages[0],
-  "tbilisi-kakheti": images.kazbegi,
+  "tbilisi-kakheti": tbilisiKakhetiImages[0],
   "kutaisi-bakuriani-batumi": images.gudauriSki,
   "kutaisi-martvili-batumi": images.mountainLake,
   "tbilisi-kazbegi": images.kazbegi,
@@ -89,6 +90,7 @@ export const tourImageMap: Record<string, string> = {
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
   "authentic-racha-village-life-in-ghebi": [...authenticRachaGhebiImages.slice(1)],
+  "tbilisi-kakheti": [...tbilisiKakhetiImages.slice(1)],
   "kakhisi-lake-trek": [...kakhisiImages.slice(1)],
   "snowshoeing-bakhmaro-sunset-hill": [...bakhmaroSnowshoeingImages.slice(1)],
   "overland-guria-to-upper-adjara": [...guriaAdjaraImages.slice(1)],

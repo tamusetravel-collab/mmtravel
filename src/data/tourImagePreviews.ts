@@ -7,6 +7,7 @@ import { winterActivitiesPreviewMap } from "@/data/winterActivitiesTourImages";
 import { shkhmeriCanyoningPreviewMap } from "@/data/shkhmeriCanyoningTourImages";
 import { bakhmaroSnowshoeingPreviewMap } from "@/data/bakhmaroSnowshoeingTourImages";
 import { authenticRachaGhebiPreviewMap } from "@/data/authenticRachaGhebiImages";
+import { tbilisiKakhetiPreviewMap } from "@/data/tbilisiKakhetiImages";
 
 import preview00 from "@/assets/tour-previews/svaneti__koruldi-lakes__gallery-02.webp.asset.json";
 import preview01 from "@/assets/tour-previews/svaneti__koruldi-lakes__gallery-03.webp.asset.json";
@@ -304,4 +305,4 @@ const tourPreviewMap: Record<string, string> = {
   "https://mmtravelgeorgia.com/__l5e/assets-v1/0de5b495-5992-4991-8c38-36ceaf4fd76c/vashlovani__gallery-12.webp": `${SITE_URL}${(vpreview_gallery_12 as AssetPointer).url}`,
 };
 
-export const getTourPreview = (src: string) => authenticRachaGhebiPreviewMap[src] ?? bakhmaroSnowshoeingPreviewMap[src] ?? shkhmeriCanyoningPreviewMap[src] ?? kakhisiPreviewMap[src] ?? winterActivitiesPreviewMap[src] ?? kutaisiRaftingPreviewMap[src] ?? rachaRaftingPreviewMap[src] ?? guriaAdjaraPreviewMap[src] ?? tourPreviewMap[src] ?? src;
+export const getTourPreview = (src: string) => tbilisiKakhetiPreviewMap[src] ?? authenticRachaGhebiPreviewMap[src] ?? bakhmaroSnowshoeingPreviewMap[src] ?? shkhmeriCanyoningPreviewMap[src] ?? kakhisiPreviewMap[src] ?? winterActivitiesPreviewMap[src] ?? kutaisiRaftingPreviewMap[src] ?? rachaRaftingPreviewMap[src] ?? guriaAdjaraPreviewMap[src] ?? tourPreviewMap[src] ?? src;

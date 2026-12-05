@@ -451,6 +451,19 @@ if (ghebiMeta) {
   ghebiMeta.familyFriendly = true;
 }
 
+const tbilisiKakhetiMeta = tourMetaMap["tbilisi-kakheti"];
+if (tbilisiKakhetiMeta) {
+  tbilisiKakhetiMeta.difficulty = "easy";
+  tbilisiKakhetiMeta.days = 4;
+  tbilisiKakhetiMeta.durationKey = "2-4-days";
+  tbilisiKakhetiMeta.regions = ["Tbilisi", "Kakheti"];
+  tbilisiKakhetiMeta.seasons = ["spring", "summer", "autumn", "winter"];
+  tbilisiKakhetiMeta.tourType = ["private", "group"];
+  tbilisiKakhetiMeta.groupSize = "1-10";
+  tbilisiKakhetiMeta.startEnd = "Tbilisi - Tbilisi";
+  tbilisiKakhetiMeta.familyFriendly = true;
+}
+
 export const getTourMeta = (slug: string): TourMeta =>
   tourMetaMap[slug] ?? {
     slug,
