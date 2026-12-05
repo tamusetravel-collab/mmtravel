@@ -21,6 +21,16 @@ import { shkhmeriCanyoningImages } from "@/data/shkhmeriCanyoningTourImages";
 import { bakhmaroSnowshoeingImages } from "@/data/bakhmaroSnowshoeingTourImages";
 import { authenticRachaGhebiImages } from "@/data/authenticRachaGhebiImages";
 import { tbilisiKakhetiImages } from "@/data/tbilisiKakhetiImages";
+import {
+  kutaisiBakurianiBatumiImages,
+  kutaisiMartviliBatumiImages,
+  tbilisiKazbegiImages,
+  tbilisiKazbegiBorjomiBakurianiImages,
+  batumiMestiaImages,
+  batumiBorjomiBakurianiImages,
+  batumiSvanetiImages,
+  grandGeorgiaTourImages,
+} from "@/data/culturalToursImages";
 
 export const images = {
   logo: "/images/logo-mark.png",
@@ -69,14 +79,14 @@ export const tourImageMap: Record<string, string> = {
   "trek-to-tobavarchkhili-lake": tobavarchkhiliImages[0],
   "everest-base-camp-trek-see-the-majestic-mt-everest": tushetiImages[0],
   "tbilisi-kakheti": tbilisiKakhetiImages[0],
-  "kutaisi-bakuriani-batumi": images.gudauriSki,
-  "kutaisi-martvili-batumi": images.mountainLake,
-  "tbilisi-kazbegi": images.kazbegi,
-  "tbilisi-kazbegi-borjomi-bakuriani": images.skiFreeride,
-  "batumi-mestia": images.ushguli,
-  "batumi-borjomi-bakuriani": images.gudauriSki,
-  "batumi-svaneti": images.svanetiPanorama,
-  "10-day-georgia-tour": images.logo,
+  "kutaisi-bakuriani-batumi": kutaisiBakurianiBatumiImages[0],
+  "kutaisi-martvili-batumi": kutaisiMartviliBatumiImages[0],
+  "tbilisi-kazbegi": tbilisiKazbegiImages[0],
+  "tbilisi-kazbegi-borjomi-bakuriani": tbilisiKazbegiBorjomiBakurianiImages[0],
+  "batumi-mestia": batumiMestiaImages[0],
+  "batumi-borjomi-bakuriani": batumiBorjomiBakurianiImages[0],
+  "batumi-svaneti": batumiSvanetiImages[0],
+  "10-day-georgia-tour": grandGeorgiaTourImages[0],
   "winter-activities-in-georgia": winterActivitiesImages[0],
   "rafting-in-kutaisi-city": kutaisiRaftingImages[0],
   "rafting-in-racha-lechkhumi": rachaRaftingImages[0],
@@ -91,6 +101,13 @@ export const tourImageMap: Record<string, string> = {
 export const tourGalleryMap: Record<string, string[]> = {
   "authentic-racha-village-life-in-ghebi": [...authenticRachaGhebiImages.slice(1)],
   "tbilisi-kakheti": [...tbilisiKakhetiImages.slice(1)],
+  "kutaisi-bakuriani-batumi": [...kutaisiBakurianiBatumiImages.slice(1)],
+  "kutaisi-martvili-batumi": [...kutaisiMartviliBatumiImages.slice(1)],
+  "tbilisi-kazbegi": [...tbilisiKazbegiImages.slice(1)],
+  "tbilisi-kazbegi-borjomi-bakuriani": [...tbilisiKazbegiBorjomiBakurianiImages.slice(1)],
+  "batumi-mestia": [...batumiMestiaImages.slice(1)],
+  "batumi-borjomi-bakuriani": [...batumiBorjomiBakurianiImages.slice(1)],
+  "batumi-svaneti": [...batumiSvanetiImages.slice(1)],
   "kakhisi-lake-trek": [...kakhisiImages.slice(1)],
   "snowshoeing-bakhmaro-sunset-hill": [...bakhmaroSnowshoeingImages.slice(1)],
   "overland-guria-to-upper-adjara": [...guriaAdjaraImages.slice(1)],
@@ -106,7 +123,7 @@ export const tourGalleryMap: Record<string, string[]> = {
   "mestia-to-ushguli-4-day-classical-trek": [...mestiaUshguliImages.slice(1)],
   "trek-to-kelitsadi-lake": [...kelitsadiLakeImages.slice(1)],
   "trek-to-tobavarchkhili-lake": tobavarchkhiliImages.slice(1),
-  "10-day-georgia-tour": [],
+  "10-day-georgia-tour": [...grandGeorgiaTourImages.slice(1)],
   "winter-activities-in-georgia": [...winterActivitiesImages.slice(1)],
   "rafting-in-kutaisi-city": [...kutaisiRaftingImages.slice(1)],
   "rafting-in-racha-lechkhumi": [...rachaRaftingImages.slice(1)],

@@ -464,6 +464,90 @@ if (tbilisiKakhetiMeta) {
   tbilisiKakhetiMeta.familyFriendly = true;
 }
 
+const culturalMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "kutaisi-bakuriani-batumi": {
+    difficulty: "easy",
+    days: 7,
+    durationKey: "5-plus-days",
+    regions: ["Imereti", "Samtskhe-Javakheti", "Adjara", "Samegrelo"],
+    seasons: ["spring", "summer", "autumn", "winter"],
+    tourType: ["private", "group"],
+    groupSize: "1-6",
+    startEnd: "Kutaisi - Kutaisi",
+    familyFriendly: true,
+  },
+  "kutaisi-martvili-batumi": {
+    difficulty: "easy",
+    days: 3,
+    durationKey: "2-4-days",
+    regions: ["Imereti", "Samegrelo", "Adjara"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-10",
+    startEnd: "Kutaisi - Kutaisi",
+    familyFriendly: true,
+  },
+  "tbilisi-kazbegi": {
+    difficulty: "easy",
+    days: 5,
+    durationKey: "5-plus-days",
+    regions: ["Tbilisi", "Kazbegi", "Gudauri"],
+    seasons: ["spring", "summer", "autumn", "winter"],
+    tourType: ["private", "group"],
+    groupSize: "1-10",
+    startEnd: "Tbilisi - Tbilisi",
+    familyFriendly: true,
+  },
+  "tbilisi-kazbegi-borjomi-bakuriani": {
+    difficulty: "easy",
+    days: 7,
+    durationKey: "5-plus-days",
+    regions: ["Tbilisi", "Kazbegi", "Samtskhe-Javakheti"],
+    seasons: ["spring", "summer", "autumn", "winter"],
+    tourType: ["private", "group"],
+    groupSize: "1-8",
+    startEnd: "Tbilisi - Tbilisi",
+    familyFriendly: true,
+  },
+  "batumi-mestia": {
+    difficulty: "easy",
+    days: 7,
+    durationKey: "5-plus-days",
+    regions: ["Adjara", "Svaneti"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "1-6",
+    startEnd: "Batumi - Batumi",
+    familyFriendly: true,
+  },
+  "batumi-borjomi-bakuriani": {
+    difficulty: "easy",
+    days: 7,
+    durationKey: "5-plus-days",
+    regions: ["Adjara", "Imereti", "Samegrelo", "Samtskhe-Javakheti"],
+    seasons: ["spring", "summer", "autumn", "winter"],
+    tourType: ["private", "group"],
+    groupSize: "2-8",
+    startEnd: "Batumi - Batumi",
+    familyFriendly: true,
+  },
+  "batumi-svaneti": {
+    difficulty: "easy",
+    days: 5,
+    durationKey: "5-plus-days",
+    regions: ["Adjara", "Svaneti"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "1-10",
+    startEnd: "Batumi - Batumi",
+    familyFriendly: true,
+  },
+};
+
+for (const [slug, patch] of Object.entries(culturalMetaOverrides)) {
+  if (tourMetaMap[slug]) Object.assign(tourMetaMap[slug], patch);
+}
+
 export const getTourMeta = (slug: string): TourMeta =>
   tourMetaMap[slug] ?? {
     slug,

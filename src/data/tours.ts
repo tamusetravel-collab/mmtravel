@@ -849,312 +849,341 @@ export const tours: Tour[] = [
   {
     "id": "6231",
     "slug": "kutaisi-bakuriani-batumi",
-    "title": "Kutaisi - Bakuriani, Batumi.",
-    "excerpt": "",
-    "overview": "Kutaisi - a city where history and everyday life intertwine. As you stroll through the streets of Kutaisi, you encounter old-style architectural buildings and small charming bridges. Along the way, you’ll come across traditional underground markets where you can buy local handmade items and souvenirs, as well as taste Georgian, traditional, and truly delicious Imeretian cuisine. Kutaisi is about 4,000 years old; since the Bronze Age, it has been an inhabited area. Moreover, Kutaisi is the ancient capital of Georgia\nBorjomi - a city nestled deep within forests and mountains. A peaceful place with fresh air and stunning nature. Borjomi’s Central Park, along with the mountain peaks and panoramic views, is a must-see location.\nBakuriani is a well-known ski resort located at about 1,700 meters above sea level in the Southern Caucasus. In winter, it attracts skiing and snowboarding enthusiasts, while in summer visitors come to enjoy the beauty of nature and the purity of the air. The town is known for its green forests, mountainous landscapes, and outstanding resort infrastructure, making it an ideal destination year-round.\nRabat - history in one space. Rabati is an ancient fortress-city dating back to the 12th century. There you will find a museum, a medieval church, a mosque, a synagogue, towers, oriental-style courtyards, gardens, and fountains.\nPetra Fortress - a fortress built on a mountainside overlooking the Black Sea. It was the site of significant episodes in the long-lasting Byzantine-Persian wars.\nMusicians’ Park - a park located near the town of Kobuleti. It features monuments and sculptures of Georgian and world-renowned musicians, and if you approach them, you can hear their music.\nMartvili Canyon - the Martvili area is distinguished by its canyons and waterfalls, making it one of the best destinations for nature lovers.\nPrometheus Cave - located near Kutaisi, Prometheus Cave is filled with stalactites and stalagmites and holds centuries of history",
-    "duration": "7 days, 6 nights",
-    "price": null,
+    "title": "Kutaisi, Borjomi, Bakuriani & Batumi: 7-Day Mountains to Black Sea Tour",
+    "excerpt": "Journey from pine-forested mountain resorts and medieval Rabati Castle to Batumi's subtropical coast, Adjarian waterfalls, and the emerald canyons of Imereti.",
+    "overview": "Experience the extraordinary geographic diversity of southern and western Georgia on one seamless 7-day circular route starting and ending in Kutaisi. In a single week, you will travel from crisp alpine forests and mineral springs to a centuries-old multicultural citadel, the lively Black Sea promenade of Batumi, and underground karst caverns.\n\nBegin in the forested highlands of Samtskhe-Javakheti - tasting natural mineral water in Borjomi Central Park, riding 4WD jeeps to mountain overlooks, relaxing in the year-round resort of Bakuriani (1,700 m), and wandering the mosques, churches, gardens, and towers of 12th-century Rabati Castle. Then descend to the Black Sea coast to explore Batumi's iconic seafront and the waterfalls of mountainous Adjara, before looping back through Petra Fortress, the Musicians' Park, Prometheus Cave, and emerald Martvili Canyon.\n\nHighlights\n- 4WD panoramic excursion and mineral springs in lush Borjomi Central Park\n- Alpine pine forests and mountain air in the four-season resort of Bakuriani\n- 12th-century Rabati Castle in Akhaltsikhe - museum, courtyards, mosque, and fortress towers\n- Black Sea highlights in Batumi - Ali and Nino statue, Alphabet Tower, and Europe Square\n- Mountainous Adjara adventure at Makhuntseti Waterfall and Queen Tamar's arched stone bridge\n- Coastal Petra Fortress, Shekvetili Musicians' Park, Prometheus Cave, and Martvili Canyon",
+    "duration": "7 days / 6 nights",
+    "price": 560,
+    "priceLabel": {
+      "en": "From $560",
+      "ka": "560$-დან"
+    },
     "currency": "USD",
     "minPax": "1",
     "maxPax": "6",
     "destinations": [
-      "Adjara",
-      "Imereti"
+      "Imereti",
+      "Samtskhe-Javakheti",
+      "Adjara"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "Nature & Canyons"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
-    "tags": [],
-    "itinerary": "Kutaisi > Transfer to Bakuriani: Transfer to Bakuriani\nOvernight Bakuriani\n\nBakuriani > Borjomi > Rabati Fortress: After breakfast in the morning, we will visit Borjomi, where we will explore Borjomi Central Park. 4WD jeeps to discover Borjomi’s panoramic views. We then continue our journey toward the fortress-city Rabati, where we will capture unforgettable photos and videos. Overnight stay in Bakuriani.\nOvernight Bakuriani\n\nBakuriani > Transfer To Batumi & city Tour: Reminder: the drive takes approximately 4-5 hours. Once we arrive in Batumi, we will explore the city center, Ali and Nino, the Alphabet Tower, and Europe Square.\nOvernight Batumi\n\nBatumi > Makhuntseti: After breakfast at the hotel in the morning, we will head toward Makhuntsedi village, located about one hour’s drive from Batumi. The area is known for its extreme bridges and large waterfalls, where many types of activities are available, such as jeep tours to the peaks of the Makhuntsedi mountains, shooting ranges, buggies, ziplining, boat rides, and much more. Around the Makhuntsedi Waterfall area, you will find many cottages and restaurants offering Adjarian cuisine.\nOvernight Batumi\n\nBatumi > Transfer to Kutaisi: After breakfast, we will head toward Kutaisi, the ancient capital of Georgia, and on the way we will visit Petra Fortress, where there are many hiking trails that take approximately 20-30 minutes to walk. Our next stop is the Musical Park, where we will take a walk and enjoy art and nature. Afterwards, we continue our trip to Kutaisi.\nOvernight Kutaisi\n\nKutaisi > Prometeus Cave, Martvili Canyon: After breakfast in the morning, we will visit Martvili Canyon, where it is possible to enter via a hiking trail and take a boat ride through the canyon, as well as experience a zipline ride toward the canyon. There are also 4WD vehicles available, which take visitors to the waterfalls and difficult terrain. By renting a 4WD vehicle, you will be able to fully explore the town of Martvili.\nOvernight Kutaisi\n\nKutaisi > Transfer To Airport",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Cultural & Nature"
+    ],
+    "itinerary": "Arrival in Kutaisi & Scenic Transfer to Bakuriani: Meet your driver and guide in Kutaisi and set out on a scenic drive into the evergreen highlands of the Lesser Caucasus. Arrive in the mountain resort town of Bakuriani (1,700 m), check into your hotel, and unwind in the crisp pine-scented air.\nOvernight in Bakuriani.\n\nBorjomi Central Park (4WD Panoramas) & Medieval Rabati Castle: After breakfast, head to Borjomi to stroll through its historic Central Park and sample warm, naturally carbonated mineral water right from the source. Board 4WD vehicles to ascend into the surrounding forested ridges for panoramic valley views, then travel to Akhaltsikhe to explore Rabati Castle - an atmospheric 12th-century citadel uniting medieval ramparts, a museum, church, mosque, synagogue, and serene Oriental-style courtyards.\nOvernight in Bakuriani.\n\nOverland Drive to the Black Sea & Batumi City Walk: After breakfast, embark on a scenic 4-5 hour drive from the southern highlands down to Georgia's subtropical Black Sea coast. Arrive in Batumi and explore its vibrant seaside boulevard, the kinetic Ali and Nino sculpture, the towering Alphabet Tower, and elegant Europe Square.\nOvernight in Batumi.\n\nMountainous Adjara - Makhuntseti Waterfall & Arched Bridge: After breakfast, drive about an hour inland into lush mountainous Adjara to visit Makhuntseti village, renowned for its dramatic waterfall and the medieval Queen Tamar arched stone bridge. Enjoy free time for optional local thrills - mountain jeep rides, ziplining, buggies, or river rafting - and savor authentic Adjarian khachapuri and regional dishes at a riverside restaurant.\nOvernight in Batumi.\n\nBlack Sea Coast to Kutaisi - Petra Fortress & Musicians' Park: After breakfast, depart north toward Kutaisi, one of the oldest continuously inhabited cities in the region. Stop along the coast at 6th-century Petra Fortress for a scenic 20-30 minute walk among cliffside ruins overlooking the sea, followed by a relaxing stroll through Shekvetili's Musicians' Park, where sculptures of Georgian and world music icons play their melodies as you approach.\nOvernight in Kutaisi.\n\nPrometheus Cave & Emerald Martvili Canyon: After breakfast, step into the subterranean wonderland of Prometheus Cave, illuminated with colorful lights along vast chambers of stalactites and stalagmites. Continue to Martvili Canyon to walk the cliffside trail above cascading waterfalls, with optional boat rides through the mossy turquoise gorge, ziplining, or 4WD waterfall exploration.\nOvernight in Kutaisi.\n\nFarewell Breakfast & Kutaisi Airport Transfer: Enjoy a leisurely breakfast at your hotel with free time for last-minute souvenirs before your comfortable transfer to Kutaisi International Airport.",
     "costIncludes": [
-      "Pick-up or Drop-off service from and to Airport",
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Guide service for whole the trip",
-      "4WD car rental in Borjomi"
+      "Pick-up and drop-off transfers at Kutaisi International Airport",
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "6 nights hotel accommodation (twin or double rooms)",
+      "Daily breakfast at the hotels",
+      "Professional local guide throughout the tour",
+      "4WD vehicle excursion in Borjomi"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Lunches, dinners, and optional wine tastings",
+      "Optional activities (boat rides, zipline, buggies, and extra 4WD excursions)",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "Is this 7-day tour suitable for families with children?",
+        "a": "Yes, this is one of Georgia's best family-friendly circular routes. Travel is by comfortable private transport with easy walks, cable cars, parks, caves, waterfalls, and plenty of optional fun activities in Bakuriani, Batumi, and Martvili."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What determines the final price (starting from $560)?",
+        "a": "The starting price of $560 per person depends on your group size, preferred hotel standard, and travel season. Share your dates and group size and we will prepare an exact quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "How long are the drives between regions?",
+        "a": "Most daily drives are 1 to 2.5 hours with scenic stops along the way. The longest transfer is Day 3 from Bakuriani to Batumi (about 4-5 hours), broken up with comfortable rest and photo stops."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What kind of clothing should I pack for both mountains and sea?",
+        "a": "Because you travel from Bakuriani (1,700 m) down to the warm Black Sea coast, pack layered clothing: comfortable walking shoes, a light jacket or sweater for mountain evenings and Prometheus Cave, and light breathable outfits for Batumi."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
+        "q": "Can we customize the itinerary or start from Tbilisi instead?",
+        "a": "Yes, we can tailor the pace, swap in extra stops such as Bagrati Cathedral or Batumi Botanical Garden, or adapt airport transfers for Tbilisi or Batumi airports upon request."
       },
       {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "When is the best time of year for this route?",
+        "a": "This route runs year-round. May through October offers lush green canyons and warm Black Sea evenings, while winter turns Bakuriani into a snowy alpine retreat."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/interior-of-the-rabati-castle-akhaltsikhe-georgia-JGB02W.jpg",
+    "featuredImage": "/images/tours/georgia-cultural/rabati-day.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/interior-of-the-rabati-castle-akhaltsikhe-georgia-JGB02W.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/interior-of-the-rabati-castle-akhaltsikhe-georgia-JGB02W-1024x751.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/bagrati-photo-3.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/bakuriani-winter-1024x576.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/tiktok_thumbnail_7531685103039221048.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/6.-Ali-Nino-statue-Batumi-1024x682.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/petra-1024x576.jpeg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg"
+      "/images/tours/georgia-cultural/rabati-day.webp",
+      "/images/tours/georgia-cultural/borjomi-park.webp",
+      "/images/tours/georgia-cultural/bakuriani-pines.webp",
+      "/images/tours/georgia-cultural/makhuntseti-bridge.webp",
+      "/images/tours/georgia-cultural/martvili-canyon.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/kutaisi-bakuriani-batumi/"
   },
   {
     "id": "6229",
     "slug": "kutaisi-martvili-batumi",
-    "title": "KUTAISI - MARTVILI - BATUMI",
-    "excerpt": "",
-    "overview": "Kutaisi is approximately 4,000 years old. Since the Bronze Age, it has been an inhabited area. Moreover, Kutaisi was the ancient capital of Georgia.\nMartvili - The Martvili area is distinguished by its canyons and waterfalls, making it one of the best destinations in Georgia for nature lovers. \nBatumi - Batumi is one of the most remarkable cities on the Black Sea coast. It is known for its modern architectural buildings and cultural centers, which make it one of the most attractive tourist cities in Georgia. During the seaside season, it hosts more than 2 million visitors.",
-    "duration": "3 days, 2 nights",
-    "price": null,
+    "title": "Kutaisi, Martvili Canyon & Batumi: 3-Day Canyons, Caves & Coast Tour",
+    "excerpt": "A compact 3-day west Georgia escape linking Prometheus Cave, emerald Martvili Canyon, Batumi's subtropical Botanical Garden, and Kutaisi's ancient monasteries.",
+    "overview": "Short on time but eager to experience the best of western Georgia? This well-paced 3-day journey from Kutaisi pairs Imereti's ancient heritage and dramatic karst wonders with a refreshing day along the subtropical Black Sea coast of Batumi.\n\nExplore the glowing stalactite halls of Prometheus Cave and the emerald waters of Martvili Canyon by foot and 4WD, stroll through 108 hectares of world flora overlooking the sea at Batumi Botanical Garden, stand before Batumi's iconic Ali and Nino sculpture, and wrap up your adventure among dinosaur footprints at Sataplia Nature Reserve and Kutaisi's centuries-old spiritual landmarks - Bagrati Cathedral, Gelati Monastery, and cliffside Motsameta.\n\nHighlights\n- Illuminated subterranean halls of Prometheus Cave and emerald waterfalls of Martvili Canyon\n- Included 4WD exploration around Martvili's scenic canyon surroundings\n- Shekvetili Musicians' Park and 108-hectare Batumi Botanical Garden overlooking the Black Sea\n- Batumi's iconic kinetic Ali and Nino sculpture and seaside promenade\n- Sataplia Nature Reserve glass overlook and Kutaisi's historic triad: Bagrati, Gelati, and Motsameta\n- Authentic Imeretian cuisine and relaxed evening strolls in 4,000-year-old Kutaisi",
+    "duration": "3 days / 2 nights",
+    "price": 260,
+    "priceLabel": {
+      "en": "From $260",
+      "ka": "260$-დან"
+    },
     "currency": "USD",
     "minPax": "2",
     "maxPax": "10",
     "destinations": [
-      "Adjara",
       "Imereti",
-      "Samegrelo"
+      "Samegrelo",
+      "Adjara"
     ],
-    "activities": [],
+    "activities": [
+      "Nature & Canyons",
+      "Cultural Sightseeing"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
-    "tags": [],
-    "itinerary": "Kutaisi > Martvili: Kutaisi > Prometheus Cave > Martvili Canyon \nThe Prometheus Cave is several kilometers long and is filled with stalactites and stalagmites that create its unique appearance. During the tour, you can either walk through the cave or use a boat. The next stop is Martvili Canyon.\n\nKutaisi - Batumi: Batumi>Musicians Park >Batumi Botanical Garden> Ali and Nino & Batumi Center. \nAfter breakfast in the morning, we will set off towards Batumi and stop at Musicians Park along the way. The park features statues and sculptures of both Georgian and world-famous musicians; as you approach, you can hear their music.\nOur next stop will be at the entrance to Batumi, where the Batumi Botanical Garden awaits us. The garden is known for its rich flora, featuring plants from nearly every climatic zone in the world, growing side by side: Asia, America, Australia, the Mediterranean region, and more. The garden offers a service of electric buses, which makes the visit much more comfortable and necessary, as the Batumi Botanical Garden spans 108 hectares. In this garden, you will also find the famously popular zipline, which is very well-known and seen on social media. [P.S. The garden has an entrance and a back exit; if you book the electric bus, the driver must be informed so that the transport can be brought to the exit...]\nNext stop: Ali and Nino. Here I will tell you the story you need to know: In 1937, the novel \"Ali and Nino\" was published, depicting the relationship and love between a young Muslim (Ali) and a Georgian Christian (Nino), which tragically ends due to historical, political, and social circumstances. The concept of the statue consists of two figures, \"Ali\" and \"Nino,\" who move toward each other and unite for just a brief moment-before separating again. This movement symbolically represents the moments of love, separation, and unity. Ali and Nino is one of Batumi's visiting cards.\nOvernight in Kutaisi.\n\nKutaisi City Tour: City Tour. > Overnight Kutaisi \nAfter breakfast, we will arrival - Sataplia nature reserve. After that as part of the tour, we will visit Bagrati Cathedral, a remarkable monument of the 11th century, as well as the Gelati and Motsameta monasteries, which are parts of Georgia's cultural heritage.\nThe overnight stay will be in Kutaisi, which will give you the opportunity to fully enjoy the city's beauty and the local Imeretian cuisine for the entire day.",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Canyons & Coast"
+    ],
+    "itinerary": "Prometheus Cave & Martvili Canyon Exploration: Begin your west Georgia adventure from Kutaisi with a visit to Prometheus Cave, an underground labyrinth stretching several kilometers and filled with dramatic stalactites, stalagmites, and petrified waterfalls (optional underground boat exit available). Continue into Samegrelo to explore Martvili Canyon - walking its mossy viewpoints above turquoise cascades and exploring the surrounding waterfalls with an included 4WD excursion.\nOvernight in Kutaisi.\n\nBlack Sea Day Trip - Musicians' Park, Botanical Garden & Batumi: After breakfast, head toward the Black Sea coast with a lively first stop at Shekvetili Musicians' Park, where sculptures of Georgian and international music legends play their signature melodies as you pass. At the northern edge of Batumi, explore the 108-hectare Batumi Botanical Garden, where subtropical flora from Asia, the Americas, Australia, and the Mediterranean cascade down toward the sea (optional electric shuttle and coastal zipline available; your guide coordinates pickup seamlessly at the exit). Continue into central Batumi to see the moving Ali and Nino sculpture - inspired by the famed 1937 love story - and stroll the seaside boulevard before returning to Kutaisi.\nOvernight in Kutaisi.\n\nSataplia Nature Reserve & Historic Kutaisi Monasteries: After breakfast, visit Sataplia Nature Reserve to see preserved dinosaur footprints, karst caves, and a panoramic glass viewpoint above Imereti. Return to explore Kutaisi's storied spiritual heritage: 11th-century Bagrati Cathedral crowning Ukimerioni Hill, UNESCO-recognized Gelati Monastery with its golden mosaics, and scenic Motsameta Monastery perched above a dramatic river bend. End the day savoring traditional Imeretian khachapuri and local hospitality in Kutaisi.",
     "costIncludes": [
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Bottle of mineral water",
-      "Guide service for whole the trip",
-      "4WD car rental in Martvili"
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "2 nights hotel accommodation in Kutaisi (twin or double rooms)",
+      "Daily breakfast at the hotel",
+      "Bottled mineral water",
+      "Professional local guide throughout the tour",
+      "4WD vehicle excursion in Martvili"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Entrance tickets and optional activities (cave/canyon boats, botanical shuttle, zipline)",
+      "Lunches, dinners, and optional wine tastings",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
-    "faqs": [],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/46516750_332019687577174_20227165660381184_n-1.jpg",
+    "faqs": [
+      {
+        "q": "Why do we stay in Kutaisi on both nights?",
+        "a": "Staying both nights in Kutaisi keeps this 3-day escape relaxed and effortless - you enjoy full days at Martvili Canyon, Batumi, and Kutaisi's monasteries without packing and changing hotels each morning."
+      },
+      {
+        "q": "What determines the starting price of $260 per person?",
+        "a": "The $260 starting rate depends on group size (2 to 10 travelers), hotel category, and travel season. Contact us with your travel dates for a tailored quote."
+      },
+      {
+        "q": "Are boat rides at Martvili Canyon and Prometheus Cave available year-round?",
+        "a": "Walking trails in both sites operate most of the year, while boat rides depend on safe river water levels (typically best from spring through autumn)."
+      },
+      {
+        "q": "What should I wear for the cave, canyon, and botanical garden?",
+        "a": "Wear comfortable non-slip walking shoes and bring a light jacket - Prometheus Cave stays cool at around 14 degrees Celsius even on warm summer days."
+      },
+      {
+        "q": "Can we end the tour in Batumi or add Kutaisi Airport transfers?",
+        "a": "Yes! We can easily arrange Kutaisi Airport pick-up/drop-off or adjust Day 2 so you stay overnight and finish in Batumi instead."
+      }
+    ],
+    "featuredImage": "/images/tours/georgia-cultural/martvili-canyon.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/46516750_332019687577174_20227165660381184_n-1.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/46516750_332019687577174_20227165660381184_n-1-768x1024.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/martvili-navit-1024x683.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/imereti-bagratis-tadzari-2.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/46516750_332019687577174_20227165660381184_n-768x1024.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp"
+      "/images/tours/georgia-cultural/martvili-canyon.webp",
+      "/images/tours/georgia-cultural/prometheus-cave.webp",
+      "/images/tours/georgia-cultural/batumi-botanical.webp",
+      "/images/tours/georgia-cultural/batumi-ali-nino.webp",
+      "/images/tours/georgia-cultural/bagrati-cathedral.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/kutaisi-martvili-batumi/"
   },
   {
     "id": "6227",
     "slug": "tbilisi-kazbegi",
-    "title": "TBILISI - KAZBEGI",
-    "excerpt": "",
-    "overview": "Georgia is an attractive country located at the crossroads of Europe and Asia, renowned for its rich history and breathtaking nature. The magnificent Caucasus Mountains and the Black Sea coast provide diverse opportunities for travelers.\nTbilisi - The city of Tbilisi is a hub of diverse culture. While strolling through the streets of Tbilisi, you will discover galleries, small shops, bakeries, and enjoy local wines in street-side cafes while listening to local musicians who convey the spirit of the city.\nKazbegi/Stepantsminda - The official name for Kazbegi is Stepantsminda. It is surrounded by giant mountains, and the view of Mount Kazbek (5047 m) makes the region one of the most attractive tourist destinations in Georgia. The Gergeti Trinity Church, perched in the mountains, offers stunning views.",
-    "duration": "5 days, 4 nights",
-    "price": null,
+    "title": "Tbilisi, Kazbegi & Mtskheta: 5-Day Greater Caucasus Discovery",
+    "excerpt": "Combine Old Tbilisi's vibrant streets and UNESCO-listed Mtskheta with two alpine nights in Stepantsminda beneath 5,047-meter Mount Kazbek.",
+    "overview": "Travel from the storied cobbled lanes of Tbilisi into the soaring peaks of the Greater Caucasus on this classic 5-day cultural and mountain escape. Designed at an unhurried pace with two full nights in Stepantsminda (Kazbegi), the route gives you time to soak in high-alpine scenery rather than rushing through on a single day trip.\n\nExplore Tbilisi's hilltop cathedrals, cable car views, and modern landmarks before following the legendary Georgian Military Highway past turquoise Zhinvali Reservoir, 17th-century Ananuri Fortress, and the Gudauri Panorama. In Stepantsminda, ride 4WD vehicles to iconic Gergeti Trinity Church (2,170 m) facing Mount Kazbek (5,047 m), visit hidden Gveleti Big Waterfall and serene Dariali Monastery Gorge, and return via ancient Mtskheta's UNESCO-listed Jvari Monastery and Svetitskhoveli Cathedral.\n\nHighlights\n- Full-day Tbilisi discovery: Sameba Cathedral, Bridge of Peace, Narikala cable car, and Mtatsminda Park\n- Legendary Georgian Military Highway stops at Zhinvali Reservoir, Ananuri Fortress, and Gudauri Panorama\n- Included 4WD ascent to 14th-century Gergeti Trinity Church (2,170 m) beneath Mount Kazbek (5,047 m)\n- Two alpine nights in Stepantsminda with 4WD excursion to Gveleti Big Waterfall and Dariali Gorge\n- UNESCO World Heritage treasures of Mtskheta: 6th-century Jvari Monastery and Svetitskhoveli Cathedral",
+    "duration": "5 days / 4 nights",
+    "price": 420,
+    "priceLabel": {
+      "en": "From $420",
+      "ka": "420$-დან"
+    },
     "currency": "USD",
     "minPax": "1",
     "maxPax": "10",
     "destinations": [
-      "Mtskheta-Mtianeti",
-      "Tbilisi"
+      "Tbilisi",
+      "Mtskheta-Mtianeti"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "Mountain Scenery"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
-    "tags": [],
-    "itinerary": "Tbilisi > Sameba Cathedral > Rike Park >Mother of Georgia > Mtatsminda Park > Turtle Lake: In the morning, after breakfast at the hotel, we will head to visit the Holy Trinity Cathedral (Sameba), where the Patriarch of the Georgian Orthodox Church - Ilia II - serves. The cathedral area offers a beautiful panoramic view of Tbilisi. Next, we will take a walk through Rike Park, where one of Tbilisi’s main symbols - the Bridge of Peace - is located. From Rike, we will take the cable car up to see the Mother of Kartli, also known as the Mother of Georgia (the monument), and Narikala Fortress. We will explore the historic stronghold and then return to our transport to continue toward Mtatsminda Park, Tbilisi’s oldest amusement park, which also offers an amazing panoramic view of the city. After this, we will visit Turtle Lake, known for its romantic atmosphere and peaceful natural surroundings.\nOvernight stay in Tbilisi.\n\nTbilisi > Jinvali Reservoir > Ananuri Fortress > Gudauri Panorama > Kazbegi: In the morning, after breakfast at the hotel, we will head north along the military road. We will visit the Ananuri complex and Jinvali Reservoir. Our journey continues to Gudauri's Friendship Monument, famous for its breathtaking views. In Stepantsminda, we will take 4WD vehicles to the Gergeti Trinity Church (2170 m), from where, in good weather, we can see Mount Kazbek (5047 m).\nOvernight in Kazbegi.\n\nKazbegi > Gveleti Big Waterfall > Dariali Monastery Complex: Breakfast at the hotel > Kazbegi > Gveleti Big Waterfall > Dariali Monastery Complex > Overnight Kazbegi\nIn the morning, after breakfast at the hotel, we will head towards the Gveleti Waterfall (just 7 kilometers from Stepantsminda) using 4WD. The waterfall is located in a narrow, rocky gorge in the village of Gveleti, known for its beautiful and photogenic scenery. After visiting the Gveleti Waterfall, we will head north towards the Russian border, where we will find the Dariali Monastery Complex, set in a beautiful and incredibly peaceful mountain landscape.\nOvernight Kazbegi\n\nMtskheta Tour: Transfer to Mtskheta > Jvari Monastery > Svetitskhoveli Cathedral \nIn the morning, after breakfast at the hotel, we will depart towards Tbilisi, stopping en route at Jvari Monastery, built in the 6th century, which offers stunning views at the confluence of the Mtkvari and Aragvi rivers. Our next stop is the Svetitskhoveli Cathedral-considered one of the most important sanctuaries in the Christian world, as it houses the Christ's robe.\nOvernight in Tbilisi.\n\nTransfer to Airport: Transfer to Airport",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Kazbegi & Caucasus"
+    ],
+    "itinerary": "Tbilisi City Tour - Sameba, Old Town & Mtatsminda Heights: After breakfast at your hotel, start at the monumental Holy Trinity Cathedral (Sameba) for wide views across the capital. Walk through Rike Park and across the glass-and-steel Bridge of Peace, then glide by cable car up to the Mother of Georgia statue and historic Narikala Fortress. Continue by transport to Mtatsminda Park for sweeping city panoramas and unwind with a peaceful stroll around wooded Turtle Lake.\nOvernight in Tbilisi.\n\nGeorgian Military Highway to Kazbegi & Gergeti Trinity Church: After breakfast, journey north along the historic Georgian Military Highway. Pause at shimmering Zhinvali Reservoir and explore the medieval towers and carved church facades of Ananuri Fortress. Climb over the Cross Pass with a scenic stop at the Gudauri Friendship Monument before arriving in Stepantsminda. Transfer to 4WD vehicles to reach Gergeti Trinity Church (2,170 m), dramatically framed by glacier-draped Mount Kazbek (5,047 m) on clear days.\nOvernight in Stepantsminda (Kazbegi).\n\nGveleti Big Waterfall & Dariali Monastery Gorge: After breakfast, board your 4WD vehicle for a scenic mountain excursion north of Stepantsminda. Follow a short rocky gorge path to photogenic Gveleti Big Waterfall tumbling down dramatic cliffs, then continue deeper into the towering granite walls of Dariali Gorge to visit the peaceful Dariali Monastery Complex near the northern border.\nOvernight in Stepantsminda (Kazbegi).\n\nReturn via Sacred Mtskheta (UNESCO World Heritage): After breakfast, descend the Caucasus valleys toward Tbilisi, stopping at Georgia's ancient spiritual capital, Mtskheta. Admire the famous confluence of the Mtkvari and Aragvi rivers from 6th-century Jvari Monastery, then explore 11th-century Svetitskhoveli Cathedral - one of Christianity's most revered sanctuaries, traditionally regarded as the burial site of Christ's Robe.\nOvernight in Tbilisi.\n\nFarewell Breakfast & Tbilisi Airport Transfer: Enjoy breakfast at your hotel and any free time before your private transfer to Tbilisi International Airport.",
     "costIncludes": [
-      "Pick-up or Drop-off service from and to Airport",
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Guide service for whole the trip",
-      "4WD car rental in Kazbegi"
+      "Pick-up and drop-off transfers at Tbilisi International Airport",
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "4 nights hotel accommodation (2 nights in Tbilisi, 2 nights in Stepantsminda - twin or double rooms)",
+      "Daily breakfast at the hotels",
+      "Professional local guide throughout the tour",
+      "4WD vehicle excursions in Kazbegi (Gergeti, Gveleti, and Dariali)"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Lunches, dinners, and optional wine tastings",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "Do I need trekking experience for this Tbilisi and Kazbegi tour?",
+        "a": "No trekking experience is required. All steep mountain sections - including Gergeti Trinity Church and Gveleti Gorge - are accessed by included 4WD vehicles, with only short, gentle walks to viewpoints and waterfalls."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What affects the starting price of $420 per person?",
+        "a": "The starting price of $420 per person depends on group size (1 to 10 guests), hotel category in Tbilisi and Stepantsminda, and travel season. Contact us with your dates for an exact quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "Why spend two nights in Kazbegi instead of a single day trip?",
+        "a": "Two nights in Stepantsminda give you much better odds of seeing Mount Kazbek crystal-clear at sunrise, unhurried time at Gergeti Trinity Church, and an extra day to explore Gveleti Waterfall and Dariali Gorge."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What should I pack for the Caucasus Mountains?",
+        "a": "Mountain weather changes quickly even in summer. Bring comfortable walking shoes, a warm fleece or windproof jacket for Gergeti (2,170 m), sunglasses, and modest attire for monasteries."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
-      },
-      {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "Is the tour available in winter?",
+        "a": "Yes, though heavy winter snowfall can occasionally close the Cross Pass temporarily. In that case, our team adapts the route seamlessly with alternative scenic valleys and cultural stops."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/kazbegi-gergeti.jpg",
+    "featuredImage": "/images/tours/georgia-cultural/gergeti-kazbek.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/kazbegi-gergeti.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/ananuri-1024x578.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/jinvali-1024x890.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/Gudauri-Friendship-Monument-Winter-1.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2024/04/db76e4484bfe984a2a42764abd5ad854-1.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp"
+      "/images/tours/georgia-cultural/gergeti-kazbek.webp",
+      "/images/tours/georgia-cultural/ananuri-zhinvali.webp",
+      "/images/tours/georgia-cultural/gudauri-panorama.webp",
+      "/images/tours/georgia-cultural/gveleti-waterfall.webp",
+      "/images/tours/georgia-cultural/dariali-gorge.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/tbilisi-kazbegi/"
   },
   {
     "id": "6225",
     "slug": "tbilisi-kazbegi-borjomi-bakuriani",
-    "title": "Tbilisi - Kazbegi - Borjomi - Bakuriani",
-    "excerpt": "",
-    "overview": "Tbilisi - The city of Tbilisi is a hub of diverse culture. While strolling through the streets of Tbilisi, you will discover galleries, small shops, bakeries, and enjoy local wines in street-side cafes while listening to local musicians who convey the spirit of the city.\nKazbegi/Stepantsminda - The official name for Kazbegi is Stepantsminda. It is surrounded by giant mountains, and the view of Mount Kazbek (5047 m) makes the region one of the most attractive tourist destinations in Georgia. The Gergeti Trinity Church, perched in the mountains, offers stunning views.\nBakuriani is a well-known ski resort located at about 1,700 meters above sea level in the Southern Caucasus. In winter, it attracts skiing and snowboarding enthusiasts, while in summer visitors come to enjoy the beauty of nature and the purity of the air. The town is known for its green forests, mountainous landscapes, and outstanding resort infrastructure, making it an ideal destination year-round.",
-    "duration": "7 days, 6 nights",
-    "price": null,
+    "title": "Tbilisi, Kazbegi, Borjomi & Bakuriani: 7-Day Caucasus & Resorts Tour",
+    "excerpt": "A grand 7-day circuit uniting Tbilisi, UNESCO-listed Mtskheta, high-altitude Kazbegi, Borjomi's mineral forests, Bakuriani mountain resort, and ancient Uplistsikhe.",
+    "overview": "Discover Georgia's greatest mountain and heritage icons on a relaxed, family-friendly 7-day circuit from Tbilisi. Blending soaring Greater Caucasus panoramas with pine-scented spa towns and millennia-old rock architecture, this route showcases why Georgia is one of Europe's most varied year-round destinations.\n\nBegin with Old Tbilisi's viewpoints and the sacred UNESCO cathedrals of Mtskheta before ascending the Georgian Military Highway to Ananuri Fortress, Gudauri Panorama, and 4WD-accessed Gergeti Trinity Church under Mount Kazbek (5,047 m). Continue southwest to taste warm mineral springs in Borjomi Central Park, spend two refreshing nights in the alpine resort of Bakuriani with its mountain rail toboggan, and journey back to Tbilisi via Uplistsikhe - an extraordinary Iron Age cave town carved straight into riverside sandstone cliffs.\n\nHighlights\n- Comprehensive Tbilisi city tour: Sameba Cathedral, Bridge of Peace, Narikala cable car, and Mtatsminda Park\n- Sacred UNESCO World Heritage monuments of Mtskheta: Jvari Monastery and Svetitskhoveli Cathedral\n- Georgian Military Highway: Zhinvali Reservoir, Ananuri Fortress, and Gudauri Friendship Monument\n- Included 4WD ascent to Gergeti Trinity Church (2,170 m) facing Mount Kazbek (5,047 m)\n- Forested mineral-water trails in Borjomi Central Park and two relaxing nights in Bakuriani resort\n- Mountain rail toboggan ride in Bakuriani and ancient rock-cut tunnels of Uplistsikhe Cave Town",
+    "duration": "7 days / 6 nights",
+    "price": 580,
+    "priceLabel": {
+      "en": "From $580",
+      "ka": "580$-დან"
+    },
     "currency": "USD",
     "minPax": "1",
     "maxPax": "8",
     "destinations": [
+      "Tbilisi",
       "Mtskheta-Mtianeti",
-      "Samtskhe-Javakheti",
-      "Tbilisi"
+      "Samtskhe-Javakheti"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "Mountain Resorts"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "Hard",
-    "tags": [],
-    "itinerary": "Tbilisi City Tour: In the morning, after breakfast at the hotel, we will head to visit the Holy Trinity Cathedral (Sameba), where the Patriarch of the Georgian Orthodox Church - Ilia II - serves. The cathedral area offers a beautiful panoramic view of Tbilisi. Next, we will take a walk through Rike Park, where one of Tbilisi’s main symbols - the Bridge of Peace - is located. From Rike, we will take the cable car up to see the Mother of Kartli, also known as the Mother of Georgia (the monument), and Narikala Fortress. We will explore the historic stronghold and then return to our transport to continue toward Mtatsminda Park, Tbilisi’s oldest amusement park, which also offers an amazing panoramic view of the city. After this, we will visit Turtle Lake, known for its romantic atmosphere and peaceful natural surroundings.\nOvernight stay in Tbilisi.\n\nMtskheta City Tour: In the morning, after breakfast at the hotel, we will depart towards Tbilisi, stopping en route at Jvari Monastery, built in the 6th century, which offers stunning views at the confluence of the Mtkvari and Aragvi rivers. Our next stop is the Svetitskhoveli Cathedral-considered one of the most important sanctuaries in the Christian world, as it houses the Christ’s robe.\nOvernight in Tbilisi.\n\nTbilisi > Jinvali Reservoir > Ananuri Fortress > Gudauri Panorama > Kazbegi: In the morning, after breakfast at the hotel, we will head north along the military road. We will visit the Ananuri complex and Jinvali Reservoir. Our journey continues to Gudauri’s Friendship Monument, famous for its breathtaking views. In Stepantsminda, we will take 4WD vehicles to the Gergeti Trinity Church (2170 m), from where, in good weather, we can see Mount Kazbek (5047 m).\nOvernight in Kazbegi.\n\nKazbegi > Borjomi Central Park > Bakuriani: After breakfast in the morning, we will visit Borjomi, where we will explore Borjomi Central Park. Additionally, it is possible to rent 4WD jeeps to discover Borjomi’s panoramic views.\nOvernight Bakuriani\n\nBakuriani: After breakfast at the hotel, we will visit Toboggan.\nA mountain ride operating on rails - Free Time.\nOvernight Bakuriani\n\nBakuriani > Uplistsikhe-Ruins of a rock-cut Iron Age Town > Transfer to Tbilisi: In the morning, after breakfast, we will head to Uplistsikhe, the ancient rock-hewn city, where you will see a completely different environment from anything you have encountered during this tour. Here you will find secret tunnels, halls, and residential chambers. Our next stop is Tbilisi.\n\nTransfer to Airport: Transfer to Airport",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Mountains & Heritage"
+    ],
+    "itinerary": "Tbilisi City Tour - Cathedrals, Cable Car & Hilltop Parks: After breakfast at your hotel, visit the grand Holy Trinity Cathedral (Sameba) overlooking the city. Stroll through Rike Park and cross the Bridge of Peace before taking the cable car up to Mother of Georgia and medieval Narikala Fortress. Continue by transport to historic Mtatsminda Park for sweeping panoramas and finish the afternoon with a quiet lakeside walk at Turtle Lake.\nOvernight in Tbilisi.\n\nSacred Mtskheta - Jvari Monastery & Svetitskhoveli Cathedral: After breakfast, take a short scenic drive from Tbilisi to Mtskheta, the ancient capital of Kartli and spiritual cradle of Georgia. Stand at 6th-century Jvari Monastery overlooking the turquoise confluence of the Mtkvari and Aragvi rivers, then explore 11th-century Svetitskhoveli Cathedral - a UNESCO World Heritage masterpiece revered as the resting place of Christ's Robe - with time to browse Mtskheta's artisan lanes.\nOvernight in Tbilisi.\n\nGeorgian Military Highway & Gergeti Trinity Church in Kazbegi: After breakfast, travel north into the Greater Caucasus along the Georgian Military Highway. Stop at Zhinvali Reservoir, explore 17th-century Ananuri Fortress, and admire the dramatic gorge views from Gudauri's Friendship Monument. Upon reaching Stepantsminda, transfer to 4WD vehicles to ascend to Gergeti Trinity Church (2,170 m) beneath snow-capped Mount Kazbek (5,047 m).\nOvernight in Stepantsminda (Kazbegi).\n\nKazbegi to Borjomi Mineral Park & Bakuriani Resort: After breakfast, depart the high Caucasus and journey southwest into the emerald forests of Samtskhe-Javakheti. Explore Borjomi Central Park, taste natural warm mineral water from the spring, and optionally take a 4WD jeep ride to forested mountain overlooks before checking into your hotel in Bakuriani.\nOvernight in Bakuriani.\n\nBakuriani Mountain Toboggan & Alpine Leisure Day: After breakfast, enjoy a thrilling ride on Bakuriani's rail-mounted alpine toboggan winding down pine-covered slopes. Spend the rest of the day at your own pace - skiing or snow tubing in winter, or horseback riding, cable car views, and forest walks in warmer months.\nOvernight in Bakuriani.\n\nAncient Uplistsikhe Cave Town & Return to Tbilisi: After breakfast, descend from Bakuriani toward Shida Kartli to explore Uplistsikhe - a remarkable Iron Age rock-hewn city of carved halls, secret tunnels, ancient wine cellars, and sunlit cliffside terraces overlooking the Mtkvari River. Return to Tbilisi in the late afternoon.\nOvernight in Tbilisi.\n\nFarewell Breakfast & Tbilisi Airport Transfer: Enjoy a final breakfast at your hotel followed by your private transfer to Tbilisi International Airport.",
     "costIncludes": [
-      "Pick-up or Drop-off service from and to Airport",
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Guide service for whole the trip",
-      "4WD car rental in Kazbegi"
+      "Pick-up and drop-off transfers at Tbilisi International Airport",
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "6 nights hotel accommodation (Tbilisi, Kazbegi, and Bakuriani - twin or double rooms)",
+      "Daily breakfast at the hotels",
+      "Professional local guide throughout the tour",
+      "4WD vehicle ascent to Gergeti Trinity Church in Kazbegi"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Lunches, dinners, and optional wine tastings",
+      "Optional activities (Bakuriani toboggan, Borjomi 4WD jeeps, ski passes, entrance tickets)",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "Is this tour physically demanding?",
+        "a": "Not at all! All long distances are covered in a comfortable vehicle and Gergeti Trinity Church is reached by 4WD. Expect easy walking through city parks, monastery grounds, and Uplistsikhe's rock paths, making it great for families and all ages."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What determines the final price (from $580 per person)?",
+        "a": "The starting rate of $580 per person depends on your group size (1 to 8 travelers), hotel standard, and travel season. Reach out with your dates for an exact quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "Is Bakuriani worth visiting outside the winter ski season?",
+        "a": "Absolutely! In spring, summer, and autumn, Bakuriani is beloved for cool pine-forest air, scenic cable cars, the mountain toboggan ride, cycling, and family-friendly alpine trails."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What should we pack for this 7-day mountain circuit?",
+        "a": "Pack comfortable walking shoes with good grip (helpful on Uplistsikhe's smooth stone slopes), layered clothing, a warm windproof jacket for Kazbegi and Bakuriani evenings, and modest attire for churches."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
-      },
-      {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "Can we customize the hotels or add Rabati Castle / Kakheti?",
+        "a": "Yes, our private itineraries are flexible. We can easily add a side trip to Rabati Castle from Bakuriani or extend your stay with a day in Kakheti wine country."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
+    "featuredImage": "/images/tours/georgia-cultural/ananuri-zhinvali.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2025/12/476836013_639724375070568_4527812820965105970_n.jpg"
+      "/images/tours/georgia-cultural/ananuri-zhinvali.webp",
+      "/images/tours/georgia-cultural/gergeti-kazbek.webp",
+      "/images/tours/georgia-cultural/borjomi-forest.webp",
+      "/images/tours/georgia-cultural/bakuriani-pines.webp",
+      "/images/tours/georgia-cultural/uplistsikhe-caves.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/tbilisi-kazbegi-borjomi-bakuriani/"
   },
   {
     "id": "6223",
     "slug": "batumi-mestia",
-    "title": "BATUMI - MESTIA",
-    "excerpt": "",
-    "overview": "Batumi is one of the most remarkable cities on the Black Sea coast. It is known for its modern architectural buildings and cultural centers, which make it one of the most attractive tourist cities in Georgia. During the seaside season, it hosts more than 2 million visitors.\nMestia and Ushguli are located in northern Georgia, close to the Russian border. These destinations are known for their impressive mountains and high peaks. Both Mestia and Ushguli are also famous for their numerous ancient stone towers, which were historically used for protection against enemies. In winter, the area is especially popular for skiing, while in summer it attracts visitors with its hiking trails and 4x4 mountain routes. In both Mestia and Ushguli you’ll find cozy guesthouses, welcoming cafés, and a local cuisine where Kubdari is one of the most famous traditional dishes.",
-    "duration": "7 days, 6 nights",
-    "price": null,
+    "title": "Batumi, Makhuntseti & Svaneti: 7-Day Black Sea to Ushguli Tour",
+    "excerpt": "Travel from Batumi's palm-lined Black Sea coast and Adjara's waterfalls up into Upper Svaneti's medieval watchtowers and UNESCO-listed Ushguli.",
+    "overview": "Experience Georgia's most dramatic contrast in a single 7-day journey from Batumi - rising from subtropical Black Sea palms and waterfalls into the glacier-ringed valleys of Upper Svaneti, home to medieval stone defense towers and centuries-old mountain traditions.\n\nBegin along the Black Sea coast exploring Batumi's modern skyline, 108-hectare Botanical Garden, and the waterfalls and medieval stone bridge of mountainous Adjara. Then journey north along the dramatic Enguri Gorge to Mestia, where dedicated 4WD vehicles carry you into high-mountain overlooks and out to UNESCO-listed Ushguli (2,100 m) beneath snow-capped Mount Shkhara - Georgia's highest peak - with welcoming Svan guesthouses and warm kubdari waiting at every turn.\n\nHighlights\n- Batumi seaside city tour: Ali and Nino sculpture, Alphabet Tower, Europe Square, and Botanical Garden\n- Mountainous Adjara day trip to Makhuntseti Waterfall, Queen Tamar's arched bridge, and Adjarian cuisine\n- Scenic overland ascent through the turquoise Enguri Dam reservoir into Upper Svaneti\n- Included 4WD mountain excursion around Mestia's medieval stone towers and alpine viewpoints\n- Full-day 4WD journey to UNESCO World Heritage Ushguli beneath towering Mount Shkhara (5,193 m)\n- Authentic Svan hospitality and local specialties including traditional kubdari meat pie",
+    "duration": "7 days / 6 nights",
+    "price": 590,
+    "priceLabel": {
+      "en": "From $590",
+      "ka": "590$-დან"
+    },
     "currency": "USD",
     "minPax": "1",
     "maxPax": "6",
@@ -1162,159 +1191,160 @@ export const tours: Tour[] = [
       "Adjara",
       "Svaneti"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "4WD Mountain Scenery"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
-    "tags": [],
-    "itinerary": "BATUMI - city Tour: After breakfast at the hotel in the morning, we will explore the city center, Ali and Nino, the Alphabet Tower, Botanical Garden and Europe Square.\nOvernight Batumi\n\nBATUMI - Makhuntseti Waterfall: After breakfast at the hotel in the morning, we will head toward Makhuntsedi village, located about one hour’s drive from Batumi. The area is known for its extreme bridges and large waterfalls, where many types of activities are available, such as jeep tours to the peaks of the Makhuntsedi mountains, shooting ranges, buggies, ziplining, boat rides, and much more. Around the Makhuntsedi Waterfall area, you will find many cottages and restaurants offering Adjarian cuisine.\nOvernight Batumi\n\nBATUMI - Transfer to Mestia: Transfer to Mestia\nOvernight Mestia\n\nMESTIA: After breakfast at the hotel, our rented 4WD vehicle(s) will arrive at the hotel entrance. We will explore the mountains surrounding Mestia and enjoy a day full of exciting and adventurous experiences.\nOvernight Mestia\n\nUshguli: After breakfast at the hotel, the same vehicle will pick us up again, and we will head out to explore Ushguli.\nOvernight Mestia\n\nTransfer to Batumi: Transfer to Batumi\nOvernight Batumi\n\nTransfer to Airport: Transfer to Airport",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Sea to Mountains"
+    ],
+    "itinerary": "Batumi City Tour & Subtropical Botanical Garden: After breakfast at your hotel, explore Georgia's vibrant Black Sea capital. Stroll past the moving Ali and Nino sculpture, the Alphabet Tower, and Europe Square, and visit the lush 108-hectare Batumi Botanical Garden terraced above the sea with flora from across the globe.\nOvernight in Batumi.\n\nMountainous Adjara - Makhuntseti Waterfall & Arched Stone Bridge: After breakfast, drive about an hour into the green gorges of mountainous Adjara to visit Makhuntseti Waterfall and the graceful medieval Queen Tamar arched stone bridge. Enjoy free time for optional local adventures - mountain jeeps, ziplining, buggies, or boating - followed by traditional Adjarian cuisine at a scenic local restaurant.\nOvernight in Batumi.\n\nScenic Drive from the Black Sea to Mestia (Upper Svaneti): After breakfast, depart the coast and climb steadily into the Greater Caucasus along the spectacular Enguri River Gorge and turquoise Enguri Reservoir. Arrive in Mestia (1,500 m), the historic heart of Upper Svaneti, surrounded by medieval stone watchtowers and snow-dusted peaks.\nOvernight in Mestia.\n\nMestia 4WD Mountain Discovery & Svaneti Heritage: After breakfast, meet your dedicated 4WD vehicle right at your hotel for an unforgettable day exploring the alpine ridges, glaciers, and historic villages surrounding Mestia. Enjoy panoramic Caucasus views, wander beneath centuries-old Svan koshkebi towers, and sample warm kubdari in a cozy local cafe.\nOvernight in Mestia.\n\nUNESCO Ushguli 4WD Expedition Beneath Mount Shkhara: After breakfast, travel by 4WD along the high mountain road to Ushguli (2,100 m) - a UNESCO World Heritage ensemble of four fortified stone villages sitting at the foot of glaciated Mount Shkhara (5,193 m). Explore the ancient Lamaria Church, cobbled lanes, and timeless tower silhouettes before returning to Mestia in the late afternoon.\nOvernight in Mestia.\n\nReturn Drive Through the Enguri Gorge to Batumi: After breakfast, enjoy one last morning breath of crisp Svaneti air before descending back through the mountain gorges to the Black Sea coast. Arrive in Batumi with free evening time along the illuminated boulevard.\nOvernight in Batumi.\n\nFarewell Breakfast & Batumi Airport Transfer: Enjoy breakfast at your hotel followed by your private transfer to Batumi International Airport.",
     "costIncludes": [
-      "Pick-up or Drop-off service from and to Airport",
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Guide service for whole the trip",
-      "4WD car rental in Mestia"
+      "Pick-up and drop-off transfers at Batumi International Airport",
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "6 nights hotel accommodation (3 nights in Batumi, 3 nights in Mestia - twin or double rooms)",
+      "Daily breakfast at the hotels",
+      "Professional local guide throughout the tour",
+      "4WD vehicle excursions in Mestia and Ushguli"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Lunches, dinners, and optional wine tastings",
+      "Optional activities (Botanical Garden electric shuttle, Makhuntseti zipline/buggies, museum tickets)",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "Is the road to Mestia and Ushguli safe and comfortable?",
+        "a": "Yes! The road from Batumi to Mestia is paved and scenic, and for all high-mountain routes around Mestia and out to Ushguli we switch to reliable 4WD vehicles with experienced local mountain drivers."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What determines the starting price of $590 per person?",
+        "a": "The starting price of $590 per person depends on your group size (1 to 6 travelers), hotel category in Batumi and Mestia, and travel season. Contact us with your dates for an exact quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "Do I need hiking experience for Mestia and Ushguli?",
+        "a": "No hiking experience is required - our 4WD vehicles bring you close to every major viewpoint and village. Short, gentle walks are all that is needed to enjoy the towers, churches, and mountain vistas."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What should I pack for both Batumi and high-altitude Svaneti?",
+        "a": "Pack light summer clothes for the Black Sea coast plus a warm jacket, comfortable walking shoes, and a light rain shell for Upper Svaneti, where evenings at 1,500-2,100 m stay crisp even in July and August."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
-      },
-      {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "When is the best season for this Batumi to Svaneti tour?",
+        "a": "May through October is ideal for combining Batumi's coast with easy 4WD access to Ushguli. Late spring wildflowers and golden October foliage in Svaneti are especially photogenic."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
+    "featuredImage": "/images/tours/georgia-cultural/mestia-twilight.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2025/12/476836013_639724375070568_4527812820965105970_n.jpg"
+      "/images/tours/georgia-cultural/mestia-twilight.webp",
+      "/images/tours/georgia-cultural/batumi-skyline.webp",
+      "/images/tours/georgia-cultural/makhuntseti-bridge.webp",
+      "/images/tours/georgia-cultural/mestia-towers.webp",
+      "/images/tours/georgia-cultural/ushguli-shkhara.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/batumi-mestia/"
   },
   {
     "id": "6221",
     "slug": "batumi-borjomi-bakuriani",
-    "title": "BATUMI - BORJOMI/BAKURIANI",
-    "excerpt": "",
-    "overview": "Batumi is one of the most remarkable cities on the Black Sea coast. It is known for its modern architectural buildings and cultural centers, which make it one of the most attractive tourist cities in Georgia. During the seaside season, it hosts more than 2 million visitors.\nMusicians’ Park - a park located near the town of Kobuleti. It features monuments and sculptures of Georgian and world-renowned musicians, and if you approach them, you can hear their music.\nMartvili Canyon - the Martvili area is distinguished by its canyons and waterfalls, making it one of the best destinations for nature lovers.\nBorjomi - a city nestled deep within forests and mountains. A peaceful place with fresh air and stunning nature. Borjomi’s Central Park, along with the mountain peaks and panoramic views, is a must-see location.\nRabat - history in one space. Rabati is an ancient fortress-city dating back to the 12th century. There you will find a museum, a medieval church, a mosque, a synagogue, towers, oriental-style courtyards, gardens, and fountains.\nBakuriani is a well-known ski resort located at about 1,700 meters above sea level in the Southern Caucasus. In winter, it attracts skiing and snowboarding enthusiasts, while in summer visitors come to enjoy the beauty of nature and the purity of the air. The town is known for its green forests, mountainous landscapes, and outstanding resort infrastructure, making it an ideal destination year-round.",
-    "duration": "7 days, 6 nights",
-    "price": null,
+    "title": "Batumi, Martvili, Borjomi & Bakuriani: 7-Day Coast, Canyons & Mountains Tour",
+    "excerpt": "Loop from Batumi's Black Sea coast through Petra Fortress and emerald Martvili Canyon into Borjomi's mineral forests, Bakuriani resort, and Rabati Castle.",
+    "overview": "Starting and ending on the sunlit Black Sea coast, this 7-day circular journey takes you across the full spectrum of western and southern Georgia - from botanical gardens and coastal ruins to emerald canyons, evergreen spa towns, and a 12th-century multicultural fortress.\n\nBegin in Batumi with its moving Ali and Nino sculpture and 108-hectare Botanical Garden, then travel inland via cliffside Petra Fortress and Shekvetili's Musicians' Park to explore Martvili Canyon by trail and 4WD. Ascend into the cool pine forests of Borjomi and Bakuriani (1,700 m) for 4WD panoramic overlooks, a mountain rail toboggan ride, and a visit to majestic Rabati Castle in Akhaltsikhe before returning to Batumi for a relaxing finale.\n\nHighlights\n- Batumi highlights: kinetic Ali and Nino sculpture and 108-hectare Batumi Botanical Garden\n- Coastal heritage & art: 6th-century Petra Fortress ruins and Shekvetili Musicians' Park\n- Emerald waterfalls of Martvili Canyon with included 4WD exploration\n- Borjomi Central Park mineral springs and included 4WD mountain panorama excursion\n- Two refreshing nights in Bakuriani resort (1,700 m) with mountain rail toboggan ride\n- 12th-century Rabati Castle in Akhaltsikhe: church, mosque, synagogue, towers, and gardens",
+    "duration": "7 days / 6 nights",
+    "price": 560,
+    "priceLabel": {
+      "en": "From $560",
+      "ka": "560$-დან"
+    },
     "currency": "USD",
     "minPax": "2",
     "maxPax": "8",
     "destinations": [
       "Adjara",
+      "Imereti",
       "Samtskhe-Javakheti"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "Nature & Canyons"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
-    "tags": [],
-    "itinerary": "BATUMI CITY TOUR: Our first Destination will be - Ali and Nino. Here I will tell you the story you need to know: In 1937, the novel “Ali and Nino” was published, depicting the relationship and love between a young Muslim (Ali) and a Georgian Christian (Nino), which tragically ends due to historical, political, and social circumstances. The concept of the statue consists of two figures, “Ali” and “Nino,” who move toward each other and unite for just a brief moment-before separating again. This movement symbolically represents the moments of love, separation, and unity. Ali and Nino is one of Batumi’s visiting cards.\nNext Stop: Batumi Botanical Garden - The garden is known for its rich flora, featuring plants from nearly every climatic zone in the world, growing side by side: Asia, America, Australia, the Mediterranean region, and more. The garden offers a service of electric buses, which makes the visit much more comfortable and necessary, as the Batumi Botanical Garden spans 108 hectares. In this garden, you will also find the famously popular zipline, which is very well-known and seen on social media. [P.S. The garden has an entrance and a back exit; if you book the electric bus, the driver must be informed so that the transport can be brought to the exit…]\nOvernight BATUMI\n\nBATUMI > Transfer to Kutaisi: After breakfast, we will head toward Kutaisi, the ancient capital of Georgia, and on the way we will visit Petra Fortress, where there are many hiking trails that take approximately 20-30 minutes to walk. Our next stop is the Musical Park, where we will take a walk and enjoy art and nature. Afterwards, we continue our trip to Kutaisi.\nOvernight Kutaisi\n\nKUTAISI - Martvili Canyon: After breakfast in the morning, we will visit Martvili Canyon, where it is possible to enter via a hiking trail and take a boat ride through the canyon, as well as experience a zipline ride toward the canyon. There are also 4WD vehicles available, which take visitors to the waterfalls and difficult terrain. By renting a 4WD vehicle, you will be able to fully explore the town of Martvili.\nOvernight Kutaisi\n\nKUTAISI > Transfer to Borjomi/Bakuriani: After breakfast in the morning, we will visit Borjomi, where we will explore Borjomi Central Park. 4WD jeeps to discover Borjomi’s panoramic views.\nOvernight BAKURIANI\n\nBAKURIANI > Toboggan > Akhaltsikhe (rabati) Castle: After breakfast in the morning, we will visit Toboggan roller coaster and after that \"Rabati Castle\" - Rabati includes churches, mosques, synagogues, museums, towers and panoramic views of the city.\nOvernight BAKURIANI\n\nBAKURIANI > Transfer to Batumi, Batumi Mall: Transfer to Batumi, Batumi Mall.\n\nTransfer to Airport: Transfer to Airport.",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Coast & Resorts"
+    ],
+    "itinerary": "Batumi City Tour - Ali & Nino and Botanical Garden: Begin your coastal adventure at Batumi's seaside promenade and the iconic Ali and Nino kinetic sculpture, inspired by the 1937 novel of love and separation where the two towering figures glide together and part again. Continue to the 108-hectare Batumi Botanical Garden perched above the Black Sea, where plants from Asia, the Americas, Australia, and the Mediterranean flourish side by side (optional electric shuttle and coastal zipline available, with seamless pickup coordinated by your driver at the garden exit).\nOvernight in Batumi.\n\nBlack Sea Coast to Kutaisi - Petra Fortress & Musicians' Park: After breakfast, journey north toward historic Kutaisi. Stop at 6th-century Petra Fortress for a scenic 20-30 minute walk among Byzantine-era ramparts overlooking the Black Sea, then stroll through Shekvetili Musicians' Park where sculptures of Georgian and world music legends play melodies as you pass. Arrive in Kutaisi in the evening.\nOvernight in Kutaisi.\n\nMartvili Canyon Trails & 4WD Waterfall Adventure: After breakfast, head into lush Samegrelo to explore Martvili Canyon. Walk the scenic cliffside trails overlooking cascading turquoise pools (optional boat ride and zipline available), then explore surrounding waterfalls and hidden valley trails aboard an included 4WD vehicle.\nOvernight in Kutaisi.\n\nKutaisi to Borjomi Mineral Park (4WD Views) & Bakuriani: After breakfast, drive east into the evergreen gorges of Samtskhe-Javakheti. Stroll through Borjomi Central Park, sample warm natural mineral water from the source, and ride included 4WD vehicles to forested mountain viewpoints overlooking the valley before settling into the mountain resort of Bakuriani (1,700 m).\nOvernight in Bakuriani.\n\nBakuriani Mountain Toboggan & Akhaltsikhe Rabati Castle: After breakfast, enjoy an exhilarating ride on Bakuriani's rail-mounted alpine toboggan, then travel to Akhaltsikhe to explore 12th-century Rabati Castle - an unforgettable fortified hilltop complex featuring a medieval church, mosque, synagogue, historical museum, gardens, and panoramic towers.\nOvernight in Bakuriani.\n\nReturn Drive to Batumi & Seaside Leisure: After breakfast, enjoy a scenic drive back down from the mountains to the Black Sea coast, with free time for shopping at Batumi Mall and a farewell evening along the waterfront.\nOvernight in Batumi.\n\nFarewell Breakfast & Batumi Airport Transfer: Enjoy breakfast at your hotel followed by your comfortable transfer to Batumi International Airport.",
     "costIncludes": [
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Bottle of mineral water",
-      "Guide service for whole the trip",
-      "4WD car rental in Martvili & Borjomi"
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "6 nights hotel accommodation (Batumi, Kutaisi, and Bakuriani - twin or double rooms)",
+      "Daily breakfast at the hotels",
+      "Bottled mineral water",
+      "Professional local guide throughout the tour",
+      "4WD vehicle excursions in both Martvili and Borjomi"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Lunches, dinners, and optional wine tastings",
+      "Optional activities (Botanical shuttle, Martvili boat/zipline, Bakuriani toboggan, entrance tickets)",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "Is this Batumi to Bakuriani loop good for families?",
+        "a": "Yes! With gentle walking trails, the Musicians' Park, Martvili Canyon boats, Borjomi Central Park, and the Bakuriani rail toboggan, this is one of our most enjoyable family itineraries."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What determines the starting price of $560 per person?",
+        "a": "The starting rate of $560 per person depends on your group size (2 to 8 guests), hotel tier, and travel season. Reach out with your preferred dates for a personalized quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "Are 4WD excursions really included in both Martvili and Borjomi?",
+        "a": "Yes, both the 4WD waterfall exploration in Martvili and the 4WD panoramic ridge excursion in Borjomi are included in your package."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What should I pack for the coast, canyon, and mountains?",
+        "a": "Bring light coastal clothing for Batumi, comfortable non-slip walking shoes for Martvili and Petra Fortress, and a sweater or light jacket for cool mountain evenings in Bakuriani."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
-      },
-      {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "Can we add Batumi Airport transfers or Prometheus Cave?",
+        "a": "Absolutely! We can add private airport pick-up/drop-off in Batumi and easily include Prometheus Cave on Day 3 alongside Martvili Canyon."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
+    "featuredImage": "/images/tours/georgia-cultural/batumi-skyline.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2025/12/476836013_639724375070568_4527812820965105970_n.jpg"
+      "/images/tours/georgia-cultural/batumi-skyline.webp",
+      "/images/tours/georgia-cultural/petra-fortress.webp",
+      "/images/tours/georgia-cultural/borjomi-park.webp",
+      "/images/tours/georgia-cultural/bakuriani-pines.webp",
+      "/images/tours/georgia-cultural/rabati-dusk.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/batumi-borjomi-bakuriani/"
   },
   {
     "id": "6219",
     "slug": "batumi-svaneti",
-    "title": "BATUMI - SVANETI",
-    "excerpt": "",
-    "overview": "Batumi - Batumi is one of the most remarkable cities on the Black Sea coast. It is known for its modern architectural buildings and cultural centers, which make it one of the most attractive tourist cities in Georgia. During the seaside season, it hosts more than 2 million visitors.\nSVANETI - Mestia and Ushguli are located in northern Georgia, close to the Russian border. These destinations are known for their impressive mountains and high peaks. Both Mestia and Ushguli are also famous for their numerous ancient stone towers, which were historically used for protection against enemies. In winter, the area is especially popular for skiing, while in summer it attracts visitors with its hiking trails and 4x4 mountain routes. In both Mestia and Ushguli you’ll find cozy guesthouses, welcoming cafés, and a local cuisine where Kubdari is one of the most famous traditional dishes.",
-    "duration": "5 days, 4 nights",
-    "price": null,
+    "title": "Batumi to Svaneti: 5-Day Mestia & UNESCO Ushguli Mountain Tour",
+    "excerpt": "A focused 5-day high-mountain adventure from Batumi into Upper Svaneti - three nights in Mestia, 4WD alpine ridges, and UNESCO-listed Ushguli.",
+    "overview": "Escape straight from the subtropical Black Sea coast into Georgia's most legendary alpine sanctuary on this focused 5-day Batumi to Svaneti tour. With three consecutive nights based in Mestia, you have ample time to explore Svaneti's medieval watchtowers, glacier-fed valleys, and Europe's highest continuously inhabited mountain villages without rushing.\n\nAscend the dramatic Enguri Gorge from Batumi to Mestia (1,500 m), spend a full day exploring the peaks and viewpoints around Mestia by 4WD, and journey by 4WD to UNESCO World Heritage Ushguli (2,100 m) beneath the towering glacier wall of Mount Shkhara (5,193 m). Return to Batumi for a final coastal evening, souvenir shopping, and a smooth airport transfer.\n\nHighlights\n- Scenic overland climb from Batumi through turquoise Enguri Reservoir into Upper Svaneti\n- Three comfortable alpine nights in Mestia surrounded by medieval Svan stone towers\n- Full-day 4WD mountain adventure exploring alpine viewpoints and valleys around Mestia\n- Full-day 4WD excursion to UNESCO-listed Ushguli beneath Mount Shkhara (5,193 m)\n- Authentic Svan hospitality, cozy mountain cafes, and traditional kubdari\n- Relaxing return night in Batumi with seaside strolls and souvenir shopping",
+    "duration": "5 days / 4 nights",
+    "price": 440,
+    "priceLabel": {
+      "en": "From $440",
+      "ka": "440$-დან"
+    },
     "currency": "USD",
     "minPax": "1",
     "maxPax": "10",
@@ -1322,83 +1352,79 @@ export const tours: Tour[] = [
       "Adjara",
       "Svaneti"
     ],
-    "activities": [],
+    "activities": [
+      "4WD Mountain Scenery",
+      "Cultural Sightseeing"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
-    "difficulty": "",
-    "tags": [],
-    "itinerary": "BATUMI > Transfer to Svaneti ( Mestia ): Transfer to Svaneti ( Mestia )\nOvernight Mestia\n\nSVANETI ( MESTIA TOUR ): After breakfast at the hotel, our rented 4WD vehicle(s) will arrive at the hotel entrance. We will explore the mountains surrounding Mestia and enjoy a day full of exciting and adventurous experiences.\nOvernight Mestia\n\nSVANETI ( USHGULI TOUR ): After breakfast at the hotel, the same vehicle will pick us up again, and we will head out to explore Ushguli.\nOvernight Mestia\n\nSVANETI ( MESTIA ) > Transfer to Batumi: SVANETI ( MESTIA ) > Transfer to Batumi\nOvernight Batumi\n\nBATUMI > Shopping > Transfer to Airport: BATUMI > Shopping > Transfer to Airport",
+    "difficulty": "Easy",
+    "tags": [
+      "Multi-Day Tours",
+      "Svaneti & Ushguli"
+    ],
+    "itinerary": "Batumi to Upper Svaneti (Mestia) via Enguri Gorge: Depart Batumi after breakfast and follow the dramatic mountain highway climbing past the emerald waters of Enguri Reservoir into the heart of the Greater Caucasus. Arrive in Mestia (1,500 m), check into your hotel, and take an evening stroll beneath illuminated medieval Svan towers.\nOvernight in Mestia.\n\nMestia 4WD Alpine Discovery & Svan Towers: After breakfast, your dedicated 4WD vehicle picks you up directly from your hotel to explore the breathtaking mountains, valleys, and panoramic overlooks surrounding Mestia. Discover centuries-old Svan architecture, soak in crisp glacier air, and enjoy traditional Svan cuisine including kubdari.\nOvernight in Mestia.\n\nFull-Day 4WD Expedition to UNESCO Ushguli: After breakfast, head out by 4WD deeper into Upper Svaneti to explore Ushguli (2,100 m) - a timeless UNESCO World Heritage community of medieval stone watchtowers framed by snow-clad Mount Shkhara (5,193 m). Wander historic village lanes, visit hilltop Lamaria Church, and capture unforgettable mountain photos before returning to Mestia.\nOvernight in Mestia.\n\nScenic Descent from Svaneti Back to Batumi: After breakfast, bid farewell to the Caucasus peaks and descend through the dramatic Enguri Gorge back toward the Black Sea coast. Arrive in Batumi with a free evening to enjoy the boulevard and sea breeze.\nOvernight in Batumi.\n\nBatumi Leisure, Shopping & Airport Transfer: After breakfast, enjoy relaxed free time in Batumi for local markets, souvenirs, or coffee by the sea before your comfortable transfer to Batumi International Airport.",
     "costIncludes": [
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Bottle of mineral water",
-      "Guide service for whole the trip",
-      "4WD car rental in Mestia"
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "4 nights hotel accommodation (3 nights in Mestia, 1 night in Batumi - twin or double rooms)",
+      "Daily breakfast at the hotels",
+      "Bottled mineral water",
+      "Professional local guide throughout the tour",
+      "4WD vehicle excursions in Mestia and Ushguli"
     ],
     "costExcludes": [
       "International flight tickets",
-      "Wine tasting / Depends on demand",
+      "Lunches, dinners, and optional wine tastings",
+      "Museum tickets and optional cable car rides (Hatsvali)",
       "Travel insurance",
       "Single room supplement",
-      "Service except described"
+      "Personal expenses and services not listed in the itinerary"
     ],
     "faqs": [
       {
-        "q": "How fit do I need to be to do this trek?",
-        "a": "A good base fitness level is recommended. You should be comfortable with moderate hiking distances and some steeper sections. Regularly going for hikes or participating in cardio activities beforehand will help prepare you for the trek."
+        "q": "How is this 5-day Batumi-Svaneti tour different from the 7-day Batumi-Mestia tour?",
+        "a": "This 5-day route takes you straight into Upper Svaneti for three full nights in Mestia and Ushguli, whereas the 7-day version adds two extra days sightseeing in Batumi, the Botanical Garden, and Makhuntseti Waterfall."
       },
       {
-        "q": "How much do guides and porters cost?",
-        "a": "While guides are included in our trek package, porters are an optional add-on.  Contact MM Travel Georgia for current rates on porter services."
+        "q": "What affects the starting price of $440 per person?",
+        "a": "The starting price of $440 per person depends on your group size (1 to 10 travelers), preferred hotel category, and travel season. Message us with your dates for an exact quote."
       },
       {
-        "q": "Do I need travel insurance?",
-        "a": "Travel insurance is not included but highly recommended.  It's important to protect yourself against unforeseen circumstances like trip cancellations or medical emergencies."
+        "q": "Do I need trekking gear or high fitness for this tour?",
+        "a": "No - this is a comfortable sightseeing and 4WD scenic tour rather than a multi-day trek. Short walks through Mestia and Ushguli are easy for most travelers."
       },
       {
-        "q": "What kind of clothing should I pack?",
-        "a": "Layers are key! Pack comfortable hiking clothes, a warm jacket, waterproof gear, and good hiking shoes.  You can find a detailed packing list in our pre-departure information email."
+        "q": "What should I pack for Upper Svaneti?",
+        "a": "Bring sturdy walking shoes, sunglasses, a warm fleece or light down jacket for crisp evenings at 1,500-2,100 m, and a rain jacket for fast-changing mountain weather."
       },
       {
-        "q": "Is it possible to customize the itinerary?",
-        "a": "We offer some flexibility in customizing the itinerary to fit your preferences.  Please contact us to discuss any potential modifications."
-      },
-      {
-        "q": "What are the payment options?",
-        "a": "We offer various secure payment options for your convenience.  Please refer to our booking information page for details."
-      },
-      {
-        "q": "Will I have access to Wi-Fi during the trek?",
-        "a": "Wi-Fi access may be limited in remote areas.  Some teahouses offer Wi-Fi for a fee, but it's best to be prepared to disconnect and enjoy the scenery!"
-      },
-      {
-        "q": "What is your cancellation policy?",
-        "a": "Our cancellation policy is clearly outlined in our booking terms and conditions.  We recommend reviewing this information before booking your trip."
+        "q": "When is the best time to visit Svaneti from Batumi?",
+        "a": "Late May through October offers the best road access to Ushguli, wildflower meadows in summer, and brilliant golden autumn colors in September and October."
       }
     ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
+    "featuredImage": "/images/tours/georgia-cultural/ushguli-shkhara.webp",
     "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2025/12/476836013_639724375070568_4527812820965105970_n.jpg"
+      "/images/tours/georgia-cultural/ushguli-shkhara.webp",
+      "/images/tours/georgia-cultural/batumi-boulevard.webp",
+      "/images/tours/georgia-cultural/mestia-towers.webp",
+      "/images/tours/georgia-cultural/mestia-twilight.webp",
+      "/images/tours/georgia-cultural/ushguli-valley.webp"
     ],
     "url": "https://mmtravelgeorgia.com/trip/batumi-svaneti/"
   },
   {
     "id": "6217",
     "slug": "10-day-georgia-tour",
-    "title": "10-Day Grand Georgia Tour",
-    "excerpt": "10-day cultural and nature tour through Georgia's main regions - Tbilisi, Kakheti, Kazbegi, Mtskheta, Borjomi, Bakuriani, Rabati, Batumi and the canyons of Imereti.",
-    "overview": "10-day cultural and nature tour through Georgia's main regions - Tbilisi, Kakheti, Kazbegi, Mtskheta, Borjomi, Bakuriani, Rabati, Batumi and the canyons of Imereti.\n\nHighlights\n- Tbilisi and Mtskheta - Georgia's modern and ancient capitals\n- Kakheti - Bodbe Monastery, Sighnaghi and wine tasting in Kvareli\n- Kazbegi - Ananuri, Gudauri and Gergeti Trinity Church (2,170 m)\n- Samtskhe-Javakheti - Borjomi Park, Bakuriani and Rabati Castle\n- Adjara and Imereti - Batumi, Makhuntseti, Prometheus Cave and Martvili Canyon",
-    "duration": "10 days, 9 nights",
+    "title": "10-Day Grand Georgia Tour: Tbilisi, Kakheti, Kazbegi, Borjomi & Batumi",
+    "excerpt": "Georgia's ultimate coast-to-Caucasus loop - uniting Old Tbilisi, Kakheti wine valleys, high-altitude Kazbegi, ancient Mtskheta, Borjomi, Rabati Castle, Batumi, and Imereti's canyons.",
+    "overview": "Experience the full majesty of Georgia from east to west in one seamless 10-day grand journey. Thoughtfully paced to showcase the country's greatest cultural, culinary, mountain, and coastal treasures, this flagship route connects seven distinct regions - with airport transfers, hotels, daily breakfasts, 4WD mountain rides, and major entrance tickets already taken care of.\n\nBegin in vibrant Tbilisi, raise a glass in Kakheti's sunlit wine valleys, and ascend the Greater Caucasus to Gergeti Trinity Church (2,170 m). Continue through UNESCO-listed Mtskheta into the evergreen forests of Borjomi and Bakuriani and the fairy-tale ramparts of Rabati Castle, before descending to Batumi's Black Sea promenade, mountainous Adjara, coastal Petra Fortress, Prometheus Cave, and emerald Martvili Canyon.\n\nHighlights\n- Tbilisi and Mtskheta - Georgia's lively capital, Narikala cable car, and UNESCO spiritual heritage\n- Kakheti wine country - Bodbe Monastery, hilltop Sighnaghi, and Kvareli wine tasting\n- Greater Caucasus in Kazbegi - Zhinvali Reservoir, Ananuri Fortress, Gudauri, and 4WD to Gergeti Trinity Church (2,170 m)\n- Samtskhe-Javakheti highlands - Borjomi Central Park (with 4WD views), Bakuriani resort, and medieval Rabati Castle\n- Black Sea & mountainous Adjara - Batumi boulevard, Ali and Nino, Makhuntseti Waterfall, and Queen Tamar's bridge\n- West Georgia wonders - coastal Petra Fortress, Musicians' Park, Prometheus Cave, and Martvili Canyon",
+    "duration": "10 days / 9 nights",
     "price": 680,
     "currency": "USD",
     "priceLabel": {
-      "en": "From 680 USD",
-      "ka": "680 USD-დან"
+      "en": "From $680",
+      "ka": "680$-დან"
     },
     "pricingTiers": [
       { "minParticipants": 2, "maxParticipants": 2, "perPersonUsd": 1350 },
@@ -1417,30 +1443,60 @@ export const tours: Tour[] = [
       "Imereti",
       "Samegrelo"
     ],
-    "activities": [],
+    "activities": [
+      "Cultural Sightseeing",
+      "Wine Tasting",
+      "Nature & Canyons"
+    ],
     "tripTypes": [
       "Multi Day Tours"
     ],
     "difficulty": "",
-    "tags": [],
-    "itinerary": "Tbilisi City Tour: After breakfast, we will visit Holy Trinity Cathedral, walk through Rike Park and cross the Bridge of Peace. We will take the cable car to Narikala Fortress and the Mother of Georgia monument, explore Old Tbilisi, then visit Mtatsminda Park and Turtle Lake. Overnight in Tbilisi.\n\nKakheti Tour: We will travel to Bodbe Monastery, which offers panoramic views over the Alazani Valley. We will then explore Sighnaghi and continue to Kvareli for a local wine tasting. Overnight in Tbilisi.\n\nKazbegi Tour: We will travel north along the Georgian Military Highway - visiting Zhinvali Reservoir, Ananuri Fortress and the Gudauri Friendship Monument. From Stepantsminda, we will take 4WD vehicles to Gergeti Trinity Church (2,170 m). Overnight in Tbilisi.\n\nMtskheta - Borjomi - Bakuriani: In the morning, we will visit the ancient capital of Mtskheta (Jvari Monastery and Svetitskhoveli Cathedral), then continue to Borjomi Central Park and take 4WD vehicles to see Borjomi's panoramic views. Overnight in Bakuriani.\n\nBakuriani - Rabati Castle: The morning is free in Bakuriani (optional toboggan ride), followed by a trip to Akhaltsikhe to explore Rabati Castle. Overnight in Bakuriani.\n\nTransfer to Batumi - Batumi City Tour: Travel to Batumi (approximately 4-5 hours). After arrival, we will explore the boulevard, the Ali and Nino statue, the Alphabet Tower and Europe Square. Overnight in Batumi.\n\nMakhuntseti: We will travel to mountainous Adjara (1 hour from Batumi) - visiting Makhuntseti Waterfall and Queen Tamar's arched bridge. Free time for local activities and to sample Adjarian cuisine. Overnight in Batumi.\n\nBatumi - Petra Fortress - Kutaisi: On the way to Kutaisi, we will visit Petra Fortress (a 20-30 minute walk) and the Musicians' Park in Shekvetili. Arrival in Kutaisi in the evening. Overnight in Kutaisi.\n\nPrometheus Cave - Martvili Canyon: We will visit Prometheus Cave, followed by the walking trail at Martvili Canyon (optional boat ride and zipline). Overnight in Kutaisi.\n\nDeparture: Breakfast at the hotel, free time for souvenirs and a transfer to the airport (Kutaisi or Tbilisi).",
+    "tags": [
+      "Multi-Day Tours",
+      "Grand Georgia"
+    ],
+    "itinerary": "Tbilisi City Tour - Old Town, Cable Car & Hilltop Views: After breakfast, begin your grand journey at Holy Trinity Cathedral (Sameba), stroll through Rike Park, and cross the Bridge of Peace. Glide by cable car up to Narikala Fortress and the Mother of Georgia statue, wander the atmospheric lanes of Old Tbilisi, and cap off the afternoon at Mtatsminda Park and peaceful Turtle Lake.\nOvernight in Tbilisi.\n\nKakheti Wine Country - Bodbe, Sighnaghi & Kvareli: Head east into Georgia's cradle of winemaking. Visit Bodbe Monastery for sweeping panoramas over the Alazani Valley, stroll the terracotta alleys and medieval walls of romantic Sighnaghi, and continue to Kvareli for a local Georgian wine experience.\nOvernight in Tbilisi.\n\nGeorgian Military Highway & Kazbegi (Gergeti Trinity Church): Travel north into the dramatic Greater Caucasus along the Georgian Military Highway - stopping at turquoise Zhinvali Reservoir, medieval Ananuri Fortress, and the Gudauri Friendship Monument. From Stepantsminda, transfer to 4WD vehicles to reach Gergeti Trinity Church (2,170 m) facing Mount Kazbek before returning to Tbilisi.\nOvernight in Tbilisi.\n\nSacred Mtskheta, Borjomi Park & Bakuriani Resort: Depart Tbilisi in the morning to explore UNESCO-listed Mtskheta (Jvari Monastery and Svetitskhoveli Cathedral). Continue southwest into the lush forests of Borjomi Central Park, take included 4WD vehicles to scenic mountain overlooks, and settle into the pine-scented resort town of Bakuriani.\nOvernight in Bakuriani.\n\nBakuriani Alpine Morning & Medieval Rabati Castle: Enjoy a relaxed morning in Bakuriani with free time for an optional mountain toboggan ride, then journey to Akhaltsikhe to explore Rabati Castle - a striking 12th-century fortress complex blending Georgian, Ottoman, and Oriental architecture.\nOvernight in Bakuriani.\n\nOverland Drive to the Black Sea & Batumi City Tour: Travel from the southern highlands down to Georgia's subtropical coast (approximately 4-5 hours). Upon arrival in Batumi, explore the palm-lined seaside boulevard, the kinetic Ali and Nino sculpture, the Alphabet Tower, and Europe Square.\nOvernight in Batumi.\n\nMountainous Adjara - Makhuntseti Waterfall & Arched Bridge: Venture one hour inland into green mountainous Adjara to admire Makhuntseti Waterfall and the historic Queen Tamar arched stone bridge. Enjoy free time for optional local activities and a hearty feast of authentic Adjarian cuisine.\nOvernight in Batumi.\n\nCoastal Drive to Kutaisi - Petra Fortress & Musicians' Park: Head north along the coast toward ancient Kutaisi, pausing at 6th-century Petra Fortress for a scenic 20-30 minute cliffside walk overlooking the sea and strolling through Shekvetili's Musicians' Park. Arrive in Kutaisi in the evening.\nOvernight in Kutaisi.\n\nPrometheus Cave & Emerald Martvili Canyon: Spend your final sightseeing day discovering western Georgia's karst marvels - walking through the illuminated stalactite chambers of Prometheus Cave and along the cliffside boardwalk of Martvili Canyon (optional canyon boat ride and zipline available).\nOvernight in Kutaisi.\n\nFarewell Breakfast & Airport Departure: Enjoy a final breakfast at your hotel, free time for last-minute souvenirs, and your included transfer to Kutaisi or Tbilisi International Airport.",
     "costIncludes": [
-      "Airport transfers (arrival and departure)",
-      "Transportation by comfortable minivan, minibus or bus",
-      "9 nights in hotels (twin rooms with breakfast)",
-      "Professional guide service throughout the tour",
-      "4WD transfers in Kazbegi and Borjomi",
-      "Main entrance tickets (Narikala cable car, Borjomi Park, Rabati Castle, Petra Fortress, Prometheus Cave and Martvili Canyon)"
+      "Airport transfers on arrival and departure (Tbilisi or Kutaisi)",
+      "Comfortable air-conditioned transportation (minivan, minibus, or coach)",
+      "9 nights hotel accommodation (twin or double rooms with daily breakfast)",
+      "Professional local guide throughout the entire tour",
+      "4WD transfers in Kazbegi (Gergeti) and Borjomi",
+      "Main entrance tickets (Narikala cable car, Borjomi Park, Rabati Castle, Petra Fortress, Prometheus Cave, and Martvili Canyon)"
     ],
     "costExcludes": [
       "International airfare",
-      "Lunches, dinners and wine tasting",
-      "Optional activities (toboggan, Martvili boat ride, zipline and buggies)",
+      "Lunches, dinners, and wine tastings",
+      "Optional activities (Bakuriani toboggan, Martvili boat ride, zipline, and buggies)",
       "Travel insurance and single room supplement"
     ],
-    "faqs": [],
-    "featuredImage": "/images/logo-mark.png",
-    "images": [],
+    "faqs": [
+      {
+        "q": "How does the group pricing table work for this 10-day tour?",
+        "a": "Rates per person decrease as your private group grows - from $1,350 per person for 2 travelers down to $980 (3-5 guests), $790 (6-10 guests), and $680 per person for 11-15 guests."
+      },
+      {
+        "q": "Are major entrance tickets already included?",
+        "a": "Yes! Unlike many packages, this 10-day tour already includes entrance tickets for the Narikala cable car, Borjomi Park, Rabati Castle, Petra Fortress, Prometheus Cave, and Martvili Canyon, plus 4WD rides in Kazbegi and Borjomi."
+      },
+      {
+        "q": "Which airport should we fly into and out of?",
+        "a": "We recommend arriving in Tbilisi and departing from either Kutaisi or Tbilisi International Airport - both departure transfer options are supported on Day 10."
+      },
+      {
+        "q": "What should we pack for a 10-day coast-to-mountains trip across Georgia?",
+        "a": "Pack versatile layers: comfortable walking shoes, a warm jacket for Kazbegi (2,170 m) and Bakuriani evenings, light clothing for Batumi, and modest attire for churches and monasteries."
+      }
+    ],
+    "featuredImage": "/images/tours/georgia-cultural/rabati-dusk.webp",
+    "images": [
+      "/images/tours/georgia-cultural/rabati-dusk.webp",
+      "/images/tours/georgia-cultural/gergeti-kazbek.webp",
+      "/images/tours/tbilisi-kakheti/tbilisi-kakheti-02.webp",
+      "/images/tours/georgia-cultural/batumi-ali-nino.webp",
+      "/images/tours/georgia-cultural/martvili-canyon.webp"
+    ],
     "url": "/tours/10-day-georgia-tour"
   },
   {
