@@ -377,7 +377,8 @@ const BlogPost = () => {
             )}
           </figure>
         );
-      case "photo-grid":
+      case "photo-grid": {
+        const isLandscapeGrid = block.aspect === "landscape";
         return (
           <figure key={index} className="my-8 md:my-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -392,15 +393,17 @@ const BlogPost = () => {
                     ka: `ფოტოს გახსნა: ${photo.alt}`,
                   })}
                 >
-                  <div className="aspect-[3/4] w-full overflow-hidden">
+                  <div
+                    className={`${isLandscapeGrid ? "aspect-[16/10]" : "aspect-[3/4]"} w-full overflow-hidden`}
+                  >
                     <TourImage
                       src={photo.src}
                       fallback={post.coverImageFallback ?? images.hero}
                       alt={photo.alt}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      width={787}
-                      height={1050}
+                      width={isLandscapeGrid ? 1024 : 787}
+                      height={isLandscapeGrid ? 640 : 1050}
                     />
                   </div>
                   <span className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#141210]/65 text-[#FAF9F6] backdrop-blur-sm opacity-80 group-hover:opacity-100 group-hover:bg-[#1F4B38] transition-all">
@@ -416,6 +419,7 @@ const BlogPost = () => {
             )}
           </figure>
         );
+      }
       case "callout":
         return (
           <aside
@@ -706,10 +710,12 @@ const BlogPost = () => {
                 style={{ fontFamily: EDITORIAL_SERIF }}
                 className="text-3xl sm:text-4xl font-semibold text-[#1C1917]"
               >
-                {t({
-                  en: "More Moments from Winter Bakhmaro",
-                  ka: "ზამთრის ბახმაროს ფოტოგალერეა",
-                })}
+                {post.galleryTitle
+                  ? t(post.galleryTitle)
+                  : t({
+                      en: "More Moments from the Trail",
+                      ka: "ფოტოგალერეა მარშრუტიდან",
+                    })}
               </h2>
             </div>
             <button
@@ -726,7 +732,13 @@ const BlogPost = () => {
           </div>
 
           {galleryLandscape.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div
+              className={`grid grid-cols-1 ${
+                galleryLandscape.length % 3 === 0
+                  ? "sm:grid-cols-2 lg:grid-cols-3"
+                  : "sm:grid-cols-2"
+              } gap-4 mb-4`}
+            >
               {galleryLandscape.map((item, idx) => (
                 <button
                   key={idx}

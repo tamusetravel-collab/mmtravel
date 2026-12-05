@@ -24,7 +24,12 @@ export type BlogBlock =
   | { type: "ul"; items: string[] }
   | { type: "callout"; title: string; text: string }
   | { type: "image"; src: string; alt: string; caption?: string }
-  | { type: "photo-grid"; images: BlogPhoto[]; caption?: string };
+  | {
+      type: "photo-grid";
+      images: BlogPhoto[];
+      aspect?: "portrait" | "landscape";
+      caption?: string;
+    };
 
 export interface QuickFactItem {
   label: string;
@@ -56,6 +61,7 @@ export interface BlogPost {
     ka: string;
   };
   relatedTourSlugs: string[];
+  galleryTitle?: { en: string; ka: string };
   gallery?: BlogGalleryPhoto[];
   en: BlogLocalizedContent;
   ka: BlogLocalizedContent;
@@ -92,6 +98,10 @@ export const blogPosts: BlogPost[] = [
       ka: "მზის ჩასვლა ზამთრის ბახმაროში, მზის ჩასვლის გორის ქედზე თოვლმავლის კვალთან ერთად",
     },
     relatedTourSlugs: ["snowshoeing-bakhmaro-sunset-hill"],
+    galleryTitle: {
+      en: "More Moments from Winter Bakhmaro",
+      ka: "ზამთრის ბახმაროს ფოტოგალერეა",
+    },
     gallery: [
       {
         src: "/images/blog/bakhmaro/bakhmaro-11.webp",
@@ -577,16 +587,94 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-05-15",
     readingTimeMinutes: 7,
     author: { ...BLOG_DEFAULT_AUTHOR },
-    coverImage: images.svanetiPanorama,
-    coverImageFallback: images.hero,
+    coverImage: "/images/blog/trekking-georgia/trekking-10.webp",
+    coverImageFallback: images.svanetiPanorama,
     coverImageAlt: {
-      en: "High alpine ridge panorama in Svaneti, Georgia during summer trekking season",
-      ka: "სვანეთის ალპური ქედის პანორამა ზაფხულის ტრეკინგის სეზონზე",
+      en: "Trekkers celebrating on a high Caucasus mountain ridge overlooking glaciated peaks and deep alpine valleys in Georgia",
+      ka: "მოლაშქრეების ჯგუფი კავკასიონის მაღალმთიან ქედზე მყინვარებისა და ხეობების ფონზე",
     },
     relatedTourSlugs: [
       "mestia-to-ushguli-4-day-classical-trek",
       "trek-to-tobavarchkhili-lake",
       "trek-to-kelitsadi-lake",
+    ],
+    galleryTitle: {
+      en: "More Moments from Georgia's Trails",
+      ka: "ფოტოგალერეა საქართველოს სალაშქრო ბილიკებიდან",
+    },
+    gallery: [
+      {
+        src: "/images/blog/trekking-georgia/trekking-01.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Hikers climbing a mossy boulder trail across a mountain pass in Georgia",
+          ka: "მოლაშქრეები მთის უღელტეხილის კლდოვან ბილიკზე ასვლისას",
+        },
+        caption: {
+          en: "Ascending a rocky alpine pass on a multi-day Caucasus trek.",
+          ka: "ალპურ უღელტეხილზე ასვლა მრავალდღიანი ტრეკინგისას.",
+        },
+      },
+      {
+        src: "/images/blog/trekking-georgia/trekking-02.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Trekking group standing together below misty high-mountain cliffs in Georgia",
+          ka: "მოლაშქრეთა ჯგუფი ნისლით მოცული კლდოვანი მწვერვალების ფონზე",
+        },
+        caption: {
+          en: "Dramatic morning mist lifting off the Caucasus walls.",
+          ka: "დილის ნისლი და მწვანე მთის ფერდობები კავკასიონზე.",
+        },
+      },
+      {
+        src: "/images/blog/trekking-georgia/trekking-14.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Hikers spread along a sweeping alpine scree and meadow slope",
+          ka: "მოლაშქრეები მაღალმთიანი უღელტეხილის ქვიან ბილიკზე",
+        },
+        caption: {
+          en: "Steady switchbacks across high alpine scree above the treeline.",
+          ka: "ალპური ზონის ბილიკი უღელტეხილისკენ.",
+        },
+      },
+      {
+        src: "/images/blog/trekking-georgia/trekking-06.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Traveler riding a local mountain horse through a tall spruce forest clearing",
+          ka: "მოგზაური ცხენით მაღალ ნაძვნარში გამავალ ბილიკზე",
+        },
+        caption: {
+          en: "Spruce forest glades and local pack-horse support along classic routes.",
+          ka: "ნაძვნარის ბილიკები და ცხენებით მხარდაჭერა მრავალდღიან მარშრუტებზე.",
+        },
+      },
+      {
+        src: "/images/blog/trekking-georgia/trekking-07.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Hikers pausing by a cascading mountain waterfall in an autumn forest",
+          ka: "მოლაშქრეები ტყეში მოჩუხჩუხე მთის ჩანჩქერთან",
+        },
+        caption: {
+          en: "Forest trails winding right beside cascading mountain waterfalls.",
+          ka: "ტყის ბილიკი ჩანჩქერის გასწვრივ.",
+        },
+      },
+      {
+        src: "/images/blog/trekking-georgia/trekking-11.webp",
+        orientation: "portrait",
+        alt: {
+          en: "Single-file line of trekkers winding up a lush green mountain hillside",
+          ka: "მოლაშქრეები მწვანე ფერდობზე გამავალ ვიწრო სალაშქრო ბილიკზე",
+        },
+        caption: {
+          en: "Following narrow hillside trails through Georgia's green highlands.",
+          ka: "მთის ფერდობზე გამავალი სალაშქრო ბილიკი.",
+        },
+      },
     ],
     en: {
       title: "Best Time for Trekking in Georgia - A Month-by-Month Guide from Local Guides",
@@ -613,7 +701,7 @@ export const blogPosts: BlogPost[] = [
         {
           type: "ul",
           items: [
-            "Peak alpine trekking (2,500m - 3,400m passes): Mid-July to mid-September.",
+            "Peak alpine trekking (2,500 m - 3,400 m passes): Mid-July to mid-September.",
             "Classic village-to-village trekking (Svaneti, Kazbegi valleys): Mid-June to early October.",
             "Lower mountains and forest trails (Borjomi, Imereti, Adjara, Kakhisi Lake): May to November.",
             "Winter snowshoeing and backcountry ski touring (Bakhmaro, Kazbegi, Svaneti): January to March.",
@@ -632,12 +720,26 @@ export const blogPosts: BlogPost[] = [
           text: "While high passes above 2,400 meters are still buried under winter snowpack, spring is wonderful in the Lesser Caucasus and western Georgia. Wildflowers cover the meadows around Borjomi, Samtskhe-Javakheti, and lower Racha, and daytime temperatures are comfortable for full-day hikes.",
         },
         {
+          type: "image",
+          src: "/images/blog/trekking-georgia/trekking-09.webp",
+          alt: "Trekkers walking along a vibrant green alpine hillside trail in Georgia",
+          caption:
+            "Emerald-green slopes and comfortable daytime temperatures define spring and early-season hiking in Georgia.",
+        },
+        {
           type: "h3",
           text: "June: Early Summer and Opening Trails",
         },
         {
           type: "p",
           text: "By mid-June, classic routes such as the 4-day Mestia to Ushguli trek in Svaneti and lower Kazbegi valley hikes begin to open. Expect lush green slopes, full waterfalls, residual snow patches above 2,600 meters, and quieter trails than in August.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/trekking-georgia/trekking-12.webp",
+          alt: "Long line of hikers crossing a late-spring snowfield on a high mountain pass in Georgia",
+          caption:
+            "In June and early July, high mountain passes above 2,600 m still hold dramatic snowfields that make guided navigation essential.",
         },
         {
           type: "h3",
@@ -648,12 +750,74 @@ export const blogPosts: BlogPost[] = [
           text: "July and August are the prime months for high-mountain trekking across the entire Greater Caucasus. Every major pass opens, including the Egrisi Range passes to Tobavarchkhili Lake (2,650 m) and the volcanic plateau around Kelitsadi Lake (3,081 m).",
         },
         {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/trekking-georgia/trekking-08.webp",
+              alt: "Hikers ascending a dramatic rocky mountain ridge during peak summer trekking season",
+              caption: "Climbing rocky alpine ridges when high passes open in July and August.",
+            },
+            {
+              src: "/images/blog/trekking-georgia/trekking-15.webp",
+              alt: "Multi-day trekking group standing in front of pitched tents in a high alpine meadow",
+              caption: "High-mountain tent camps on multi-day routes like Tobavarchkhili and Kelitsadi.",
+            },
+          ],
+          caption:
+            "July and August unlock Georgia's highest rocky passes and alpine tent camps.",
+        },
+        {
           type: "h3",
           text: "September - Mid-October: Golden Autumn and Stable Skies",
         },
         {
           type: "p",
           text: "September is the favorite trekking month for most local guides. Summer haze clears out, afternoon storms become rare, and birch and beech forests across Svaneti, Racha, and Tusheti turn vivid gold and red.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/trekking-georgia/trekking-13.webp",
+              alt: "Hikers walking through golden autumn trees beside a flowing mountain waterfall",
+              caption: "Golden autumn foliage and crystal-clear streams in late September and October.",
+            },
+            {
+              src: "/images/blog/trekking-georgia/trekking-05.webp",
+              alt: "Trekkers resting on a sunlit ridge overlooking a wide golden-green Caucasus valley",
+              caption: "Crisp visibility and warm autumn colors across the Caucasus valleys.",
+            },
+          ],
+          caption:
+            "Clear skies, quiet trails, and golden mountain valleys make early autumn a dream season for hikers.",
+        },
+        {
+          type: "h3",
+          text: "January - March: Winter Snowshoeing and Alpine Snowfields",
+        },
+        {
+          type: "p",
+          text: "When high trekking passes sleep under meters of winter powder, the season shifts to guided snowshoeing and backcountry ski tours in Bakhmaro, Kazbegi, and Upper Svaneti - offering serene white landscapes far from resort crowds.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/trekking-georgia/trekking-03.webp",
+              alt: "Small group of hikers traversing a vast snow-covered winter ridge in Georgia",
+              caption: "Guided winter snowshoe traverses across untouched Georgian ridges.",
+            },
+            {
+              src: "/images/blog/trekking-georgia/trekking-04.webp",
+              alt: "Winter hikers silhouetted against bright sun over deep alpine powder",
+              caption: "Sunny mid-winter powder days from January through March.",
+            },
+          ],
+          caption:
+            "Winter does not stop mountain adventures in Georgia - it simply transforms them into snowshoeing and ski-touring routes.",
         },
         {
           type: "h2",
@@ -678,31 +842,31 @@ export const blogPosts: BlogPost[] = [
     ka: {
       title: "როდის არის საუკეთესო დრო საქართველოში ტრეკინგისთვის - გიდების სეზონური გზამკვლევი",
       excerpt:
-        "გეგმავ ლაშქრობას სვანეთში, ყაზბეგში ან ტობავარჩხილზე? გაიგე, როდის იხსნება მაღალმთიანი უღელტეხილები, როგორი ამინდია თვეების მიხედვით და როგორ შეარჩიო იდეალური სეზონი.",
-      seoTitle: "საუკეთესო დრო ტრეკინგისთვის საქართველოში - სეზონური გიდი | MM Travel Georgia",
+        "გეგმავ ლაშქრობას სვანეთში, ყაზბეგში ან ტობავარჩხილზე? გაიგე, როდის იხსნება მაღალმთიანი უღელტეხილები, როგორი ამინდია თვეების მიხედვით და როგორ შეარჩიო საუკეთესო სეზონი.",
+      seoTitle: "საუკეთესო დრო ტრეკინგისთვის საქართველოში - სეზონური გზამკვლევი | MM Travel Georgia",
       seoDescription:
         "GMGA-ს სერტიფიცირებული გიდების პრაქტიკული გზამკვლევი საქართველოში ლაშქრობისა და ტრეკინგის სეზონებზე - სვანეთი, ყაზბეგი, ტობავარჩხილი და მცირე კავკასიონი.",
       quickFacts: [
-        { label: "ალპური პიკი", value: "ივლისის შუა - სექტემბრის შუა" },
-        { label: "სვანეთის ბილიკები", value: "ივნისის შუა - ოქტომბრის დასაწყისი" },
+        { label: "ალპური პიკი", value: "ივლისის შუა რიცხვები - სექტემბრის შუა რიცხვები" },
+        { label: "სვანეთის ბილიკები", value: "ივნისის შუა რიცხვები - ოქტომბრის დასაწყისი" },
         { label: "მცირე კავკასიონი", value: "მაისი - ნოემბერი" },
         { label: "ზამთრის თხილმარი", value: "იანვარი - მარტი" },
       ],
       blocks: [
         {
           type: "p",
-          text: "საქართველო პატარა ტერიტორიაზე საოცარ სიმაღლით სხვაობას აერთიანებს - იმერეთის მწვანე ხეობებიდან დიდი კავკასიონის 5,000-მეტრიან მყინვარულ მწვერვალებამდე. ბილიკების მდგომარეობა რეგიონისა და სიმაღლის მიხედვით მკვეთრად განსხვავდება, ამიტომ სწორი თვის არჩევა უსაფრთხო ტრეკინგის მთავარი პირობაა.",
+          text: "საქართველო მცირე ტერიტორიაზე სიმაღლეებისა და კლიმატური ზონების საოცარ მრავალფეროვნებას აერთიანებს - დასავლეთ საქართველოს მწვანე ხეობებიდან დიდი კავკასიონის 5 000-მეტრიან მყინვარულ მწვერვალებამდე. ვინაიდან ბილიკების მდგომარეობა რეგიონისა და სიმაღლის მიხედვით მკვეთრად განსხვავდება, სწორი თვის შერჩევა უსაფრთხო და შთამბეჭდავი ლაშქრობის მთავარი წინაპირობაა.",
         },
         {
           type: "h2",
-          text: "საქართველოს ტრეკინგის სეზონების მოკლე მიმოხილვა",
+          text: "საქართველოში ტრეკინგის სეზონების მოკლე მიმოხილვა",
         },
         {
           type: "ul",
           items: [
-            "მაღალმთიანი ალპური ტრეკინგი (2,500მ - 3,400მ უღელტეხილები): ივლისის შუა რიცხვებიდან სექტემბრის შუამდე.",
-            "კლასიკური მარშრუტები სოფლიდან სოფელში (სვანეთი, ყაზბეგის ხეობები): ივნისის შუიდან ოქტომბრის დასაწყისამდე.",
-            "საშუალო მთები და ტყის ბილიკები (ბორჯომი, იმერეთი, აჭარა, კახისის ტბა): მაისიდან ნოემბრამდე.",
+            "მაღალმთიანი ალპური ტრეკინგი (2 500 - 3 400 მ უღელტეხილები): ივლისის შუა რიცხვებიდან სექტემბრის შუა რიცხვებამდე.",
+            "კლასიკური მარშრუტები სოფლიდან სოფელში (სვანეთი, ყაზბეგის ხეობები): ივნისის შუა რიცხვებიდან ოქტომბრის დასაწყისამდე.",
+            "საშუალო სიმაღლის მთები და ტყის ბილიკები (ბორჯომი, იმერეთი, აჭარა, კახისის ტბა): მაისიდან ნოემბრის ჩათვლით.",
             "ზამთრის თხილმარის ტურები და სკიტური (ბახმარო, ყაზბეგი, სვანეთი): იანვრიდან მარტის ჩათვლით.",
           ],
         },
@@ -716,7 +880,14 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: "p",
-          text: "სანამ 2,400 მეტრზე მაღალი უღელტეხილები ჯერ კიდევ თოვლითაა დაფარული, გაზაფხული იდეალურია მცირე კავკასიონისა და დასავლეთ საქართველოს ბილიკებისთვის.",
+          text: "სანამ 2 400 მეტრზე მაღალი უღელტეხილები ჯერ კიდევ თოვლითაა დაფარული, გაზაფხული საუკეთესო პერიოდია მცირე კავკასიონისა და დასავლეთ საქართველოს ბილიკებისთვის. ბორჯომის, სამცხე-ჯავახეთისა და ქვემო რაჭის მდელოები მწვანეა, დღის ტემპერატურა კი ერთდღიანი და ორდღიანი ლაშქრობებისთვის განსაკუთრებით სასიამოვნოა.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/trekking-georgia/trekking-09.webp",
+          alt: "მოლაშქრეები მწვანე მთის ფერდობზე გამავალ სალაშქრო ბილიკზე",
+          caption:
+            "ხასხასა მწვანე ფერდობები და რბილი დღის ტემპერატურა - გაზაფხულისა და ადრეული სეზონის საუკეთესო ხიბლი.",
         },
         {
           type: "h3",
@@ -724,7 +895,14 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: "p",
-          text: "ივნისის შუა რიცხვებიდან იხსნება კლასიკური 4-დღიანი მესტია-უშგულის მარშრუტი და ყაზბეგის ხეობების ბილიკები.",
+          text: "ივნისის შუა რიცხვებიდან იხსნება კლასიკური 4-დღიანი მესტია-უშგულის მარშრუტი და ყაზბეგის ხეობების ბილიკები. მთები განსაკუთრებით მწვანეა, ჩანჩქერები - წყალუხვი, ხოლო 2 600 მეტრზე ზემოთ თოვლის საფარი ჯერ კიდევ შემორჩენილია, რის გამოც გამოცდილ გიდთან ერთად მოძრაობა აუცილებელია.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/trekking-georgia/trekking-12.webp",
+          alt: "მოლაშქრეთა ჯგუფი მაღალმთიან თოვლიან მონაკვეთზე გადასვლისას",
+          caption:
+            "ივნისსა და ივლისის დასაწყისში 2 600 მეტრს ზემოთ თოვლის საფარი ხშირად კვლავ დევს, რაც ბილიკს განსაკუთრებულ ხიბლს სძენს.",
         },
         {
           type: "h3",
@@ -732,15 +910,77 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: "p",
-          text: "ივლისი და აგვისტო მთელი დიდი კავკასიონის მთავარი სალაშქრო თვეებია - გახსნილია ტობავარჩხილის ტბები (2,650 მ) და ყელიწადის ტბა (3,081 მ).",
+          text: "ივლისი და აგვისტო მთელი დიდი კავკასიონის მთავარი სალაშქრო თვეებია. ამ პერიოდში იხსნება ყველა მაღალმთიანი უღელტეხილი, მათ შორის ეგრისის ქედი და ტობავარჩხილის ტბები (2 650 მ), ასევე ყელის ზეგანი და ყელიწადის ტბა (3 081 მ).",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/trekking-georgia/trekking-08.webp",
+              alt: "მოლაშქრეები მაღალმთიან კლდოვან ქედზე ასვლისას ზაფხულში",
+              caption: "მაღალმთიანი კლდოვანი ქედები ზაფხულის პიკის სეზონზე.",
+            },
+            {
+              src: "/images/blog/trekking-georgia/trekking-15.webp",
+              alt: "მოლაშქრეთა ჯგუფი კარვების ბანაკთან ალპურ მდელოზე",
+              caption: "ალპური ბანაკები მრავალდღიან სალაშქრო მარშრუტებზე.",
+            },
+          ],
+          caption:
+            "ივლისსა და აგვისტოში საქართველოს ყველაზე მაღალი უღელტეხილები და კარვებით ლაშქრობის სეზონი სრულად იხსნება.",
         },
         {
           type: "h3",
-          text: "სექტემბერი - ოქტომბრის შუა რიცხვები: ოქროს შემოდგომა",
+          text: "სექტემბერი - ოქტომბრის შუა რიცხვები: ოქროს შემოდგომა და სტაბილური ამინდი",
         },
         {
           type: "p",
-          text: "სექტემბერი ადგილობრივი გიდების საყვარელი თვეა: სუფთა ცა, სტაბილური ამინდი და შემოდგომის ოქროსფერი ტყეები სვანეთში, რაჭასა და თუშეთში.",
+          text: "სექტემბერი ადგილობრივი მთის გიდების გამორჩეულად საყვარელი თვეა: ზაფხულის ნისლი ქრება, შუადღის ჭექა-ქუხილი იშვიათდება, ხოლო სვანეთის, რაჭისა და თუშეთის ტყეები ოქროსფერ და მეწამულ ფერებში იმოსება.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/trekking-georgia/trekking-13.webp",
+              alt: "მოლაშქრეები ოქროსფერ შემოდგომის ტყეში მთის ჩანჩქერის გასწვრივ",
+              caption: "შემოდგომის ოქროსფერი ტყეები და გამჭვირვალე მთის ჩანჩქერები.",
+            },
+            {
+              src: "/images/blog/trekking-georgia/trekking-05.webp",
+              alt: "მოლაშქრეები მზიან ქედზე კავკასიონის ფართო ხეობის ხედის ფონზე",
+              caption: "სუფთა ჰორიზონტი და შემოდგომის ფერები კავკასიონის ხეობებში.",
+            },
+          ],
+          caption:
+            "სტაბილური ამინდი, მშვიდი ბილიკები და შემოდგომის ფერები სექტემბერსა და ოქტომბერს განსაკუთრებულს ხდის.",
+        },
+        {
+          type: "h3",
+          text: "იანვარი - მარტი: ზამთრის თხილმარი და თოვლიანი ფერდობები",
+        },
+        {
+          type: "p",
+          text: "როდესაც მაღალმთიანი საფეხმავლო უღელტეხილები ღრმა თოვლით იფარება, სალაშქრო სეზონი ზამთრის ფორმატში გადადის - ბახმაროში, ყაზბეგსა და სვანეთში თხილმარით ლაშქრობა და სკიტური სრულიად სხვა, თოვლიან საქართველოს გაგაცნობთ.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          images: [
+            {
+              src: "/images/blog/trekking-georgia/trekking-03.webp",
+              alt: "მოლაშქრეთა მცირე ჯგუფი თოვლით დაფარულ ზამთრის ქედზე",
+              caption: "თხილმარით ლაშქრობა გაუკვალავ ზამთრის ფერდობებზე.",
+            },
+            {
+              src: "/images/blog/trekking-georgia/trekking-04.webp",
+              alt: "მოლაშქრეები ზამთრის მზიან ფერდობზე ღრმა თოვლში",
+              caption: "მზიანი ზამთრის დღეები იანვრიდან მარტის ჩათვლით.",
+            },
+          ],
+          caption:
+            "ზამთარში მთის თავგადასავლები არ ჩერდება - თხილმარით ლაშქრობა და სკიტური მთელ სეზონს აცოცხლებს.",
         },
         {
           type: "h2",
@@ -749,16 +989,16 @@ export const blogPosts: BlogPost[] = [
         {
           type: "ul",
           items: [
-            "ზემო სვანეთი (მესტია - უშგული, ქორულდის ტბები, ჭალაადის მყინვარი): ივნისის შუიდან ოქტომბრის დასაწყისამდე.",
-            "სამეგრელო / ეგრისის ქედი (ტობავარჩხილის ტბები): ივლისის შუიდან სექტემბრის შუამდე.",
-            "ყაზბეგი და ყელის ზეგანი (ყელიწადის ტბა, გერგეთი, თრუსო): ივლისი - სექტემბერი.",
+            "ზემო სვანეთი (მესტია - უშგული, ქორულდის ტბები, ჭალაადის მყინვარი): ივნისის შუა რიცხვებიდან ოქტომბრის დასაწყისამდე.",
+            "სამეგრელო / ეგრისის ქედი (ტობავარჩხილის ტბები): ივლისის შუა რიცხვებიდან სექტემბრის შუა რიცხვებამდე.",
+            "ყაზბეგი და ყელის ზეგანი (ყელიწადის ტბა, გერგეთი, თრუსო): ივლისი - სექტემბერი მაღალი უღელტეხილებისთვის.",
             "მცირე კავკასიონი (კახისის ტბა, ბორჯომი, გურია - აჭარის მთიანეთი): მაისის ბოლოდან ოქტომბრის ჩათვლით.",
           ],
         },
         {
           type: "callout",
-          title: "GMGA გიდის რჩევა - მოემზადეთ მთის ცვალებადი ამინდისთვის",
-          text: "კავკასიონზე ამინდი ერთ საათში შეიძლება შეიცვალოს. ზაფხულშიც კი თან იქონიეთ საწვიმარი ქურთუკი, სწრაფადშრობადი სალაშქრო შარვალი და თბილი ფლისი.",
+          title: "GMGA გიდის რჩევა - ყოველთვის მოემზადე მთის ცვალებადი ამინდისთვის",
+          text: "კავკასიონზე ამინდი ერთ საათში შეიძლება შეიცვალოს. ივლისსა და აგვისტოშიც კი თან იქონიე წყალგაუმტარი საწვიმარი ქურთუკი, სწრაფადშრობადი სალაშქრო შარვალი და თბილი ფლისი.",
         },
       ],
     },
