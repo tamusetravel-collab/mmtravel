@@ -1,0 +1,497 @@
+import { Link, Navigate, useParams } from "react-router-dom";
+import {
+  ArrowRight,
+  Backpack,
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Compass,
+  Link as LinkIcon,
+  MapPin,
+  MessageCircle,
+  Mountain,
+  Share2,
+  Sparkles,
+  Users,
+  XCircle,
+} from "lucide-react";
+import { useState } from "react";
+import { useLang } from "@/i18n/LanguageProvider";
+import { translations as T } from "@/i18n/translations";
+import { getTourBySlug, legacyTourSlugs, siteConfig } from "@/data/tours";
+import { getTourGallery, getTourImage } from "@/data/images";
+import { getTourPreview } from "@/data/tourImagePreviews";
+import { localizeDestination, localizeTripType } from "@/data/toursKa";
+import {
+  activityLabels,
+  badgeLabels,
+  getTourMeta,
+  parseTourContent,
+  seasonLabels,
+  tourTypeLabels,
+} from "@/data/tourMeta";
+import { TourImage } from "@/components/TourImage";
+import { TourGallery } from "@/components/TourGallery";
+import { Reveal } from "@/components/Reveal";
+import { Seo, SITE_URL } from "@/components/Seo";
+import { RelatedTours } from "@/components/RelatedTours";
+import { TourPricing } from "@/components/TourPricing";
+import { getPricingTable, isHorseItem } from "@/data/pricing";
+
+const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი" };
+import NotFound from "./NotFound";
+
+const TourDetail = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const { t, lang } = useLang();
+  const [copied, setCopied] = useState(false);
+  const tour = slug ? getTourBySlug(slug) : undefined;
+
+  if (!tour && slug && legacyTourSlugs[slug]) return <Navigate to={`/tours/${legacyTourSlugs[slug]}`} replace />;
+  if (!tour) return <NotFound />;
+
+  const parsed = parseTourContent(tour, lang);
+  const hasTrekkingPricing = getPricingTable(tour.slug) !== null;
+  const priced = hasTrekkingPricing || Boolean(tour.pricingTiers?.length) || Boolean(tour.groupPriceLines);
+  const C = hasTrekkingPricing
+    ? { ...parsed, includes: parsed.includes.filter((i) => !isHorseItem(i)) }
+    : parsed;
+  const meta = getTourMeta(tour.slug);
+
+  const priceLabel = tour.priceLabel?.[lang] ?? (tour.price
+    ? `${priced ? t({ en: "From", ka: "დან" }) + " " : ""}${tour.currency} ${tour.price.toLocaleString()}`
+    : t(T.toursSection.onRequest));
+
+  const gallery = getTourGallery(tour.slug, tour.featuredImage);
+  const heroImage = getTourImage(tour.slug, tour.featuredImage);
+  const hasExpandedGallery = gallery.length > 8;
+
+  const shareUrl = `${window.location.origin}/tours/${tour.slug}?register=true`;
+
+  const copyTourLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const primaryCategory = meta.categories[0];
+
+  const metrics = [
+    { icon: Clock, label: t({ en: "Duration", ka: "ხანგრძლივობა" }), value: C.duration },
+    { icon: Mountain, label: t({ en: "Difficulty", ka: "სირთულე" }), value: C.difficultyLabel },
+    { icon: Users, label: t({ en: "Group size", ka: "ჯგუფის ზომა" }), value: meta.groupSize },
+    {
+      icon: Calendar,
+      label: t({ en: "Best season", ka: "საუკეთესო სეზონი" }),
+      value: meta.seasons.map((s) => t(seasonLabels[s])).join(", "),
+    },
+    { icon: Compass, label: t({ en: "Start / End", ka: "დასაწყისი / დასასრული" }), value: lang === "ka" ? meta.startEnd.split(" - ").map((x) => placeKa[x.trim()] ?? x).join(" - ") : meta.startEnd },
+    {
+      icon: Sparkles,
+      label: t({ en: "Type", ka: "ტიპი" }),
+      value: meta.tourType.map((tt) => t(tourTypeLabels[tt])).join(" / "),
+    },
+  ];
+
+  const jsonLd: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      name: C.title,
+      description: (C.subtitle || C.overview).slice(0, 300),
+      image: heroImage.startsWith("http") ? heroImage : `${SITE_URL}${heroImage}`,
+      url: `${SITE_URL}/tours/${tour.slug}`,
+      touristType: meta.familyFriendly ? "Family" : "Adventure",
+      itinerary: {
+        "@type": "ItemList",
+        itemListElement: C.itinerary.map((step, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: step.title,
+        })),
+      },
+      provider: { "@type": "TravelAgency", name: "MM Travel Georgia", url: SITE_URL },
+      ...(tour.price
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: tour.price,
+              priceCurrency: tour.currency || "USD",
+              availability: "https://schema.org/InStock",
+              url: `${SITE_URL}/book?tour=${tour.slug}`,
+            },
+          }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Adventures", item: `${SITE_URL}/adventures` },
+        ...(primaryCategory
+          ? [
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: activityLabels[primaryCategory].en,
+                item: `${SITE_URL}/adventures/${primaryCategory}`,
+              },
+            ]
+          : []),
+        {
+          "@type": "ListItem",
+          position: primaryCategory ? 4 : 3,
+          name: tour.title,
+          item: `${SITE_URL}/tours/${tour.slug}`,
+        },
+      ],
+    },
+  ];
+
+  if (C.faqs.length) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: C.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+
+  return (
+    <div className="pt-0 pb-24">
+      <Seo
+        title={`${C.title} | MM Travel Georgia`}
+        description={(C.subtitle || C.overview).replace(/\s+/g, " ").slice(0, 155)}
+        image={heroImage}
+        path={`/tours/${tour.slug}`}
+        locale={lang === "ka" ? "ka_GE" : "en_US"}
+        jsonLd={jsonLd}
+      />
+
+      {/* Hero */}
+      <section className="relative min-h-[52vh] md:min-h-[64vh] flex items-end overflow-hidden">
+        <TourImage
+          src={getTourPreview(heroImage)}
+          alt={C.title}
+          className="absolute inset-0 w-full h-full object-cover"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
+        <div className="relative container-luxe pb-12 pt-32 w-full">
+          <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-white/70 mb-5 flex-wrap">
+            <Link to="/adventures" className="hover:text-gold transition-colors">
+              {t({ en: "Adventures", ka: "თავგადასავლები" })}
+            </Link>
+            {primaryCategory && (
+              <>
+                <ChevronRight size={12} />
+                <Link to={`/adventures/${primaryCategory}`} className="hover:text-gold transition-colors">
+                  {t(activityLabels[primaryCategory])}
+                </Link>
+              </>
+            )}
+          </nav>
+
+          <div className="flex flex-wrap gap-2 mb-4">
+            {meta.categories.map((c) => (
+              <Link
+                key={c}
+                to={`/adventures/${c}`}
+                className="rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white hover:border-gold/60 hover:text-gold transition-all"
+              >
+                {t(activityLabels[c])}
+              </Link>
+            ))}
+            {meta.familyFriendly && (
+              <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-gold whitespace-nowrap">
+                {t(badgeLabels.familyFriendly)}
+              </span>
+            )}
+            {meta.gmga && (
+              <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-gold whitespace-nowrap">
+                {t(badgeLabels.gmga)}
+              </span>
+            )}
+          </div>
+
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white leading-tight max-w-4xl">
+            {C.title}
+          </h1>
+          <div className="mt-6 flex flex-wrap gap-6 text-sm text-white/90">
+            {C.duration && <span className="flex items-center gap-2">
+              <Clock size={16} className="text-gold" />
+              {C.duration}
+            </span>}
+            {C.difficultyLabel && <span className="flex items-center gap-2">
+              <Mountain size={16} className="text-gold" />
+              {C.difficultyLabel}
+            </span>}
+            {meta.regions.length > 0 && (
+              <span className="flex items-center gap-2">
+                <MapPin size={16} className="text-gold" />
+                {meta.regions.slice(0, 3).map((d) => localizeDestination(d, lang)).join(" · ")}
+              </span>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Key metrics bar */}
+      <section className="container-luxe -mt-8 relative z-10">
+        <div className="rounded-2xl border border-border bg-card/80 backdrop-blur-xl shadow-lg grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-border/70 overflow-hidden">
+          {metrics.map((m) => (
+            <div key={m.label} className="p-5">
+              <m.icon size={16} className="text-gold" />
+              <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{m.label}</p>
+              <p className="mt-1 text-sm text-foreground leading-snug">{m.value || "-"}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="container-luxe mt-16 grid lg:grid-cols-3 gap-14">
+        <div className="lg:col-span-2 space-y-16">
+          {/* Overview */}
+          <Reveal>
+            <section>
+              <p className="eyebrow mb-4">{t(T.tourDetail.overview)}</p>
+              {C.subtitle && C.subtitle !== C.overview && <p className="font-serif text-2xl text-ivory italic mb-6">{C.subtitle}</p>}
+              <div className="text-ivory/80 leading-relaxed whitespace-pre-line text-[15px]">{C.overview}</div>
+            </section>
+          </Reveal>
+
+          {/* Highlights */}
+          {C.highlights.length > 0 && (
+            <Reveal>
+              <section>
+                <p className="eyebrow mb-6">{t({ en: "Highlights", ka: "მთავარი მომენტები" })}</p>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {C.highlights.map((h, i) => (
+                    <div
+                      key={i}
+                      className="rounded-2xl border border-border bg-card/70 backdrop-blur-md p-5 flex gap-3 transition-all duration-300 hover:border-gold/40 hover:shadow-md"
+                    >
+                      <Sparkles size={16} className="text-gold shrink-0 mt-0.5" />
+                      <p className="text-sm text-muted-foreground leading-relaxed">{h}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </Reveal>
+          )}
+
+          {/* Itinerary timeline */}
+          {C.itinerary.length > 0 && (
+            <Reveal>
+              <section>
+                <p className="eyebrow mb-6">{t(T.tourDetail.itinerary)}</p>
+                <div className="relative pl-8 space-y-8 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gold/25">
+                  {C.itinerary.map((step, i) => (
+                    <div key={i} className="relative">
+                      <span className="absolute -left-8 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-gold bg-background" />
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-gold">{step.label}</p>
+                      <h3 className="mt-1 font-serif text-xl text-ivory leading-snug">{step.title}</h3>
+                      {step.body && (
+                        <p className="mt-2 text-ivory/80 leading-relaxed whitespace-pre-line text-[15px]">
+                          {step.body}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </Reveal>
+          )}
+
+          {/* Included / Excluded */}
+          {priced && (
+            <Reveal>
+              <TourPricing tour={tour} />
+            </Reveal>
+          )}
+
+          {(C.includes.length > 0 || C.excludes.length > 0) && (
+            <Reveal>
+              <section>
+                <p className="eyebrow mb-6">{t({ en: "What is included", ka: "რა შედის ფასში" })}</p>
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="rounded-2xl border border-gold/25 bg-card/70 backdrop-blur-md p-6">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-gold mb-4">
+                      {t(T.tourDetail.includes)}
+                    </p>
+                    <ul className="space-y-2.5 text-sm text-ivory/85">
+                      {C.includes.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle2 size={15} className="text-gold shrink-0 mt-0.5" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-card/50 backdrop-blur-md p-6">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-4">
+                      {t(T.tourDetail.excludes)}
+                    </p>
+                    <ul className="space-y-2.5 text-sm text-muted-foreground">
+                      {C.excludes.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <XCircle size={15} className="shrink-0 mt-0.5 opacity-60" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </Reveal>
+          )}
+
+          {/* Gear checklist */}
+          {C.gear.length > 0 && (
+            <Reveal>
+              <section>
+                <p className="eyebrow mb-6">{t({ en: "Gear checklist", ka: "აღჭურვილობის სია" })}</p>
+                <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-md p-6 grid sm:grid-cols-2 gap-3">
+                  {C.gear.map((g, i) => (
+                    <p key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <Backpack size={15} className="text-gold shrink-0 mt-0.5" />
+                      {g}
+                    </p>
+                  ))}
+                </div>
+                <Link
+                  to="/checklist"
+                  className="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold hover:gap-3 transition-all"
+                >
+                  {t({ en: "Full packing guide", ka: "სრული სალაშქრო სია" })} <ArrowRight size={12} />
+                </Link>
+              </section>
+            </Reveal>
+          )}
+
+          {/* Gallery */}
+          {gallery.length > 1 && (
+            <Reveal>
+              <section>
+                <p className="eyebrow mb-6">{t(T.tourDetail.gallery)}</p>
+                {hasExpandedGallery ? (
+                  <TourGallery images={gallery} title={C.title} expanded />
+                ) : (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {gallery.slice(1, 7).map((img, i) => (
+                      <div key={img} className="group aspect-[4/3] overflow-hidden rounded-2xl">
+                        <TourImage
+                          src={getTourPreview(img)}
+                          alt={`${C.title} - ${t({ en: "photo", ka: "ფოტო" })} ${i + 1}`}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </Reveal>
+          )}
+
+          {/* FAQs */}
+          {C.faqs.length > 0 && (
+            <Reveal>
+              <section>
+                <p className="eyebrow mb-6">{t(T.tourDetail.faq)}</p>
+                <div className="divide-y divide-gold/15 border-y border-gold/15">
+                  {C.faqs.map((faq, i) => (
+                    <details key={i} className="group py-6">
+                      <summary className="flex items-center justify-between cursor-pointer list-none">
+                        <span className="font-serif text-lg text-ivory pr-6">{faq.q}</span>
+                        <span className="text-gold text-2xl font-light transition-transform group-open:rotate-45">
+                          +
+                        </span>
+                      </summary>
+                      <p className="mt-4 text-muted-foreground text-[15px] leading-relaxed">{faq.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            </Reveal>
+          )}
+        </div>
+
+        {/* Sidebar */}
+        <div className="lg:col-span-1">
+          <Reveal>
+            <div className="sticky top-28 bg-card border border-gold/15 rounded-2xl p-8 space-y-6 shadow-lg backdrop-blur-xl">
+              <div>
+                <p className="eyebrow text-[10px] mb-2">{t({ en: "Price", ka: "ფასი" })}</p>
+                <p className="font-serif text-3xl text-gold">{priceLabel}</p>
+              </div>
+
+              {tour.tripTypes.length > 0 && (
+                <div>
+                  <p className="eyebrow text-[10px] mb-2">{t({ en: "Type", ka: "ტიპი" })}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {tour.tripTypes.map((tt) => (
+                      <span key={tt} className="text-xs px-3 py-1 border border-gold/20 rounded-full text-ivory/80">
+                        {localizeTripType(tt, lang)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <Link
+                to={`/book?tour=${tour.slug}`}
+                className="btn-gold w-full text-center flex items-center justify-center gap-2"
+              >
+                {t(T.tourDetail.bookThis)} <ArrowRight size={14} />
+              </Link>
+              <a
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost-gold w-full text-center flex items-center justify-center gap-2"
+              >
+                <MessageCircle size={14} /> WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={copyTourLink}
+                className="w-full text-center flex items-center justify-center gap-2 py-2 text-[11px] uppercase tracking-[0.15em] text-muted-foreground hover:text-gold border border-gold/20 rounded-sm transition-colors"
+              >
+                {copied ? (
+                  <>
+                    <LinkIcon size={14} /> {t({ en: "Link copied", ka: "ბმული დაკოპირდა" })}
+                  </>
+                ) : (
+                  <>
+                    <Share2 size={14} /> {t({ en: "Share this tour", ka: "გააზიარე ეს ტური" })}
+                  </>
+                )}
+              </button>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* Related */}
+      <div className="container-luxe mt-20">
+        <Reveal>
+          <RelatedTours slug={tour.slug} />
+        </Reveal>
+      </div>
+    </div>
+  );
+};
+
+export default TourDetail;

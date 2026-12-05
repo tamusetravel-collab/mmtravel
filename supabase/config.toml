@@ -1,0 +1,4 @@
+project_id = "bmemffhavjiuqfyzjkmd"
+
+[functions.ai-concierge]
+verify_jwt = false

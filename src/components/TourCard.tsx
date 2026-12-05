@@ -1,0 +1,62 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { useLang } from "@/i18n/LanguageProvider";
+import { translations as T } from "@/i18n/translations";
+import type { Tour } from "@/data/tours";
+import { getTourImage, images } from "@/data/images";
+import { getTourPreview } from "@/data/tourImagePreviews";
+import { localizeTour, localizeDestination } from "@/data/toursKa";
+import { TourImage } from "@/components/TourImage";
+import { formatTourCardPrice } from "@/lib/formatPrice";
+
+interface TourCardProps {
+  tour: Tour;
+  className?: string;
+}
+
+export const TourCard = ({ tour, className = "" }: TourCardProps) => {
+  const { t, lang } = useLang();
+  const L = localizeTour(tour, lang);
+
+  const priceLabel = tour.priceLabel?.[lang] ?? formatTourCardPrice(
+    tour.price,
+    tour.currency,
+    lang,
+    t(T.toursSection.onRequest),
+  );
+
+
+  const details = [L.duration, L.difficulty, tour.destinations[0] && localizeDestination(tour.destinations[0], lang)]
+    .filter(Boolean)
+    .join(" - ");
+
+  return (
+    <Link
+      to={`/tours/${tour.slug}`}
+      className={`group block bg-card rounded-lg overflow-hidden border border-border hover:border-foreground/25 transition-colors h-full ${className}`}
+    >
+      <div className="aspect-[4/3] relative overflow-hidden">
+        <TourImage
+          src={getTourPreview(getTourImage(tour.slug, tour.featuredImage))}
+          fallback={images.logo}
+          alt={L.title}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          width={600}
+          height={450}
+        />
+      </div>
+      <div className="p-6">
+        <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground">{L.title}</h3>
+        {details && <p className="mt-2 text-xs text-muted-foreground">{details}</p>}
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">{L.excerpt || L.overview.slice(0, 160)}</p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <span className="text-base font-semibold text-foreground">{priceLabel}</span>
+          <span className="inline-flex items-center gap-2 text-gold text-[11px] uppercase tracking-[0.24em] group-hover:gap-3 transition-all">
+            {t(T.toursSection.learnMore)} <ArrowRight size={12} />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+};

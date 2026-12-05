@@ -1,0 +1,135 @@
+/** Local image assets from mmtravelgeorgia.com - bundled for reliable loading */
+
+import { tobavarchkhiliImages } from "@/data/tobavarchkhiliImages";
+import {
+  koruldiLakesTourImages,
+  mestiaUshguliImages,
+  svanetiCulturalImages,
+  svanetiTenDayImages,
+  chalaadiGlacierImages,
+  kelitsadiLakeImages,
+  tushetiImages,
+} from "@/data/svanetiTourImages";
+import { gudauriSkiImages, kazbegiSnowshoeImages } from "@/data/winterTourImages";
+import { vashlovaniImages } from "@/data/vashlovaniTourImages";
+import { guriaAdjaraImages } from "@/data/guriaAdjaraTourImages";
+import { kakhisiImages } from "@/data/kakhisiTourImages";
+import { rachaRaftingImages } from "@/data/rachaRaftingTourImages";
+import { kutaisiRaftingImages } from "@/data/kutaisiRaftingTourImages";
+import { winterActivitiesImages } from "@/data/winterActivitiesTourImages";
+import { shkhmeriCanyoningImages } from "@/data/shkhmeriCanyoningTourImages";
+import { bakhmaroSnowshoeingImages } from "@/data/bakhmaroSnowshoeingTourImages";
+
+export const images = {
+  logo: "/images/logo-mark.png",
+  hero: "/images/hero.png",
+  aboutHiker: "/images/about-hiker.png",
+  kazbegi: "/images/kazbegi.png",
+  gudauriSki: "/images/gudauri-ski.png",
+  svanetiSki: "/images/svaneti-ski.png",
+  skiFreeride: "/images/ski-freeride.png",
+  koruldiLakes: "/images/koruldi-lakes.png",
+  ushguli: "/images/ushguli.png",
+  mountainLake: "/images/mountain-lake.png",
+  svanetiPanorama: "/images/svaneti-panorama.png",
+  generalHero: "/images/general/general-hero.webp",
+  categoryTrekking: "/images/general/category-trekking.webp",
+  categoryExpeditions: "/images/general/category-expeditions.webp",
+  categoryOverland: "/images/general/category-overland.webp",
+  categoryRafting: "/images/general/category-rafting.webp",
+  categoryCulture: "/images/general/category-culture.webp",
+  aboutCommunity: "/images/general/about-community.webp",
+  aboutGuides: "/images/general/about-guides.webp",
+  aboutJoy: "/images/general/about-joy.webp",
+  academyHeader: "/images/general/academy-header.webp",
+  contactWelcome: "/images/general/contact-welcome.webp",
+} as const;
+
+export const FALLBACK_IMAGE = images.hero;
+
+/** Featured image per tour slug - matches mmtravelgeorgia.com homepage cards */
+export const tourImageMap: Record<string, string> = {
+  "kakhisi-lake-trek": kakhisiImages[0],
+  "snowshoeing-bakhmaro-sunset-hill": bakhmaroSnowshoeingImages[0],
+  "overland-guria-to-upper-adjara": guriaAdjaraImages[0],
+  "vashlovani-2-day-4x4-semi-desert-tour": vashlovaniImages[0],
+  "snowshoeing-hike-in-kazbegi": kazbegiSnowshoeImages[0],
+  "one-day-ski-tour-in-gudauri": gudauriSkiImages[0],
+  "9-day-ski-tour-in-svaneti": images.svanetiSki,
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": images.skiFreeride,
+  "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": koruldiLakesTourImages[0],
+  "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": svanetiCulturalImages[0],
+  "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": chalaadiGlacierImages[0],
+  "10-day-svaneti-trekking-tour": svanetiTenDayImages[0],
+  "mestia-to-ushguli-4-day-classical-trek": mestiaUshguliImages[0],
+  "trek-to-kelitsadi-lake": kelitsadiLakeImages[0],
+  "trek-to-tobavarchkhili-lake": tobavarchkhiliImages[0],
+  "everest-base-camp-trek-see-the-majestic-mt-everest": tushetiImages[0],
+  "tbilisi-kakheti": images.kazbegi,
+  "kutaisi-bakuriani-batumi": images.gudauriSki,
+  "kutaisi-martvili-batumi": images.mountainLake,
+  "tbilisi-kazbegi": images.kazbegi,
+  "tbilisi-kazbegi-borjomi-bakuriani": images.skiFreeride,
+  "batumi-mestia": images.ushguli,
+  "batumi-borjomi-bakuriani": images.gudauriSki,
+  "batumi-svaneti": images.svanetiPanorama,
+  "10-day-georgia-tour": images.logo,
+  "winter-activities-in-georgia": winterActivitiesImages[0],
+  "rafting-in-kutaisi-city": kutaisiRaftingImages[0],
+  "rafting-in-racha-lechkhumi": rachaRaftingImages[0],
+  "canyoning-dzmuisi-canyon": shkhmeriCanyoningImages[2],
+  "canyoning-lekhidari-canyon": shkhmeriCanyoningImages[1],
+  "canyoning-shkhmeri-canyon": shkhmeriCanyoningImages[0],
+  "west-georgia-10-day": images.mountainLake,
+  "9-day-georgia-4x4-off-road-tour": tushetiImages[2],
+};
+
+/** Gallery extras per tour (excluding featured) */
+export const tourGalleryMap: Record<string, string[]> = {
+  "kakhisi-lake-trek": [...kakhisiImages.slice(1)],
+  "snowshoeing-bakhmaro-sunset-hill": [...bakhmaroSnowshoeingImages.slice(1)],
+  "overland-guria-to-upper-adjara": [...guriaAdjaraImages.slice(1)],
+  "vashlovani-2-day-4x4-semi-desert-tour": [...vashlovaniImages.slice(1)],
+  "snowshoeing-hike-in-kazbegi": [...kazbegiSnowshoeImages.slice(1)],
+  "one-day-ski-tour-in-gudauri": [...gudauriSkiImages.slice(1)],
+  "9-day-ski-tour-in-svaneti": [images.skiFreeride, images.ushguli],
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": [images.svanetiSki, images.ushguli],
+  "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": [...koruldiLakesTourImages.slice(1)],
+  "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": [...svanetiCulturalImages.slice(1)],
+  "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": [...chalaadiGlacierImages.slice(1)],
+  "10-day-svaneti-trekking-tour": [...svanetiTenDayImages.slice(1)],
+  "mestia-to-ushguli-4-day-classical-trek": [...mestiaUshguliImages.slice(1)],
+  "trek-to-kelitsadi-lake": [...kelitsadiLakeImages.slice(1)],
+  "trek-to-tobavarchkhili-lake": tobavarchkhiliImages.slice(1),
+  "10-day-georgia-tour": [],
+  "winter-activities-in-georgia": [...winterActivitiesImages.slice(1)],
+  "rafting-in-kutaisi-city": [...kutaisiRaftingImages.slice(1)],
+  "rafting-in-racha-lechkhumi": [...rachaRaftingImages.slice(1)],
+  "canyoning-dzmuisi-canyon": [],
+  "canyoning-shkhmeri-canyon": [],
+  "canyoning-lekhidari-canyon": [],
+  "9-day-georgia-4x4-off-road-tour": [tushetiImages[3], tushetiImages[5], tushetiImages[12], kazbegiSnowshoeImages[0], kazbegiSnowshoeImages[5], kazbegiSnowshoeImages[8]],
+  "everest-base-camp-trek-see-the-majestic-mt-everest": [...tushetiImages.slice(1)],
+};
+
+export const destinationImages = {
+  svaneti: images.ushguli,
+  kazbegi: images.kazbegi,
+  kakheti: images.mountainLake,
+  adjara: images.gudauriSki,
+  about: images.aboutCommunity,
+  aboutGuides: images.aboutGuides,
+  academy: images.academyHeader,
+  contact: images.contactWelcome,
+  experiences: images.svanetiPanorama,
+} as const;
+
+export const getTourImage = (slug: string, fallback?: string) =>
+  tourImageMap[slug] ?? fallback ?? FALLBACK_IMAGE;
+
+export const getTourGallery = (slug: string, fallbackFeatured?: string) => {
+  const featured = getTourImage(slug, fallbackFeatured);
+  const extras = tourGalleryMap[slug] ?? [images.hero, images.ushguli, images.kazbegi];
+  const limit = extras.length > 7 ? 16 : 6;
+  return [featured, ...extras.filter((u) => u !== featured)].slice(0, limit);
+};
