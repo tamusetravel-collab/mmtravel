@@ -20,7 +20,7 @@ const navLinks = [
 ];
 
 export const Header = () => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,6 +50,7 @@ export const Header = () => {
 
   const solid = scrolled || lightPage;
   const videoHeader = isMeridian && !solid;
+  const visibleNavLinks = navLinks.filter((l) => l.key !== "meridian" || lang === "ka");
 
   const openMenu = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -71,7 +72,7 @@ export const Header = () => {
         <Logo light={!solid} className="hidden lg:inline-flex shrink-0" />
         <Logo light={videoHeader} className="lg:hidden shrink-0" />
         <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
-          {navLinks.map((l) =>
+          {visibleNavLinks.map((l) =>
             l.dropdown ? (
               <div
                 key={l.to}
@@ -153,7 +154,7 @@ export const Header = () => {
               <SheetTitle className="sr-only">{t({ ka: "მენიუ", en: "Menu" })}</SheetTitle>
               <Logo className="mb-6" />
               <nav aria-label={t({ ka: "მობილური მენიუ", en: "Mobile navigation" })} className="flex flex-col">
-                {navLinks.map((l) => <div key={l.to}>
+                {visibleNavLinks.map((l) => <div key={l.to}>
                   <NavLink to={l.to} onClick={() => setOpen(false)} className={({ isActive }) => `flex min-h-11 items-center py-2 text-sm ${isActive ? "text-gold" : "text-foreground"}`}>{t(T.nav[l.key])}</NavLink>
                   {l.dropdown && <div className="mb-2 border-l border-border pl-3">
                     {adventureCategories.map((c) => { const Icon = c.icon; return <Link key={c.slug} to={`/adventures/${c.slug}`} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-2.5 py-2 text-xs text-muted-foreground"><Icon size={16} className="shrink-0 text-gold" />{t(c.title)}</Link>; })}
