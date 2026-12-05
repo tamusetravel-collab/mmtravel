@@ -7,10 +7,11 @@ import {
 import { useLang } from "@/i18n/LanguageProvider";
 import { Seo } from "@/components/Seo";
 import { MeridianHero } from "@/components/MeridianHero";
-import route1 from "@/assets/meridian/route_level1.jpg.asset.json";
-import route2 from "@/assets/meridian/route_level2.jpg.asset.json";
-import route3 from "@/assets/meridian/route_level3.jpg.asset.json";
-const routeMaps = { 1: route1.url, 2: route2.url, 3: route3.url } as const;
+const routeMaps = {
+  1: "/media/meridian/route-level-1.webp",
+  2: "/media/meridian/route-level-2.webp",
+  3: "/media/meridian/route-level-3.webp",
+} as const;
 import { Calendar } from "@/components/ui/calendar";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Slider } from "@/components/ui/slider";
@@ -225,7 +226,7 @@ const Meridian = () => {
           <div className="mt-5 grid gap-6 sm:mt-8 lg:grid-cols-2">
             <div className="self-start">
               <Button variant="ghost" onClick={() => setZoom(true)} aria-label={t({ ka: "რუკის გადიდება", en: "Enlarge map" })} className={`group block h-auto w-full overflow-hidden rounded-lg border-2 p-0 ${cur.ring} bg-card`}>
-                <img key={level} src={routeMaps[level]} alt={t(cur.tab)} loading="eager" decoding="sync" className="aspect-[16/9] w-full object-contain" />
+                <img key={level} src={routeMaps[level]} alt={t(cur.tab)} width={1600} height={900} loading="eager" decoding="sync" className="aspect-[16/9] w-full object-contain" />
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setZoom(true)} className="mx-auto mt-2 flex h-auto min-h-11 max-w-full whitespace-normal text-xs text-muted-foreground sm:text-sm">
                 <ZoomIn /> {t({ ka: "დააჭირე რუკის გასადიდებლად", en: "Tap to enlarge map" })}
