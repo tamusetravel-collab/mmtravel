@@ -139,7 +139,6 @@ const categoryOverrides: Record<string, CategorySlug[]> = {
   "canyoning-dzmuisi-canyon": ["canyoning"],
   "canyoning-shkhmeri-canyon": ["canyoning"],
   "canyoning-lekhidari-canyon": ["canyoning"],
-  "west-georgia-10-day": ["cultural-wine-tours"],
   "batumi-borjomi-bakuriani": ["cultural-wine-tours"],
   "tbilisi-kazbegi": ["cultural-wine-tours"],
   "tbilisi-kazbegi-borjomi-bakuriani": ["cultural-wine-tours"],

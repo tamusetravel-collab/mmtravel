@@ -1796,83 +1796,6 @@ export const tours: Tour[] = [
     "url": "/tours/canyoning-lekhidari-canyon"
   },
   {
-    "id": "4514",
-    "slug": "west-georgia-10-day",
-    "title": "West Georgia 10 DAY",
-    "excerpt": "",
-    "overview": "Kutaisi - a city where history and everyday life intertwine. As you stroll through the streets of Kutaisi, you encounter old-style architectural buildings and small charming bridges. Along the way, you’ll come across traditional underground markets where you can buy local handmade items and souvenirs, as well as taste Georgian, traditional, and truly delicious Imeretian cuisine. Kutaisi is about 4,000 years old; since the Bronze Age, it has been an inhabited area. Moreover, Kutaisi is the ancient capital of Georgia\nBorjomi - a city nestled deep within forests and mountains. A peaceful place with fresh air and stunning nature. Borjomi’s Central Park, along with the mountain peaks and panoramic views, is a must-see location.\nBakuriani is a well-known ski resort located at about 1,700 meters above sea level in the Southern Caucasus. In winter, it attracts skiing and snowboarding enthusiasts, while in summer visitors come to enjoy the beauty of nature and the purity of the air. The town is known for its green forests, mountainous landscapes, and outstanding resort infrastructure, making it an ideal destination year-round.\nBatumi - Batumi is one of the most remarkable cities on the Black Sea coast. It is known for its modern architectural buildings and cultural centers, which make it one of the most attractive tourist cities in Georgia. During the seaside season, it hosts more than 2 million visitors.\nMestia and Ushguli are located in northern Georgia, close to the Russian border. These destinations are known for their impressive mountains and high peaks. Both Mestia and Ushguli are also famous for their numerous ancient stone towers, which were historically used for protection against enemies. In winter, the area is especially popular for skiing, while in summer it attracts visitors with its hiking trails and 4x4 mountain routes. In both Mestia and Ushguli you’ll find cozy guesthouses, welcoming cafés, and a local cuisine where Kubdari is one of the most famous traditional dishes.",
-    "duration": "10 days, 9 nights",
-    "price": null,
-    "currency": "USD",
-    "minPax": "2",
-    "maxPax": "8",
-    "destinations": [
-      "Adjara",
-      "Imereti",
-      "Lechkhumi",
-      "Racha"
-    ],
-    "activities": [],
-    "tripTypes": [
-      "Multi Day Tours"
-    ],
-    "difficulty": "Easy",
-    "tags": [],
-    "itinerary": "Kutaisi city Tour: We will begin by visiting the Prometheus Cave, which can be explored both on foot and by boat. Our next stop will be the Bagrati Cathedral, offering a stunning panoramic view of Kutaisi from its courtyard. We will then continue our journey to the Gelati Monastery and the Motsameta Monastery.\nOvernight Kutaisi\n\nTransfer to Borjomi Park / Bakuriani: After breakfast in the morning, we will visit Borjomi, where we will explore Borjomi Central Park. 4WD jeeps to discover Borjomi’s panoramic views.\nOvernight Bakuriani\n\nBakuriani Tour: After breakfast at the hotel, we will visit Toboggan. A mountain ride operating on rails - Free Time.\nOvernight Bakuriani\n\nTransfer to Batumi Center: Reminder: the drive takes approximately 4-5 hours. Once we arrive in Batumi, we will explore the city center, Ali and Nino, the Alphabet Tower, and Europe Square.\nOvernight Batumi\n\nBatumi > Makhuntseti: After breakfast at the hotel in the morning, we will head toward Makhuntsedi village, located about one hour’s drive from Batumi. The area is known for its extreme bridges and large waterfalls, where many types of activities are available, such as jeep tours to the peaks of the Makhuntsedi mountains, shooting ranges, buggies, ziplining, boat rides, and much more. Around the Makhuntsedi Waterfall area, you will find many cottages and restaurants offering Adjarian cuisine.\nOvernight Batumi\n\nBATUMI - Transfer to Mestia: Transfer to Mestia\nOvernight Mestia\n\nMESTIA: After breakfast at the hotel, our rented 4WD vehicle(s) will arrive at the hotel entrance. We will explore the mountains surrounding Mestia and enjoy a day full of exciting and adventurous experiences.\nOvernight Mestia\n\nUshguli: After breakfast at the hotel, the same vehicle will pick us up again, and we will head out to explore Ushguli.\nOvernight Mestia\n\nTransfer to Kutaisi: Transfer to Batumi\nOvernight Kutaisi\n\nTransfer to Airport: Transfer to Airport",
-    "costIncludes": [
-      "Pick-up or Drop-off service from and to Airport",
-      "Transportation by comfortable minivan, minibus or bus",
-      "Accommodation in twin or double rooms at the hotels",
-      "Catering service - breakfasts at the hotels",
-      "Guide service for whole the trip",
-      "4WD car rental in SVANETI"
-    ],
-    "costExcludes": [
-      "International flight tickets",
-      "Wine tasting / Depends on demand",
-      "Travel insurance",
-      "Single room supplement",
-      "Service except described"
-    ],
-    "faqs": [
-      {
-        "q": "What is the best time to take the Taj Mahal 5 Day Tour from Delhi?",
-        "a": "The best time for this tour is during the winter months (October to March) when the weather is pleasant for sightseeing. Avoiding the extreme summer heat and the monsoon season ensures a more enjoyable experience."
-      },
-      {
-        "q": "What should I wear during the tour?",
-        "a": "Comfortable and modest clothing is recommended, especially when visiting religious sites. It's advisable to wear layers, as mornings can be cool, and afternoons may get warm. Don't forget comfortable walking shoes for exploring historical sites."
-      },
-      {
-        "q": "Are meals included in the tour package?",
-        "a": "Most tour packages include daily breakfast, and some may include additional meals. However, lunches and dinners are often left open for participants to explore local cuisine independently. This allows for a more flexible and diverse dining experience."
-      },
-      {
-        "q": "Is transportation provided during the tour?",
-        "a": "Yes, transportation is typically included in the tour package. This includes transfers from the airport, comfortable transportation between cities, and any specified excursions. The mode of transport may vary, but it is usually by air-conditioned vehicle."
-      },
-      {
-        "q": "Are entrance fees to historical sites included in the tour cost?",
-        "a": "Yes, the entrance fees to specified historical sites mentioned in the itinerary are usually included in the tour cost. This ensures a seamless experience, and participants do not need to worry about individual entry fees."
-      },
-      {
-        "q": "Can the itinerary be customized or extended?",
-        "a": "Many tour operators offer the flexibility to customize the itinerary or extend the tour based on individual preferences. Additional days can be added, and specific interests can be accommodated. It's advisable to discuss customization options with the tour operator during the booking process"
-      }
-    ],
-    "featuredImage": "https://mmtravelgeorgia.com/wp-content/uploads/2023/12/delhi-4.jpg",
-    "images": [
-      "https://mmtravelgeorgia.com/wp-content/uploads/2023/12/delhi-4.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2023/12/delhi-2-min.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2023/12/delhi-3-min-1024x683.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/maxresdefault-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/gudauri-ski-resort-990x490.jpg",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2026/02/svanetia_hatsvalii_feb_22-39-768x768.jpg-768x490.webp",
-      "https://mmtravelgeorgia.com/wp-content/uploads/2025/12/476836013_639724375070568_4527812820965105970_n.jpg"
-    ],
-    "url": "https://mmtravelgeorgia.com/trip/west-georgia-10-day/"
-  },
-  {
     "id": "9401",
     "slug": "9-day-georgia-4x4-off-road-tour",
     "title": "9-Day Georgia 4x4 Off-Road Tour",
@@ -2127,7 +2050,6 @@ export const legacyTourSlugs: Record<string, string> = {
   "maldives-the-travel-and-experience-of-the-lifetime": "batumi-mestia",
   "lake-boating-in-peru": "batumi-borjomi-bakuriani",
   "paris-effiel-tower-tour-1-day-tour": "batumi-svaneti",
-  "taj-mahal-5-day-tour-from-delhi": "west-georgia-10-day",
 };
 
 export const getTourBySlug = (slug: string) => tours.find((t) => t.slug === slug);

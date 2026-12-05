@@ -93,7 +93,6 @@ export const tourImageMap: Record<string, string> = {
   "canyoning-dzmuisi-canyon": shkhmeriCanyoningImages[2],
   "canyoning-lekhidari-canyon": shkhmeriCanyoningImages[1],
   "canyoning-shkhmeri-canyon": shkhmeriCanyoningImages[0],
-  "west-georgia-10-day": images.mountainLake,
   "9-day-georgia-4x4-off-road-tour": tushetiImages[2],
 };
 
