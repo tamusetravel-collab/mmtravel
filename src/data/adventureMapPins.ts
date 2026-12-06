@@ -17,6 +17,7 @@ export const regionPoints: RegionPoint[] = [
   { key: "Tusheti", name: { en: "Tusheti", ka: "თუშეთი" }, lat: 42.373, lon: 45.635 },
   { key: "Khevsureti", name: { en: "Khevsureti", ka: "ხევსურეთი" }, lat: 42.577, lon: 44.868 },
   { key: "Racha", name: { en: "Racha", ka: "რაჭა" }, lat: 42.62, lon: 43.68 },
+  { key: "Lechkhumi", name: { en: "Lechkhumi", ka: "ლეჩხუმი" }, lat: 42.65, lon: 42.77 },
   { key: "Kakheti", name: { en: "Kakheti", ka: "კახეთი" }, lat: 41.62, lon: 45.92 },
   { key: "Imereti", name: { en: "Imereti", ka: "იმერეთი" }, lat: 42.27, lon: 42.7 },
   { key: "Samegrelo", name: { en: "Samegrelo", ka: "სამეგრელო" }, lat: 42.51, lon: 42.38 },

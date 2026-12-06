@@ -55,6 +55,91 @@ export const siteConfig = {
 
 export const tours: Tour[] = [
 {
+  "id": "9407",
+  "slug": "akhalchala-tsekuri",
+  "title": "Akhalchala & Mount Tsekuri: 4x4 Overland and Alpine Hike",
+  "badge": {
+    "en": "4x4 Overland + 3,173 m Hike",
+    "ka": "4x4 ოვერლენდი + 3,173 მ ლაშქრობა"
+  },
+  "seo": {
+    "en": {
+      "title": "Akhalchala & Mount Tsekuri: 4-Day 4x4 Overland & Alpine Hike in Lechkhumi | MM Travel Georgia",
+      "description": "Four days in remote Lechkhumi from Kutaisi: rugged 4x4 off-road drive from Lukhvano to Akhalchala (1,890 m), natural mineral springs, and a 14 km alpine hike to Mount Tsekuri (3,173 m). From $370."
+    },
+    "ka": {
+      "title": "ახალჭალა და ცეკური: 4-დღიანი 4x4 ოვერლენდი და ალპური ლაშქრობა ლეჩხუმში | MM Travel Georgia",
+      "description": "4-დღიანი ტური ქუთაისიდან ლეჩხუმში: 4x4 ოვერლენდი ლუხვანოდან ახალჭალამდე (1,890 მ), მჟავე წყლები და 14 კმ-იანი ლაშქრობა ცეკურის მთაზე (3,173 მ). $370-დან."
+    }
+  },
+  "excerpt": "Four days in remote Lechkhumi combining a rugged 4x4 off-road drive from Lukhvano to Akhalchala with a 14 km alpine hike to Mount Tsekuri (3,173 m).",
+  "overview": "Tucked high in the mountains of Lechkhumi at 1,890 meters, Akhalchala feels like a corner of Georgia that time quietly skipped. There is no asphalt, no tourist crowds, and no city noise here - only wooden summer cabins, wide alpine pastures, cold streams, and naturally carbonated iron mineral springs (Mzhave Tskali) bubbling straight out of the earth.\n\nGetting there is half the adventure. From the Tsageri mountain village of Lukhvano, the road turns into a steep, rocky 4x4 track that climbs through dense forest into open highland meadows. After a relaxed acclimatization day exploring the valley and springs, we set out on foot for a full-day 14 km alpine hike to Mount Tsekuri (3,173 m) - standing above rolling clouds with wide views over Lechkhumi, the Egrisi Range, and the snow-covered ridges of Svaneti.\n\nHighlights\n- True off-the-map 4x4 overland climb from Lukhvano village up to Akhalchala (1,890 m)\n- Unhurried acclimatization day among alpine meadows and natural carbonated mineral springs (Mzhave Tskali)\n- Full-day 14 km alpine summit hike to Mount Tsekuri (3,173 m) overlooking the Egrisi Range and Svaneti peaks\n- Three quiet nights in a local family guesthouse in Akhalchala with hearty homemade full-board meals\n- Small private departures from Kutaisi led by a GMGA-certified mountain guide and experienced off-road driver",
+  "duration": "4 Days / 3 Nights",
+  "price": 370,
+  "currency": "USD",
+  "priceLabel": {
+    "en": "From $370 (min. 4 people)",
+    "ka": "$370-დან (მინ. 4 ადამიანი)"
+  },
+  "minPax": "4",
+  "maxPax": "",
+  "destinations": [
+    "Lechkhumi"
+  ],
+  "activities": [
+    "4WD Off-Road Adventures",
+    "Trekking",
+    "Mountain Hiking",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Overland and Off-road tours",
+    "Trekking",
+    "Multi Day Tours",
+    "Private Journeys"
+  ],
+  "difficulty": "Moderate to Challenging",
+  "tags": [
+    "Akhalchala",
+    "Mount Tsekuri",
+    "Lechkhumi",
+    "Lukhvano",
+    "4x4 Overland Georgia",
+    "Alpine Hike",
+    "Mineral Springs",
+    "Kutaisi Departure"
+  ],
+  "itinerary": "Kutaisi to Akhalchala (4x4 Overland): Depart Kutaisi in high-clearance 4x4 vehicles heading north into the green gorges of Lechkhumi. Beyond the village of Lukhvano, the paved road ends and a rugged, technical mountain track climbs steadily through forest and open slopes up to Akhalchala (1,890 m). Settle into our local family guesthouse, enjoy a warm homemade dinner, and unwind in the cool mountain air.\n\nAkhalchala Resort & Mineral Springs: A slow, restorative acclimatization day in the alpine valley. Wander the surrounding pastures, taste the naturally carbonated iron mineral springs (Mzhave Tskali), take in the mountain quiet, and prepare your daypack for tomorrow's summit climb. Homemade meals and overnight at the guesthouse.\n\nMount Tsekuri Alpine Hike (14 km, 3,173 m): Early morning start on foot straight from Akhalchala. The 14 km round-trip trail climbs steadily out of the valley onto open, wildflower-dotted alpine ridges toward Mount Tsekuri (3,173 m). From the high ridge and summit, wide panoramas stretch across Lechkhumi, the Egrisi Range, and the glaciated peaks of Svaneti. Return to Akhalchala in the late afternoon for a well-earned dinner and rest.\n\nReturn to Kutaisi: Unhurried breakfast at the guesthouse, pack up, and descend the 4x4 mountain track back through Lukhvano to Kutaisi.",
+  "costIncludes": [
+    "Round-trip 4x4 off-road transport from Kutaisi",
+    "3 nights accommodation in a local guesthouse in Akhalchala",
+    "Full board meals during the tour (breakfast, lunch/trail snacks, dinner)",
+    "GMGA-certified mountain guide and experienced off-road driver"
+  ],
+  "costExcludes": [
+    "Personal hiking gear and clothing",
+    "Travel insurance",
+    "Alcoholic beverages"
+  ],
+  "faqs": [
+    {
+      "q": "How difficult is the hike to Mount Tsekuri?",
+      "a": "The summit day covers roughly 14 km round-trip up to 3,173 m. No technical climbing gear is required, but you should be comfortable with a full day of steady uphill and downhill mountain hiking."
+    },
+    {
+      "q": "What is accommodation like in Akhalchala?",
+      "a": "Akhalchala is a remote highland summer resort with simple, warm family-run wooden guesthouses and homemade Georgian meals - authentic mountain hospitality rather than city hotels."
+    },
+    {
+      "q": "When is the best time for this tour?",
+      "a": "July through September, once snow clears from the high 4x4 track above Lukhvano and the Mount Tsekuri alpine ridge."
+    }
+  ],
+  "featuredImage": "/images/tours/akhalchala-tsekuri/hero.jpg",
+  "images": [],
+  "url": "/tours/akhalchala-tsekuri"
+},
+{
   "id": "9406",
   "slug": "authentic-racha-village-life-in-ghebi",
   "title": "Authentic Racha: Village Life in Ghebi - 7-Day Upper Racha Tour",

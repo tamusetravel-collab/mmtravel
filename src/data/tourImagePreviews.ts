@@ -6,6 +6,7 @@ import { winterActivitiesPreviewMap } from "@/data/winterActivitiesTourImages";
 import { shkhmeriCanyoningPreviewMap } from "@/data/shkhmeriCanyoningTourImages";
 import { bakhmaroSnowshoeingPreviewMap } from "@/data/bakhmaroSnowshoeingTourImages";
 import { authenticRachaGhebiPreviewMap } from "@/data/authenticRachaGhebiImages";
+import { akhalchalaTsekuriPreviewMap } from "@/data/akhalchalaTsekuriImages";
 import { tbilisiKakhetiPreviewMap } from "@/data/tbilisiKakhetiImages";
 import { culturalToursPreviewMap } from "@/data/culturalToursImages";
 import { vashlovaniPreviewMap } from "@/data/vashlovaniTourImages";
@@ -17,6 +18,7 @@ const allPreviewMaps: Record<string, string> = {
   ...culturalToursPreviewMap,
   ...tbilisiKakhetiPreviewMap,
   ...authenticRachaGhebiPreviewMap,
+  ...akhalchalaTsekuriPreviewMap,
   ...bakhmaroSnowshoeingPreviewMap,
   ...shkhmeriCanyoningPreviewMap,
   ...kakhisiPreviewMap,

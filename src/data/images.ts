@@ -20,6 +20,7 @@ import { winterActivitiesImages } from "@/data/winterActivitiesTourImages";
 import { shkhmeriCanyoningImages } from "@/data/shkhmeriCanyoningTourImages";
 import { bakhmaroSnowshoeingImages } from "@/data/bakhmaroSnowshoeingTourImages";
 import { authenticRachaGhebiImages } from "@/data/authenticRachaGhebiImages";
+import { akhalchalaTsekuriImages } from "@/data/akhalchalaTsekuriImages";
 import { tbilisiKakhetiImages } from "@/data/tbilisiKakhetiImages";
 import {
   kutaisiBakurianiBatumiImages,
@@ -62,6 +63,7 @@ export const FALLBACK_IMAGE = images.hero;
 /** Featured image per tour slug - matches mmtravelgeorgia.com homepage cards */
 export const tourImageMap: Record<string, string> = {
   "authentic-racha-village-life-in-ghebi": authenticRachaGhebiImages[0],
+  "akhalchala-tsekuri": akhalchalaTsekuriImages[0],
   "kakhisi-lake-trek": kakhisiImages[0],
   "snowshoeing-bakhmaro-sunset-hill": bakhmaroSnowshoeingImages[0],
   "overland-guria-to-upper-adjara": guriaAdjaraImages[0],
@@ -99,6 +101,7 @@ export const tourImageMap: Record<string, string> = {
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
   "authentic-racha-village-life-in-ghebi": [...authenticRachaGhebiImages.slice(1)],
+  "akhalchala-tsekuri": [...akhalchalaTsekuriImages.slice(1)],
   "tbilisi-kakheti": [...tbilisiKakhetiImages.slice(1)],
   "kutaisi-bakuriani-batumi": [...kutaisiBakurianiBatumiImages.slice(1)],
   "kutaisi-martvili-batumi": [...kutaisiMartviliBatumiImages.slice(1)],

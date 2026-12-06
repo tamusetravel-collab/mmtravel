@@ -104,6 +104,7 @@ export const badgeLabels = {
  * ------------------------------------------------------------------ */
 
 const categoryOverrides: Record<string, CategorySlug[]> = {
+  "akhalchala-tsekuri": ["overland-tours", "trekking"],
   "authentic-racha-village-life-in-ghebi": [
     "cultural-wine-tours",
     "trekking",
@@ -302,6 +303,20 @@ const buildMeta = (tour: Tour): TourMeta => {
 export const tourMetaMap: Record<string, TourMeta> = Object.fromEntries(
   tours.map((t) => [t.slug, buildMeta(t)]),
 );
+
+const akhalchalaMeta = tourMetaMap["akhalchala-tsekuri"];
+if (akhalchalaMeta) {
+  akhalchalaMeta.difficulty = "challenging";
+  akhalchalaMeta.days = 4;
+  akhalchalaMeta.durationKey = "2-4-days";
+  akhalchalaMeta.regions = ["Lechkhumi"];
+  akhalchalaMeta.seasons = ["summer", "autumn"];
+  akhalchalaMeta.tourType = ["private"];
+  akhalchalaMeta.groupSize = "4+";
+  akhalchalaMeta.startEnd = "Kutaisi - Kutaisi";
+  akhalchalaMeta.familyFriendly = false;
+  akhalchalaMeta.gmga = true;
+}
 
 const mestiaUshguliMeta = tourMetaMap["mestia-to-ushguli-4-day-classical-trek"];
 if (mestiaUshguliMeta) {
