@@ -148,10 +148,10 @@ const FilterPanel = ({ filters: f, onChange, hideActivity }: PanelProps) => {
             aria-label={t({ en: "Maximum price", ka: "მაქსიმალური ფასი" })}
           />
           <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>USD {priceBounds.min}</span>
+            <span>${priceBounds.min}</span>
             <span className="text-gold">
               {priceBounds.hasPrices
-                ? `USD ${f.maxPrice}`
+                ? `$${f.maxPrice}`
                 : t({ en: "All prices on request", ka: "ფასი შეთანხმებით" })}
             </span>
           </div>

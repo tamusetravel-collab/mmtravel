@@ -131,10 +131,14 @@ export const tours: Tour[] = [
   "slug": "kakhisi-lake-trek",
   "title": "Kakhisi Lake",
   "excerpt": "Historical Tori village, Dabadzveli, and optional visits to Chito and Tsero lakes.",
-  "overview": "Kakhisi Lake\nHistorical village - Tori\nDabadzveli\nChito and Tsero lakes\n\nThe route begins on the outskirts of Borjomi and enters the forest. After crossing a small pass, the trail descends to the historical village of Tori.\nFrom Tori, the trail heads west, passing the summer village of Dabadzveli and reaching Kakhisi Lake, at 1752 m above sea level, nestled in a dark spruce forest.\nOptional visits to nearby Tsero and Chito lakes are also possible.\nFrom Dabadzveli, the trail descends along a winding dirt road to Chobiskhevi village, where the route ends.\n\nWalking distance - 30 km\nStarting altitude - 900 m\nHighest point - 1930 m\n\nEquipment - full hiking equipment!\n\nKeep your bag light, select everything by weight, and do not bring unnecessary items. This is a hiking, walking tour.\n\nTour price:\n90 GEL.\n\nIncluded:\nMinibus transportation;\nTrekking leader\n\nMeals are not included (individual). Everyone brings sufficient food, but we eat together.",
+  "overview": "Kakhisi Lake\nHistorical village - Tori\nDabadzveli\nChito and Tsero lakes\n\nThe route begins on the outskirts of Borjomi and enters the forest. After crossing a small pass, the trail descends to the historical village of Tori.\nFrom Tori, the trail heads west, passing the summer village of Dabadzveli and reaching Kakhisi Lake, at 1752 m above sea level, nestled in a dark spruce forest.\nOptional visits to nearby Tsero and Chito lakes are also possible.\nFrom Dabadzveli, the trail descends along a winding dirt road to Chobiskhevi village, where the route ends.\n\nWalking distance - 30 km\nStarting altitude - 900 m\nHighest point - 1930 m\n\nEquipment - full hiking equipment!\n\nKeep your bag light, select everything by weight, and do not bring unnecessary items. This is a hiking, walking tour.\n\nTour price:\n$35.\n\nIncluded:\nMinibus transportation;\nTrekking leader\n\nMeals are not included (individual). Everyone brings sufficient food, but we eat together.",
   "duration": "",
-  "price": 90,
-  "currency": "GEL",
+  "price": 35,
+  "currency": "USD",
+  "priceLabel": {
+    "en": "From $35",
+    "ka": "$35-დან"
+  },
   "minPax": "",
   "maxPax": "",
   "destinations": [
@@ -176,11 +180,11 @@ export const tours: Tour[] = [
   "excerpt": "Bakhmaro, Khulo, Tago, alpine lakes and Chirukhi - an off-road journey from Guria to Upper Adjara.",
   "overview": "This journey is for those who enjoy spending time outdoors, discovering new places and taking beautiful photos. Join us for an Adjarian adventure starting in Guria.\nBakhmaro - a resort above the clouds, with impressive sea and mountain views.\nKhulo - the heart of mountainous Adjara, with traditions and beautiful landscapes.\nTago - a village tucked into green mountains and a memorable cable-car adventure.\nKaragoli Lakes - lakes hidden in alpine nature, with mountain views.\nMareti - green valleys and authentic mountain villages of Adjara.\nChirukhi - alpine meadows, mountain air and wide-open spaces.\nShuamta Lakes - lakes between the mountains and unspoilt nature.\nAbastumani - coniferous forests, healing waters and star-filled skies.\nBehind this list is a real off-road adventure: old villages, local traditions, Adjarian dishes, Tago blending tradition with modern life, and beautiful views. There will be plenty of photo stops along the way. Ordinary cars cannot travel these roads, so we use high-clearance vehicles.\n\nOvernight in Chirukhi: tents or a tourist shelter (+USD 11). Choosing the shelter adds USD 11 to the tour price.\nMeals are not included. Each participant brings their own food, which we can cook and eat together if desired.\nThe price applies to departure from Kutaisi.\n\nWhat to bring\nComfortable clothing\nComfortable closed shoes\nSun hat\nSunglasses\nRaincoat\nChange of clothes\nWarm layer for the evening\nSmall backpack\nPersonal hygiene items\nEnough drinking water\nFood\nSleeping bag - recommended\nDifficulty - Easy\nThere is no walking distance, but comfortable shoes and suitable clothing are needed. Listen to nature and follow the organiser’s instructions.",
   "duration": "2 days, 1 night",
-  "price": 200,
-  "currency": "GEL",
+  "price": 75,
+  "currency": "USD",
   "priceLabel": {
-    "en": "From USD 75",
-    "ka": "200 ლარიდან"
+    "en": "From $75",
+    "ka": "$75-დან"
   },
   "minPax": "",
   "maxPax": "",
@@ -222,12 +226,12 @@ export const tours: Tour[] = [
   "costExcludes": [
     "Personal meals",
     "Personal expenses",
-    "Tourist shelter supplement - +USD 11"
+    "Tourist shelter supplement - +$11"
   ],
   "faqs": [
     {
       "q": "Where do we stay overnight?",
-      "a": "In Chirukhi, in tents or a tourist shelter (+USD 11). Choosing the shelter adds USD 11 to the tour price."
+      "a": "In Chirukhi, in tents or a tourist shelter (+$11). Choosing the shelter adds $11 to the tour price."
     },
     {
       "q": "Are meals included?",
@@ -239,7 +243,7 @@ export const tours: Tour[] = [
     },
     {
       "q": "Where does the priced departure start?",
-      "a": "The USD 75 price applies to departure from Kutaisi."
+      "a": "The $75 price applies to departure from Kutaisi."
     }
   ],
   "featuredImage": "/images/logo-mark.png",
@@ -253,11 +257,11 @@ export const tours: Tour[] = [
   "excerpt": "Two days in a completely different Georgia: canyons, steppes, cliffs and semi-desert landscapes of Vashlovani",
   "overview": "Spend two days in a completely different Georgia. The semi-desert landscapes of Vashlovani in Kakheti - canyons, wide steppes, striking cliffs and nature unlike anywhere else in the country - await you. This journey is made for those who love time outdoors, discovering new places and taking lots of beautiful photos.\nThe roads of Vashlovani cannot be driven by an ordinary car, so the tour uses high-clearance off-road vehicles (Mitsubishi Delica).\nRoute: Kutaisi - Tbilisi - Dedoplistskaro - Pantishara - Datvis Khevi - Samukhi Valley - Usakhelo Viewpoint - Mijniskure - Tbilisi - Kutaisi\nWhat to bring\nComfortable clothing\nComfortable closed shoes\nSun hat\nSunglasses\nRaincoat\nChange of clothes\nWarm layer for the evening\nSmall backpack\nPersonal hygiene items\nEnough drinking water\nFood\nSleeping bag (recommended)\nDifficulty: Easy",
   "duration": "2 days, 1 night",
-  "price": 350,
-  "currency": "GEL",
+  "price": 130,
+  "currency": "USD",
   "priceLabel": {
-    "en": "From USD 130",
-    "ka": "350 ლარიდან"
+    "en": "From $130",
+    "ka": "$130-დან"
   },
   "minPax": "",
   "maxPax": "",
@@ -281,7 +285,7 @@ export const tours: Tour[] = [
     "Semi-desert",
     "Camping"
   ],
-  "itinerary": "Kutaisi - Tbilisi - Dedoplistskaro - Pantishara - Datvis Khevi: We depart from Kutaisi, pass through Tbilisi and drive to Dedoplistskaro, where we switch to high-clearance vehicles. We explore the Pantishara gorge and Datvis Khevi, with plenty of photo stops along the way.\nOvernight: tents (cottage optional, +USD 18, pre-booking required)\n\nSamukhi Valley - Usakhelo Viewpoint - Mijniskure - Tbilisi - Kutaisi: We continue to the Samukhi Valley, enjoy the panorama from the Usakhelo viewpoint and visit Mijniskure on the Alazani river, then return via Tbilisi to Kutaisi.",
+  "itinerary": "Kutaisi - Tbilisi - Dedoplistskaro - Pantishara - Datvis Khevi: We depart from Kutaisi, pass through Tbilisi and drive to Dedoplistskaro, where we switch to high-clearance vehicles. We explore the Pantishara gorge and Datvis Khevi, with plenty of photo stops along the way.\nOvernight: tents (cottage optional, +$18, pre-booking required)\n\nSamukhi Valley - Usakhelo Viewpoint - Mijniskure - Tbilisi - Kutaisi: We continue to the Samukhi Valley, enjoy the panorama from the Usakhelo viewpoint and visit Mijniskure on the Alazani river, then return via Tbilisi to Kutaisi.",
   "costIncludes": [
     "Transportation Kutaisi - Vashlovani - Kutaisi",
     "Entry fee to Vashlovani Protected Areas",
@@ -294,12 +298,12 @@ export const tours: Tour[] = [
   "costExcludes": [
     "Personal meals",
     "Personal expenses",
-    "Cottage supplement - +USD 18, if chosen"
+    "Cottage supplement - +$18, if chosen"
   ],
   "faqs": [
     {
       "q": "Can I stay in a cottage instead of a tent?",
-      "a": "Yes, for an extra USD 18. Please tell us when registering or in advance, so we can book the cottage in time."
+      "a": "Yes, for an extra $18. Please tell us when registering or in advance, so we can book the cottage in time."
     },
     {
       "q": "Do I need a sleeping bag?",
@@ -537,7 +541,7 @@ export const tours: Tour[] = [
     "slug": "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek",
     "title": "Chalaadi Glacier Hike - Svaneti’s Beginner-Friendly Glacier Trek",
     "excerpt": "",
-    "overview": "Discover the perfect introduction to Svaneti’s stunning mountain landscape with the Chalaadi Glacier hike - a gentle and scenic trek ideal for first-timers and families.\nStarting from Mestia, you’ll travel along the Mestiachala River, crossing a charming suspension bridge that sways gently over the roaring waters below. From here, the trail leads you through tall pine forests and open valleys, revealing the breathtaking Chalaadi Glacier tongue framed by rugged blue-grey ice.\nThis easy, approximately 1.5 to 2-hour trek is an excellent confidence-builder, guided by experienced GMGA-certified local guides who share insights about the flora, fauna, and geology along the way.\nEnjoy stunning glacier views from a safe viewpoint, savor a snack, and absorb the fresh mountain air before returning to Mestia, leaving you plenty of time for afternoon activities.\nWHAT TO BRING \nSturdy hiking shoes\nLightweight rain jacket\nWarm layer for glacier viewpoint\nSun protection (hat, sunscreen, sunglasses)\nWater bottle and snacks\nPassport/ID (for occasional border police checks)\nACCESS \nDrive approx. 20-25 minutes from Mestia to suspension bridge trailhead\nHorseback ride available from Mestia to the suspension bridge (approx. 1 hour)\nSUITABILITY \nIdea\nl for beginners and families, this hike is accessible, scenic, and safe. The trail builds confidence with gradual elevation gain and offers stunning views without technical challenges.\nPRICING (per person) \nGroup Size 2 4 6 8 10 \nTrek Price (EUR) 80 70 40 35 30 \nWith Horse Ride (EUR) 110 90 80 75 70",
+    "overview": "Discover the perfect introduction to Svaneti’s stunning mountain landscape with the Chalaadi Glacier hike - a gentle and scenic trek ideal for first-timers and families.\nStarting from Mestia, you’ll travel along the Mestiachala River, crossing a charming suspension bridge that sways gently over the roaring waters below. From here, the trail leads you through tall pine forests and open valleys, revealing the breathtaking Chalaadi Glacier tongue framed by rugged blue-grey ice.\nThis easy, approximately 1.5 to 2-hour trek is an excellent confidence-builder, guided by experienced GMGA-certified local guides who share insights about the flora, fauna, and geology along the way.\nEnjoy stunning glacier views from a safe viewpoint, savor a snack, and absorb the fresh mountain air before returning to Mestia, leaving you plenty of time for afternoon activities.\nWHAT TO BRING \nSturdy hiking shoes\nLightweight rain jacket\nWarm layer for glacier viewpoint\nSun protection (hat, sunscreen, sunglasses)\nWater bottle and snacks\nPassport/ID (for occasional border police checks)\nACCESS \nDrive approx. 20-25 minutes from Mestia to suspension bridge trailhead\nHorseback ride available from Mestia to the suspension bridge (approx. 1 hour)\nSUITABILITY \nIdeal for beginners and families, this hike is accessible, scenic, and safe. The trail builds confidence with gradual elevation gain and offers stunning views without technical challenges.",
     "duration": "1 day",
     "price": null,
     "currency": "USD",
@@ -699,11 +703,11 @@ export const tours: Tour[] = [
     "excerpt": "Four unhurried days in Tusheti - tower villages, Abano Pass and the highest inhabited settlement in Europe.",
     "overview": "Tusheti is one of the last corners of Georgia where mountain life still follows its own rhythm. This four-day overland journey is built for travellers who want time rather than speed: two full days are spent inside the region, so you can walk the old tower villages, sit down to a slow guesthouse dinner and watch the light move across the ridges instead of chasing the next stop.\nWe cross Abano Pass at 2,826 m - the highest driveable pass in the Caucasus - in a 4x4 with a driver-guide who knows every bend of the road. From our base in Omalo we visit Shenako, Diklo, Dartlo, Kvavlo and Bochorna, mixing short scenic hikes with village walks and local food.\nThe walking is gentle and optional; the long off-road drives on day one and day four are the demanding part of the trip. Groups of any size are welcome, and pick-up and drop-off are arranged wherever suits you.\nSeason: June to October. Distance covered: around 450 km. Accommodation: shared twin, double or single rooms in traditional family guesthouses.\nPricing starts from USD 340 per person for groups of five or more; smaller groups are quoted individually, so contact us for an exact price.",
     "duration": "4 days, 3 nights",
-    "price": 920,
-    "currency": "GEL",
+    "price": 340,
+    "currency": "USD",
     "priceLabel": {
-      "en": "From USD 340",
-      "ka": "920 ლარიდან"
+      "en": "From $340",
+      "ka": "$340-დან"
     },
     "minPax": "1",
     "maxPax": "12",
@@ -747,7 +751,7 @@ export const tours: Tour[] = [
       },
       {
         "q": "How much does it cost?",
-        "a": "The price depends on group size and starts from USD 340 per person for groups of five or more. Contact us with your dates and number of travellers for an exact quote."
+        "a": "The price depends on group size and starts from $340 per person for groups of five or more. Contact us with your dates and number of travellers for an exact quote."
       },
       {
         "q": "What is the accommodation like?",
@@ -1561,11 +1565,11 @@ export const tours: Tour[] = [
     "excerpt": "A 5 km urban rafting descent on the Rioni River right through the historic heart of Kutaisi - ideal for beginners. In 25 exciting minutes on the water, see the city from a completely new perspective, passing ancient river structures and iconic 19th-century overhanging balconies.",
     "overview": "A 5 km urban rafting descent on the Rioni River right through the historic heart of Kutaisi - ideal for beginners. In 25 exciting minutes on the water, see the city from a completely new perspective, passing ancient river structures and iconic 19th-century overhanging balconies.\n\nHighlights\n- Historic Kutaisi from a fresh perspective - 19th-century balconies and river cliffs\n- 5 km route (approx. 25 min on water) - short, lively, and beginner-friendly\n- IRF-certified rafting instructors and full international-standard equipment\n- Best season - March 15 to August 1 (available in other periods upon request)",
     "duration": "1 Day (25 min on water)",
-    "price": 65,
-    "currency": "GEL",
+    "price": 25,
+    "currency": "USD",
     "priceLabel": {
-      "en": "From USD 25",
-      "ka": "65 ლარიდან"
+      "en": "From $25",
+      "ka": "$25-დან"
     },
     "minPax": "",
     "maxPax": "",
@@ -1604,11 +1608,11 @@ export const tours: Tour[] = [
     "excerpt": "A full-day rafting adventure on the Rioni River from Chrebalo to Nikordziri (55 km from Kutaisi) - passing Tvishi Canyon, Gvirishi Waterfall, and finishing near Nikordziri Waterfall at the foot of Khvamli Mountain. No prior rafting experience required.",
     "overview": "A full-day rafting adventure on the Rioni River from Chrebalo to Nikordziri (55 km from Kutaisi) - passing Tvishi Canyon, Gvirishi Waterfall, and finishing near Nikordziri Waterfall at the foot of Khvamli Mountain. No prior rafting experience required.\n\nHighlights\n- Route from Chrebalo to Nikordziri - 25 km (Spring) / 16 km (Summer), 2-3 hours on the water\n- Scenic stops - Tvishi Canyon, Gvirishi Waterfall, Nikordziri Waterfall, and Khvamli Mountain\n- IRF-certified guides and full equipment (neoprene suit, boots, helmet, life jacket, waterproof phone bag)\n- Open year-round with daily scheduled departures upon booking",
     "duration": "1 Day (2-3 hrs on water)",
-    "price": 250,
-    "currency": "GEL",
+    "price": 95,
+    "currency": "USD",
     "priceLabel": {
-      "en": "From USD 95",
-      "ka": "250 ლარიდან"
+      "en": "From $95",
+      "ka": "$95-დან"
     },
     "minPax": "",
     "maxPax": "",
@@ -1632,7 +1636,7 @@ export const tours: Tour[] = [
     ],
     "costExcludes": [
       "Overnight accommodation",
-      "Barbecue picnic at camp (optional - USD 18 per person)",
+      "Barbecue picnic at camp (optional - $18 per person)",
       "Alcoholic drinks and additional services"
     ],
     "faqs": [],
@@ -1647,24 +1651,24 @@ export const tours: Tour[] = [
     "excerpt": "A raw, high-intensity canyoning route near Dzmuisi village in Imereti (55 km from Kutaisi) along the Lekhidari River. Covering 1.5 km with a 400-meter vertical drop, 12 waterfalls, and 8 technical rappels, it is one of the most thrilling canyoning routes in Georgia.",
     "overview": "A raw, high-intensity canyoning route near Dzmuisi village in Imereti (55 km from Kutaisi) along the Lekhidari River. Covering 1.5 km with a 400-meter vertical drop, 12 waterfalls, and 8 technical rappels, it is one of the most thrilling canyoning routes in Georgia.\n\nHighlights\n- 12 waterfalls, 8 technical rappels (highest - 20 m), 2 natural water slides, and 2 jumps\n- 400 m vertical drop over 1.5 km of wild terrain - high water level and powerful flows\n- 2 certified canyoning guides and full technical gear (5 mm wetsuits, harnesses, helmets, ropes)\n- 1-hour forest approach hike into the Imereti highlands",
     "duration": "1 Day (3.5-4 hrs in canyon)",
-    "price": 100,
-    "currency": "EUR",
+    "price": 108,
+    "currency": "USD",
     "priceLabel": {
-      "en": "From 100 EUR",
-      "ka": "100 EUR-დან"
+      "en": "From $108",
+      "ka": "$108-დან"
     },
     "groupPriceLines": {
       "en": [
-        "2 people - 300 EUR per group (+ 15 EUR photos)",
-        "4 people - 500 EUR per group (+ 20 EUR photos)",
-        "6 people - 660 EUR per group (+ 25 EUR photos)",
-        "8 people - 800 EUR per group (+ 40 EUR photos)"
+        "2 people - $325 per group (+ $15 photos)",
+        "4 people - $540 per group (+ $20 photos)",
+        "6 people - $715 per group (+ $25 photos)",
+        "8 people - $865 per group (+ $45 photos)"
       ],
       "ka": [
-        "2 ადამიანი - 300 EUR ჯგუფზე (+ 15 EUR ფოტოები)",
-        "4 ადამიანი - 500 EUR ჯგუფზე (+ 20 EUR ფოტოები)",
-        "6 ადამიანი - 660 EUR ჯგუფზე (+ 25 EUR ფოტოები)",
-        "8 ადამიანი - 800 EUR ჯგუფზე (+ 40 EUR ფოტოები)"
+        "2 ადამიანი - $325 ჯგუფზე (+ $15 ფოტოები)",
+        "4 ადამიანი - $540 ჯგუფზე (+ $20 ფოტოები)",
+        "6 ადამიანი - $715 ჯგუფზე (+ $25 ფოტოები)",
+        "8 ადამიანი - $865 ჯგუფზე (+ $45 ფოტოები)"
       ]
     },
     "minPax": "",
@@ -1688,7 +1692,7 @@ export const tours: Tour[] = [
       "Full technical setup for demanding canyon conditions"
     ],
     "costExcludes": [
-      "Optional professional photo package (15-40 EUR depending on group size)",
+      "Optional professional photo package ($15-$45 depending on group size)",
       "Travel insurance and meals"
     ],
     "faqs": [],
@@ -1703,24 +1707,24 @@ export const tours: Tour[] = [
     "excerpt": "A unique blend of canyoning and subterranean exploration in Georgia's Racha region, starting at 1,700 m near Shkhmeri village. The route combines 7 waterfalls, 7 rappels, and a 300-meter limestone cave explored with headlamps, with a scenic stop at Shaori Lake on the way.",
     "overview": "A unique blend of canyoning and subterranean exploration in Georgia's Racha region, starting at 1,700 m near Shkhmeri village. The route combines 7 waterfalls, 7 rappels, and a 300-meter limestone cave explored with headlamps, with a scenic stop at Shaori Lake on the way.\n\nHighlights\n- 7 waterfalls and 7 rappels (max drop - 20 m) with a low, comfortable water level\n- Exploration of a raw, untouched 300-meter limestone cave with headlamps\n- 3-hour scenic drive from Kutaisi to Racha with a rest stop at Shaori Lake\n- Full canyoning and caving gear (5 mm wetsuits, headlamps), certified guides, and energy snacks",
     "duration": "1 Day (3-4 hrs in canyon & cave)",
-    "price": 94,
-    "currency": "EUR",
+    "price": 101,
+    "currency": "USD",
     "priceLabel": {
-      "en": "From 94 EUR",
-      "ka": "94 EUR-დან"
+      "en": "From $101",
+      "ka": "$101-დან"
     },
     "groupPriceLines": {
       "en": [
-        "2 people - 370 EUR per group (+ 15 EUR photos)",
-        "4 people - 500 EUR per group (+ 25 EUR photos)",
-        "6 people - 620 EUR per group (+ 30 EUR photos)",
-        "8 people - 750 EUR per group (+ 40 EUR photos)"
+        "2 people - $400 per group (+ $15 photos)",
+        "4 people - $540 per group (+ $25 photos)",
+        "6 people - $670 per group (+ $35 photos)",
+        "8 people - $810 per group (+ $45 photos)"
       ],
       "ka": [
-        "2 ადამიანი - 370 EUR ჯგუფზე (+ 15 EUR ფოტოები)",
-        "4 ადამიანი - 500 EUR ჯგუფზე (+ 25 EUR ფოტოები)",
-        "6 ადამიანი - 620 EUR ჯგუფზე (+ 30 EUR ფოტოები)",
-        "8 ადამიანი - 750 EUR ჯგუფზე (+ 40 EUR ფოტოები)"
+        "2 ადამიანი - $400 ჯგუფზე (+ $15 ფოტოები)",
+        "4 ადამიანი - $540 ჯგუფზე (+ $25 ფოტოები)",
+        "6 ადამიანი - $670 ჯგუფზე (+ $35 ფოტოები)",
+        "8 ადამიანი - $810 ჯგუფზე (+ $45 ფოტოები)"
       ]
     },
     "minPax": "",
@@ -1744,7 +1748,7 @@ export const tours: Tour[] = [
       "Energetic food and snacks in the canyon"
     ],
     "costExcludes": [
-      "Optional professional photo package (15-40 EUR depending on group size)",
+      "Optional professional photo package ($15-$45 depending on group size)",
       "Travel insurance and main meals"
     ],
     "faqs": [],
@@ -1759,24 +1763,24 @@ export const tours: Tour[] = [
     "excerpt": "The ideal canyoning route for beginners and families in Imereti's Lekhidari River Valley (45 km from Kutaisi). An emerald green canyon with 8 waterfalls, a natural rock slide, and 5 rappels (max 15 m) - every jump is optional and can be safely bypassed using a rope descent.",
     "overview": "The ideal canyoning route for beginners and families in Imereti's Lekhidari River Valley (45 km from Kutaisi). An emerald green canyon with 8 waterfalls, a natural rock slide, and 5 rappels (max 15 m) - every jump is optional and can be safely bypassed using a rope descent.\n\nHighlights\n- 8 waterfalls - 5 rappels (max height - 15 m), 2 optional cliff jumps, and 1 natural rock slide\n- Accessible for beginners and families - every jump can be safely bypassed by rappelling\n- 4x4 transfer from Kutaisi and a light 20-30 minute forest hike to the canyon head\n- Premium technical gear (5 mm wetsuits), certified canyoning guides, and energy snacks",
     "duration": "1 Day (Full Day)",
-    "price": 80,
-    "currency": "EUR",
+    "price": 86,
+    "currency": "USD",
     "priceLabel": {
-      "en": "From 80 EUR",
-      "ka": "80 EUR-დან"
+      "en": "From $86",
+      "ka": "$86-დან"
     },
     "groupPriceLines": {
       "ka": [
-        "2 ადამიანი - 270 EUR ჯგუფზე (+ 15 EUR ფოტოები)",
-        "4 ადამიანი - 400 EUR ჯგუფზე (+ 25 EUR ფოტოები)",
-        "6 ადამიანი - 510 EUR ჯგუფზე (+ 30 EUR ფოტოები)",
-        "8 ადამიანი - 640 EUR ჯგუფზე (+ 40 EUR ფოტოები)"
+        "2 ადამიანი - $290 ჯგუფზე (+ $15 ფოტოები)",
+        "4 ადამიანი - $430 ჯგუფზე (+ $25 ფოტოები)",
+        "6 ადამიანი - $550 ჯგუფზე (+ $35 ფოტოები)",
+        "8 ადამიანი - $690 ჯგუფზე (+ $45 ფოტოები)"
       ],
       "en": [
-        "2 people - 270 EUR per group (+ 15 EUR photos)",
-        "4 people - 400 EUR per group (+ 25 EUR photos)",
-        "6 people - 510 EUR per group (+ 30 EUR photos)",
-        "8 people - 640 EUR per group (+ 40 EUR photos)"
+        "2 people - $290 per group (+ $15 photos)",
+        "4 people - $430 per group (+ $25 photos)",
+        "6 people - $550 per group (+ $35 photos)",
+        "8 people - $690 per group (+ $45 photos)"
       ]
     },
     "minPax": "",
@@ -1799,7 +1803,7 @@ export const tours: Tour[] = [
       "Energetic snacks during the tour"
     ],
     "costExcludes": [
-      "Optional professional photo package (15-40 EUR depending on group size)",
+      "Optional professional photo package ($15-$45 depending on group size)",
       "Travel insurance and main meals"
     ],
     "faqs": [],
