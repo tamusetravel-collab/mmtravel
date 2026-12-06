@@ -1590,126 +1590,437 @@ export const blogPosts: BlogPost[] = [
     slug: "mestia-to-ushguli-trek-complete-planning-guide",
     category: "travel-tips",
     publishedAt: "2026-12-06",
-    readingTimeMinutes: 7,
+    readingTimeMinutes: 10,
     author: { ...BLOG_DEFAULT_AUTHOR },
-    coverImage: "/images/tours/mestia-ushguli/hero.webp",
+    coverImage: "/images/blog/mestia-ushguli/ushguli-shkhara-morning.jpg",
     coverImageFallback: images.ushguli,
     coverImageAlt: {
-      en: "Medieval Svan stone watchtowers along the 4-day Mestia to Ushguli mountain trek in Upper Svaneti, Georgia",
-      ka: "სვანური კოშკები და მთის ბილიკი მესტია-უშგულის 4-დღიან ლაშქრობაზე, ზემო სვანეთი",
+      en: "Morning view across Ushguli toward Lamaria Church on the grassy ridge and snow-covered Mount Shkhara under a clear blue sky",
+      ka: "დილის ხედი უშგულზე, ბორცვზე მდგარ ლამარიას ეკლესიასა და თოვლიან შხარაზე მოწმენდილი ცის ქვეშ",
     },
     relatedTourSlugs: [
       "mestia-to-ushguli-4-day-classical-trek",
       "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem",
       "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek",
     ],
+    galleryTitle: {
+      en: "Frames from Svaneti: Through the Seasons",
+      ka: "კადრები სვანეთიდან: ოთხი სეზონი მთაში",
+    },
+    gallery: [
+      {
+        src: "/images/blog/mestia-ushguli/koruldi-lakes-autumn.jpg",
+        orientation: "landscape",
+        alt: {
+          en: "High-altitude Koruldi Lakes reflecting white clouds with two hikers walking along the dirt footpath beside the water",
+          ka: "ქორულდის ტბები, რომლებშიც ღრუბლები ირეკლება, და ბილიკზე მიმავალი მოლაშქრეები",
+        },
+        caption: {
+          en: "Koruldi Lakes above Mestia - a rewarding acclimatization walk before starting the four-day trek.",
+          ka: "ქორულდის ტბები მესტიის ზემოთ - შესანიშნავი აკლიმატიზაციის გასვლა ოთხდღიანი ტრეკის წინ.",
+        },
+      },
+      {
+        src: "/images/blog/mestia-ushguli/ushguli-sign-snow.jpg",
+        orientation: "landscape",
+        alt: {
+          en: "Bilingual Ushguli road sign standing above deep winter snowbanks with medieval stone towers behind in falling snow",
+          ka: "უშგულის აბრა ღრმა თოვლში, უკან კი ნისლში გახვეული სვანური კოშკები",
+        },
+        caption: {
+          en: "Ushguli in February - deep snowbanks remind you why Svaneti stayed cut off for half the year.",
+          ka: "უშგული თებერვალში - ღრმა თოვლით დაფარული სოფელი და ნისლიდან ამომართული კოშკები.",
+        },
+      },
+      {
+        src: "/images/blog/mestia-ushguli/ridge-hikers-trail.jpg",
+        orientation: "landscape",
+        alt: {
+          en: "Three hikers with trekking poles walking along a narrow dark-slate ridge trail above blue Svaneti valleys",
+          ka: "სამი მოლაშქრე სალაშქრო ჯოხებით ვიწრო ფიქლოვან ქედზე, ღრუბლიანი ცის ქვეშ",
+        },
+        caption: {
+          en: "Walking the high slate ridge with trekking poles as mountain clouds shift overhead.",
+          ka: "მაღალი ფიქლოვანი ქედის ბილიკი - სალაშქრო ჯოხები ასეთ მონაკვეთებზე ნამდვილი შვებაა.",
+        },
+      },
+      {
+        src: "/images/blog/mestia-ushguli/caucasus-glacier-wall.jpg",
+        orientation: "landscape",
+        alt: {
+          en: "Crevassed Caucasus valley glacier descending between steep rocky moraine walls beneath cloud-veiled granite peaks",
+          ka: "დაბზარული მყინვარი კავკასიონის ციცაბო კლდოვან კედლებს შორის",
+        },
+        caption: {
+          en: "Crevassed glacier ice spilling straight down from the main Caucasus watershed.",
+          ka: "მყინვარის ყინულოვანი ენა მთავარი კავკასიონის ციცაბო კლდეებს შორის.",
+        },
+      },
+      {
+        src: "/images/blog/mestia-ushguli/lamaria-golden-hour.jpg",
+        orientation: "landscape",
+        alt: {
+          en: "Lamaria Church and its tall stone Svan tower glowing in warm golden-hour sunlight against autumn slopes",
+          ka: "ლამარიას ეკლესია და სვანური კოშკი მზის ჩასვლის ოქროსფერ შუქზე, შემოდგომის ფერდობების ფონზე",
+        },
+        caption: {
+          en: "Late September gold on Lamaria Church and its medieval defensive tower in Zhibiani.",
+          ka: "სექტემბრის ოქროსფერი საღამო ლამარიას ეკლესიასა და კოშკზე, ჟიბიანში.",
+        },
+      },
+      {
+        src: "/images/blog/mestia-ushguli/ushba-winter-peaks.jpg",
+        orientation: "landscape",
+        alt: {
+          en: "Snow-covered twin granite spires of Mount Ushba rising above evergreen pine ridges against a bright blue sky",
+          ka: "დათოვლილი ორთავა უშბა მწვანე წიწვოვან ქედებსა და ლურჯ ცას ზემოთ",
+        },
+        caption: {
+          en: "The unmistakable twin granite horns of Mount Ushba towering above Upper Svaneti.",
+          ka: "ორთავა უშბა - მწვერვალი, რომელსაც ვერც ერთ სხვა მთაში ვერ აურევ.",
+        },
+      },
+    ],
     en: {
-      title: "Mestia to Ushguli 4-Day Trek: Complete Planning, Season & Packing Guide",
+      title: "Mestia to Ushguli: The Living History Behind Georgia's 4-Day Svaneti Trek",
       excerpt:
-        "Everything international hikers need to know before walking Georgia's flagship UNESCO village-to-village trek: daily distances, Chkhunderi Pass, guesthouses, river crossings, and packing tips.",
-      seoTitle: "Mestia to Ushguli 4-Day Trek Planning Guide | MM Travel Georgia",
+        "Walking from Mestia to Ushguli is more than four days between glaciers. Here is the real story of Svaneti - its 9th-century towers, hidden manuscripts, winter Lamproba fires, and honest trail notes from our own walks.",
+      seoTitle: "Mestia to Ushguli Trek & Svaneti History Guide | MM Travel Georgia",
       seoDescription:
-        "Complete planning guide to the 4-day Mestia to Ushguli trek in Svaneti, Georgia: best months, daily elevation and distances, Adishi river crossing, guesthouses, and gear.",
+        "Walk from Mestia to Ushguli with context: verified Svaneti history, Svan towers and machubi homes, the 897 AD Adishi Gospels, Chkhunderi Pass, Ushguli's four villages, Lamproba, and practical trail advice.",
       quickFacts: [
-        { label: "Total distance", value: "~60 km over 4 hiking days" },
-        { label: "Highest point", value: "Chkhunderi Pass (~2,740 m)" },
+        { label: "Total distance", value: "~60 km over 4 walking days" },
+        { label: "Highest pass", value: "Chkhunderi Pass (~2,720-2,740 m)" },
+        { label: "UNESCO status", value: "Upper Svaneti inscribed in 1996" },
         { label: "Best months", value: "Mid-June to early October" },
-        { label: "Accommodation", value: "Family guesthouses (half-board)" },
       ],
       blocks: [
         {
           type: "p",
-          text: "The 4-day trek from Mestia to Ushguli in Upper Svaneti is widely considered the signature multi-day hike of the Greater Caucasus. Unlike remote camping expeditions, you walk village-to-village between medieval stone watchtowers, sleep in warm family guesthouses, and enjoy home-cooked Svan dinners every night - all beneath 5,000-meter glaciers like Mount Shkhara.",
+          text: "If you ask hikers why the four-day walk from Mestia to Ushguli stays with them long after they fly home, most will start by mentioning the glaciers. Give them another minute, though, and they talk about something quieter: waking up to cowbells in Adishi, stepping through a doorway made of hand-split slate, or sitting around a kitchen table in a family guesthouse while steam rises from a fresh kubdari. You are not walking through an empty national park here. You are walking along old footpaths that connected real mountain communities for more than a thousand years.",
         },
         {
           type: "h2",
-          text: "Day-by-Day Route Breakdown",
-        },
-        {
-          type: "ol",
-          items: [
-            "Day 1 - Mestia to Zhabeshi (~18 km, +700 m / -400 m, 6-7 hrs): Forest trails, open meadows, and expanding views across the Mulakhi valley.",
-            "Day 2 - Zhabeshi to Adishi (~12 km, +800 m / -500 m, 5-6 hrs): Climbing past the Tetnuldi slopes before descending into remote Adishi village.",
-            "Day 3 - Adishi to Iprari via Chkhunderi Pass (~19 km, +850 m / -950 m, 7-8 hrs): The highlight day, starting with the glacial Adishi River crossing (assisted by local horses when needed) followed by 360-degree glacier views from Chkhunderi Pass (~2,740 m).",
-            "Day 4 - Iprari to Ushguli (~11 km, +400 m / -350 m, 4-5 hrs): A gentle finale into UNESCO-listed Ushguli beneath Mount Shkhara, followed by a 4x4 transfer back to Mestia.",
-          ],
-        },
-        {
-          type: "image",
-          src: "/images/tours/mestia-ushguli/gallery-02.webp",
-          alt: "Alpine valley views along the trail from Mestia to Ushguli in Svaneti",
-          caption: "High alpine meadows and glacier panoramas along the Mestia-Ushguli route.",
-        },
-        {
-          type: "h2",
-          text: "When to Go & How Fit Do You Need to Be?",
+          text: "Why Svaneti Became Georgia's Safe House",
         },
         {
           type: "p",
-          text: "The trail typically opens in mid-June once snow clears on Chkhunderi Pass and stays prime until early October. July and August bring wildflowers and the warmest weather, while September offers crisp skies, golden birch forests, and quieter villages. You do not need technical mountaineering skills, but comfortable daily hiking fitness for 5-8 hours with a daypack is essential.",
+          text: "Look at a map of northwestern Georgia and you immediately understand why Svaneti developed a character all its own. Upper Svaneti sits deep in the upper Enguri valley, ringed by 4,000- and 5,000-meter peaks including Mount Shkhara (5,193 m, Georgia's highest mountain), Tetnuldi (4,858 m), and the sharp twin summits of Ushba. For centuries, deep snow sealed the passes for nearly half the year, and narrow rocky gorges made the region almost impossible for large foreign armies to enter.",
+        },
+        {
+          type: "p",
+          text: "Because of that isolation, whenever Mongol, Persian, or Ottoman invasions swept through the Georgian lowlands, churches and royal families carried their most precious manuscripts, silver-chased icons, and crosses up into Svaneti for safekeeping. The Svans kept them guarded in village churches for generations. Many of those treasures now rest in the Svaneti Museum of History and Ethnography in Mestia - including the Adishi Gospels of 897 AD, the oldest dated Georgian copy of the Four Gospels, which was originally copied at Shatberdi Monastery and preserved for centuries in the tiny village of Adishi right on this trek.",
+        },
+        {
+          type: "p",
+          text: "Even the local speech reflects that long isolation. Svans speak Svanuri alongside Georgian. Linguists place Svan in the Kartvelian (South Caucasian) language family together with Georgian, Mingrelian, and Laz, and consider it the oldest and most distinct branch of the family, preserving archaic sounds and grammar that vanished elsewhere centuries ago.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/svan-tower-snow-mist.jpg",
+          alt: "A solitary snow-capped medieval Svan defensive tower and traditional houses on a misty snowy hillside",
+          caption: "When winter snow seals the upper Enguri valley, it is easy to see why Svaneti stayed isolated - and safe - for centuries.",
         },
         {
           type: "h2",
-          text: "Smart Packing Tips for International Hikers",
+          text: "Towers, Winter Houses, and Life Inside a Machubi",
+        },
+        {
+          type: "p",
+          text: "Almost every village you pass between Mestia and Ushguli is punctuated by tall, tapering stone towers called koshkebi. Most surviving towers were built between the 9th and 12th centuries, rising three to five storeys (roughly 20 to 25 meters) from a square base. Their walls narrow slightly as they climb, giving them stability during earthquakes and heavy snows. There was never a ground-level door; families climbed up to a raised second-floor entrance using a wooden ladder and pulled it up behind them in times of danger.",
+        },
+        {
+          type: "p",
+          text: "Foreign raiders rarely made it this high, so the towers mostly protected families during local clan feuds and served as a visible sign of a household's strength. Directly beside or attached to the tower stood the machubi - the stone winter home. Inside, people and livestock lived under the same timber roof during brutal mountain winters, separated by a low, intricately carved wooden partition. The warmth of the animals helped heat the room alongside the central open hearth, where a heavy iron chain hung down to hold the family cauldron.",
+        },
+        {
+          type: "image",
+          src: "/images/tours/mestia-ushguli/gallery-03.webp",
+          alt: "Interior of a traditional Svan machubi house showing carved wooden cattle partitions, central hearth, iron cauldron, and wooden cradle",
+          caption: "Inside a traditional Svan machubi: carved wooden stalls lined the back wall while family life centered around the hearth, iron cauldron, and wooden cradle.",
+        },
+        {
+          type: "h2",
+          text: "Four Days on Foot: What the Route Actually Feels Like",
+        },
+        {
+          type: "p",
+          text: "The classic trek covers roughly 60 kilometers across four steady days. You carry only a daypack, stay in family-run village guesthouses, and eat dinner and breakfast with your hosts.",
+        },
+        {
+          type: "h3",
+          text: "Day 1 - Mestia to Zhabeshi (~18 km, +700 m / -400 m, 6-7 hours)",
+        },
+        {
+          type: "p",
+          text: "Leaving Mestia in the morning, the path climbs steadily out of town through pine and birch forest until the Mulakhi valley opens wide in front of you. Turn around on a clear morning and the twin horns of Ushba stand behind you; look ahead and the white pyramid of Tetnuldi (4,858 m) draws you toward Zhabeshi, a peaceful cluster of stone towers and hayfields where you spend your first night.",
+        },
+        {
+          type: "h3",
+          text: "Day 2 - Zhabeshi to Adishi (~12 km, +800 m / -500 m, 5-6 hours)",
+        },
+        {
+          type: "p",
+          text: "A shorter distance, but a real climb up the flank of Tetnuldi through fragrant rhododendron bushes and summer pasture. Once you crest the ridge, the trail drops into a completely separate valley and arrives in Adishi (around 2,040-2,100 m). Only a handful of families stay here through winter, and in the evening you hear little besides the roar of the Adishchala River. It is hard to believe this quiet village guarded the 897 AD Adishi Gospels for so many centuries.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "Mount Ushba rising above the forest and hikers crossing a narrow slate ridge high above Svaneti's valleys.",
+          images: [
+            {
+              src: "/images/blog/mestia-ushguli/ushba-winter-peaks.jpg",
+              alt: "Snow-covered twin granite spires of Mount Ushba rising above evergreen pine ridges",
+            },
+            {
+              src: "/images/blog/mestia-ushguli/ridge-hikers-trail.jpg",
+              alt: "Three hikers with trekking poles walking along a narrow dark-slate ridge trail under overcast clouds",
+            },
+          ],
+        },
+        {
+          type: "h3",
+          text: "Day 3 - Adishi to Iprari via Chkhunderi Pass (~19 km, +850 m / -950 m, 7-8 hours)",
+        },
+        {
+          type: "p",
+          text: "This is the day everyone remembers. Following the glacial river upstream toward the ice tongue of the Adishi Glacier, you reach the famous river crossing. Because snowmelt swells the water by midday, we leave Adishi early; when the current runs fast and cold, local villagers wait on the bank with sturdy horses to carry hikers safely across. From the far shore, a steep, steady climb brings you up to Chkhunderi Pass (around 2,720-2,740 m), where the cracked ice wall of Adishi Glacier sits almost close enough to touch.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/caucasus-glacier-wall.jpg",
+          alt: "Wide view of a crevassed white-and-grey Caucasus valley glacier descending between steep rocky moraines",
+          caption: "High-altitude glacial terrain in Upper Svaneti - raw rock, moraine ridges, and crevassed ice spilling from the main Caucasus chain.",
+        },
+        {
+          type: "p",
+          text: "The long descent leads down into the Kala valley. Just above the trail lies the quiet valley of Khalde - a village remembered across Georgia for the 1875-1876 Svaneti uprising, when local residents resisted heavy Tsarist taxes and imperial forces leveled the settlement after a fierce final stand. Walking through these valleys with that history in mind changes how you see every ruined stone wall. By late afternoon you reach the guesthouses of Iprari or neighboring Lalkhori.",
+        },
+        {
+          type: "h3",
+          text: "Day 4 - Iprari to Ushguli (~11 km, +400 m / -350 m, 4-5 hours)",
+        },
+        {
+          type: "p",
+          text: "Your final morning feels gentler. Climbing briefly to the hilltop hamlet of Davberi, the footpath winds through shady forest and open pastures above the Enguri River. Then the valley opens and Ushguli appears ahead - four distinct villages (Murqmeli, Chvibiani, Chazhashi, and Zhibiani) clustered at roughly 2,100 to 2,200 meters, making it one of the highest continuously inhabited communities in Europe.",
+        },
+        {
+          type: "p",
+          text: "Chazhashi, the core of Upper Svaneti's 1996 UNESCO World Heritage site, preserves more than 200 medieval stone buildings beneath the hilltop ruins locally called Queen Tamar's Castle (linked by tradition to Georgia's Golden Age monarch, who reigned from 1184 to 1213). Walk a little further up past Zhibiani to the small fortified 9th-to-10th-century Lamaria Church. Standing by its stone wall with Mount Shkhara's 5,193-meter wall of ice right in front of you is a fitting place to take off your boots before our 4x4 drive back to Mestia.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/lamaria-golden-hour.jpg",
+          alt: "Stone-walled Lamaria Church complex and its medieval Svan tower in golden evening sunlight against autumn slopes",
+          caption: "Lamaria Church and its stone watchtower in Zhibiani catching the last golden light of the afternoon.",
+        },
+        {
+          type: "h2",
+          text: "Traditions That Still Live Here: From Svan Tables to Lamproba",
+        },
+        {
+          type: "p",
+          text: "Half the joy of village-to-village hiking in Svaneti is what waits for you after a seven-hour walk. Every region in Georgia has its own kitchen, and Svaneti's is hearty, fragrant, and built for mountain air. You will almost certainly be served kubdari - warm bread stuffed with hand-chopped spiced beef or pork seasoned with Svanetian salt (a local blend of wild caraway, blue fenugreek, coriander, garlic, and red pepper). Alongside it come bowls of tashmijabi (creamy mashed potatoes beaten with stretchy fresh Sulguni cheese), crispy cornmeal chvishtari, fresh herbs, and homemade yogurt.",
+        },
+        {
+          type: "p",
+          text: "And Svaneti's culture does not pack up when hiking season ends. Every February, while snow lies deep over Mestia and Ushguli, villages gather after dark for Lamproba (Limpiari in Svan) - an ancient winter torch festival honoring departed ancestors and praying for spring, fertile harvests, and protection. Families carve dried birch branches into torches (lampari) - traditionally one for each man in the household - carry them to the churchyard in snow, light bonfires beside family graves, bake ritual cheese breads called lemziri, and sing Svaneti's haunting polyphonic songs into the night air.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/lamproba-winter-fires.jpg",
+          alt: "Winter night during the Lamproba festival in Svaneti with bonfires glowing in deep snow and illuminated stone towers on the hill above",
+          caption: "Lamproba night in February - bonfires glowing in the snow beneath illuminated Svan towers.",
+        },
+        {
+          type: "h2",
+          text: "Practical Notes Before You Pack",
         },
         {
           type: "ul",
           items: [
-            "Broken-in waterproof hiking boots with ankle support - trails can be muddy after afternoon showers.",
-            "Layered clothing: breathable base layer, warm fleece, and a reliable waterproof shell jacket.",
-            "Trekking poles - hugely helpful for the steep descent from Chkhunderi Pass.",
-            "Sun protection (high-SPF sunscreen, sunglasses, hat) and a 1.5-2 L refillable water bottle.",
-            "Personal outdoor travel insurance covering mountain trekking up to 3,000 m.",
+            "Best window: Mid-June to early October. Snow lingers on Chkhunderi Pass into early June; July and August bring wildflowers and lively villages, while September offers crisp skies and golden birch trees.",
+            "Fitness: No technical climbing is involved, but you should be comfortable walking 5 to 8 hours on mountain trails with 700-950 m of daily elevation change.",
+            "Footwear & poles: Bring broken-in waterproof hiking boots with ankle support - trails get muddy quickly after summer rain - and trekking poles for the descent off Chkhunderi Pass.",
+            "Layers & rain gear: Mountain weather shifts fast even in July. Pack a real waterproof shell, a warm fleece for cool evenings at 2,100 m, sun protection, and a 1.5-2 L water bottle.",
+            "Insurance & pacing: Carry personal outdoor travel insurance covering hiking up to 3,000 m, and let your guide pace the river crossing and weather calls.",
           ],
         },
         {
           type: "callout",
-          title: "Why Trek With a GMGA-Certified Local Guide?",
-          text: "A certified local guide handles guesthouse reservations, safe timing for the Adishi glacial river crossing, weather adjustments, and the return 4x4 transfer from Ushguli to Mestia - while introducing you to real Svan families along the way.",
+          title: "Walking With Local Guides Who Know Every Turn",
+          text: "When you walk Mestia to Ushguli with our GMGA-certified local guides, guesthouses, meals, safe timing for the Adishi river crossing, and your return 4x4 transfer from Ushguli to Mestia are all taken care of - leaving you free to listen to the stories of the villages and enjoy every kilometer at your own rhythm.",
         },
       ],
     },
     ka: {
-      title: "მესტია-უშგულის 4-დღიანი ლაშქრობა: დაგეგმვის სრული გზამკვლევი",
+      title: "მესტიიდან უშგულამდე: სვანეთის ცოცხალი ისტორია და 4-დღიანი ბილიკის გზამკვლევი",
       excerpt:
-        "ყველაფერი, რაც უნდა იცოდეთ საქართველოს ყველაზე ცნობილ სალაშქრო მარშრუტზე: დღიური მანძილები, ჩხუტნერის უღელტეხილი, საოჯახო სასტუმროები, სეზონი და აღჭურვილობა.",
-      seoTitle: "მესტია-უშგულის 4-დღიანი ლაშქრობის გზამკვლევი | MM Travel Georgia",
+        "მესტია-უშგულის ლაშქრობა მხოლოდ ოთხდღიანი სიარული არ არის მყინვარებს შორის. ეს არის შეხვედრა საუკუნოვან კოშკებთან, მაჩუბის კერასთან, ადიშის ოთხთავის სოფელთან, ზამთრის ლამპრობის ტრადიციასთან და იმ ხალხთან, ვინც ეს მთები დღემდე ცოცხლად შემოინახა.",
+      seoTitle: "მესტია-უშგულის ლაშქრობა და სვანეთის ისტორია | MM Travel Georgia",
       seoDescription:
-        "სრული გზამკვლევი მესტია-უშგულის 4-დღიანი ტრეკინგისთვის: მარშრუტი დღეების მიხედვით, საუკეთესო სეზონი, ადიშის მდინარის გადაკვეთა და ეკიპირება.",
+        "დაზუსტებული გზამკვლევი მესტია-უშგულის 4-დღიან ლაშქრობაზე: სვანეთის ისტორია, კოშკები და მაჩუბი, ადიშის ოთხთავი (897 წ.), ჩხუტნერის უღელტეხილი, უშგულის 4 სოფელი, ლამპრობა და პრაქტიკული რჩევები.",
       quickFacts: [
         { label: "სრული მანძილი", value: "~60 კმ (4 სალაშქრო დღე)" },
-        { label: "უმაღლესი წერტილი", value: "ჩხუტნერის უღელტეხილი (~2,740 მ)" },
+        { label: "უმაღლესი უღელტეხილი", value: "ჩხუტნერი (~2,720-2,740 მ)" },
+        { label: "UNESCO-ს სტატუსი", value: "ზემო სვანეთი (1996 წლიდან)" },
         { label: "საუკეთესო სეზონი", value: "ივნისის შუა რიცხვები - ოქტომბრის დასაწყისი" },
-        { label: "განთავსება", value: "საოჯახო სასტუმროები (ორჯერადი კვებით)" },
       ],
       blocks: [
         {
           type: "p",
-          text: "მესტია-უშგულის 4-დღიანი ლაშქრობა ზემო სვანეთში კავკასიონის ყველაზე პოპულარული მრავალდღიანი მარშრუტია. სოფლიდან სოფელში სიარული, სვანური კოშკები, ადგილობრივი სტუმართმოყვარეობა და შხარას მყინვარების პანორამები ამ გზას დაუვიწყარს ხდის.",
+          text: "ვისაც ერთხელ მაინც გაუვლია ფეხით მესტიიდან უშგულამდე, იცის - ამ გზას მხოლოდ მყინვარებისა და მწვერვალების გამო არ იმახსოვრებენ. რა თქმა უნდა, შხარასა და თეთნულდის ყურება დაუვიწყარია, მაგრამ შინ დაბრუნებულებს სულ სხვა დეტალებიც ამოუტივტივდებათ ხოლმე: დილის ნისლში გაღვიძებული ადიში, ქვის ვიწრო შარა, საოჯახო სასტუმროს აივანზე ჩაის ჭიქა და ახლად გამომცხვარი კუბდარის სუნი. ამ ბილიკზე ცარიელ ნაკრძალში კი არ დადიხარ - იმ ძველ გზებზე მიაბიჯებ, რომლებიც საუკუნეების მანძილზე სვანურ თემებს ერთმანეთთან აკავშირებდა.",
         },
         {
           type: "h2",
-          text: "მარშრუტი დღეების მიხედვით",
+          text: "რატომ იქცა სვანეთი საქართველოს საგანძურის მცველად",
         },
         {
-          type: "ol",
-          items: [
-            "დღე 1 - მესტია → ჟაბეში (~18 კმ, 6-7 სთ): ტყის ბილიკები და ხედები მულახის ხეობაზე.",
-            "დღე 2 - ჟაბეში → ადიში (~12 კმ, 5-6 სთ): თეთნულდის ფერდობები და ადიშის ულამაზესი ხეობა.",
-            "დღე 3 - ადიში → იფრარი ჩხუტნერის უღელტეხილით (~19 კმ, 7-8 სთ): ადიშის მდინარის გადაკვეთა და 360-გრადუსიანი მყინვარების ხედები (~2,740 მ).",
-            "დღე 4 - იფრარი → უშგული (~11 კმ, 4-5 სთ): მშვიდი ფინალი უშგულში შხარას ფონზე და 4x4 ტრანსფერი მესტიაში.",
-          ],
+          type: "p",
+          text: "სვანეთის გეოგრაფიას რომ შეხედავ, მაშინვე გასაგები ხდება მისი ხასიათი. ზემო სვანეთი ენგურის ზემო ხეობაშია მოქცეული და გარშემო ოთხი და ხუთიათასიანი მთებითაა შემოზღუდული - მათ შორისაა საქართველოს უმაღლესი მწვერვალი შხარა (5,193 მ), თეთნულდი (4,858 მ) და ორთავა უშბა. საუკუნეების განმავლობაში წლის თითქმის ნახევარი უღელტეხილები თოვლით იყო ჩაკეტილი, ვიწრო კლდოვან ხეობებში კი დიდი მტრის ჯარი თითქმის ვერ აღწევდა.",
+        },
+        {
+          type: "p",
+          text: "სწორედ ამ მიუვალობის გამო, როცა ბარის საქართველოს მონღოლების, სპარსელების თუ ოსმალების შემოსევები ემუქრებოდა, მეფეები და ეკლესია-მონასტრები ყველაზე ძვირფას სიწმინდეებს - ჭედურ ხატებს, ჯვრებსა და ხელნაწერებს - სვანეთში ხიზნავდნენ. სვანური თემები მათ თაობიდან თაობას უფრთხილდებოდნენ. დღეს ამ საგანძურის დიდი ნაწილი მესტიაში, სვანეთის ისტორიისა და ეთნოგრაფიის მუზეუმში ინახება. მათ შორის გამორჩეულია 897 წელს შატბერდის მონასტერში გადაწერილი ადიშის ოთხთავი - უძველესი დათარიღებული ქართული სახარება, რომელიც საუკუნეების განმავლობაში სწორედ იმ პატარა სოფელ ადიშში იყო დაცული, სადაც ამ ლაშქრობის მეორე ღამეს ვათევთ.",
+        },
+        {
+          type: "p",
+          text: "ამ მრავალსაუკუნოვანმა იზოლაციამ ენაც განსაკუთრებულად შემოინახა: სვანური ენა ქართულთან, მეგრულთან და ლაზურთან ერთად ქართველურ ენათა ოჯახს ეკუთვნის და მის ყველაზე არქაულ შტოდ მიიჩნევა.",
         },
         {
           type: "image",
-          src: "/images/tours/mestia-ushguli/gallery-02.webp",
-          alt: "ალპური ხეობის ხედი მესტია-უშგულის ბილიკიდან",
-          caption: "ალპური მდელოები და მყინვარების ხედები მესტია-უშგულის მარშრუტზე.",
+          src: "/images/blog/mestia-ushguli/svan-tower-snow-mist.jpg",
+          alt: "თოვლიან ფერდობზე მდგარი სვანური კოშკი და ქვის სახლები თოვაში",
+          caption: "ზამთრის თოვლში ჩაფლული სვანური კოშკი - ასეთი იყო სვანეთი წლის თითქმის ნახევარი, სწორედ ამ მიუვალობამ შემოუნახა მას სიწმინდეები.",
+        },
+        {
+          type: "h2",
+          text: "კოშკები და მაჩუბი - როგორ ცხოვრობდა სვანური ოჯახი",
+        },
+        {
+          type: "p",
+          text: "მესტიიდან უშგულამდე თითქმის ყველა სოფელში შეგხვდებათ ქვის კოშკები. შემორჩენილი კოშკების უმეტესობა IX-XII საუკუნეებშია ნაგები; ისინი ჩვეულებრივ 3-დან 5 სართულამდეა (დაახლოებით 20-25 მეტრი) და ზემოთკენ ოდნავ ვიწროვდება, რაც მიწისძვრებისა და მძიმე თოვლის დროს სიმყარეს მატებდა. პირველ სართულზე კარი არასდროს კეთდებოდა - კოშკში მეორე სართულიდან ხის კიბით ადიოდნენ, საფრთხის დროს კი კიბეს შიგნით ითრევდნენ. რადგან გარეშე მტერი აქ იშვიათად ამოდიოდა, კოშკი ხშირად გვარებს შორის დაპირისპირების დროს იცავდა ოჯახს და ამავე დროს საგვარეულოს სიძლიერის ნიშანიც იყო.",
+        },
+        {
+          type: "p",
+          text: "კოშკის გვერდით ან მასზე მიდგმული იდგა მაჩუბი - სვანური ზამთრის საცხოვრებელი სახლი. ექვსთვიან მკაცრ ზამთარში ადამიანები და საქონელი ერთ დიდ ქვის დარბაზში ცხოვრობდნენ, ერთმანეთისგან ხის ჩუქურთმებიანი ტიხრით (ბოგით) გამოყოფილნი. შუაში კერა ენთო, ზემოდან რკინის ჯაჭვზე ქვაბი ეკიდა, ცხოველების სითბო კი მთელ სახლს ათბობდა. იქვე იდგა ხის აკვანი და სვანური საკარცხული - ოჯახის უფროსის ჩუქურთმებიანი სავარძელი.",
+        },
+        {
+          type: "image",
+          src: "/images/tours/mestia-ushguli/gallery-03.webp",
+          alt: "ტრადიციული სვანური მაჩუბის ინტერიერი ხის ჩუქურთმებიანი ბაგით, კერით, ქვაბითა და აკვნით",
+          caption: "ავთენტური სვანური მაჩუბის ინტერიერი: უკანა კედელზე ხის ჩუქურთმებიანი საქონლის სადგომი, წინ კი კერა, ქვაბი და ხის აკვანი.",
+        },
+        {
+          type: "h2",
+          text: "ოთხი დღე ფეხით: რას ნახავთ თითოეულ ეტაპზე",
+        },
+        {
+          type: "p",
+          text: "მთლიანი მარშრუტი დაახლოებით 60 კილომეტრია. ზურგზე მხოლოდ დღის მსუბუქი ჩანთა გკიდიათ, ღამეს კი სოფლის საოჯახო სასტუმროებში ათევთ, სადაც საღამოს ვახშამი და დილის საუზმე გხვდებათ.",
+        },
+        {
+          type: "h3",
+          text: "დღე 1 - მესტია → ჟაბეში (~18 კმ, +700 მ / -400 მ, 6-7 საათი)",
+        },
+        {
+          type: "p",
+          text: "დილით მესტიიდან გავდივართ და ტყის ბილიკით ნელ-ნელა ზემოთ ავდივართ, სანამ მულახის თემის ფართო ხეობა არ გადაიშლება. უკან მოიხედავ და მოწმენდილ ცაზე უშბას ორი მწვერვალი დგას; წინ კი თეთნულდის თეთრი პირამიდა (4,858 მ) გაცილებს ჟაბეშამდე - მშვიდ, კოშკებიან სოფლამდე.",
+        },
+        {
+          type: "h3",
+          text: "დღე 2 - ჟაბეში → ადიში (~12 კმ, +800 მ / -500 მ, 5-6 საათი)",
+        },
+        {
+          type: "p",
+          text: "მანძილი მოკლეა, მაგრამ აღმართი ნამდვილი მთისაა - თეთნულდის ფერდობებზე დეკისა და ალპური მდელოების გავლით. ქედს რომ გადააბიჯებ, სრულიად სხვა, ჩაკეტილ ხეობაში ეშვები და ადიშში (დაახლოებით 2,040-2,100 მ) ჩადიხარ. აქ ზამთარში მხოლოდ რამდენიმე ოჯახი რჩება. საღამოს სოფელში მხოლოდ მდინარე ადიშჭალას ხმა ისმის და უცნაურად თბილი შეგრძნება გეუფლება, როცა იცი, რომ სწორედ აქ ინახებოდა 897 წლის ადიშის ოთხთავი.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "წიწვოვან ტყეებს ზემოთ აღმართული უშბა და მოლაშქრეები მაღალმთიან ფიქლოვან ქედზე.",
+          images: [
+            {
+              src: "/images/blog/mestia-ushguli/ushba-winter-peaks.jpg",
+              alt: "დათოვლილი ორთავა მწვერვალი უშბა მწვანე წიწვოვან ქედებს ზემოთ",
+            },
+            {
+              src: "/images/blog/mestia-ushguli/ridge-hikers-trail.jpg",
+              alt: "სამი მოლაშქრე სალაშქრო ჯოხებით ვიწრო ფიქლოვან ქედზე",
+            },
+          ],
+        },
+        {
+          type: "h3",
+          text: "დღე 3 - ადიში → იფრარი ჩხუტნერის უღელტეხილით (~19 კმ, +850 მ / -950 მ, 7-8 საათი)",
+        },
+        {
+          type: "p",
+          text: "ეს მთელი ლაშქრობის მთავარი დღეა. დილით ადრე ავუყვებით ადიშჭალას ხეობას, სანამ მყინვარის ნადნობი წყალი აიწევს. მდინარის გადაკვეთაზე, როცა დინება სწრაფი და ცივია, ადგილობრივი მეცხენეები ცხენებით გვეხმარებიან. მეორე ნაპირიდან კი ციცაბო ბილიკი ჩხუტნერის უღელტეხილზე (~2,720-2,740 მ) აგვიყვანს - იქიდან ადიშის მყინვარის დაბზარული ყინულის კედელი თითქოს ხელის გაწვდენაზეა.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/caucasus-glacier-wall.jpg",
+          alt: "დაბზარული მყინვარი კავკასიონის კლდოვან კედლებს შორის ზემო სვანეთში",
+          caption: "კავკასიონის მაღალმთიანი მყინვარები - ყინულოვანი ნაპრალები და მორენები მთავარი ქედის ძირში.",
+        },
+        {
+          type: "p",
+          text: "უღელტეხილიდან კალას ხეობაში ვეშვებით. გზად გავივლით ხალდეს ხეობის სიახლოვეს - იმ სოფლის, რომელიც 1875-1876 წლებში მეფის რუსეთის გადასახადების წინააღმდეგ აჯანყდა და უთანასწორო ბრძოლის შემდეგ იმპერიის ჯარმა მიწასთან გაასწორა. ამ ისტორიის ცოდნისას ყოველ დანგრეულ ქვის კედელს სხვა თვალით უყურებ. საღამოს იფრარის ან ლალხორის საოჯახო სასტუმროში ვჩერდებით.",
+        },
+        {
+          type: "h3",
+          text: "დღე 4 - იფრარი → უშგული (~11 კმ, +400 მ / -350 მ, 4-5 საათი)",
+        },
+        {
+          type: "p",
+          text: "ბოლო დღე შედარებით მსუბუქი და მშვიდია. დავბერის გავლით არყის ტყეებსა და საძოვრებზე მივდივართ, სანამ ხეობა გაიხსნება და წინ უშგული გამოჩნდება. უშგული ოთხი სოფლისგან შედგება - მურყმელი, ჩვიბიანი, ჩაჟაში და ჟიბიანი - და ზღვის დონიდან დაახლოებით 2,100-2,200 მეტრზე მდებარეობს, რაც მას ევროპის ერთ-ერთ უმაღლეს მუდმივად დასახლებულ თემად აქცევს.",
+        },
+        {
+          type: "p",
+          text: "ჩაჟაში 1996 წლიდან UNESCO-ს მსოფლიო მემკვიდრეობის მუზეუმ-ნაკრძალია და 200-ზე მეტ შუა საუკუნეების ნაგებობას აერთიანებს; მის თავზე ბორცვზე თამარ მეფის ციხედ წოდებული ნანგრევებია (ხალხური გადმოცემა მას XII-XIII საუკუნეების თამარ მეფეს უკავშირებს). ჟიბიანის ზემოთ კი IX-X საუკუნეების ლამარიას გამაგრებული ეკლესია დგას. ლამარიას გალავანთან ჩამოჯდომა და წინ აღმართული 5,193-მეტრიანი შხარას ყურება საუკეთესო წერტილია ოთხდღიანი გზის დასასრულებლად, სანამ 4x4 მანქანით მესტიაში დავბრუნდებით.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/lamaria-golden-hour.jpg",
+          alt: "ლამარიას გამაგრებული ეკლესია და სვანური კოშკი მზის ჩასვლის ოქროსფერ შუქზე, უშგული",
+          caption: "უშგულის ლამარიას ეკლესია და კოშკი სექტემბრის ოქროსფერ საღამოს შუქზე.",
+        },
+        {
+          type: "h2",
+          text: "ცოცხალი ტრადიციები: სვანური სუფრიდან ზამთრის ლამპრობამდე",
+        },
+        {
+          type: "p",
+          text: "სვანეთში სოფლიდან სოფელში სიარულის ნახევარი სიამოვნება საღამოს სუფრაა. შვიდსაათიანი ბილიკის შემდეგ მაგიდაზე დაგხვდებათ ცხელი კუბდარი - წვრილად დაჭრილი ხორცითა და სვანური მარილით (გიცრული, უცხო სუნელი, ქინძი, ნიორი, წიწაკა) შეზავებული ღვეზელი; გვერდით - თაშმიჯაბი (ყველით აზელილი ცხელი კარტოფილის პიურე), ჭვიშტარი, სოფლის მაწონი და მთის ბალახების ჩაი.",
+        },
+        {
+          type: "p",
+          text: "სვანეთის ცხოვრება არც ზამთარში ჩერდება. ყოველ თებერვალში, როცა მესტიასა და უშგულში ღრმა თოვლი დევს, აქ უძველესი დღესასწაული ლამპრობა (სვანურად - ლიმპიარი) იმართება. ოჯახები წინასწარ გამომშრალი არყის ხის ტოტებისგან ჩირაღდნებს (ლამპრებს) ამზადებენ - ტრადიციულად ოჯახის თითოეული მამაკაცის სახელზე - საღამოს კი წინაპართა საფლავებთან ანთებენ ცეცხლს, სულების გასათბობად, მშვიდობიანი გაზაფხულისა და ბარაქიანი წლის სათხოვნელად. იცხობა რიტუალური პური ლემზირი და თოვლიან ღამეში სვანური მრავალხმიანი სიმღერა ისმის.",
+        },
+        {
+          type: "image",
+          src: "/images/blog/mestia-ushguli/lamproba-winter-fires.jpg",
+          alt: "ლამპრობის ზამთრის ღამე სვანეთში - თოვლში ანთებული კოცონები და განათებული კოშკები ბორცვზე",
+          caption: "ლამპრობის ღამე თებერვალში - თოვლში ანთებული ჩირაღდნები და ბორცვზე განათებული სვანური კოშკები.",
+        },
+        {
+          type: "h2",
+          text: "რა გაითვალისწინოთ გამგზავრებამდე",
+        },
+        {
+          type: "ul",
+          items: [
+            "როდის წავიდეთ: ივნისის შუა რიცხვებიდან ოქტომბრის დასაწყისამდე. ივნისის დასაწყისში ჩხუტნერზე ჯერ კიდევ დევს თოვლი; ივლის-აგვისტო ყვავილობისა და ყველაზე თბილი დღეების დროა, სექტემბერში კი ჰაერი კრისტალურად სუფთაა და ტყეები ოქროსფრად იფერება.",
+            "მომზადება: ტექნიკური მთამსვლელობა არ სჭირდება, მაგრამ საჭიროა დღეში 5-8 საათი მთის ბილიკზე სიარულის გამოცდილება (+700-950 მ აღმართებით).",
+            "ფეხსაცმელი და ჯოხები: უკვე გატეხილი, წყალგაუმტარი სალაშქრო ფეხსაცმელი კოჭის დაცვით და სალაშქრო ჯოხები (ჩხუტნერიდან დაშვებაზე ძალიან დაგეხმარებათ).",
+            "ტანსაცმელი: ივლისშიც კი აუცილებელია წყალგაუმტარი საწვიმარი, თბილი ფლისი საღამოებისთვის (2,100 მ-ზე გრილა), მზისგან დაცვა და 1.5-2 ლ წყლის ბოთლი.",
+          ],
         },
         {
           type: "callout",
-          title: "GMGA გიდის რჩევა",
-          text: "ბილიკი ივნისის შუა რიცხვებიდან ოქტომბრის დასაწყისამდეა საუკეთესო. აუცილებლად იქონიეთ წყალგაუმტარი სალაშქრო ფეხსაცმელი, სალაშქრო ჯოხები და წვიმის ქურთუკი.",
+          title: "გაიარე გზა ადგილობრივ GMGA გიდებთან ერთად",
+          text: "ჩვენთან ერთად მესტია-უშგულზე წასვლისას წინასწარ არის დაგეგმილი საოჯახო სასტუმროები, კვება, ადიშის მდინარის უსაფრთხო გადაკვეთა და უშგულიდან მესტიაში 4x4 ტრანსფერი - თქვენ მხოლოდ ბილიკით, ისტორიითა და სვანეთის სტუმართმოყვარეობით ტკბებით.",
         },
       ],
     },
