@@ -650,12 +650,9 @@ const BlogPost = () => {
                     const tourImg = getTourPreview(
                       getTourImage(primaryTour.slug, primaryTour.featuredImage),
                     );
-                    const safeTourImg = tourImg.includes("/__l5e/")
-                      ? post.coverImage
-                      : tourImg;
                     return (
                       <TourImage
-                        src={safeTourImg}
+                        src={tourImg}
                         fallback={post.coverImage}
                         alt={primaryTourLocalized.title}
                         className="w-full h-full object-cover"
@@ -984,6 +981,8 @@ const BlogPost = () => {
             <img
               src={activeLightboxPhoto.src}
               alt={activeLightboxPhoto.alt}
+              loading="lazy"
+              decoding="async"
               className="max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-2xl"
             />
             {activeLightboxPhoto.caption && (
