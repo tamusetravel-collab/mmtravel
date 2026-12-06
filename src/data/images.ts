@@ -77,7 +77,7 @@ export const tourImageMap: Record<string, string> = {
   "mestia-to-ushguli-4-day-classical-trek": mestiaUshguliImages[0],
   "trek-to-kelitsadi-lake": kelitsadiLakeImages[0],
   "trek-to-tobavarchkhili-lake": tobavarchkhiliImages[0],
-  "everest-base-camp-trek-see-the-majestic-mt-everest": tushetiImages[0],
+  "tusheti-4-day-overland-adventure": tushetiImages[0],
   "tbilisi-kakheti": tbilisiKakhetiImages[0],
   "kutaisi-bakuriani-batumi": kutaisiBakurianiBatumiImages[0],
   "kutaisi-martvili-batumi": kutaisiMartviliBatumiImages[0],
@@ -130,7 +130,7 @@ export const tourGalleryMap: Record<string, string[]> = {
   "canyoning-shkhmeri-canyon": [],
   "canyoning-lekhidari-canyon": [],
   "9-day-georgia-4x4-off-road-tour": [tushetiImages[3], tushetiImages[5], tushetiImages[12], kazbegiSnowshoeImages[0], kazbegiSnowshoeImages[5], kazbegiSnowshoeImages[8]],
-  "everest-base-camp-trek-see-the-majestic-mt-everest": [...tushetiImages.slice(1)],
+  "tusheti-4-day-overland-adventure": [...tushetiImages.slice(1)],
 };
 
 export const destinationImages = {

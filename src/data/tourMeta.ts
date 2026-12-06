@@ -130,7 +130,7 @@ const categoryOverrides: Record<string, CategorySlug[]> = {
   "overland-guria-to-upper-adjara": ["overland-tours"],
   "9-day-georgia-4x4-off-road-tour": ["overland-tours"],
   "vashlovani-2-day-4x4-semi-desert-tour": ["overland-tours"],
-  "everest-base-camp-trek-see-the-majestic-mt-everest": ["overland-tours"],
+  "tusheti-4-day-overland-adventure": ["overland-tours"],
 
   // Cultural & Wine Tours - city / heritage / wine / sightseeing tours
   "winter-activities-in-georgia": ["rafting"],
@@ -209,12 +209,10 @@ export const filterRegions = [
 ];
 
 const deriveRegions = (tour: Tour): string[] => {
-  const hay = [tour.title, tour.excerpt, tour.overview, tour.itinerary, ...tour.destinations]
-    .join(" ")
-    .toLowerCase();
+  const hay = [tour.title, tour.excerpt, tour.overview, tour.itinerary, ...tour.destinations].join(" ");
   const out = new Set<string>();
   for (const [region, kws] of Object.entries(regionKeywords)) {
-    if (kws.some((k) => hay.includes(k))) out.add(region);
+    if (kws.some((k) => new RegExp(`\\b${k}\\b`, "i").test(hay))) out.add(region);
   }
   tour.destinations.forEach((d) => {
     if (filterRegions.includes(d)) out.add(d);
@@ -304,6 +302,13 @@ const buildMeta = (tour: Tour): TourMeta => {
 export const tourMetaMap: Record<string, TourMeta> = Object.fromEntries(
   tours.map((t) => [t.slug, buildMeta(t)]),
 );
+
+const mestiaUshguliMeta = tourMetaMap["mestia-to-ushguli-4-day-classical-trek"];
+if (mestiaUshguliMeta) {
+  mestiaUshguliMeta.regions = ["Svaneti"];
+  mestiaUshguliMeta.startEnd = "Mestia - Mestia";
+  mestiaUshguliMeta.groupSize = "2-18";
+}
 
 // The brief supplies route facts, not duration, difficulty or departure format.
 const kakhisiMeta = tourMetaMap["kakhisi-lake-trek"];
@@ -661,7 +666,7 @@ export const parseHighlights = (overview: string, excerpt: string): string[] => 
 export const parseGear = (overview: string): string[] =>
   dedupe(sectionLines(overview, gearHeading)).slice(0, 12);
 
-export const parseItinerary = (itinerary: string, lang: Lang): ItineraryStep[] => {
+export const parseItinerary = (itinerary: string, lang: Lang, isSingleDay = false): ItineraryStep[] => {
   if (!itinerary?.trim()) return [];
   const blocks = itinerary.split(/\n\s*\n+/).map((b) => b.trim()).filter(Boolean);
   return blocks.map((block, i) => {
@@ -675,8 +680,11 @@ export const parseItinerary = (itinerary: string, lang: Lang): ItineraryStep[] =
       title = head.slice(0, colon).trim();
       body = [head.slice(colon + 1).trim(), rest].filter(Boolean).join("\n");
     }
+    const usesStage = isSingleDay && blocks.length > 1 && !/^(day|დღე)\s*\d+/i.test(title);
     return {
-      label: lang === "ka" ? `დღე ${i + 1}` : `Day ${i + 1}`,
+      label: usesStage
+        ? (lang === "ka" ? `ეტაპი ${i + 1}` : `Stage ${i + 1}`)
+        : (lang === "ka" ? `დღე ${i + 1}` : `Day ${i + 1}`),
       title,
       body,
     };
@@ -692,7 +700,7 @@ export const parseTourContent = (tour: Tour, lang: Lang): ParsedTourContent => {
     subtitle: L.excerpt,
     overview: tour.slug === "kakhisi-lake-trek" ? L.overview : parseOverviewText(L.overview),
     highlights: parseHighlights(L.overview, L.excerpt),
-    itinerary: parseItinerary(X.itinerary, lang),
+    itinerary: parseItinerary(X.itinerary, lang, meta.days === 1),
     includes: X.costIncludes ?? [],
     excludes: X.costExcludes ?? [],
     gear: tour.slug === "kakhisi-lake-trek"

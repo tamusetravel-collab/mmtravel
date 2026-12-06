@@ -59,7 +59,9 @@ const Tours = () => {
         <Reveal>
           <p className="eyebrow mb-4">{t(T.nav.tours)}</p>
           <h1 className="font-serif text-3xl md:text-6xl text-ivory leading-tight break-words hyphens-auto">{t(T.toursPage.title)}</h1>
-          <p className="mt-4 text-muted-foreground max-w-xl">{t(T.toursPage.subtitle)}</p>
+          <p className="mt-4 text-muted-foreground max-w-xl">
+            {tours.length} {t({ en: "private adventures across Georgia", ka: "ინდივიდუალური ტური საქართველოში" })}
+          </p>
         </Reveal>
 
         <div className="mt-12 grid lg:grid-cols-[280px_1fr] gap-8">

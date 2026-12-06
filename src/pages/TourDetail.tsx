@@ -6,12 +6,16 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  CloudRain,
   Compass,
   Link as LinkIcon,
+  Mail,
   MapPin,
   MessageCircle,
   Mountain,
+  RefreshCw,
   Share2,
+  ShieldCheck,
   Sparkles,
   Users,
   XCircle,
@@ -38,6 +42,7 @@ import { Seo, SITE_URL } from "@/components/Seo";
 import { RelatedTours } from "@/components/RelatedTours";
 import { TourPricing } from "@/components/TourPricing";
 import { getPricingTable, isHorseItem } from "@/data/pricing";
+import { formatTourCardPrice } from "@/lib/formatPrice";
 
 const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი", Ghebi: "ღები" };
 import NotFound from "./NotFound";
@@ -59,9 +64,12 @@ const TourDetail = () => {
     : parsed;
   const meta = getTourMeta(tour.slug);
 
-  const priceLabel = tour.priceLabel?.[lang] ?? (tour.price
-    ? `${priced ? t({ en: "From", ka: "დან" }) + " " : ""}${tour.currency} ${tour.price.toLocaleString()}`
-    : t(T.toursSection.onRequest));
+  const priceLabel = tour.priceLabel?.[lang] ?? formatTourCardPrice(
+    tour.price,
+    tour.currency || "USD",
+    lang,
+    t(T.toursSection.onRequest),
+  );
 
   const gallery = getTourGallery(tour.slug, tour.featuredImage);
   const heroImage = getTourImage(tour.slug, tour.featuredImage);
@@ -96,7 +104,18 @@ const TourDetail = () => {
       label: t({ en: "Type", ka: "ტიპი" }),
       value: meta.tourType.map((tt) => t(tourTypeLabels[tt])).join(" / "),
     },
-  ];
+  ].filter((m) => Boolean(m.value && m.value.trim()));
+
+  const metricsColsClass =
+    metrics.length <= 2
+      ? "grid-cols-2"
+      : metrics.length === 3
+        ? "grid-cols-1 sm:grid-cols-3"
+        : metrics.length === 4
+          ? "grid-cols-2 lg:grid-cols-4"
+          : metrics.length === 5
+            ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+            : "grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
 
   const jsonLd: Record<string, unknown>[] = [
     {
@@ -253,17 +272,19 @@ const TourDetail = () => {
       </section>
 
       {/* Key metrics bar */}
-      <section className="container-luxe -mt-8 relative z-10">
-        <div className="rounded-2xl border border-border bg-card/80 backdrop-blur-xl shadow-lg grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-border/70 overflow-hidden">
-          {metrics.map((m) => (
-            <div key={m.label} className="p-5">
-              <m.icon size={16} className="text-gold" />
-              <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{m.label}</p>
-              <p className="mt-1 text-sm text-foreground leading-snug">{m.value || "-"}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {metrics.length > 0 && (
+        <section className="container-luxe -mt-8 relative z-10">
+          <div className={`rounded-2xl border border-border bg-card/85 backdrop-blur-xl shadow-lg grid ${metricsColsClass} divide-x divide-y lg:divide-y-0 divide-border/70 overflow-hidden`}>
+            {metrics.map((m) => (
+              <div key={m.label} className="p-5">
+                <m.icon size={16} className="text-gold" />
+                <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{m.label}</p>
+                <p className="mt-1 text-sm text-foreground leading-snug">{m.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="container-luxe mt-16 grid lg:grid-cols-3 gap-14">
         <div className="lg:col-span-2 space-y-16">
@@ -410,6 +431,56 @@ const TourDetail = () => {
             </Reveal>
           )}
 
+          {/* Booking, Safety & Cancellation Policy */}
+          <Reveal>
+            <section>
+              <p className="eyebrow mb-6">{t({ en: "Booking, safety & cancellation", ka: "ჯავშანი, უსაფრთხოება და გაუქმება" })}</p>
+              <div className="grid sm:grid-cols-3 gap-4">
+                <div className="rounded-2xl border border-border bg-card/70 p-5">
+                  <RefreshCw size={18} className="text-gold mb-3" strokeWidth={1.6} />
+                  <h3 className="font-serif text-lg text-foreground mb-1.5">
+                    {t({ en: "Flexible Booking", ka: "მოქნილი ჯავშანი" })}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {t({
+                      en: "No online prepayment required to inquire. Confirm dates directly with your local guide with flexible rescheduling if plans change.",
+                      ka: "მოთხოვნის გაგზავნისას წინასწარი გადახდა არ გჭირდებათ. თარიღებსა და პირობებს პირდაპირ გიდთან ათანხმებთ.",
+                    })}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-border bg-card/70 p-5">
+                  <CloudRain size={18} className="text-gold mb-3" strokeWidth={1.6} />
+                  <h3 className="font-serif text-lg text-foreground mb-1.5">
+                    {t({ en: "Weather & Safety First", ka: "ამინდი და უსაფრთხოება" })}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {t({
+                      en: "Led by certified mountain, rafting, or canyoning guides. If mountain or river conditions turn unsafe, we adapt the route or reschedule safely.",
+                      ka: "ყველა ტურს სერტიფიცირებული გიდი უძღვება. ცუდი ამინდის ან წყლის მაღალი დონის შემთხვევაში მარშრუტი უსაფრთხოდ იცვლება ან გადაიდება.",
+                    })}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-border bg-card/70 p-5">
+                  <ShieldCheck size={18} className="text-gold mb-3" strokeWidth={1.6} />
+                  <h3 className="font-serif text-lg text-foreground mb-1.5">
+                    {t({ en: "Insurance & Gear", ka: "დაზღვევა და ეკიპირება" })}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {meta.categories.includes("canyoning")
+                      ? t({
+                          en: "Full 5 mm wetsuit, helmet, harness, and safety briefing are provided. Basic comfort in water and sturdy closed-toe shoes are recommended; travel insurance is personal.",
+                          ka: "5 მმ ნეოპრენის კოსტიუმი, ჩაფხუტი, ქამარი და სრული ინსტრუქტაჟი შედის ფასში. სასურველია წყალში თავისუფლად ყოფნა და დახურული ფეხსაცმელი; დაზღვევა ინდივიდუალურია.",
+                        })
+                      : t({
+                          en: "Personal outdoor travel insurance covering mountain trekking or adventure sports is strongly recommended before departure.",
+                          ka: "მთის ლაშქრობებსა და სათავგადასავლო ტურებზე რეკომენდებულია ინდივიდუალური სამოგზაურო დაზღვევა.",
+                        })}
+                  </p>
+                </div>
+              </div>
+            </section>
+          </Reveal>
+
           {/* FAQs */}
           {C.faqs.length > 0 && (
             <Reveal>
@@ -440,6 +511,14 @@ const TourDetail = () => {
               <div>
                 <p className="eyebrow text-[10px] mb-2">{t({ en: "Price", ka: "ფასი" })}</p>
                 <p className="font-serif text-3xl text-gold">{priceLabel}</p>
+                {priced && (
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    {t({
+                      en: "Per person at largest group size - use the calculator on this page for your exact group price.",
+                      ka: "ფასი დამოკიდებულია ჯგუფის ზომაზე - ზუსტი ფასი ნახეთ კალკულატორში.",
+                    })}
+                  </p>
+                )}
               </div>
 
               {tour.tripTypes.length > 0 && (
@@ -468,6 +547,12 @@ const TourDetail = () => {
                 className="btn-ghost-gold w-full text-center flex items-center justify-center gap-2"
               >
                 <MessageCircle size={14} /> WhatsApp
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Tour Inquiry: ${C.title}`)}`}
+                className="w-full text-center flex items-center justify-center gap-2 py-2.5 text-[11px] uppercase tracking-[0.15em] text-foreground/80 hover:text-gold border border-border rounded-sm transition-colors"
+              >
+                <Mail size={14} /> {t({ en: "Ask by Email", ka: "მოგვწერეთ ელფოსტაზე" })}
               </a>
               <button
                 type="button"

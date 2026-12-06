@@ -78,11 +78,7 @@ const Adventures = () => {
                       {count} {t({ en: "tours", ka: "ტური" })}
                     </span>
                   )}
-                   <div
-                     className={`absolute inset-x-4 rounded-xl bg-foreground/35 backdrop-blur-md border border-background/20 p-6 ${
-                       cat.slug === "trekking" ? "top-20" : "bottom-4"
-                     }`}
-                   >
+                   <div className="absolute inset-x-4 bottom-4 rounded-xl bg-foreground/45 backdrop-blur-md border border-background/20 p-6">
                     <h2 className="font-serif text-2xl md:text-[27px] text-background leading-tight">{t(cat.title)}</h2>
                     <p className="mt-2 text-sm text-background/85 leading-relaxed">{t(cat.description)}</p>
                     <span className="mt-4 inline-flex items-center gap-2 text-gold text-[11px] uppercase tracking-[0.24em] group-hover:gap-3.5 transition-all">

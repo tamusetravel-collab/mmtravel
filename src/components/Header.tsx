@@ -27,7 +27,14 @@ export const Header = () => {
   const closeTimer = useRef<ReturnType<typeof setTimeout>>();
   const location = useLocation();
   const isMeridian = location.pathname === "/meridian";
-  const lightPage = ["/book", "/contact", "/blog"].includes(location.pathname);
+  const hasDarkHero =
+    location.pathname === "/" ||
+    location.pathname === "/adventures" ||
+    isMeridian ||
+    /^\/adventures\/[^/]+/.test(location.pathname) ||
+    /^\/tours\/[^/]+/.test(location.pathname) ||
+    /^\/blog\/[^/]+/.test(location.pathname);
+  const lightPage = !hasDarkHero;
 
   useEffect(() => {
     const onScroll = () => {
@@ -67,7 +74,7 @@ export const Header = () => {
     }`;
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${solid ? `${isMeridian ? "meridian-solid-nav" : "glass-nav"} py-2.5 lg:py-3` : videoHeader ? "meridian-video-nav bg-transparent py-2.5 lg:py-5" : "bg-card/95 py-2.5 lg:bg-transparent lg:py-5"}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${solid ? `${isMeridian ? "meridian-solid-nav" : "glass-nav"} py-2.5 lg:py-3` : videoHeader ? "meridian-video-nav bg-transparent py-2.5 lg:py-5" : "bg-card/95 py-2.5 lg:bg-transparent lg:bg-gradient-to-b lg:from-black/60 lg:via-black/25 lg:to-transparent lg:py-5"}`}>
       <div className="container-luxe flex items-center justify-between gap-4">
         <Logo light={!solid} className="hidden lg:inline-flex shrink-0" />
         <Logo light={videoHeader} className="lg:hidden shrink-0" />

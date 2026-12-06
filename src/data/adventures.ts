@@ -88,5 +88,4 @@ export const getCategory = (slug?: string) =>
 
 export const getToursForCategory = (slug: string): Tour[] => getToursByCategory(slug);
 
-export const getTotalAdventureTourCount = () =>
-  adventureCategories.reduce((total, category) => total + getToursForCategory(category.slug).length, 0);
+export const getTotalAdventureTourCount = () => tours.length;

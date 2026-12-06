@@ -19,6 +19,8 @@ import { Reveal } from "@/components/Reveal";
 import { Seo } from "@/components/Seo";
 import { AdventureMap } from "@/components/AdventureMap";
 import { HomeReviews } from "@/components/HomeReviews";
+import { BlogCard } from "@/components/BlogCard";
+import { blogPosts } from "@/data/blogPosts";
 
 const whyItems = [
   {
@@ -59,6 +61,9 @@ const Home = () => {
   const { lang, t } = useLang();
   const featured = getFeaturedTours(6);
   const totalTourCount = getTotalAdventureTourCount();
+  const latestPosts = [...blogPosts]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 3);
 
   return (
     <>
@@ -164,12 +169,8 @@ const Home = () => {
                         height={1000}
                         className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-110"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
-                       <div
-                         className={`absolute inset-x-0 p-6 ${
-                           cat.slug === "trekking" ? "top-16" : "bottom-0"
-                         }`}
-                       >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/55 to-black/15" />
+                      <div className="absolute inset-x-0 bottom-0 p-6">
                         <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur-md">
                                                     {count} {t({ en: "tours", ka: "ტური" })}
                         </span>
@@ -347,6 +348,35 @@ const Home = () => {
           </div>
         </section>
       )}
+
+      {/* JOURNAL / TRAIL GUIDES PREVIEW */}
+      <section className="bg-background py-16 md:py-24">
+        <div className="container-luxe">
+          <Reveal>
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="eyebrow mb-4">{t({ en: "MM Travel Journal", ka: "ბლოგი და გზამკვლევები" })}</p>
+                <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+                  {t({ en: "Trail guides & Caucasus travel tips", ka: "სალაშქრო გზამკვლევები და რჩევები" })}
+                </h2>
+              </div>
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-gold transition-all hover:gap-3"
+              >
+                {t({ en: "Read all stories", ka: "ყველა სტატია" })} <ArrowRight size={14} />
+              </Link>
+            </div>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-3">
+            {latestPosts.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 70}>
+                <BlogCard post={post} variant="standard" />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* DYNAMIC CTA */}
       <section className="relative overflow-hidden py-16 md:py-24">

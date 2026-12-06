@@ -1438,6 +1438,282 @@ export const blogPosts: BlogPost[] = [
       ],
     },
   },
+  {
+    slug: "canyoning-and-rafting-in-racha-and-kutaisi-guide",
+    category: "canyoning-rafting",
+    publishedAt: "2026-12-06",
+    readingTimeMinutes: 6,
+    author: { ...BLOG_DEFAULT_AUTHOR },
+    coverImage: "/images/tours/shkhmeri-canyoning/hero.webp",
+    coverImageFallback: images.categoryRafting,
+    coverImageAlt: {
+      en: "Rappelling down a mossy limestone waterfall during a guided canyoning descent in Shkhmeri Canyon, Racha, Georgia",
+      ka: "ჩანჩქერზე დაშვება შქმერის კანიონში, რაჭა, საქართველო",
+    },
+    relatedTourSlugs: [
+      "canyoning-shkhmeri-canyon",
+      "canyoning-lekhidari-canyon",
+      "rafting-in-racha-lechkhumi",
+      "rafting-in-kutaisi-city",
+    ],
+    en: {
+      title: "Canyoning & Whitewater Rafting in Racha and Kutaisi: A Practical Guide",
+      excerpt:
+        "From beginner-friendly emerald gorges near Kutaisi to 7-waterfall limestone caves in Racha and Rioni River rapids - how to choose the right water adventure in western Georgia.",
+      seoTitle: "Canyoning & Rafting in Georgia (Racha & Kutaisi) | MM Travel Georgia",
+      seoDescription:
+        "Plan a guided canyoning or whitewater rafting day trip from Kutaisi to Racha and Imereti: difficulty levels, gear included, best seasons, and safety tips.",
+      quickFacts: [
+        { label: "Base city", value: "Kutaisi (45 min - 3 hrs drive)" },
+        { label: "Canyoning routes", value: "Lekhidari (Easy), Shkhmeri (Medium), Dzmuisi (Hard)" },
+        { label: "Rafting rivers", value: "Rioni River - Kutaisi & Racha-Lechkhumi" },
+        { label: "Gear provided", value: "5 mm wetsuit, helmet, harness, life jacket" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "Most international travelers know Georgia for high-altitude trekking in Svaneti and Kazbegi, yet western Georgia hides some of the Caucasus's best water adventures. Within 45 minutes to 3 hours of Kutaisi, limestone canyons carved by clear mountain streams and the glacial Rioni River offer thrilling day trips for both adventurous beginners and experienced outdoor travelers.",
+        },
+        {
+          type: "h2",
+          text: "Choosing the Right Canyon Near Kutaisi & Racha",
+        },
+        {
+          type: "p",
+          text: "No prior rappelling experience is required for our beginner and intermediate canyons - certified guides manage all ropes, anchors, and safety briefings before you step into the water.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Lekhidari Canyon (Imereti - Easy / Family-Friendly): 45 km from Kutaisi, featuring 8 waterfalls, 5 rappels up to 15 m, a natural rock slide, and optional jumps that can always be bypassed by rope.",
+            "Shkhmeri Canyon & 300 m Cave (Racha - Medium): Starts at 1,700 m elevation with a scenic Shaori Lake stop, combining 7 waterfalls (up to 20 m) and a wild limestone cave explored with headlamps.",
+            "Dzmuisi Canyon (Imereti - Hard): A steeper, technical gorge built for active travelers who want higher drops and continuous water action.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/racha-rafting/category-cover.webp",
+          alt: "Whitewater rafting team navigating rapids on the Rioni River in Racha, Georgia",
+          caption: "Whitewater rafting on the Rioni River in Racha combines emerald mountain scenery with exciting Class II-III rapids.",
+        },
+        {
+          type: "h2",
+          text: "Whitewater Rafting on the Rioni River: Kutaisi vs. Racha",
+        },
+        {
+          type: "p",
+          text: "If you prefer paddling as a team over rappelling down waterfalls, rafting on the Rioni River gives you two distinct options depending on your schedule and thrill level:",
+        },
+        {
+          type: "ol",
+          items: [
+            "Kutaisi City Rafting (Easy, Mar 15 - Aug 1): A relaxed, family-friendly run right from Kutaisi that fits easily into a half-day western Georgia itinerary.",
+            "Racha-Lechkhumi Rafting (Easy-Medium, Year-Round): A longer, livelier alpine river section surrounded by dramatic cliffs and forest valleys, with transfers from Kutaisi.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "What to Pack for a Canyoning or Rafting Day",
+        },
+        {
+          type: "ul",
+          items: [
+            "Swimwear to wear underneath your 5 mm neoprene wetsuit.",
+            "Sturdy closed-toe sneakers or water shoes with good grip (no flip-flops).",
+            "A towel and a full change of dry clothes and dry shoes for the return transfer.",
+            "Basic comfort in water - full safety gear, helmets, wetsuits, and energy snacks are provided by our team.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "Safety & Weather Guarantee",
+          text: "Mountain water levels can change quickly after heavy rain. Our certified canyoning and rafting guides inspect conditions before every departure and will safely adjust the section or reschedule if water flow is too high.",
+        },
+      ],
+    },
+    ka: {
+      title: "კანიონინგი და რაფტინგი რაჭასა და ქუთაისში: სრული გზამკვლევი",
+      excerpt:
+        "დამწყებთათვის მარტივი ლეხიდარის კანიონიდან შქმერის 7 ჩანჩქერამდე და რიონის ჩქერებამდე - როგორ ავირჩიოთ საუკეთესო წყლის თავგადასავალი დასავლეთ საქართველოში.",
+      seoTitle: "კანიონინგი და რაფტინგი რაჭასა და ქუთაისში | MM Travel Georgia",
+      seoDescription:
+        "გზამკვლევი კანიონინგისა და რაფტინგის ტურებისთვის ქუთაისიდან რაჭასა და იმერეთში: სირთულე, ეკიპირება, სეზონი და უსაფრთხოება.",
+      quickFacts: [
+        { label: "საწყისი ქალაქი", value: "ქუთაისი (45 წთ - 3 სთ მგზავრობა)" },
+        { label: "კანიონინგის მარშრუტები", value: "ლეხიდარი (მარტივი), შქმერი (საშუალო), ძმუისი (რთული)" },
+        { label: "რაფტინგის მდინარე", value: "რიონი - ქუთაისი და რაჭა-ლეჩხუმი" },
+        { label: "ეკიპირება", value: "5 მმ ნეოპრენი, ჩაფხუტი, ქამარი, ჟილეტი" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "დასავლეთ საქართველო კავკასიის ერთ-ერთი საუკეთესო რეგიონია წყლის თავგადასავლებისთვის. ქუთაისიდან 45 წუთიდან 3 საათამდე სავალზე განლაგებულია კირქვის კანიონები, ჩანჩქერები და მდინარე რიონის დინამიური ჩქერები.",
+        },
+        {
+          type: "h2",
+          text: "რომელი კანიონი ავირჩიოთ?",
+        },
+        {
+          type: "ul",
+          items: [
+            "ლეხიდარის კანიონი (იმერეთი - მარტივი): იდეალურია დამწყებებისა და ოჯახებისთვის, 8 ჩანჩქერით, ბუნებრივი სასრიალოთი და 5 თოკით დაშვებით.",
+            "შქმერის კანიონი და 300-მეტრიანი მღვიმე (რაჭა - საშუალო): 1,700 მ სიმაღლეზე, შაორის ტბაზე გაჩერებით, 7 ჩანჩქერითა და ფანრებით მღვიმის დათვალიერებით.",
+            "ძმუისის კანიონი (იმერეთი - რთული): ადრენალინის მოყვარულთათვის, უფრო ტექნიკური დაშვებებით.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/racha-rafting/category-cover.webp",
+          alt: "რაფტინგი მდინარე რიონზე რაჭაში",
+          caption: "რაფტინგი მდინარე რიონზე რაჭაში - ულამაზესი ხეობა და დინამიური ჩქერები.",
+        },
+        {
+          type: "h2",
+          text: "რაფტინგი რიონზე: ქუთაისი თუ რაჭა-ლეჩხუმი?",
+        },
+        {
+          type: "ol",
+          items: [
+            "ქუთაისის რაფტინგი (მარტივი, 15 მარტი - 1 აგვისტო): მშვიდი და საოჯახო მარშრუტი ქუთაისიდან.",
+            "რაჭა-ლეჩხუმის რაფტინგი (მარტივი-საშუალო, მთელი წელი): უფრო ხანგრძლივი და ემოციური მთის მდინარის მონაკვეთი.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "უსაფრთხოება და ეკიპირება",
+          text: "ყველა ტურში შედის 5 მმ ნეოპრენის კოსტიუმი, ჩაფხუტი, დამცავი ქამარი და სერტიფიცირებული გიდების ინსტრუქტაჟი. თან იქონიეთ საცურაო კოსტიუმი, დახურული სპორტული ფეხსაცმელი და მშრალი გამოსაცვლელი ტანსაცმელი.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "mestia-to-ushguli-trek-complete-planning-guide",
+    category: "travel-tips",
+    publishedAt: "2026-12-06",
+    readingTimeMinutes: 7,
+    author: { ...BLOG_DEFAULT_AUTHOR },
+    coverImage: "/images/tours/mestia-ushguli/hero.webp",
+    coverImageFallback: images.ushguli,
+    coverImageAlt: {
+      en: "Medieval Svan stone watchtowers along the 4-day Mestia to Ushguli mountain trek in Upper Svaneti, Georgia",
+      ka: "სვანური კოშკები და მთის ბილიკი მესტია-უშგულის 4-დღიან ლაშქრობაზე, ზემო სვანეთი",
+    },
+    relatedTourSlugs: [
+      "mestia-to-ushguli-4-day-classical-trek",
+      "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem",
+      "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek",
+    ],
+    en: {
+      title: "Mestia to Ushguli 4-Day Trek: Complete Planning, Season & Packing Guide",
+      excerpt:
+        "Everything international hikers need to know before walking Georgia's flagship UNESCO village-to-village trek: daily distances, Chkhunderi Pass, guesthouses, river crossings, and packing tips.",
+      seoTitle: "Mestia to Ushguli 4-Day Trek Planning Guide | MM Travel Georgia",
+      seoDescription:
+        "Complete planning guide to the 4-day Mestia to Ushguli trek in Svaneti, Georgia: best months, daily elevation and distances, Adishi river crossing, guesthouses, and gear.",
+      quickFacts: [
+        { label: "Total distance", value: "~60 km over 4 hiking days" },
+        { label: "Highest point", value: "Chkhunderi Pass (~2,740 m)" },
+        { label: "Best months", value: "Mid-June to early October" },
+        { label: "Accommodation", value: "Family guesthouses (half-board)" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "The 4-day trek from Mestia to Ushguli in Upper Svaneti is widely considered the signature multi-day hike of the Greater Caucasus. Unlike remote camping expeditions, you walk village-to-village between medieval stone watchtowers, sleep in warm family guesthouses, and enjoy home-cooked Svan dinners every night - all beneath 5,000-meter glaciers like Mount Shkhara.",
+        },
+        {
+          type: "h2",
+          text: "Day-by-Day Route Breakdown",
+        },
+        {
+          type: "ol",
+          items: [
+            "Day 1 - Mestia to Zhabeshi (~18 km, +700 m / -400 m, 6-7 hrs): Forest trails, open meadows, and expanding views across the Mulakhi valley.",
+            "Day 2 - Zhabeshi to Adishi (~12 km, +800 m / -500 m, 5-6 hrs): Climbing past the Tetnuldi slopes before descending into remote Adishi village.",
+            "Day 3 - Adishi to Iprari via Chkhunderi Pass (~19 km, +850 m / -950 m, 7-8 hrs): The highlight day, starting with the glacial Adishi River crossing (assisted by local horses when needed) followed by 360-degree glacier views from Chkhunderi Pass (~2,740 m).",
+            "Day 4 - Iprari to Ushguli (~11 km, +400 m / -350 m, 4-5 hrs): A gentle finale into UNESCO-listed Ushguli beneath Mount Shkhara, followed by a 4x4 transfer back to Mestia.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/mestia-ushguli/gallery-02.webp",
+          alt: "Alpine valley views along the trail from Mestia to Ushguli in Svaneti",
+          caption: "High alpine meadows and glacier panoramas along the Mestia-Ushguli route.",
+        },
+        {
+          type: "h2",
+          text: "When to Go & How Fit Do You Need to Be?",
+        },
+        {
+          type: "p",
+          text: "The trail typically opens in mid-June once snow clears on Chkhunderi Pass and stays prime until early October. July and August bring wildflowers and the warmest weather, while September offers crisp skies, golden birch forests, and quieter villages. You do not need technical mountaineering skills, but comfortable daily hiking fitness for 5-8 hours with a daypack is essential.",
+        },
+        {
+          type: "h2",
+          text: "Smart Packing Tips for International Hikers",
+        },
+        {
+          type: "ul",
+          items: [
+            "Broken-in waterproof hiking boots with ankle support - trails can be muddy after afternoon showers.",
+            "Layered clothing: breathable base layer, warm fleece, and a reliable waterproof shell jacket.",
+            "Trekking poles - hugely helpful for the steep descent from Chkhunderi Pass.",
+            "Sun protection (high-SPF sunscreen, sunglasses, hat) and a 1.5-2 L refillable water bottle.",
+            "Personal outdoor travel insurance covering mountain trekking up to 3,000 m.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "Why Trek With a GMGA-Certified Local Guide?",
+          text: "A certified local guide handles guesthouse reservations, safe timing for the Adishi glacial river crossing, weather adjustments, and the return 4x4 transfer from Ushguli to Mestia - while introducing you to real Svan families along the way.",
+        },
+      ],
+    },
+    ka: {
+      title: "მესტია-უშგულის 4-დღიანი ლაშქრობა: დაგეგმვის სრული გზამკვლევი",
+      excerpt:
+        "ყველაფერი, რაც უნდა იცოდეთ საქართველოს ყველაზე ცნობილ სალაშქრო მარშრუტზე: დღიური მანძილები, ჩხუტნერის უღელტეხილი, საოჯახო სასტუმროები, სეზონი და აღჭურვილობა.",
+      seoTitle: "მესტია-უშგულის 4-დღიანი ლაშქრობის გზამკვლევი | MM Travel Georgia",
+      seoDescription:
+        "სრული გზამკვლევი მესტია-უშგულის 4-დღიანი ტრეკინგისთვის: მარშრუტი დღეების მიხედვით, საუკეთესო სეზონი, ადიშის მდინარის გადაკვეთა და ეკიპირება.",
+      quickFacts: [
+        { label: "სრული მანძილი", value: "~60 კმ (4 სალაშქრო დღე)" },
+        { label: "უმაღლესი წერტილი", value: "ჩხუტნერის უღელტეხილი (~2,740 მ)" },
+        { label: "საუკეთესო სეზონი", value: "ივნისის შუა რიცხვები - ოქტომბრის დასაწყისი" },
+        { label: "განთავსება", value: "საოჯახო სასტუმროები (ორჯერადი კვებით)" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "მესტია-უშგულის 4-დღიანი ლაშქრობა ზემო სვანეთში კავკასიონის ყველაზე პოპულარული მრავალდღიანი მარშრუტია. სოფლიდან სოფელში სიარული, სვანური კოშკები, ადგილობრივი სტუმართმოყვარეობა და შხარას მყინვარების პანორამები ამ გზას დაუვიწყარს ხდის.",
+        },
+        {
+          type: "h2",
+          text: "მარშრუტი დღეების მიხედვით",
+        },
+        {
+          type: "ol",
+          items: [
+            "დღე 1 - მესტია → ჟაბეში (~18 კმ, 6-7 სთ): ტყის ბილიკები და ხედები მულახის ხეობაზე.",
+            "დღე 2 - ჟაბეში → ადიში (~12 კმ, 5-6 სთ): თეთნულდის ფერდობები და ადიშის ულამაზესი ხეობა.",
+            "დღე 3 - ადიში → იფრარი ჩხუტნერის უღელტეხილით (~19 კმ, 7-8 სთ): ადიშის მდინარის გადაკვეთა და 360-გრადუსიანი მყინვარების ხედები (~2,740 მ).",
+            "დღე 4 - იფრარი → უშგული (~11 კმ, 4-5 სთ): მშვიდი ფინალი უშგულში შხარას ფონზე და 4x4 ტრანსფერი მესტიაში.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/mestia-ushguli/gallery-02.webp",
+          alt: "ალპური ხეობის ხედი მესტია-უშგულის ბილიკიდან",
+          caption: "ალპური მდელოები და მყინვარების ხედები მესტია-უშგულის მარშრუტზე.",
+        },
+        {
+          type: "callout",
+          title: "GMGA გიდის რჩევა",
+          text: "ბილიკი ივნისის შუა რიცხვებიდან ოქტომბრის დასაწყისამდეა საუკეთესო. აუცილებლად იქონიეთ წყალგაუმტარი სალაშქრო ფეხსაცმელი, სალაშქრო ჯოხები და წვიმის ქურთუკი.",
+        },
+      ],
+    },
+  },
 ];
 
 export const getBlogPostBySlug = (slug: string): BlogPost | undefined =>

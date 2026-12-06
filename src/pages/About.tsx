@@ -47,7 +47,8 @@ const About = () => {
                 src={images.aboutJoy}
                 alt={siteConfig.name}
                 className="w-full h-full object-cover"
-                loading="lazy"
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
           </Reveal>

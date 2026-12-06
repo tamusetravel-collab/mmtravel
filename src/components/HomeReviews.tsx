@@ -1,3 +1,4 @@
+import { Award, CheckCircle2, Instagram, Facebook, ShieldCheck } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 
 /* ==========================================================================
@@ -33,41 +34,100 @@ export const TRAVELER_REVIEWS = [
   },
 ];
 
-/* Real social page where visitors can check the expeditions themselves. */
+/* Real social pages where visitors can check the expeditions themselves. */
 export const REVIEWS_SOCIAL_URL = "https://www.instagram.com/mmtravelgeorgia/";
+export const REVIEWS_FACEBOOK_URL = "https://www.facebook.com/mtanimaghalni";
 export const REVIEWS_SOCIAL_HANDLE = "@mmtravelgeorgia";
+
+const trustHighlights = [
+  {
+    icon: ShieldCheck,
+    text: {
+      en: "GMGA & IFMGA Certified Local Guides",
+      ka: "GMGA და IFMGA სერტიფიცირებული გიდები",
+    },
+  },
+  {
+    icon: Award,
+    text: {
+      en: "Operating in Georgia's Mountains Since 2009",
+      ka: "მთის ტურების გამოცდილება 2009 წლიდან",
+    },
+  },
+  {
+    icon: CheckCircle2,
+    text: {
+      en: "100% Direct Local Operator - No Middlemen",
+      ka: "100% ადგილობრივი ოპერატორი - შუამავლების გარეშე",
+    },
+  },
+];
 
 export const HomeReviews = () => {
   const { t } = useLang();
 
   return (
     <div>
+      {/* Trust bar */}
+      <div className="mb-10 grid gap-3 sm:grid-cols-3">
+        {trustHighlights.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.text.en}
+              className="flex items-center gap-3 rounded-xl border border-gold/20 bg-secondary/60 px-4 py-3.5 text-sm text-foreground"
+            >
+              <Icon size={18} className="shrink-0 text-gold" strokeWidth={1.6} />
+              <span className="font-medium leading-snug">{t(item.text)}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Real traveler testimonials */}
       <div className="grid gap-6 md:grid-cols-3">
         {TRAVELER_REVIEWS.map((review) => (
           <figure
             key={`${review.author.en}-${review.tour.en}`}
-            className="flex h-full flex-col rounded-lg border border-border bg-card p-8"
+            className="flex h-full flex-col rounded-2xl border border-border bg-card p-8 shadow-sm"
           >
-            <blockquote className="flex-1 text-[15px] leading-relaxed text-foreground/85">
+            <p className="font-serif text-3xl leading-none text-gold/60 select-none" aria-hidden="true">
+              “
+            </p>
+            <blockquote className="mt-2 flex-1 text-[15px] leading-relaxed text-foreground/85">
               {t(review.quote)}
             </blockquote>
-            <figcaption className="mt-7 border-t border-border pt-5 text-sm text-muted-foreground">
-              {t(review.author)} - {t(review.tour)}
+            <figcaption className="mt-7 border-t border-border pt-5 text-sm">
+              <span className="font-medium text-foreground">{t(review.author)}</span>
+              <span className="text-muted-foreground"> - {t(review.tour)}</span>
             </figcaption>
           </figure>
         ))}
       </div>
 
-      <div className="mt-10 flex justify-center md:justify-start">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start">
         <a
           href={REVIEWS_SOCIAL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center rounded-lg border border-border px-5 text-sm text-foreground transition-colors hover:border-foreground"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm text-foreground transition-colors hover:border-gold hover:text-gold"
         >
+          <Instagram size={16} />
           {t({
-            en: `See more stories on Instagram (${REVIEWS_SOCIAL_HANDLE})`,
-            ka: `ნახეთ მეტი შთაბეჭდილება Instagram-ზე (${REVIEWS_SOCIAL_HANDLE})`,
+            en: `See expedition stories on Instagram (${REVIEWS_SOCIAL_HANDLE})`,
+            ka: `ნახეთ ექსპედიციების ფოტოები Instagram-ზე (${REVIEWS_SOCIAL_HANDLE})`,
+          })}
+        </a>
+        <a
+          href={REVIEWS_FACEBOOK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm text-foreground transition-colors hover:border-gold hover:text-gold"
+        >
+          <Facebook size={16} />
+          {t({
+            en: "Follow Mtani Maghalni on Facebook",
+            ka: "გამოგვყევით Facebook-ზე (მთანი მაღალნი)",
           })}
         </a>
       </div>
