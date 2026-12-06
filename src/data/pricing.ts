@@ -26,7 +26,6 @@ export interface TourPricingInput {
 export const tourPricingInputs: Record<string, TourPricingInput> = {
   "kakhisi-lake-trek": { days: 1, meals: 1, guesthouseNights: 0, campingNights: 0 },
   "snowshoeing-hike-in-kazbegi": { days: 2, meals: 3, guesthouseNights: 1, campingNights: 0 },
-  "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": { days: 1, meals: 1, guesthouseNights: 0, campingNights: 0 },
   "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": { days: 5, meals: 8, guesthouseNights: 4, campingNights: 0 },
   "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": { days: 1, meals: 1, guesthouseNights: 0, campingNights: 0 },
   // 9 nights: breakfast + dinner, Mestia (3 nights) breakfast only

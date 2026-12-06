@@ -511,7 +511,14 @@ const TourDetail = () => {
               <div>
                 <p className="eyebrow text-[10px] mb-2">{t({ en: "Price", ka: "ფასი" })}</p>
                 <p className="font-serif text-3xl text-gold">{priceLabel}</p>
-                {priced && (
+                {tour.priceNote && (
+                  <ul className="mt-3 space-y-1.5 text-sm text-foreground/85 border-t border-gold/15 pt-3">
+                    {tour.priceNote[lang].map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
+                {priced && !tour.priceNote && (
                   <p className="mt-1.5 text-xs text-muted-foreground">
                     {t({
                       en: "Per person at largest group size - use the calculator on this page for your exact group price.",

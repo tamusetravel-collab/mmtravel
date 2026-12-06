@@ -17,6 +17,7 @@ export interface Tour {
   price: number | null;
   currency: string;
   priceLabel?: { en: string; ka: string };
+  priceNote?: { en: string[]; ka: string[] };
   badge?: { en: string; ka: string };
   seo?: {
     en: { title: string; description: string };
@@ -556,9 +557,23 @@ export const tours: Tour[] = [
     "excerpt": "",
     "overview": "Imagine standing on top of the world, where Ushba and Tetnuldi-towering giants of the Caucasus-pierce the sky, and three crystal-clear glacial lakes shimmer like scattered sapphires beneath your feet. Nestled at over 2700 meters above sea level and easily accessible from Mestia, Koruldi Lakes offer an unforgettable panorama that captures the wild heart of Georgia’s Svaneti region.\nWhether you crave a physically rewarding full-day trek, prefer a comfortable jeep-assisted excursion, or seek the thrill of horseback riding, we offer three tailored ways to experience this iconic \nYour Journey Options \nOption 1: Full-Day Guided Hike - Earn Every Vista \nEmbark on a challenging full-day trek from Mestia with our expert local guide. Traverse alpine meadows bursting with wildflowers, rugged rocky plateaus, and stunning ridges. Each step rewards you with increasingly breathtaking views culminating in the serene Koruldi Lakes. This is a true mountaineering experience designed for those seeking a deep connection with the mountains.\nOption 2: Jeep-Assisted Trek - Majestic Views with Ease\nFor a more accessible adventure, ride a 4×4 jeep along exhilarating mountain roads to the highest reachable point. From there, enjoy a moderate, shorter hike across beautiful alpine landscapes to the lakes. Ideal for visitors wanting unforgettable views with less physical strain.\nOption 3: Horseback Adventure - For Experienced Riders\nExplore the rugged Svaneti terrain on horseback, guided by a local equestrian expert. This route is steep and rocky, suitable only for confident, experienced riders. Feel the rhythm of the mountains and the spirit of Svan horsemen as you journey through forest and pasture to the alpine lakes.landscape.\nSample Itineraries \nFull-Day Hike:\nPickup from Mestia → Steady ascent through pastures & ski area → Mestia Cross viewpoint → Koruldi Lakes rest & photo break → Scenic descent → Return by late afternoon.\nJeep-Assisted Trek:\nPickup from Mestia → Scenic 4×4 drive → Moderate hike from jeep drop-off to lakes → Leisure time at lakes → Return hike → Jeep ride back to Mestia by early afternoon.\nHorseback Adventure:\nPickup from Mestia → Ride through mountain trails and forests → Steep ascent to lakes → Rest and photos → Horseback descent → Return by evening.\nThe Koruldi Experience \nAt the lakes, a silent amphitheater of sky and stone opens before you. The air is crisp, carrying alpine scents; the lakes’ glassy surfaces reflect Ushba, Tetnuldi, and Laila peaks in stunning clarity. Below, Mestia’s rooftops sparkle like a toy village. The profound silence, broken only by wind and wildlife, invites reflection and awe. It’s a place where nature’s grandeur etches lasting memories.\nKoruldi Lakes FAQ \nQ: How hard is the Koruldi Lakes trek or ride?\nA: The full hike is physically demanding. The jeep-assisted option is moderate. Horseback riding is challenging and for experienced riders only.\nQ: When is the best time to visit?\nA: Late June to mid-October offers snow-free trails and stable weather.\nQ: What should I pack?\nA: Sturdy hiking boots, layered waterproof clothing, sunscreen, hat, water, snacks, trekking poles (recommended). Horse riders should wear suitable riding gear.\nQ: Are there safety concerns?\nA: Weather can change rapidly; altitude effects are possible. Guided tours provide safety and support. Horse riders must follow guide instructions carefully.\nKoruldi Lakes at a Glance: Plan Your Perfect Adventure \nAspect Full-Day Hike Jeep-Assisted Trek Horseback Adventure (Expert Only) \nDifficulty Challenging Moderate Challenging \nDuration 7-9 hours 4-5 hours 6-8 hours \nTrail Distance ~18-20 km round trip 4-6 km round trip ~15-18 km riding \nElevation Gain ~1400-1500 m ~300-400 m Significant (similar to hike) \nMax Altitude ~2740 m (9000 ft) ~2740 m ~2740 m \nPrime Season Late June - Mid Oct Late June - Mid Oct Late June - Mid Oct",
     "duration": "1 day",
-    "price": null,
+    "price": 35,
     "currency": "USD",
-    "minPax": "",
+    "priceLabel": {
+      "en": "From $35 / person",
+      "ka": "$35-დან / ადამიანი"
+    },
+    "priceNote": {
+      "en": [
+        "Minimum 2 people: $85 per person",
+        "6 people: $35 per person"
+      ],
+      "ka": [
+        "მინიმუმ 2 ადამიანი: $85 ერთ ადამიანზე",
+        "6 ადამიანი: $35 ერთ ადამიანზე"
+      ]
+    },
+    "minPax": "2",
     "maxPax": "",
     "destinations": [],
     "activities": [],
