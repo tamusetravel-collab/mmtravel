@@ -217,13 +217,13 @@ export const tours: Tour[] = [
   "slug": "kakhisi-lake-trek",
   "title": "Kakhisi Lake",
   "excerpt": "Historical Tori village, Dabadzveli, and optional visits to Chito and Tsero lakes.",
-  "overview": "Kakhisi Lake\nHistorical village - Tori\nDabadzveli\nChito and Tsero lakes\n\nThe route begins on the outskirts of Borjomi and enters the forest. After crossing a small pass, the trail descends to the historical village of Tori.\nFrom Tori, the trail heads west, passing the summer village of Dabadzveli and reaching Kakhisi Lake, at 1752 m above sea level, nestled in a dark spruce forest.\nOptional visits to nearby Tsero and Chito lakes are also possible.\nFrom Dabadzveli, the trail descends along a winding dirt road to Chobiskhevi village, where the route ends.\n\nWalking distance - 30 km\nStarting altitude - 900 m\nHighest point - 1930 m\n\nEquipment - full hiking equipment!\n\nKeep your bag light, select everything by weight, and do not bring unnecessary items. This is a hiking, walking tour.\n\nTour price:\n$35.\n\nIncluded:\nMinibus transportation;\nTrekking leader\n\nMeals are not included (individual). Everyone brings sufficient food, but we eat together.",
+  "overview": "Kakhisi Lake\nHistorical village - Tori\nDabadzveli\nChito and Tsero lakes\n\nThe route begins on the outskirts of Borjomi and enters the forest. After crossing a small pass, the trail descends to the historical village of Tori.\nFrom Tori, the trail heads west, passing the summer village of Dabadzveli and reaching Kakhisi Lake, at 1752 m above sea level, nestled in a dark spruce forest.\nOptional visits to nearby Tsero and Chito lakes are also possible.\nFrom Dabadzveli, the trail descends along a winding dirt road to Chobiskhevi village, where the route ends.\n\nWalking distance - 30 km\nStarting altitude - 900 m\nHighest point - 1930 m\n\nEquipment - full hiking equipment!\n\nKeep your bag light, select everything by weight, and do not bring unnecessary items. This is a hiking, walking tour.\n\nTour price:\nFrom $105.\n\nIncluded:\nMinibus transportation;\nTrekking leader\n\nMeals are not included (individual). Everyone brings sufficient food, but we eat together.",
   "duration": "",
-  "price": 35,
+  "price": 105,
   "currency": "USD",
   "priceLabel": {
-    "en": "From $35",
-    "ka": "$35-დან"
+    "en": "From $105 / person",
+    "ka": "$105-დან / ადამიანი"
   },
   "minPax": "",
   "maxPax": "",
@@ -643,8 +643,12 @@ export const tours: Tour[] = [
     "excerpt": "",
     "overview": "Discover the perfect introduction to Svaneti’s stunning mountain landscape with the Chalaadi Glacier hike - a gentle and scenic trek ideal for first-timers and families.\nStarting from Mestia, you’ll travel along the Mestiachala River, crossing a charming suspension bridge that sways gently over the roaring waters below. From here, the trail leads you through tall pine forests and open valleys, revealing the breathtaking Chalaadi Glacier tongue framed by rugged blue-grey ice.\nThis easy, approximately 1.5 to 2-hour trek is an excellent confidence-builder, guided by experienced GMGA-certified local guides who share insights about the flora, fauna, and geology along the way.\nEnjoy stunning glacier views from a safe viewpoint, savor a snack, and absorb the fresh mountain air before returning to Mestia, leaving you plenty of time for afternoon activities.\nWHAT TO BRING \nSturdy hiking shoes\nLightweight rain jacket\nWarm layer for glacier viewpoint\nSun protection (hat, sunscreen, sunglasses)\nWater bottle and snacks\nPassport/ID (for occasional border police checks)\nACCESS \nDrive approx. 20-25 minutes from Mestia to suspension bridge trailhead\nHorseback ride available from Mestia to the suspension bridge (approx. 1 hour)\nSUITABILITY \nIdeal for beginners and families, this hike is accessible, scenic, and safe. The trail builds confidence with gradual elevation gain and offers stunning views without technical challenges.",
     "duration": "1 day",
-    "price": null,
+    "price": 45,
     "currency": "USD",
+    "priceLabel": {
+      "en": "From $45 / person",
+      "ka": "$45-დან / ადამიანი"
+    },
     "minPax": "",
     "maxPax": "",
     "destinations": [],

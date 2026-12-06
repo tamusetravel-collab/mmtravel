@@ -9,7 +9,7 @@ describe("trekking pricing", () => {
     expect(calcPrice({ days: 1, meals: 1, guesthouseNights: 0, campingNights: 0 }, 2).perPersonUsd).toBe(330);
   });
   it("table starts at 2 participants and ends at 18", () => {
-    const rows = getPricingTable("kakhisi-lake-trek")!;
+    const rows = getPricingTable("snowshoeing-hike-in-kazbegi")!;
     expect(rows[0].participants).toBe(2);
     expect(rows.at(-1)!.participants).toBe(18);
   });
