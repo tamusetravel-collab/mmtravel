@@ -15,6 +15,33 @@ export const FOOTER_SOCIAL_LINKS = [
   { href: "https://www.facebook.com/mtanimaghalni", label: "Facebook - Mtani Maghalni" },
 ];
 
+const CERTIFICATION_LOGOS = [
+  {
+    id: "ifmga",
+    name: "IFMGA",
+    logo: "/images/certifications/ifmga-logo.png",
+    href: "https://ifmga.info/",
+    alt: "IFMGA - International Federation of Mountain Guides Associations",
+    role: { en: "Mountaineering & Ski Tour", ka: "სამთო ექსპედიციები და სკიტური" },
+  },
+  {
+    id: "gmga",
+    name: "GMGA",
+    logo: "/images/certifications/gmga-logo.png",
+    href: "https://gmga.info/",
+    alt: "GMGA - Georgian Mountain Guides Association",
+    role: { en: "Trekking & Overland", ka: "ტრეკინგი და ოვერლენდი" },
+  },
+  {
+    id: "irf",
+    name: "IRF",
+    logo: "/images/certifications/irf-logo.png",
+    href: "https://internationalrafting.com/",
+    alt: "IRF - International Rafting Federation",
+    role: { en: "Whitewater Rafting", ka: "რაფტინგი" },
+  },
+] as const;
+
 export const Footer = () => {
   const { t, lang } = useLang();
   return (
@@ -117,6 +144,52 @@ export const Footer = () => {
             </li>
             <li className="text-muted-foreground">{t(T.contact.hours)}</li>
           </ul>
+        </div>
+      </div>
+      <div className="border-t border-border/80 bg-background/40">
+        <div className="container-luxe py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left">
+            <p className="eyebrow">
+              {t({ en: "Certified Guiding Standards", ka: "სერტიფიცირებული გიდების სტანდარტი" })}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground max-w-sm">
+              {t({
+                en: "International mountaineering, trekking, and whitewater safety accreditations.",
+                ka: "საერთაშორისო სამთო, საფეხმავლო და საწყლოსნო უსაფრთხოების აკრედიტაციები.",
+              })}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            {CERTIFICATION_LOGOS.map((cert) => (
+              <a
+                key={cert.id}
+                href={cert.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={cert.alt}
+                className="group flex items-center gap-3 rounded-xl border border-border bg-card/80 px-3.5 py-2.5 transition-all hover:border-gold/50 hover:shadow-sm"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-xs">
+                  <img
+                    src={cert.logo}
+                    alt={cert.alt}
+                    loading="lazy"
+                    width={48}
+                    height={48}
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </span>
+                <span className="text-left leading-tight">
+                  <span className="block text-xs font-semibold tracking-[0.14em] text-foreground group-hover:text-gold transition-colors">
+                    {cert.name}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-muted-foreground">
+                    {t(cert.role)}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <div className="border-t border-border">
