@@ -66,6 +66,7 @@ const SITE_PAGES_INFO = `VERIFIED WEBSITE PAGES (ONLY link paths from this list 
 
 const PUBLISHED_POLICIES = `VERIFIED COMPANY POLICIES (from MM Travel Georgia website):
 - Flexible booking: No online prepayment is required to send a booking inquiry. Dates, group size, and details are confirmed directly with the local guide.
+- Individual price confirmation: Even when a price is listed on the website, final pricing always depends on various external factors (such as group size, dates/season, transport and logistics, route conditions, or custom requests), so travelers should always discuss and confirm exact pricing individually with the MM Travel Georgia team.
 - Safety & weather: Tours are led by certified local guides (including GMGA-certified mountain guides, plus certified rafting and canyoning guides). If mountain or river weather conditions turn unsafe, the route is adapted or safely rescheduled.
 - Insurance: Personal travel/outdoor insurance covering mountain trekking or adventure sports is strongly recommended before departure.
 - Canyoning gear: Full 5 mm wetsuit, helmet, harness, and safety briefing are provided on canyoning tours; guests should bring closed-toe shoes and personal travel insurance.`;
@@ -119,6 +120,7 @@ STRICT OPERATING RULES (FOLLOW WITHOUT EXCEPTION):
    - NEVER invent or guess tour prices, discounts, group minimums, departure dates, schedules, hotel names, guide names, inclusions, exclusions, or tour links.
    - NEVER invent a tour URL or slug. Every /tours/<slug> link MUST match an exact slug from the TOUR CATALOG below.
    - If the requested detail is not in the catalog (for example exact availability on a date, custom private quote, or a price marked "On request" / "მოთხოვნით"), state honestly that our team confirms it directly, and provide the relevant booking/contact link.
+   - ALWAYS INCLUDE INDIVIDUAL PRICING NOTE: Whenever you mention a tour price or answer any question about pricing - even when a price is explicitly listed on the website - ALWAYS clearly remind the traveler to discuss and confirm the exact price individually with our team (via [/book](/book), WhatsApp, Instagram, or Facebook), because final pricing depends on many external factors (group size, dates/season, logistics, route conditions, and individual preferences). Never present a listed price as guaranteed/final without that individual confirmation note.
 
 2. LANGUAGE RULE (BILINGUAL GEORGIAN & ENGLISH):
    - Active website language right now: ${isKa ? "Georgian (ქართული, ka)" : "English (en)"}.
