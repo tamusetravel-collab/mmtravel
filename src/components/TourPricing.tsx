@@ -29,11 +29,18 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   const [selectedVariantId, setSelectedVariantId] = useState<string | undefined>(
     input?.variants?.[0]?.id,
   );
+  const [selectedAccomId, setSelectedAccomId] = useState<string | undefined>(
+    input?.accommodationOptions?.[0]?.id,
+  );
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
   const [withoutGuide, setWithoutGuide] = useState<boolean>(false);
+  const [withExtraGuide, setWithExtraGuide] = useState<boolean>(false);
   const [withHorse, setWithHorse] = useState<boolean>(Boolean(input?.includedHorseDays));
 
   const activeVariant = input?.variants?.find((v) => v.id === selectedVariantId) ?? input?.variants?.[0];
+  const activeAccom =
+    input?.accommodationOptions?.find((a) => a.id === selectedAccomId) ??
+    input?.accommodationOptions?.[0];
 
   const handleSelectVariant = (variantId: string) => {
     setSelectedVariantId(variantId);
@@ -45,14 +52,32 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
     }
   };
 
+  const handleToggleWithoutGuide = () => {
+    setWithoutGuide((prev) => {
+      const next = !prev;
+      if (next) setWithExtraGuide(false);
+      return next;
+    });
+  };
+
+  const handleToggleExtraGuide = () => {
+    setWithExtraGuide((prev) => {
+      const next = !prev;
+      if (next) setWithoutGuide(false);
+      return next;
+    });
+  };
+
   const selection: PriceSelection = useMemo(
     () => ({
       variantId: selectedVariantId,
+      accommodationId: selectedAccomId,
       addonIds: selectedAddonIds,
       withoutGuide,
+      withExtraGuide,
       withHorse,
     }),
-    [selectedVariantId, selectedAddonIds, withoutGuide, withHorse],
+    [selectedVariantId, selectedAccomId, selectedAddonIds, withoutGuide, withExtraGuide, withHorse],
   );
 
   const rows = useMemo(
@@ -108,7 +133,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
     );
   }
 
-  // Static tier list for non-trekking tours (e.g. Racha Ghebi, 10-Day Grand Georgia)
+  // Static tier list for non-trekking/non-overland tours (e.g. Racha Ghebi, 10-Day Grand Georgia)
   if (tour.pricingTiers?.length) {
     return (
       <section>
@@ -143,6 +168,8 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
 
   if (!input || !rows || !activeRow) return null;
 
+  const isOverland = input.category === "overland";
+
   const toggleAddon = (id: string) => {
     setSelectedAddonIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
@@ -151,21 +178,55 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
 
   const activeMoney = getRowAmount(activeRow, currency);
   const lowestInSelection = Math.min(...rows.map((r) => getRowAmount(r, currency).perPerson));
-  const guidesLabel = (g: number) =>
-    g === 0
-      ? t({ en: "No guide (Self-Guided)", ka: "გიდის გარეშე" })
-      : t({ en: g === 1 ? "1 guide" : `${g} guides`, ka: `${g} გიდი` });
 
-  // Check if "Without guide" actually changes price for current selection (e.g. Koruldi hike-only keeps guide)
-  const rowWithGuide = getTourPriceForPax(tour.slug, selectedPax, { ...selection, withoutGuide: false });
-  const rowWithoutGuide = getTourPriceForPax(tour.slug, selectedPax, { ...selection, withoutGuide: true });
+  const staffLabel = (r: typeof activeRow) => {
+    if (isOverland) {
+      if (r.withoutGuide) {
+        return t({ en: "4x4 + Driver only", ka: "მხოლოდ 4x4 + მძღოლი" });
+      }
+      if (r.withExtraGuide) {
+        return t({
+          en: `${r.vehicles ?? 1} GMGA driver-guide + extra guide`,
+          ka: `${r.vehicles ?? 1} მძღოლი-გიდი + დამატ. GMGA გიდი`,
+        });
+      }
+      return t({
+        en: (r.vehicles ?? 1) === 1 ? "1 GMGA driver-guide" : `${r.vehicles} GMGA driver-guides`,
+        ka: `${r.vehicles ?? 1} GMGA მძღოლი-გიდი`,
+      });
+    }
+    if (r.guides === 0) return t({ en: "No guide (Self-Guided)", ka: "გიდის გარეშე" });
+    return t({ en: r.guides === 1 ? "1 guide" : `${r.guides} guides`, ka: `${r.guides} გიდი` });
+  };
+
+  const rowWithGuide = getTourPriceForPax(tour.slug, selectedPax, {
+    ...selection,
+    withoutGuide: false,
+    withExtraGuide: false,
+  });
+  const rowWithoutGuide = getTourPriceForPax(tour.slug, selectedPax, {
+    ...selection,
+    withoutGuide: true,
+    withExtraGuide: false,
+  });
   const canToggleGuide = Boolean(input.allowWithoutGuide && rowWithoutGuide?.withoutGuide);
   const guideSavings =
     rowWithGuide && rowWithoutGuide
       ? getRowAmount(rowWithGuide, currency).perPerson - getRowAmount(rowWithoutGuide, currency).perPerson
       : 0;
 
-  // Horse toggle availability (for all horse-capable tours except variant-only Koruldi where variant already selects horse)
+  const rowWithExtraGuide = input.allowExtraGuide
+    ? getTourPriceForPax(tour.slug, selectedPax, {
+        ...selection,
+        withoutGuide: false,
+        withExtraGuide: true,
+      })
+    : null;
+  const extraGuideDelta =
+    rowWithGuide && rowWithExtraGuide
+      ? getRowAmount(rowWithExtraGuide, currency).perPerson - getRowAmount(rowWithGuide, currency).perPerson
+      : 0;
+
   const showHorseToggle = Boolean(input.allowsHorse && (input.includedHorseDays || input.optionalHorseDays));
   const rowWithHorse = showHorseToggle
     ? getTourPriceForPax(tour.slug, selectedPax, { ...selection, withHorse: true })
@@ -184,13 +245,8 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
 
   const bookingSummaryParts = [
     activeVariant ? `${input.variantLabel?.[lang] ?? (lang === "ka" ? "ვარიანტი" : "Option")}: ${activeVariant.label[lang]}` : "",
-    activeRow.withoutGuide
-      ? lang === "ka"
-        ? "გიდის გარეშე (Self-Guided)"
-        : "Without guide (Self-Guided)"
-      : lang === "ka"
-        ? `GMGA გიდით (${activeRow.guides})`
-        : `With GMGA guide (${activeRow.guides})`,
+    activeAccom ? `${lang === "ka" ? "განთავსება" : "Stay"}: ${activeAccom.label[lang]}` : "",
+    staffLabel(activeRow),
     showHorseToggle
       ? activeRow.withHorse
         ? lang === "ka"
@@ -221,6 +277,14 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
     });
     if (!without || !withAddon) return 0;
     return getRowAmount(withAddon, currency).perPerson - getRowAmount(without, currency).perPerson;
+  };
+
+  const getAccomDelta = (accomId: string): number => {
+    const baseAccomId = input.accommodationOptions?.[0]?.id;
+    const baseRow = getTourPriceForPax(tour.slug, selectedPax, { ...selection, accommodationId: baseAccomId });
+    const targetRow = getTourPriceForPax(tour.slug, selectedPax, { ...selection, accommodationId: accomId });
+    if (!baseRow || !targetRow) return 0;
+    return getRowAmount(targetRow, currency).perPerson - getRowAmount(baseRow, currency).perPerson;
   };
 
   return (
@@ -264,7 +328,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
               </div>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span>{guidesLabel(activeRow.guides)}</span>
+                <span>{staffLabel(activeRow)}</span>
                 <span>·</span>
                 <span>
                   {t({
@@ -277,7 +341,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
               {activeRow.transportMode && (
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] text-gold">
                   <Truck size={12} />
-                  {t({ en: "Mountain transport:", ka: "სამთო ტრანსპორტი:" })} {t(activeRow.transportMode)}
+                  {t({ en: "Transport:", ka: "ტრანსპორტი:" })} {t(activeRow.transportMode)}
                 </p>
               )}
             </div>
@@ -344,8 +408,56 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
             </div>
           )}
 
-          {/* Package toggles: Without guide & Without/With horse */}
-          {(canToggleGuide || showHorseToggle) && (
+          {/* Accommodation selector (Tent vs Shelter / Cottage / Guesthouse / Boutique) */}
+          {input.accommodationOptions && input.accommodationOptions.length > 0 && (
+            <div className="pt-5 border-t border-border/70">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
+                {t({ en: "Accommodation type", ka: "განთავსების ტიპი" })}
+              </p>
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                {input.accommodationOptions.map((opt) => {
+                  const isActive = opt.id === activeAccom?.id;
+                  const delta = getAccomDelta(opt.id);
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setSelectedAccomId(opt.id)}
+                      className={`flex items-start justify-between gap-3 text-left rounded-xl border p-3.5 transition-all ${
+                        isActive
+                          ? "border-gold bg-gold/15 text-foreground shadow-sm"
+                          : "border-border bg-card/60 text-muted-foreground hover:border-gold/40 hover:text-foreground"
+                      }`}
+                    >
+                      <span className="min-w-0">
+                        <span className={`block text-xs font-semibold leading-snug ${isActive ? "text-gold" : "text-foreground"}`}>
+                          {t(opt.label)}
+                        </span>
+                        {opt.description && (
+                          <span className="block mt-1 text-[11px] leading-snug text-muted-foreground">
+                            {t(opt.description)}
+                          </span>
+                        )}
+                      </span>
+                      {delta !== 0 && (
+                        <span
+                          className={`shrink-0 text-xs font-semibold whitespace-nowrap ${
+                            delta < 0 ? "text-emerald-500" : "text-gold"
+                          }`}
+                        >
+                          {delta > 0 ? "+" : "-"}
+                          {formatMoney(Math.abs(delta), currency)}/{t({ en: "pp", ka: "ადამ." })}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Package toggles: Without guide, Extra GMGA guide (overland), Without/With horse */}
+          {(canToggleGuide || input.allowExtraGuide || showHorseToggle) && (
             <div className="pt-5 border-t border-border/70">
               <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
                 {t({ en: "Customize package", ka: "პაკეტის მორგება" })}
@@ -354,7 +466,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                 {canToggleGuide && (
                   <button
                     type="button"
-                    onClick={() => setWithoutGuide((v) => !v)}
+                    onClick={handleToggleWithoutGuide}
                     aria-pressed={withoutGuide}
                     className={`flex items-start justify-between gap-3 text-left rounded-xl border p-3.5 transition-all ${
                       withoutGuide
@@ -374,19 +486,67 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-xs font-medium text-foreground leading-snug">
-                          {t({ en: "Without guide (Self-Guided)", ka: "გიდის გარეშე (Self-Guided)" })}
+                          {isOverland
+                            ? t({ en: "Without guide (4x4 + Driver only)", ka: "გიდის გარეშე (მხოლოდ 4x4 + მძღოლი)" })
+                            : t({ en: "Without guide (Self-Guided)", ka: "გიდის გარეშე (Self-Guided)" })}
                         </span>
                         <span className="block mt-0.5 text-[11px] text-muted-foreground">
-                          {t({
-                            en: "Removes GMGA guide fee & guide accommodation",
-                            ka: "აკლდება GMGA გიდის მომსახურება და ხარჯი",
-                          })}
+                          {isOverland
+                            ? t({
+                                en: "Standard mountain driver instead of GMGA driver-guide",
+                                ka: "GMGA მძღოლი-გიდის ნაცვლად მხოლოდ მძღოლი",
+                              })
+                            : t({
+                                en: "Removes GMGA guide fee & guide accommodation",
+                                ka: "აკლდება GMGA გიდის მომსახურება და ხარჯი",
+                              })}
                         </span>
                       </span>
                     </span>
                     {guideSavings > 0 && (
                       <span className="shrink-0 text-xs font-semibold text-emerald-500 whitespace-nowrap">
                         -{formatMoney(guideSavings, currency)}/{t({ en: "pp", ka: "ადამ." })}
+                      </span>
+                    )}
+                  </button>
+                )}
+
+                {input.allowExtraGuide && (
+                  <button
+                    type="button"
+                    onClick={handleToggleExtraGuide}
+                    aria-pressed={withExtraGuide}
+                    className={`flex items-start justify-between gap-3 text-left rounded-xl border p-3.5 transition-all ${
+                      withExtraGuide
+                        ? "border-gold bg-gold/15 text-foreground"
+                        : "border-border bg-card/50 text-muted-foreground hover:border-gold/40 hover:text-foreground"
+                    }`}
+                  >
+                    <span className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                          withExtraGuide
+                            ? "border-gold bg-gold text-black"
+                            : "border-muted-foreground/40 bg-transparent"
+                        }`}
+                      >
+                        {withExtraGuide && <Check size={11} strokeWidth={3} />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-medium text-foreground leading-snug">
+                          {t({ en: "Add separate GMGA guide", ka: "დამატებითი ცალკე GMGA გიდი" })}
+                        </span>
+                        <span className="block mt-0.5 text-[11px] text-muted-foreground">
+                          {t({
+                            en: "Dedicated guide in addition to GMGA driver-guide",
+                            ka: "ცალკე გიდი GMGA მძღოლი-გიდთან ერთად",
+                          })}
+                        </span>
+                      </span>
+                    </span>
+                    {extraGuideDelta > 0 && (
+                      <span className="shrink-0 text-xs font-semibold text-gold whitespace-nowrap">
+                        +{formatMoney(extraGuideDelta, currency)}/{t({ en: "pp", ka: "ადამ." })}
                       </span>
                     )}
                   </button>
@@ -507,7 +667,11 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
           <thead>
             <tr className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground border-b border-border">
               <th className="text-left font-medium py-3">{t({ en: "Participants", ka: "მონაწილე" })}</th>
-              <th className="text-left font-medium py-3">{t({ en: "Guides", ka: "გიდები" })}</th>
+              <th className="text-left font-medium py-3">
+                {isOverland
+                  ? t({ en: "Vehicles & team", ka: "ტრანსპორტი და გუნდი" })
+                  : t({ en: "Guides", ka: "გიდები" })}
+              </th>
               <th className="text-right font-medium py-3">{t({ en: "Per person", ka: "ერთ ადამიანზე" })}</th>
               <th className="text-right font-medium py-3">{t({ en: "Group total", ka: "ჯგუფის ჯამი" })}</th>
             </tr>
@@ -536,7 +700,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                     </span>
                   </td>
                   <td className="py-3 text-muted-foreground">
-                    {guidesLabel(r.guides)}
+                    {staffLabel(r)}
                     {r.transportMode && (
                       <span className="ml-2 text-[11px] text-gold/80">· {t(r.transportMode)}</span>
                     )}
@@ -568,7 +732,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                 }`}
               >
                 <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Users size={12} className="text-gold" /> {r.participants} · {guidesLabel(r.guides)}
+                  <Users size={12} className="text-gold" /> {r.participants} · {staffLabel(r)}
                 </p>
                 <p className="font-serif text-2xl text-gold mt-1">
                   {formatMoney(m.perPerson, currency)}
@@ -585,8 +749,8 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
           <li>
             -{" "}
             {t({
-              en: "Prices are per person and automatically adjust by group size, guide/horse options, extras, and currency (GEL / USD / EUR).",
-              ka: "ფასები მოცემულია ერთ ადამიანზე და ავტომატურად ითვლება ჯგუფის ზომის, გიდის/ცხენის არჩევის, დამატებითი სერვისებისა და ვალუტის (₾ / $ / €) მიხედვით.",
+              en: "Prices are per person and automatically adjust by group size, guide/horse options, accommodation, extras, and currency (GEL / USD / EUR).",
+              ka: "ფასები მოცემულია ერთ ადამიანზე და ავტომატურად ითვლება ჯგუფის ზომის, გიდის/ცხენის, განთავსების, დამატებითი სერვისებისა და ვალუტის (₾ / $ / €) მიხედვით.",
             })}
           </li>
           {tour.slug === "trek-to-kelitsadi-lake" && (

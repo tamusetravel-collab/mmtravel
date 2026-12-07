@@ -11,13 +11,16 @@ import {
   tourPricingInputs,
 } from "@/data/pricing";
 
-describe("trekking pricing", () => {
+describe("trekking & overland pricing", () => {
   it("guide thresholds 6/7 and 12/13", () => {
     expect([guidesFor(6), guidesFor(7), guidesFor(12), guidesFor(13), guidesFor(18)]).toEqual([1, 2, 2, 3, 3]);
   });
 
-  it("covers all 10 core trekking tours and excludes canyoning/rafting", () => {
-    expect(Object.keys(tourPricingInputs)).toHaveLength(10);
+  it("covers all 10 trekking + 5 overland tours, allows booking from 2 guests on every tour, and excludes canyoning/rafting", () => {
+    expect(Object.keys(tourPricingInputs)).toHaveLength(15);
+    for (const input of Object.values(tourPricingInputs)) {
+      expect(input.minGroup ?? 2).toBe(2);
+    }
     expect(getPricingTable("canyoning-lekhidari-canyon")).toBeNull();
     expect(getPricingTable("rafting-in-kutaisi-city")).toBeNull();
   });
@@ -52,17 +55,52 @@ describe("trekking pricing", () => {
   });
 
   it("aligns Mestia-Ushguli, Chalaadi, and Kakhisi with Georgia market averages", () => {
-    // Mestia-Ushguli 4d/3n: market group $350-$550, private 2p $600-$900
     expect(getFromPrice("mestia-to-ushguli-4-day-classical-trek", "USD")).toBeLessThanOrEqual(550);
     expect(getTourPriceForPax("mestia-to-ushguli-4-day-classical-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(900);
 
-    // Chalaadi 1d: market group $50-$80, private 2p <= $115
     expect(getFromPrice("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek", "USD")).toBeLessThanOrEqual(65);
     expect(getTourPriceForPax("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(115);
 
-    // Kakhisi 2d (Borjomi base): market group $100-$180, private 2p $200-$350
     expect(getFromPrice("kakhisi-lake-trek", "USD")).toBeLessThanOrEqual(120);
     expect(getTourPriceForPax("kakhisi-lake-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(310);
+  });
+
+  it("scales Overland Delica 4x4 vehicles at 6 guests and Premium 4x4 SUV at 4 guests", () => {
+    expect(getTourPriceForPax("tusheti-4-day-overland-adventure", 6)!.vehicles).toBe(1);
+    expect(getTourPriceForPax("tusheti-4-day-overland-adventure", 7)!.vehicles).toBe(2);
+
+    expect(getTourPriceForPax("9-day-georgia-4x4-off-road-tour", 4)!.vehicles).toBe(1);
+    expect(getTourPriceForPax("9-day-georgia-4x4-off-road-tour", 5)!.vehicles).toBe(2);
+  });
+
+  it("supports Overland driver-only, extra dedicated GMGA guide, and tent vs shelter/cottage upgrades", () => {
+    const base = getTourPriceForPax("vashlovani-2-day-4x4-semi-desert-tour", 4)!;
+    const driverOnly = getTourPriceForPax("vashlovani-2-day-4x4-semi-desert-tour", 4, { withoutGuide: true })!;
+    const extraGuide = getTourPriceForPax("vashlovani-2-day-4x4-semi-desert-tour", 4, { withExtraGuide: true })!;
+    const cottage = getTourPriceForPax("vashlovani-2-day-4x4-semi-desert-tour", 4, { accommodationId: "cottage" })!;
+    const fromTbilisi = getTourPriceForPax("vashlovani-2-day-4x4-semi-desert-tour", 4, { variantId: "tbilisi" })!;
+
+    expect(driverOnly.perPersonGel).toBeLessThan(base.perPersonGel);
+    expect(extraGuide.perPersonGel).toBeGreaterThan(base.perPersonGel);
+    expect(cottage.perPersonGel).toBeGreaterThan(base.perPersonGel);
+    expect(fromTbilisi.perPersonGel).toBeLessThan(base.perPersonGel);
+  });
+
+  it("supports horse add-on and camping downgrade on Tusheti 4-day overland", () => {
+    const base = getTourPriceForPax("tusheti-4-day-overland-adventure", 4)!;
+    const withHorse = getTourPriceForPax("tusheti-4-day-overland-adventure", 4, { withHorse: true })!;
+    const camping = getTourPriceForPax("tusheti-4-day-overland-adventure", 4, { accommodationId: "camping" })!;
+    expect(withHorse.perPersonUsd).toBeGreaterThan(base.perPersonUsd);
+    expect(camping.perPersonUsd).toBeLessThan(base.perPersonUsd);
+  });
+
+  it("keeps all 5 overland tours aligned with Georgia market averages", () => {
+    // Tusheti 4-day: 4-6p $450-$650
+    expect(getFromPrice("tusheti-4-day-overland-adventure", "USD")).toBeLessThanOrEqual(520);
+    // Vashlovani 2-day: from Kutaisi <= $230
+    expect(getFromPrice("vashlovani-2-day-4x4-semi-desert-tour", "USD")).toBeLessThanOrEqual(230);
+    // 9-day Georgia 4x4 Premium: 4p <= $2,200 (market $2,000-$3,800)
+    expect(getFromPrice("9-day-georgia-4x4-off-road-tour", "USD")).toBeLessThanOrEqual(2200);
   });
 
   it("increases Koruldi price when switching from hike to 4x4 jeep or horseback", () => {

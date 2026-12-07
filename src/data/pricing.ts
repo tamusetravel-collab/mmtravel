@@ -1,10 +1,12 @@
 /**
- * Trekking tour pricing - single source of base cost inputs (GEL).
- * Change any base rate here and every trekking tour & calculator updates automatically.
+ * Shared tour pricing engine - single source of base cost inputs (GEL).
+ * Covers Trekking (10 tours) and Overland 4x4 (5 tours).
+ * Change any base rate here and every tour & calculator updates automatically.
  */
 
 export type CurrencyCode = "GEL" | "USD" | "EUR";
 export type RoadType = "highway" | "mixed" | "mountain";
+export type PricingCategory = "trekking" | "overland";
 
 export interface BilingualText {
   en: string;
@@ -13,14 +15,19 @@ export interface BilingualText {
 
 export const PRICING_CONFIG = {
   // 1. Personnel (GEL)
-  guideFeePerDay: 350, // GMGA trekking guide per day
+  guideFeePerDay: 350, // GMGA trekking / mountain guide per day
   localDayGuideFeePerDay: 300, // 1-day local hikes (Koruldi, Chalaadi)
+  overlandDriverGuidePerDay: 350, // GMGA-certified overland driver-guide per vehicle per day
   guideThresholds: [6, 12, 18] as readonly number[], // 1-6 = 1 guide, 7-12 = 2, 13-18 = 3
-  driverFeePerDay: 200, // Driver daily fee per active transport day
+  driverFeePerDay: 200, // Driver-only daily fee per active transport day
   staffExpensesPerNight: 150, // Overnight + meals per staff member (guide / driver)
 
   // 2. Transport, fuel & wear (GEL)
-  vehicleWearPerDay: 100, // Daily wear & tear per vehicle
+  vehicleWearPerDay: 100, // Standard road vehicle daily wear & tear
+  overlandWearPerDay: 175, // Off-road 4x4 / Delica wear & tear (midpoint of 150-200 GEL)
+  overlandPremiumWearPerDay: 275, // Premium 4x4 SUV wear & tear (midpoint of 250-300 GEL)
+  overlandDelicaCapacity: 6, // Max guests per Delica / standard 4x4
+  overlandPremiumCapacity: 4, // Max guests per Premium 4x4 SUV (3-4 guests)
   fuelPricePerLiter: 4.4, // Georgia 2026 avg blended petrol/diesel (GEL/L)
   fuelLitersPer100Km: {
     highway: 20, // Minibus / Sprinter / sedan highway
@@ -35,12 +42,16 @@ export const PRICING_CONFIG = {
   tobavarchkhiliUralCapacity: 15,
   tobavarchkhili4x4MaxPax: 4,
   tobavarchkhili4x4Km: 60, // Mukhuri <-> Natipuru mountain 4x4 track round-trip
+  vashlovaniParkPerCar: 50, // Vashlovani Protected Areas entry per vehicle
 
   // 3. Accommodation & meals (GEL per person)
   guesthouseNight: 125, // Midpoint of 100-150 GEL (overnight only)
   guesthouseNightHalfBoard: 150, // Village guesthouse with breakfast + dinner included
   guesthouseNightPeak: 150, // Winter peak (Bakhmaro / Kazbegi)
+  boutiqueHotelNight: 220, // Boutique hotel / guesthouse per person (sharing twin/double)
   campingNight: 70, // Tent + sleeping pad + camp logistics
+  guriaShelterSupplement: 30, // Tourist shelter upgrade over tent (Guria-Adjara)
+  vashlovaniCottageSupplement: 50, // Park cottage upgrade over tent (Vashlovani)
   mealPrice: 50, // Single meal per person (full day = 3 meals = 150 GEL)
 
   // 4. Add-ons & gear rental (GEL; gear rental from Georgia 2026 market avg)
@@ -73,13 +84,21 @@ export interface TrekkingVariant {
   extraGroupGel?: (n: number) => number;
   /** Extra per-person cost in GEL */
   extraPerPersonGel?: number;
-  /** Optional extra km driven */
+  /** Optional extra km driven (can be negative for closer departure cities on overland) */
   extraTransferKm?: number;
   extraTransferDays?: number;
   extraDriverOvernights?: number;
   extraRoadType?: RoadType;
   /** True when this variant itself uses horses (e.g. Koruldi horseback mode) */
   usesHorse?: boolean;
+}
+
+export interface AccommodationOption {
+  id: string;
+  label: BilingualText;
+  description?: BilingualText;
+  /** Total per-person delta in GEL across the whole tour (can be positive or negative) */
+  perPersonDeltaGel: number;
 }
 
 export interface TrekkingAddon {
@@ -95,11 +114,13 @@ export interface TrekkingAddon {
 }
 
 export interface TourPricingInput {
+  category?: PricingCategory; // defaults to "trekking"
   days: number;
   nights: number;
   meals: number; // per participant, whole tour (separate from half-board guesthouses)
   guesthouseNights: number;
   guesthouseHalfBoard?: boolean; // True when village guesthouse rate (150 GEL) includes B+D
+  boutiqueNights?: number; // Boutique hotels/guesthouses (220 GEL/pp/night)
   campingNights: number;
   localGuide?: boolean; // 1-day local rate (300 GEL) instead of 350 GEL
   peakGuesthouse?: boolean; // 150 GEL/night (Bakhmaro / Kazbegi winter)
@@ -107,7 +128,9 @@ export interface TourPricingInput {
   driverOvernights?: number; // Driver overnight stays
   km?: number; // Round-trip road distance in km
   roadType?: RoadType;
-  all4x4?: boolean; // True when every 6 pax requires a separate 4x4 vehicle
+  all4x4?: boolean; // True when every 6 pax requires a separate 4x4 vehicle (trekking)
+  premium4x4?: boolean; // Overland: Premium 4x4 SUV (cap 4, 275 GEL wear/day)
+  parkFeePerCar?: number; // Overland: National park entry fee per 4x4 vehicle
   svaneti4x4Trips?: number; // Count of Mestia local 4x4 trips (400 GEL / 6 pax)
   chalaadiTransferTrips?: number; // Short Mestia <-> Chalaadi bridge transfer (120 GEL / 6 pax)
   bakhmaroSnowcat?: boolean; // 150 GEL/person snowcat/snowmobile transfer
@@ -124,10 +147,14 @@ export interface TourPricingInput {
   /** Optional tour mode / difficulty / departure selector */
   variantLabel?: BilingualText;
   variants?: TrekkingVariant[];
+  /** Optional accommodation choice (e.g., Tent vs Shelter/Cottage/Guesthouse) */
+  accommodationOptions?: AccommodationOption[];
   /** Optional add-ons (gear rental, meals, etc.) */
   addons?: TrekkingAddon[];
-  /** True if customer can toggle "Without guide (Self-Guided)" on this tour */
+  /** True if customer can toggle "Without guide" (Self-Guided / Driver-only) */
   allowWithoutGuide?: boolean;
+  /** Overland: true if customer can add an extra dedicated GMGA mountain guide */
+  allowExtraGuide?: boolean;
   /** Explicit flag: false on Kelitsadi (no horses on route) */
   allowsHorse?: boolean;
   /** Optional market benchmark note (USD) for reference */
@@ -188,7 +215,12 @@ const svanetiTransferVariants: TrekkingVariant[] = [
 ];
 
 export const tourPricingInputs: Record<string, TourPricingInput> = {
+  /* ================================================================== *
+   * TREKKING TOURS (10)
+   * ================================================================== */
+
   "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": {
+    category: "trekking",
     days: 1,
     nights: 0,
     meals: 0,
@@ -233,6 +265,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": {
+    category: "trekking",
     days: 1,
     nights: 0,
     meals: 0,
@@ -258,12 +291,12 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "kakhisi-lake-trek": {
+    category: "trekking",
     days: 2,
     nights: 1,
     meals: 0,
     guesthouseNights: 0,
     campingNights: 0,
-    // Starts in Borjomi and ends in Chobiskhevi (~50 km local minibus drop-off/pick-up)
     transportDays: 1,
     driverOvernights: 0,
     km: 50,
@@ -320,6 +353,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "snowshoeing-bakhmaro-sunset-hill": {
+    category: "trekking",
     days: 2,
     nights: 1,
     meals: 0,
@@ -375,6 +409,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "snowshoeing-hike-in-kazbegi": {
+    category: "trekking",
     days: 2,
     nights: 1,
     meals: 3,
@@ -412,6 +447,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "trek-to-kelitsadi-lake": {
+    category: "trekking",
     days: 3,
     nights: 2,
     meals: 9,
@@ -425,7 +461,6 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     maxGroup: 18,
     groupSizes: [2, 4, 6, 8, 10, 12, 15, 18],
     allowWithoutGuide: true,
-    // IMPORTANT: No horse support on Kelitsadi — participants carry their own backpacks.
     allowsHorse: false,
     addons: [
       {
@@ -438,9 +473,9 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "mestia-to-ushguli-4-day-classical-trek": {
+    category: "trekking",
     days: 4,
     nights: 3,
-    // Village guesthouses include breakfast + dinner (half-board 150 GEL/night); 4 separate packed lunches
     meals: 4,
     guesthouseNights: 3,
     guesthouseHalfBoard: true,
@@ -458,6 +493,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": {
+    category: "trekking",
     days: 5,
     nights: 4,
     meals: 8,
@@ -480,6 +516,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "trek-to-tobavarchkhili-lake": {
+    category: "trekking",
     days: 5,
     nights: 4,
     meals: 13,
@@ -524,6 +561,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   "10-day-svaneti-trekking-tour": {
+    category: "trekking",
     days: 10,
     nights: 9,
     meals: 15,
@@ -539,6 +577,326 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     variantLabel: { en: "Arrival / transfer option", ka: "სვანეთამდე ტრანსფერი" },
     variants: svanetiTransferVariants,
     marketAvgNoteUsd: { group: "$1,300-$1,600", private2: "$1,800-$2,500" },
+  },
+
+  /* ================================================================== *
+   * OVERLAND 4x4 TOURS (5)
+   * Base: GMGA Overland Driver-Guide (350 GEL/day) + 4x4 wear (175 / 275 GEL/day) + km fuel.
+   * Customer can toggle: Driver-only (200 GEL/day), Extra dedicated GMGA guide (+350 GEL/day),
+   * Accommodation (Tent vs Shelter/Cottage/Guesthouse/Boutique), Departure city (km), Meals, Horse.
+   * ================================================================== */
+
+  "akhalchala-tsekuri": {
+    category: "overland",
+    days: 4,
+    nights: 3,
+    transportDays: 3,
+    km: 220,
+    roadType: "mountain",
+    guesthouseNights: 3,
+    guesthouseHalfBoard: true,
+    meals: 4, // 4 trail lunches (breakfast + dinner included in village guesthouse)
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: true,
+    allowExtraGuide: true,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi (Base)", ka: "ქუთაისიდან (საბაზისო)" },
+        description: { en: "220 km round-trip 4x4 to Lechkhumi", ka: "220 კმ ორივე გზა 4x4 ლეჩხუმში" },
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "+300 km highway transfer", ka: "+300 კმ დამატებითი გზა" },
+        extraTransferKm: 300,
+        extraRoadType: "highway",
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "+460 km highway transfer", ka: "+460 კმ დამატებითი გზა" },
+        extraTransferKm: 460,
+        extraRoadType: "highway",
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "guesthouse",
+        label: { en: "Local Guesthouse (Base)", ka: "საოჯახო სასტუმრო (საბაზისო)" },
+        description: { en: "3 nights guesthouse with homemade meals", ka: "3 ღამე ახალჭალის საოჯახო სასტუმროში" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "camping",
+        label: { en: "Alpine Camping (Tent)", ka: "კარვით ღამისთევა" },
+        description: { en: "Tent + sleeping pad instead of guesthouse", ka: "კარავი + პარალონი სასტუმროს ნაცვლად" },
+        perPersonDeltaGel: (PRICING_CONFIG.campingNight - PRICING_CONFIG.guesthouseNightHalfBoard) * 3,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$500-$650", private2: "$850-$1,000" },
+  },
+
+  "overland-guria-to-upper-adjara": {
+    category: "overland",
+    days: 2,
+    nights: 1,
+    transportDays: 2,
+    km: 340,
+    roadType: "mountain",
+    guesthouseNights: 0,
+    campingNights: 1,
+    meals: 0,
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: true,
+    allowExtraGuide: true,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi (Base)", ka: "ქუთაისიდან (საბაზისო)" },
+        description: { en: "340 km mountain 4x4 loop", ka: "340 კმ სამთო 4x4 მარშრუტი" },
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "300 km loop via Upper Adjara", ka: "300 კმ მარშრუტი ზემო აჭარიდან" },
+        extraTransferKm: -40,
+        extraRoadType: "mountain",
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "+440 km round-trip highway", ka: "+440 კმ დამატებითი გზა" },
+        extraTransferKm: 440,
+        extraRoadType: "highway",
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "tent",
+        label: { en: "Tent + Sleeping Pad (Base)", ka: "კარავი + პარალონი (საბაზისო)" },
+        description: { en: "Included camping gear", ka: "შედის კარავი და პარალონი" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "shelter",
+        label: { en: "Tourist Shelter", ka: "ტურისტული თავშესაფარი" },
+        description: { en: "Upgrade to mountain shelter (+30 GEL)", ka: "ღამისთევა თავშესაფარში (+30 ₾)" },
+        perPersonDeltaGel: PRICING_CONFIG.guriaShelterSupplement,
+      },
+    ],
+    addons: [
+      {
+        id: "meals",
+        label: { en: "Full meal package (4 meals)", ka: "კვების პაკეტი (4 კვება)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 4,
+      },
+      {
+        id: "sleeping-bag",
+        label: { en: "Sleeping bag rental (2 days)", ka: "საძილე ტომრის ქირაობა (2 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.sleepingBagPerDay * 2,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$170-$260", private2: "$350-$450" },
+  },
+
+  "vashlovani-2-day-4x4-semi-desert-tour": {
+    category: "overland",
+    days: 2,
+    nights: 1,
+    transportDays: 2,
+    km: 840, // Kutaisi - Vashlovani - Kutaisi
+    roadType: "mixed",
+    parkFeePerCar: PRICING_CONFIG.vashlovaniParkPerCar, // 50 GEL / vehicle
+    guesthouseNights: 0,
+    campingNights: 1,
+    meals: 0,
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: true,
+    allowExtraGuide: true,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi (Base)", ka: "ქუთაისიდან (საბაზისო)" },
+        description: { en: "840 km round-trip Delica 4x4", ka: "840 კმ ორივე გზა Delica 4x4" },
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "420 km round-trip (closer start)", ka: "420 კმ ორივე გზა (უფრო ახლო გასვლა)" },
+        extraTransferKm: -420,
+        extraRoadType: "mixed",
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "+280 km extra highway", ka: "+280 კმ დამატებითი გზა" },
+        extraTransferKm: 280,
+        extraRoadType: "highway",
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "tent",
+        label: { en: "Tent + Sleeping Pad (Base)", ka: "კარავი + პარალონი (საბაზისო)" },
+        description: { en: "Camping at Mijniskure", ka: "კემპინგი მიჯნისყურეში" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "cottage",
+        label: { en: "Vashlovani Park Cottage", ka: "ვაშლოვანის კოტეჯი" },
+        description: { en: "Upgrade to park bungalow (+50 GEL)", ka: "ღამისთევა კოტეჯში (+50 ₾)" },
+        perPersonDeltaGel: PRICING_CONFIG.vashlovaniCottageSupplement,
+      },
+    ],
+    addons: [
+      {
+        id: "meals",
+        label: { en: "Full meal package (4 meals)", ka: "კვების პაკეტი (4 კვება)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 4,
+      },
+      {
+        id: "sleeping-bag",
+        label: { en: "Sleeping bag rental (2 days)", ka: "საძილე ტომრის ქირაობა (2 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.sleepingBagPerDay * 2,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$200-$300", private2: "$350-$500" },
+  },
+
+  "tusheti-4-day-overland-adventure": {
+    category: "overland",
+    days: 4,
+    nights: 3,
+    transportDays: 4,
+    km: 480, // Tbilisi - Abano Pass - Omalo - Dartlo - Diklo - Tbilisi
+    roadType: "mountain",
+    guesthouseNights: 3,
+    guesthouseHalfBoard: true, // Breakfast + dinner included in Tusheti guesthouses
+    meals: 0, // Lunches excluded in base
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: true,
+    allowExtraGuide: true,
+    allowsHorse: true,
+    optionalHorseDays: 1,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (Base)", ka: "თბილისიდან (საბაზისო)" },
+        description: { en: "480 km via Abano Pass", ka: "480 კმ აბანოს უღელტეხილით" },
+      },
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi", ka: "ქუთაისიდან" },
+        description: { en: "+460 km highway transfer", ka: "+460 კმ დამატებითი გზა" },
+        extraTransferKm: 460,
+        extraRoadType: "highway",
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "+740 km highway transfer", ka: "+740 კმ დამატებითი გზა" },
+        extraTransferKm: 740,
+        extraRoadType: "highway",
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "guesthouse",
+        label: { en: "Traditional Guesthouse (Base)", ka: "საოჯახო სასტუმრო (საბაზისო)" },
+        description: { en: "3 nights with Tushetian breakfast & dinner", ka: "3 ღამე თუშური საუზმით და ვახშმით" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "camping",
+        label: { en: "Camping (Tent + Pad)", ka: "კარვით ღამისთევა" },
+        description: { en: "Wild camping instead of guesthouses", ka: "კარავი + პარალონი სასტუმროს ნაცვლად" },
+        perPersonDeltaGel: (PRICING_CONFIG.campingNight - PRICING_CONFIG.guesthouseNightHalfBoard) * 3,
+      },
+    ],
+    addons: [
+      {
+        id: "lunches",
+        label: { en: "Daily lunches (4 days)", ka: "სადილების პაკეტი (4 დღე)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 4,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$450-$650", private2: "$850-$1,050" },
+  },
+
+  "9-day-georgia-4x4-off-road-tour": {
+    category: "overland",
+    days: 9,
+    nights: 8,
+    transportDays: 9,
+    km: 1100, // Tbilisi - Tusheti - Kakheti - Kazbegi - Juta - Tbilisi
+    roadType: "mountain",
+    premium4x4: true, // Max 4 guests per Premium 4x4 SUV, 275 GEL wear/day
+    guesthouseNights: 0,
+    boutiqueNights: 8, // 8 nights boutique hotels & guesthouses
+    meals: 16, // Full board lunches + dinners (breakfast at hotels)
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 8,
+    groupSizes: [2, 3, 4, 6, 8],
+    allowWithoutGuide: true,
+    allowExtraGuide: true,
+    allowsHorse: true,
+    optionalHorseDays: 1,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (Base)", ka: "თბილისიდან (საბაზისო)" },
+        description: { en: "1,100 km mountain & highway expedition", ka: "1,100 კმ სამთო და მაგისტრალური მარშრუტი" },
+      },
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi", ka: "ქუთაისიდან" },
+        description: { en: "+440 km highway transfer", ka: "+440 კმ დამატებითი გზა" },
+        extraTransferKm: 440,
+        extraRoadType: "highway",
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "+720 km highway transfer", ka: "+720 კმ დამატებითი გზა" },
+        extraTransferKm: 720,
+        extraRoadType: "highway",
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "boutique",
+        label: { en: "Boutique Hotels & Guesthouses (Base)", ka: "ბუტიკ სასტუმროები (საბაზისო)" },
+        description: { en: "8 nights private rooms with amenities", ka: "8 ღამე კომფორტულ ბუტიკ სასტუმროებში" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "standard",
+        label: { en: "Standard Family Guesthouses", ka: "სტანდარტული საოჯახო სასტუმრო" },
+        description: { en: "Cozy local guesthouses (budget option)", ka: "უფრო ბიუჯეტური საოჯახო სასტუმროები" },
+        perPersonDeltaGel: (PRICING_CONFIG.guesthouseNight - PRICING_CONFIG.boutiqueHotelNight) * 8,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$2,000-$3,000", private2: "$2,500-$3,800" },
   },
 };
 
@@ -570,9 +928,12 @@ export const convertAmount = (
 
 export interface PriceSelection {
   variantId?: string;
+  accommodationId?: string;
   addonIds?: string[];
-  /** Customer checked "Without guide (Self-Guided)" */
+  /** Customer checked "Without guide" (Self-Guided on trekking / Driver-only on overland) */
   withoutGuide?: boolean;
+  /** Overland: customer checked "Add dedicated GMGA mountain guide" */
+  withExtraGuide?: boolean;
   /** Customer explicitly toggled horse ON (true) or OFF / "Without horse" (false) */
   withHorse?: boolean;
 }
@@ -580,7 +941,9 @@ export interface PriceSelection {
 export interface PriceRow {
   participants: number;
   guides: number;
+  vehicles?: number;
   withoutGuide: boolean;
+  withExtraGuide: boolean;
   withHorse: boolean;
   transportMode?: BilingualText;
   perPersonGel: number;
@@ -600,21 +963,118 @@ export const getRowAmount = (row: PriceRow, currency: CurrencyCode): { perPerson
 export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceSelection): PriceRow => {
   const c = PRICING_CONFIG;
 
-  // Determine active variant first (needed to know if Koruldi is in hike vs jeep/horse mode)
   const activeVariant =
     selection?.variantId && input.variants?.length
       ? input.variants.find((v) => v.id === selection.variantId)
       : input.variants?.[0];
 
-  // Horse state:
-  // - If tour has includedHorseDays: default is true unless selection.withHorse === false ("Without horse")
-  // - If activeVariant.usesHorse: true unless selection.withHorse === false
-  // - If tour has optionalHorseDays: default is false unless selection.withHorse === true
+  const activeAccom =
+    selection?.accommodationId && input.accommodationOptions?.length
+      ? input.accommodationOptions.find((a) => a.id === selection.accommodationId)
+      : input.accommodationOptions?.[0];
+
   const defaultHorse = Boolean(input.includedHorseDays || activeVariant?.usesHorse);
   const withHorse = input.allowsHorse ? (selection?.withHorse ?? defaultHorse) : false;
 
-  // Guide state: allowed to drop guide whenever allowWithoutGuide is enabled
-  // (on Koruldi on foot with no transport/horse, keep guide required so total never collapses to misc only)
+  /* ---------------- OVERLAND 4x4 FORMULA ---------------- */
+  if (input.category === "overland") {
+    const cap = input.premium4x4 ? c.overlandPremiumCapacity : c.overlandDelicaCapacity;
+    const vehicles = Math.ceil(n / cap);
+    const wearRate = input.premium4x4 ? c.overlandPremiumWearPerDay : c.overlandWearPerDay;
+    const driveDays = input.transportDays ?? input.days;
+    const withoutGuide = Boolean(input.allowWithoutGuide && selection?.withoutGuide);
+    const withExtraGuide = Boolean(input.allowExtraGuide && !withoutGuide && selection?.withExtraGuide);
+
+    // Base km + departure city delta (clamped >= 0)
+    const baseKm = input.km ?? 0;
+    const deltaKm = activeVariant?.extraTransferKm ?? 0;
+    const baseRoad = input.roadType ?? "mountain";
+    const extraRoad = activeVariant?.extraRoadType ?? "highway";
+
+    let fuelPerCar = 0;
+    if (deltaKm >= 0) {
+      fuelPerCar =
+        (baseKm / 100) * c.fuelLitersPer100Km[baseRoad] * c.fuelPricePerLiter +
+        (deltaKm / 100) * c.fuelLitersPer100Km[extraRoad] * c.fuelPricePerLiter;
+    } else {
+      const effectiveKm = Math.max(0, baseKm + deltaKm);
+      fuelPerCar = (effectiveKm / 100) * c.fuelLitersPer100Km[baseRoad] * c.fuelPricePerLiter;
+    }
+
+    const staffRate = withoutGuide ? c.driverFeePerDay : c.overlandDriverGuidePerDay;
+    const staffFee = staffRate * input.days;
+    const staffExp = c.staffExpensesPerNight * input.nights;
+    const wear = wearRate * driveDays;
+    const park = input.parkFeePerCar ?? 0;
+
+    let groupGel = vehicles * (wear + fuelPerCar + staffFee + staffExp + park);
+
+    // Optional extra dedicated GMGA mountain guide
+    const extraGuides = withExtraGuide ? guidesFor(n) : 0;
+    if (extraGuides > 0) {
+      groupGel += extraGuides * (c.guideFeePerDay * input.days + c.staffExpensesPerNight * input.nights);
+    }
+
+    // Optional horse support (e.g. Tusheti)
+    if (withHorse) {
+      const horseDays = input.includedHorseDays ?? input.optionalHorseDays ?? 1;
+      groupGel += horseCostFor(n, horseDays, input.optionalHorseMultiplier ?? 1);
+    }
+
+    const ghRate = input.guesthouseHalfBoard
+      ? c.guesthouseNightHalfBoard
+      : input.peakGuesthouse
+        ? c.guesthouseNightPeak
+        : c.guesthouseNight;
+
+    let perPersonGelRaw =
+      c.mealPrice * input.meals +
+      ghRate * input.guesthouseNights +
+      c.boutiqueHotelNight * (input.boutiqueNights ?? 0) +
+      c.campingNight * input.campingNights +
+      c.otherPerPersonPerDay * input.days +
+      (activeAccom?.perPersonDeltaGel ?? 0);
+
+    const selectedAddons = selection?.addonIds ?? [];
+    if (selectedAddons.length && input.addons?.length) {
+      for (const addonId of selectedAddons) {
+        const addon = input.addons.find((a) => a.id === addonId);
+        if (!addon) continue;
+        if (addon.perPersonGel) perPersonGelRaw += addon.perPersonGel;
+        if (addon.groupGel) groupGel += addon.groupGel(n);
+      }
+    }
+
+    const sellGel = (groupGel / n + perPersonGelRaw) * (1 + c.markup);
+    const perPersonGel = convertFromGel(sellGel, "GEL");
+    const perPersonUsd = convertFromGel(sellGel, "USD");
+    const perPersonEur = convertFromGel(sellGel, "EUR");
+
+    const vehicleNameEn = input.premium4x4 ? "Premium 4x4 SUV" : "4x4 / Delica";
+    const vehicleNameKa = input.premium4x4 ? "პრემიუმ 4x4 SUV" : "4x4 / Delica";
+    const transportMode: BilingualText = {
+      en: `${vehicles} × ${vehicleNameEn}`,
+      ka: `${vehicles} × ${vehicleNameKa}`,
+    };
+
+    return {
+      participants: n,
+      guides: withoutGuide ? 0 : vehicles + extraGuides,
+      vehicles,
+      withoutGuide,
+      withExtraGuide,
+      withHorse,
+      transportMode,
+      perPersonGel,
+      totalGel: perPersonGel * n,
+      perPersonUsd,
+      totalUsd: perPersonUsd * n,
+      perPersonEur,
+      totalEur: perPersonEur * n,
+    };
+  }
+
+  /* ---------------- TREKKING FORMULA ---------------- */
   const hasNonGuideLogistics = Boolean(
     (input.transportDays ?? 0) > 0 ||
       (input.svaneti4x4Trips ?? 0) > 0 ||
@@ -667,7 +1127,6 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     }
   }
 
-  // Horse cost: included or optional
   let horseGel = 0;
   if (withHorse) {
     if (input.includedHorseDays) {
@@ -687,14 +1146,14 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     c.mealPrice * input.meals +
     ghRate * input.guesthouseNights +
     c.campingNight * input.campingNights +
-    c.otherPerPersonPerDay * input.days;
+    c.otherPerPersonPerDay * input.days +
+    (activeAccom?.perPersonDeltaGel ?? 0);
 
   if (input.bakhmaroSnowcat) perPersonGelRaw += c.bakhmaroSnowcatPerPerson;
   if (input.snowshoesIncludedDays) {
     perPersonGelRaw += c.gearRental.snowshoesPerDay * input.snowshoesIncludedDays;
   }
 
-  // Apply selected variant (mode / difficulty / departure)
   let extraGroupGel = 0;
   if (activeVariant) {
     if (activeVariant.extraGroupGel && (!activeVariant.usesHorse || withHorse)) {
@@ -703,7 +1162,7 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     if (activeVariant.extraPerPersonGel) perPersonGelRaw += activeVariant.extraPerPersonGel;
     if (activeVariant.extraTransferKm || activeVariant.extraTransferDays) {
       extraGroupGel += calcTransferBlockGel(
-        activeVariant.extraTransferKm ?? 0,
+        Math.max(0, activeVariant.extraTransferKm ?? 0),
         activeVariant.extraTransferDays ?? 0,
         activeVariant.extraDriverOvernights ?? 0,
         activeVariant.extraRoadType ?? "mixed",
@@ -713,7 +1172,6 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     }
   }
 
-  // Apply selected add-ons
   const selectedAddons = selection?.addonIds ?? [];
   if (selectedAddons.length && input.addons?.length) {
     for (const addonId of selectedAddons) {
@@ -735,6 +1193,7 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     participants: n,
     guides,
     withoutGuide,
+    withExtraGuide: false,
     withHorse,
     transportMode,
     perPersonGel,

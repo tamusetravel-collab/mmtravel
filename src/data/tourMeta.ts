@@ -312,7 +312,7 @@ if (akhalchalaMeta) {
   akhalchalaMeta.regions = ["Lechkhumi"];
   akhalchalaMeta.seasons = ["summer", "autumn"];
   akhalchalaMeta.tourType = ["private"];
-  akhalchalaMeta.groupSize = "4+";
+  akhalchalaMeta.groupSize = "2-12";
   akhalchalaMeta.startEnd = "Kutaisi - Kutaisi";
   akhalchalaMeta.familyFriendly = false;
   akhalchalaMeta.gmga = true;
