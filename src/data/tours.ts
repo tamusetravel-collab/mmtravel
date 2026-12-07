@@ -2157,6 +2157,8 @@ for (const t of tours) {
   if (from !== null) {
     t.price = from;
     t.currency = "USD";
+    delete t.priceLabel;
+    delete t.priceNote;
   }
 }
 

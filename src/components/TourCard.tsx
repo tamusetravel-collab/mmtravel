@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
+import { useCurrency } from "@/i18n/CurrencyProvider";
+import { getFromPrice } from "@/data/pricing";
 import { translations as T } from "@/i18n/translations";
 import type { Tour } from "@/data/tours";
 import { getTourImage, images } from "@/data/images";
@@ -16,14 +18,18 @@ interface TourCardProps {
 
 export const TourCard = ({ tour, className = "" }: TourCardProps) => {
   const { t, lang } = useLang();
+  const { currency } = useCurrency();
   const L = localizeTour(tour, lang);
 
-  const priceLabel = tour.priceLabel?.[lang] ?? formatTourCardPrice(
-    tour.price,
-    tour.currency,
-    lang,
-    t(T.toursSection.onRequest),
-  );
+  const dynamicFrom = getFromPrice(tour.slug, currency);
+  const priceLabel =
+    dynamicFrom !== null
+      ? formatTourCardPrice(dynamicFrom, currency, lang, t(T.toursSection.onRequest), currency)
+      : tour.price !== null
+        ? currency === (tour.currency || "USD") && tour.priceLabel?.[lang]
+          ? tour.priceLabel[lang]
+          : formatTourCardPrice(tour.price, tour.currency, lang, t(T.toursSection.onRequest), currency)
+        : (tour.priceLabel?.[lang] ?? t(T.toursSection.onRequest));
 
 
   const details = [L.duration, L.difficulty, tour.destinations[0] && localizeDestination(tour.destinations[0], lang)]

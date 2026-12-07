@@ -16,9 +16,10 @@ describe("Kakhisi supplied tour conditions", () => {
     expect(meta.categories).toEqual(["trekking"]);
     expect(getToursByCategory("trekking").map(t => t.slug)).toContain(slug);
   });
-  it("uses the custom USD starting price without a trekking pricing table", () => {
-    expect(getFromPriceUsd("kakhisi-lake-trek")).toBeNull();
-    expect(tour.price).toBe(105);
+  it("uses the shared trekking pricing calculator with gear and meal add-ons", () => {
+    const fromUsd = getFromPriceUsd("kakhisi-lake-trek");
+    expect(fromUsd).not.toBeNull();
+    expect(tour.price).toBe(fromUsd);
     expect(tour.currency).toBe("USD");
   });
   it("has a 30 km walking distance", () => {

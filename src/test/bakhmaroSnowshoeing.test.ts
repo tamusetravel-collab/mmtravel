@@ -33,10 +33,14 @@ describe("Bakhmaro snowshoeing tour", () => {
     expect(parseTourContent(tour!, "ka").difficultyLabel).toBe(ka.difficulty);
   });
 
-  it("keeps the price on request and outside the trekking price formula", () => {
-    expect(tour!.price).toBeNull();
-    expect(tour!.priceLabel).toEqual({ en: "On Request", ka: "მოთხოვნით" });
-    expect(getPricingTable(SLUG)).toBeNull();
+  it("uses the shared trekking pricing calculator with snowcat and departure options", () => {
+    expect(tour!.price).toBeGreaterThan(0);
+    expect(tour!.currency).toBe("USD");
+    expect(tour!.priceLabel).toBeUndefined();
+    const rows = getPricingTable(SLUG);
+    expect(rows).not.toBeNull();
+    expect(rows![0].participants).toBe(2);
+    expect(rows!.at(-1)!.participants).toBe(12);
   });
 
   it("carries the supplied itinerary and inclusion wording", () => {

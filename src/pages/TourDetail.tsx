@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useLang } from "@/i18n/LanguageProvider";
+import { useCurrency } from "@/i18n/CurrencyProvider";
+import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 import { translations as T } from "@/i18n/translations";
 import { getTourBySlug, legacyTourSlugs, siteConfig } from "@/data/tours";
 import { getTourGallery, getTourImage } from "@/data/images";
@@ -41,7 +43,7 @@ import { Reveal } from "@/components/Reveal";
 import { Seo, SITE_URL } from "@/components/Seo";
 import { RelatedTours } from "@/components/RelatedTours";
 import { TourPricing } from "@/components/TourPricing";
-import { getPricingTable, isHorseItem } from "@/data/pricing";
+import { getFromPrice, getPricingTable, getTourPricingInput, isHorseItem } from "@/data/pricing";
 import { formatTourCardPrice } from "@/lib/formatPrice";
 
 const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი", Ghebi: "ღები" };
@@ -50,6 +52,7 @@ import NotFound from "./NotFound";
 const TourDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLang();
+  const { currency } = useCurrency();
   const [copied, setCopied] = useState(false);
   const tour = slug ? getTourBySlug(slug) : undefined;
 
@@ -57,19 +60,24 @@ const TourDetail = () => {
   if (!tour) return <NotFound />;
 
   const parsed = parseTourContent(tour, lang);
+  const pricingInput = getTourPricingInput(tour.slug);
   const hasTrekkingPricing = getPricingTable(tour.slug) !== null;
   const priced = hasTrekkingPricing || Boolean(tour.pricingTiers?.length) || Boolean(tour.groupPriceLines);
-  const C = hasTrekkingPricing
-    ? { ...parsed, includes: parsed.includes.filter((i) => !isHorseItem(i)) }
-    : parsed;
+  const C =
+    hasTrekkingPricing && !pricingInput?.includedHorseDays
+      ? { ...parsed, includes: parsed.includes.filter((i) => !isHorseItem(i)) }
+      : parsed;
   const meta = getTourMeta(tour.slug);
 
-  const priceLabel = tour.priceLabel?.[lang] ?? formatTourCardPrice(
-    tour.price,
-    tour.currency || "USD",
-    lang,
-    t(T.toursSection.onRequest),
-  );
+  const dynamicFrom = getFromPrice(tour.slug, currency);
+  const priceLabel =
+    dynamicFrom !== null
+      ? formatTourCardPrice(dynamicFrom, currency, lang, t(T.toursSection.onRequest), currency)
+      : tour.price !== null
+        ? currency === (tour.currency || "USD") && tour.priceLabel?.[lang]
+          ? tour.priceLabel[lang]
+          : formatTourCardPrice(tour.price, tour.currency || "USD", lang, t(T.toursSection.onRequest), currency)
+        : (tour.priceLabel?.[lang] ?? t(T.toursSection.onRequest));
 
   const gallery = getTourGallery(tour.slug, tour.featuredImage);
   const heroImage = getTourImage(tour.slug, tour.featuredImage);
@@ -509,8 +517,19 @@ const TourDetail = () => {
           <Reveal>
             <div className="sticky top-28 bg-card border border-gold/15 rounded-2xl p-8 space-y-6 shadow-lg backdrop-blur-xl">
               <div>
-                <p className="eyebrow text-[10px] mb-2">{t({ en: "Price", ka: "ფასი" })}</p>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <p className="eyebrow text-[10px]">{t({ en: "Price", ka: "ფასი" })}</p>
+                  {tour.price !== null && <CurrencySwitcher variant="header" />}
+                </div>
                 <p className="font-serif text-3xl text-gold">{priceLabel}</p>
+                {hasTrekkingPricing && (
+                  <a
+                    href="#price-calculator"
+                    className="mt-1.5 inline-block text-xs text-gold/90 underline underline-offset-4 hover:text-gold"
+                  >
+                    {t({ en: "Calculate exact price ->", ka: "გამოთვალე ზუსტი ფასი ->" })}
+                  </a>
+                )}
                 {tour.priceNote && (
                   <ul className="mt-3 space-y-1.5 text-sm text-foreground/85 border-t border-gold/15 pt-3">
                     {tour.priceNote[lang].map((line) => (

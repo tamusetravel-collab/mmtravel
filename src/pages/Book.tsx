@@ -15,6 +15,7 @@ const Book = () => {
   const [params] = useSearchParams();
   const preselectedTour = params.get("tour") ?? "";
   const preselectedGuests = params.get("guests") ?? "2";
+  const preselectedSummary = params.get("summary") ?? "";
   const todayIso = new Date().toISOString().split("T")[0];
 
   const [form, setForm] = useState({
@@ -24,7 +25,7 @@ const Book = () => {
     tour: preselectedTour,
     dates: "",
     guests: preselectedGuests,
-    notes: "",
+    notes: preselectedSummary,
     consent: false,
   });
   const [sending, setSending] = useState(false);

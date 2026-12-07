@@ -19,6 +19,7 @@ import BlogPost from "./pages/BlogPost.tsx";
 import Admin from "./pages/Admin.tsx";
 import Auth from "./pages/Auth.tsx";
 import { LanguageProvider } from "./i18n/LanguageProvider";
+import { CurrencyProvider } from "./i18n/CurrencyProvider";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ConciergeChat } from "./components/ConciergeChat";
@@ -32,6 +33,7 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <LanguageProvider>
+      <CurrencyProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -64,6 +66,7 @@ const App = () => (
           <RegistrationModalController />
         </BrowserRouter>
       </TooltipProvider>
+      </CurrencyProvider>
     </LanguageProvider>
   </QueryClientProvider>
 );

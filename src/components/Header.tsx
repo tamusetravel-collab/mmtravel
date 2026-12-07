@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CurrencySwitcher } from "./CurrencySwitcher";
 import { useLang } from "@/i18n/LanguageProvider";
 import { translations as T } from "@/i18n/translations";
 import { siteConfig } from "@/data/tours";
@@ -146,6 +147,7 @@ export const Header = () => {
               <MessageCircle size={16} />
             </a>
           </div>
+          <CurrencySwitcher variant="header" light={!solid} />
           <LanguageSwitcher light={!solid} />
           <Link to="/book" className="btn-gold !py-2.5 !px-4 xl:!px-5 !text-[10px] whitespace-nowrap">{t(T.nav.book)}</Link>
         </div>
@@ -168,6 +170,12 @@ export const Header = () => {
                   </div>}
                 </div>)}
               </nav>
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  {t({ en: "Currency", ka: "ვალუტა" })}
+                </span>
+                <CurrencySwitcher variant="inline" />
+              </div>
               <Button asChild className="mt-5 min-h-12 w-full"><Link to="/book" onClick={() => setOpen(false)}>{t(T.nav.book)}</Link></Button>
               <div className="mt-6 flex items-center gap-3 border-t border-border pt-4 text-foreground">
                 <Button asChild variant="ghost" size="icon" className="h-11 w-11"><a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={18} /></a></Button>
