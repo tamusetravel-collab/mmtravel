@@ -140,7 +140,7 @@ const AdventureCategory = () => {
   };
 
   return (
-    <div className="pb-20">
+    <div className="pb-14">
       <Seo
         title={`${title} ${lang === "ka" ? "საქართველოში" : "in Georgia"} | MM Travel`}
         description={description.slice(0, 155)}
@@ -160,9 +160,9 @@ const AdventureCategory = () => {
             category.slug === "rafting" || category.slug === "canyoning" ? "rafting-cover-motion" : ""
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/60 to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-black/45" />
         <div className="container-luxe relative z-10 pt-24 pb-10 md:pt-32 md:pb-12">
-          <nav className="flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/75 mb-3">
+          <nav className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/55 backdrop-blur-md px-3 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-white/90 mb-3">
             <Link to="/" className="hover:text-amber-300 transition-colors">
               {t({ en: "Home", ka: "მთავარი" })}
             </Link>
@@ -171,7 +171,7 @@ const AdventureCategory = () => {
               {t({ en: "Adventures", ka: "თავგადასავლები" })}
             </Link>
             <ChevronRight size={12} />
-            <span className="text-amber-300">{title}</span>
+            <span className="text-amber-300 font-semibold">{title}</span>
           </nav>
           <div className="flex items-center gap-3.5">
             <span className="inline-flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-black/50 backdrop-blur-md border border-white/25 text-amber-300 shrink-0">

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Minus, Plus, Truck, Users } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, Minus, Plus, Truck, Users } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { useCurrency } from "@/i18n/CurrencyProvider";
 import { CurrencySwitcher } from "@/components/CurrencySwitcher";
@@ -13,7 +13,9 @@ import {
   type PriceSelection,
 } from "@/data/pricing";
 import { formatMoney } from "@/lib/formatPrice";
-import type { Tour } from "@/data/tours";
+import { buildWhatsAppUrl } from "@/lib/booking";
+import { localizeTour } from "@/data/toursKa";
+import { siteConfig, type Tour } from "@/data/tours";
 
 const HIGHLIGHT = 6;
 
@@ -179,7 +181,10 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   };
 
   const activeMoney = getRowAmount(activeRow, currency);
-  const lowestInSelection = Math.min(...rows.map((r) => getRowAmount(r, currency).perPerson));
+  const lowestRow = rows.reduce((best, r) =>
+    getRowAmount(r, currency).perPerson < getRowAmount(best, currency).perPerson ? r : best,
+  );
+  const lowestInSelection = getRowAmount(lowestRow, currency).perPerson;
 
   const staffLabel = (r: typeof activeRow) => {
     if (isExpedition) {
@@ -284,9 +289,19 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
     `${lang === "ka" ? "გამოთვლილი ფასი" : "Estimated price"}: ${formatMoney(activeMoney.perPerson, currency)}/${lang === "ka" ? "ადამ." : "pp"} (${lang === "ka" ? "ჯამი" : "Total"}: ${formatMoney(activeMoney.total, currency)})`,
   ].filter(Boolean);
 
+  const localizedTitle = localizeTour(tour, lang).title;
   const bookUrl = `/book?tour=${tour.slug}&guests=${activeRow.participants}&summary=${encodeURIComponent(
     bookingSummaryParts.join(" | "),
   )}`;
+  const whatsappMessage = [
+    lang === "ka"
+      ? `გამარჯობა MM Travel! მსურს ტურის დაჯავშნა:`
+      : `Hello MM Travel! I would like to book this tour:`,
+    `${lang === "ka" ? "ტური" : "Tour"}: ${localizedTitle}`,
+    `${lang === "ka" ? "მონაწილეები" : "Guests"}: ${activeRow.participants}`,
+    ...bookingSummaryParts,
+  ].join("\n");
+  const whatsappBookUrl = buildWhatsAppUrl(siteConfig.whatsapp, whatsappMessage);
 
   const getAddonDelta = (addonId: string): number => {
     const without = getTourPriceForPax(tour.slug, selectedPax, {
@@ -310,7 +325,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   };
 
   return (
-    <section id="price-calculator" className="scroll-mt-32">
+    <section id="price-calculator" className="scroll-mt-40">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <p className="eyebrow">{t({ en: "Interactive price calculator", ka: "ფასის კალკულატორი" })}</p>
         <CurrencySwitcher variant="inline" />
@@ -354,8 +369,8 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                 <span>·</span>
                 <span>
                   {t({
-                    en: `From ${formatMoney(lowestInSelection, currency)}/person (${maxPax} guests)`,
-                    ka: `${formatMoney(lowestInSelection, currency)}-დან/ადამ. (${maxPax} ადამიანი)`,
+                    en: `Best rate: ${formatMoney(lowestInSelection, currency)}/person (${lowestRow.participants} guests)`,
+                    ka: `საუკეთესო ფასი: ${formatMoney(lowestInSelection, currency)}/ადამ. (${lowestRow.participants} ადამიანი)`,
                   })}
                 </span>
               </div>
@@ -382,16 +397,27 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                   {formatMoney(activeMoney.total, currency)}
                 </strong>
               </p>
-              <Link
-                to={bookUrl}
-                className="btn-gold mt-4 inline-flex items-center gap-2 !py-2.5 !px-5"
-              >
-                {t({
-                  en: `Book for ${activeRow.participants} ${activeRow.participants === 1 ? "guest" : "guests"}`,
-                  ka: `დაჯავშნა (${activeRow.participants} ადამიანი)`,
-                })}{" "}
-                <ArrowRight size={14} />
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-2 sm:justify-end">
+                <Link
+                  to={bookUrl}
+                  className="btn-gold inline-flex items-center gap-2 !py-2.5 !px-5"
+                >
+                  {t({
+                    en: `Book (${activeRow.participants})`,
+                    ka: `დაჯავშნა (${activeRow.participants})`,
+                  })}{" "}
+                  <ArrowRight size={14} />
+                </Link>
+                <a
+                  href={whatsappBookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-foreground/25 bg-foreground px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-90"
+                >
+                  <MessageCircle size={14} />
+                  WhatsApp
+                </a>
+              </div>
             </div>
           </div>
 

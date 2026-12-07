@@ -74,10 +74,12 @@ export const Header = () => {
       videoHeader
         ? "text-white hover:text-white/80"
         : isActive
-          ? "text-gold"
+          ? solid
+            ? "text-gold"
+            : "text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]"
           : solid
             ? "text-foreground/80 hover:text-gold"
-            : "text-white hover:text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]"
+            : "text-white hover:text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]"
     }`;
 
   return (
@@ -135,7 +137,7 @@ export const Header = () => {
                     </div>
                     <div className="mt-2 pt-2 border-t border-border/70 flex items-center justify-between px-3">
                       <Link to="/tours" className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold hover:underline">
-                        {t({ en: "Browse all tours & search ->", ka: "ყველა ტური და ძებნა ->" })}
+                        {t({ en: "Browse all tours & search →", ka: "ყველა ტური და ძებნა →" })}
                       </Link>
                       <Link to="/adventures" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
                         {t({ en: "All 8 categories", ka: "8 კატეგორია" })}

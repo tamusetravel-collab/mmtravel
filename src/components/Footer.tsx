@@ -45,9 +45,9 @@ const CERTIFICATION_LOGOS = [
 export const Footer = () => {
   const { t, lang } = useLang();
   return (
-    <footer className="mt-32 border-t border-border bg-secondary">
-      <div className="container-luxe py-16 grid grid-cols-2 md:grid-cols-4 gap-10">
-        <div className="col-span-2 md:col-span-1">
+    <footer className="mt-0 border-t border-border bg-secondary">
+      <div className="container-luxe py-12 md:py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
+        <div className="sm:col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-6 text-sm text-muted-foreground max-w-xs">{t(T.footer.tagline)}</p>
           <div className="mt-6 flex flex-col items-start gap-1 text-sm text-foreground/70">
@@ -79,7 +79,7 @@ export const Footer = () => {
           <ul className="space-y-2 text-sm text-foreground/75">
             {featuredLinks.map((tour) => (
               <li key={tour.slug}>
-                <Link to={`/tours/${tour.slug}`} className="hover:text-gold line-clamp-1">
+                <Link to={`/tours/${tour.slug}`} className="hover:text-gold leading-snug block">
                   {localizeTour(tour, lang).title}
                 </Link>
               </li>
@@ -138,7 +138,7 @@ export const Footer = () => {
             </li>
             <li className="flex items-center gap-2">
               <Mail size={14} className="text-gold shrink-0" />
-              <a href={`mailto:${siteConfig.email}`} className="min-w-0 truncate text-xs sm:text-sm hover:text-gold">
+              <a href={`mailto:${siteConfig.email}`} className="text-xs sm:text-sm break-words hover:text-gold">
                 {siteConfig.email}
               </a>
             </li>

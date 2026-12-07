@@ -1,5 +1,5 @@
 import { getToursByCategory } from "@/data/tourMeta";
-import { Mountain, Compass, Truck, Waves, Grape, Snowflake, Flashlight, type LucideIcon } from "lucide-react";
+import { Mountain, Compass, Truck, Waves, Grape, Snowflake, Flashlight, Droplets, type LucideIcon } from "lucide-react";
 import { images } from "@/data/images";
 import { raftingCategoryCover } from "@/data/rachaRaftingTourImages";
 import { canyoningCategoryCover } from "@/data/shkhmeriCanyoningTourImages";
@@ -79,7 +79,7 @@ export const adventureCategories: AdventureCategory[] = [
       en: "Abseiling down waterfalls, narrow gorges, and natural rock pools with certified guides.",
       ka: "ჩანჩქერებზე დაშვება, ვიწრო კანიონები და ბუნებრივი აუზები სერტიფიცირებულ გიდებთან.",
     },
-    icon: Mountain,
+    icon: Droplets,
     image: canyoningCategoryCover,
     keywords: ["canyoning", "canyon", "waterfall", "gorge"],
   },

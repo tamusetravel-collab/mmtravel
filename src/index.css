@@ -189,8 +189,8 @@
 
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
+    transform: translateY(14px);
+    transition: opacity 0.35s var(--transition-smooth), transform 0.35s var(--transition-smooth);
   }
   .reveal.in {
     opacity: 1;
@@ -198,8 +198,32 @@
   }
 
   .eyebrow {
-    @apply text-[11px] uppercase tracking-[0.32em];
+    @apply text-[11px] font-semibold uppercase tracking-[0.26em];
     color: hsl(var(--gold));
+  }
+
+  html[lang="ka"] .eyebrow {
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  main {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  details {
+    display: block !important;
   }
 }
 

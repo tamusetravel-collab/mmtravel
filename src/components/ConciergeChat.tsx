@@ -423,11 +423,7 @@ export const ConciergeChat = () => {
         size="icon"
         onClick={() => setOpen(true)}
         aria-label={t(T.chat.open)}
-        className={`fixed z-40 rounded-full grid place-items-center p-0 transition-all hover:bg-gold ${
-          meridian
-            ? "bottom-4 right-3 h-11 w-11 md:bottom-6 md:right-6 md:h-14 md:w-14"
-            : "bottom-[76px] right-3 h-11 w-11 md:bottom-6 md:right-6 md:h-14 md:w-14"
-        } ${open ? "scale-0" : "scale-100"}`}
+        className={`no-print hidden md:grid fixed z-40 rounded-full place-items-center p-0 transition-all hover:bg-gold bottom-6 right-6 h-14 w-14 ${open ? "scale-0" : "scale-100"}`}
         style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
       >
         <MessageSquare className="text-primary-foreground" size={20} />

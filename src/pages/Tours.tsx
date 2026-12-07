@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { MapPin, Search, X } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
@@ -52,6 +52,11 @@ const Tours = () => {
     };
   });
   const [sort, setSort] = useState<SortKey>("featured");
+  const [visibleCount, setVisibleCount] = useState<number>(12);
+
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [filters, sort]);
 
   const filtered = useMemo(() => {
     const out = applyFilters(tours, filters);
@@ -62,8 +67,11 @@ const Tours = () => {
     return sorted;
   }, [filters, sort]);
 
+  const visibleTours = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - visibleTours.length);
+
   return (
-    <div className="pt-24 md:pt-28 pb-20">
+    <div className="pt-24 md:pt-28 pb-14">
       <Seo
         title={t({ en: "All Adventures & Tours in Georgia | MM Travel", ka: "ყველა ტური და თავგადასავალი საქართველოში | MM Travel" })}
         description={t({
@@ -87,7 +95,7 @@ const Tours = () => {
           <div className="relative flex-1 max-w-xl">
             <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gold" />
             <input
-              type="search"
+              type="text"
               value={filters.searchQuery}
               onChange={(e) => setFilters({ ...filters, searchQuery: e.target.value })}
               placeholder={t({
@@ -177,11 +185,26 @@ const Tours = () => {
                   </button>
                 </div>
               ) : (
-                filtered.map((tour) => (
+                visibleTours.map((tour) => (
                   <TourCard key={tour.slug} tour={tour} className="rounded-2xl" />
                 ))
               )}
             </div>
+
+            {remaining > 0 && (
+              <div className="mt-8 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((n) => n + 12)}
+                  className="btn-ghost-gold !px-8"
+                >
+                  {t({
+                    en: `Show more tours (${remaining} remaining)`,
+                    ka: `მეტის ჩვენება (დარჩა ${remaining} ტური)`,
+                  })}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

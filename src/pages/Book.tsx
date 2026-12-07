@@ -44,7 +44,15 @@ const Book = () => {
     errors[k] ? <p role="alert" className="mt-1.5 text-xs text-destructive">{errText[k]}</p> : null;
 
   const validateAndPrepare = () => {
-    if (!form.consent) return null;
+    if (!form.consent) {
+      toast.error(
+        t({
+          en: "Please tick the confirmation checkbox before sending.",
+          ka: "გაგზავნამდე გთხოვთ მონიშნოთ თანხმობის ველი.",
+        }),
+      );
+      return null;
+    }
     const found = validateBooking(form);
     setErrors(found);
     if (Object.keys(found).length) return null;
@@ -80,7 +88,7 @@ const Book = () => {
   };
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="pt-24 md:pt-28 pb-16">
       <Seo
         title={t({
           en: "Book a Tour | MM Travel Georgia",
@@ -223,14 +231,18 @@ const Book = () => {
             </label>
 
             <div className="grid sm:grid-cols-2 gap-3">
-              <button type="submit" disabled={sending || !form.consent} className="btn-gold w-full inline-flex items-center justify-center gap-2">
+              <button
+                type="submit"
+                disabled={sending}
+                className="btn-gold w-full inline-flex items-center justify-center gap-2"
+              >
                 <MessageCircle size={15} /> {t(T.booking.submit)}
               </button>
               <button
                 type="button"
-                disabled={sending || !form.consent}
+                disabled={sending}
                 onClick={handleEmailSubmit}
-                className="btn-ghost-gold w-full inline-flex items-center justify-center gap-2 disabled:opacity-40"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-foreground/25 bg-background px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-gold hover:text-gold"
               >
                 <Mail size={15} /> {t({ en: "Send Inquiry by Email", ka: "გაგზავნა ელფოსტით" })}
               </button>

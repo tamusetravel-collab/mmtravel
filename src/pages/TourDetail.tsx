@@ -4,10 +4,12 @@ import {
   Backpack,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Clock,
   CloudRain,
   Compass,
+  Download,
   Link as LinkIcon,
   Mail,
   MapPin,
@@ -44,6 +46,9 @@ import { Seo, SITE_URL } from "@/components/Seo";
 import { RelatedTours } from "@/components/RelatedTours";
 import { TourPricing } from "@/components/TourPricing";
 import { TrekkingSpecsCard } from "@/components/TrekkingSpecsCard";
+import { RouteProfileCard } from "@/components/RouteProfileCard";
+import { getRouteProfile } from "@/data/routeProfiles";
+import { buildWhatsAppUrl } from "@/lib/booking";
 import { getFromPrice, getPricingTable, getTourPricingInput, isHorseItem } from "@/data/pricing";
 import { getTourEditorial } from "@/data/tourEditorial";
 import { formatTourCardPrice } from "@/lib/formatPrice";
@@ -56,6 +61,7 @@ const TourDetail = () => {
   const { t, lang } = useLang();
   const { currency } = useCurrency();
   const [copied, setCopied] = useState(false);
+  const [expandAllDays, setExpandAllDays] = useState(false);
   const tour = slug ? getTourBySlug(slug) : undefined;
 
   if (!tour && slug && legacyTourSlugs[slug]) return <Navigate to={`/tours/${legacyTourSlugs[slug]}`} replace />;
@@ -85,6 +91,29 @@ const TourDetail = () => {
   const gallery = getTourGallery(tour.slug, tour.featuredImage);
   const heroImage = getTourImage(tour.slug, tour.featuredImage);
   const hasExpandedGallery = gallery.length > 8;
+  const routeProfile = getRouteProfile(tour.slug);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const offset = typeof window !== "undefined" && window.innerWidth >= 1024 ? 140 : 124;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
+
+  const handleDownloadPdf = () => {
+    setExpandAllDays(true);
+    setTimeout(() => {
+      window.print();
+    }, 120);
+  };
+
+  const sidebarWhatsAppHref = buildWhatsAppUrl(
+    siteConfig.whatsapp,
+    lang === "ka"
+      ? `გამარჯობა MM Travel! მაინტერესებს ტური: ${C.title}`
+      : `Hello MM Travel! I am interested in this tour: ${C.title}`,
+  );
 
   const shareUrl = `${window.location.origin}/tours/${tour.slug}?register=true`;
 
@@ -197,7 +226,7 @@ const TourDetail = () => {
   }
 
   return (
-    <div className="pt-0 pb-24">
+    <div className="pt-0 pb-14">
       <Seo
         title={`${C.title} | MM Travel Georgia`}
         description={(C.subtitle || C.overview).replace(/\s+/g, " ").slice(0, 155)}
@@ -217,9 +246,9 @@ const TourDetail = () => {
           height={1080}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/55 to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/68 to-black/45" />
         <div className="relative container-luxe pb-12 pt-28 md:pt-32 w-full">
-          <nav className="flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/80 mb-4 flex-wrap">
+          <nav className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/55 backdrop-blur-md px-3 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-white/90 mb-4 flex-wrap">
             <Link to="/adventures" className="hover:text-amber-300 transition-colors">
               {t({ en: "Adventures", ka: "თავგადასავლები" })}
             </Link>
@@ -270,7 +299,7 @@ const TourDetail = () => {
             )}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white leading-tight max-w-4xl">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white leading-tight max-w-4xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
             {C.title}
           </h1>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-white/90">
@@ -310,62 +339,69 @@ const TourDetail = () => {
       {/* Sticky Quick-Jump Section Bar */}
       <nav
         aria-label={t({ en: "Tour sections", ka: "ტურის სექციები" })}
-        className="sticky top-[56px] lg:top-[64px] z-30 mt-6 border-y border-border/80 bg-background/95 backdrop-blur-md"
+        className="no-print sticky top-[56px] lg:top-[64px] z-30 mt-6 border-y border-border/80 bg-background/95 backdrop-blur-md"
       >
         <div className="container-luxe flex items-center gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <a
-            href="#overview"
-            className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground hover:border-gold hover:text-gold transition-colors"
+          <button
+            type="button"
+            onClick={() => scrollToSection("overview")}
+            className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:border-gold hover:text-gold transition-colors"
           >
             {t({ en: "Overview", ka: "მიმოხილვა" })}
-          </a>
+          </button>
           {gallery.length > 1 && (
-            <a
-              href="#gallery"
-              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground hover:border-gold hover:text-gold transition-colors"
+            <button
+              type="button"
+              onClick={() => scrollToSection("gallery")}
+              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:border-gold hover:text-gold transition-colors"
             >
               {t({ en: `Photos (${gallery.length})`, ka: `ფოტოები (${gallery.length})` })}
-            </a>
+            </button>
           )}
           {C.itinerary.length > 0 && (
-            <a
-              href="#itinerary"
-              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground hover:border-gold hover:text-gold transition-colors"
+            <button
+              type="button"
+              onClick={() => scrollToSection("itinerary")}
+              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:border-gold hover:text-gold transition-colors"
             >
               {t({ en: "Itinerary", ka: "მარშრუტი" })}
-            </a>
+            </button>
           )}
           {priced && (
-            <a
-              href="#price-calculator"
-              className="shrink-0 rounded-full border border-gold/50 bg-gold/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold hover:bg-gold hover:text-white transition-colors"
+            <button
+              type="button"
+              onClick={() => scrollToSection("price-calculator")}
+              className="shrink-0 rounded-full border border-gold/50 bg-gold/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold hover:bg-gold hover:text-white transition-colors"
             >
               {t({ en: "Price", ka: "ფასი" })}
-            </a>
+            </button>
           )}
           {(C.includes.length > 0 || C.excludes.length > 0) && (
-            <a
-              href="#includes"
-              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground hover:border-gold hover:text-gold transition-colors"
+            <button
+              type="button"
+              onClick={() => scrollToSection("includes")}
+              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:border-gold hover:text-gold transition-colors"
             >
               {t({ en: "Included", ka: "რა შედის" })}
-            </a>
+            </button>
           )}
           {C.gear.length > 0 && (
-            <a
-              href="#gear"
-              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground hover:border-gold hover:text-gold transition-colors"
+            <button
+              type="button"
+              onClick={() => scrollToSection("gear")}
+              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:border-gold hover:text-gold transition-colors"
             >
               {t({ en: "Gear", ka: "აღჭურვილობა" })}
-            </a>
+            </button>
           )}
           {C.faqs.length > 0 && (
-            <a
-              href="#faq"
-              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground hover:border-gold hover:text-gold transition-colors"
+            <button
+              type="button"
+              onClick={() => scrollToSection("faq")}
+              className="shrink-0 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:border-gold hover:text-gold transition-colors"
             >
               {t({ en: "FAQ", ka: "კითხვები" })}
-            </a>
+            </button>
           )}
         </div>
       </nav>
@@ -408,6 +444,11 @@ const TourDetail = () => {
             </Reveal>
           )}
 
+          {/* Route Map & Elevation Profile for Trekking & Mountain Expeditions */}
+          {routeProfile && (
+            <RouteProfileCard profile={routeProfile} onDownloadPdf={handleDownloadPdf} />
+          )}
+
           {/* Gallery moved prominently right below Highlights so route photos are immediately visible */}
           {gallery.length > 1 && (
             <Reveal>
@@ -433,51 +474,69 @@ const TourDetail = () => {
             </Reveal>
           )}
 
-          {/* Itinerary timeline */}
+          {/* Collapsible Itinerary timeline */}
           {C.itinerary.length > 0 && (
-            <Reveal>
-              <section id="itinerary" className="scroll-mt-32">
-                <p className="eyebrow mb-5">{t(T.tourDetail.itinerary)}</p>
-                <div className="relative pl-8 space-y-4 before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-px before:bg-gold/30">
-                  {C.itinerary.map((step, i) => (
-                    <div
-                      key={i}
-                      className="relative rounded-2xl border border-border bg-card/70 backdrop-blur-md p-5 md:p-6 transition-colors hover:border-gold/35"
-                    >
-                      <span className="absolute -left-8 top-6 h-[15px] w-[15px] rounded-full border-2 border-gold bg-background" />
-                      <span className="inline-block rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-gold">
-                        {step.label}
-                      </span>
-                      <h3 className="mt-2 font-serif text-xl text-ivory leading-snug">{step.title}</h3>
-                      {step.body && (
-                        <p className="mt-2 text-ivory/80 leading-relaxed whitespace-pre-line text-[15px]">
-                          {step.body}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </Reveal>
+            <section id="itinerary" className="scroll-mt-40">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <p className="eyebrow">{t(T.tourDetail.itinerary)}</p>
+                {C.itinerary.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandAllDays((v) => !v)}
+                    className="no-print text-xs font-medium text-gold hover:underline"
+                  >
+                    {expandAllDays
+                      ? t({ en: "Collapse days", ka: "დღეების ჩაკეცვა" })
+                      : t({ en: `Expand all ${C.itinerary.length} days`, ka: `ყველა ${C.itinerary.length} დღის გაშლა` })}
+                  </button>
+                )}
+              </div>
+              <div className="relative pl-7 space-y-3 before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-px before:bg-gold/30">
+                {C.itinerary.map((step, i) => (
+                  <details
+                    key={`${i}-${expandAllDays}`}
+                    open={expandAllDays || i < 2}
+                    className="group relative rounded-2xl border border-border bg-card/80 transition-colors hover:border-gold/35"
+                  >
+                    <span className="absolute -left-7 top-5 h-[15px] w-[15px] rounded-full border-2 border-gold bg-background" />
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-5">
+                      <div className="min-w-0">
+                        <span className="inline-block rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-gold">
+                          {step.label}
+                        </span>
+                        <h3 className="mt-1.5 font-serif text-lg sm:text-xl text-ivory leading-snug">{step.title}</h3>
+                      </div>
+                      <ChevronDown size={18} className="shrink-0 text-gold transition-transform group-open:rotate-180" />
+                    </summary>
+                    {step.body && (
+                      <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-ivory/80 leading-relaxed whitespace-pre-line text-sm sm:text-[15px] border-t border-border/50 mt-1 pt-3">
+                        {step.body}
+                      </div>
+                    )}
+                  </details>
+                ))}
+              </div>
+            </section>
           )}
 
           {/* Price calculator */}
-          {priced && (
-            <Reveal>
-              <TourPricing tour={tour} />
-            </Reveal>
-          )}
+          {priced && <TourPricing tour={tour} />}
 
           {(C.includes.length > 0 || C.excludes.length > 0) && (
-            <Reveal>
-              <section id="includes" className="scroll-mt-32">
-                <p className="eyebrow mb-5">{t({ en: "What is included", ka: "რა შედის ფასში" })}</p>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-gold/25 bg-card/70 backdrop-blur-md p-5 sm:p-6">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-gold mb-4">
+            <section id="includes" className="scroll-mt-40">
+              <details open className="group rounded-2xl border border-border bg-card/60 p-4 sm:p-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                  <p className="eyebrow">
+                    {t({ en: "What is included & excluded", ka: "რა შედის და რა არ შედის ფასში" })}
+                  </p>
+                  <ChevronDown size={18} className="shrink-0 text-gold transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-5 grid sm:grid-cols-2 gap-4">
+                  <div className="rounded-xl border border-gold/25 bg-card p-4 sm:p-5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold mb-3">
                       {t(T.tourDetail.includes)}
                     </p>
-                    <ul className="space-y-2.5 text-sm text-ivory/85">
+                    <ul className="space-y-2 text-sm text-ivory/85">
                       {C.includes.map((item, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <CheckCircle2 size={15} className="text-gold shrink-0 mt-0.5" />
@@ -486,11 +545,11 @@ const TourDetail = () => {
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-2xl border border-border bg-card/50 backdrop-blur-md p-5 sm:p-6">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-4">
+                  <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-3">
                       {t(T.tourDetail.excludes)}
                     </p>
-                    <ul className="space-y-2.5 text-sm text-muted-foreground">
+                    <ul className="space-y-2 text-sm text-muted-foreground">
                       {C.excludes.map((item, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <XCircle size={15} className="shrink-0 mt-0.5 opacity-60" />
@@ -500,16 +559,24 @@ const TourDetail = () => {
                     </ul>
                   </div>
                 </div>
-              </section>
-            </Reveal>
+              </details>
+            </section>
           )}
 
-          {/* Gear checklist */}
+          {/* Collapsible Gear checklist */}
           {C.gear.length > 0 && (
-            <Reveal>
-              <section id="gear" className="scroll-mt-32">
-                <p className="eyebrow mb-5">{t({ en: "Gear checklist", ka: "აღჭურვილობის სია" })}</p>
-                <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-md p-5 sm:p-6 grid sm:grid-cols-2 gap-3">
+            <section id="gear" className="scroll-mt-40">
+              <details className="group rounded-2xl border border-border bg-card/70 p-4 sm:p-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Backpack size={16} className="text-gold shrink-0" />
+                    <p className="eyebrow">
+                      {t({ en: `Gear checklist (${C.gear.length} items)`, ka: `აღჭურვილობის სია (${C.gear.length} პუნქტი)` })}
+                    </p>
+                  </div>
+                  <ChevronDown size={18} className="shrink-0 text-gold transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-4 pt-4 border-t border-border/60 grid sm:grid-cols-2 gap-3">
                   {C.gear.map((g, i) => (
                     <p key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
                       <Backpack size={15} className="text-gold shrink-0 mt-0.5" />
@@ -519,12 +586,12 @@ const TourDetail = () => {
                 </div>
                 <Link
                   to="/checklist"
-                  className="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold hover:gap-3 transition-all"
+                  className="no-print mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-gold hover:gap-3 transition-all"
                 >
                   {t({ en: "Full packing guide", ka: "სრული სალაშქრო სია" })} <ArrowRight size={12} />
                 </Link>
-              </section>
-            </Reveal>
+              </details>
+            </section>
           )}
 
           {/* Booking, Safety & Cancellation Policy */}
@@ -601,7 +668,7 @@ const TourDetail = () => {
         </div>
 
         {/* Sticky Sidebar (direct child of grid column so position:sticky works all the way down!) */}
-        <div className="lg:col-span-1">
+        <div className="no-print lg:col-span-1">
           <div className="sticky top-32 bg-card border border-gold/20 rounded-2xl p-6 sm:p-7 space-y-5 shadow-lg">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
@@ -610,12 +677,13 @@ const TourDetail = () => {
                 </div>
                 <p className="font-serif text-3xl text-gold">{priceLabel}</p>
                 {hasTrekkingPricing && (
-                  <a
-                    href="#price-calculator"
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("price-calculator")}
                     className="mt-1.5 inline-block text-xs text-gold/90 underline underline-offset-4 hover:text-gold"
                   >
-                    {t({ en: "Calculate exact price ->", ka: "გამოთვალე ზუსტი ფასი ->" })}
-                  </a>
+                    {t({ en: "Calculate exact price →", ka: "გამოთვალე ზუსტი ფასი →" })}
+                  </button>
                 )}
                 {tour.priceNote && (
                   <ul className="mt-3 space-y-1.5 text-sm text-foreground/85 border-t border-gold/15 pt-3">
@@ -654,13 +722,20 @@ const TourDetail = () => {
                 {t(T.tourDetail.bookThis)} <ArrowRight size={14} />
               </Link>
               <a
-                href={siteConfig.whatsapp}
+                href={sidebarWhatsAppHref}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-ghost-gold w-full text-center flex items-center justify-center gap-2"
               >
                 <MessageCircle size={14} /> WhatsApp
               </a>
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                className="w-full text-center flex items-center justify-center gap-2 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/85 hover:text-gold border border-border rounded-full transition-colors"
+              >
+                <Download size={14} /> {t({ en: "Download PDF Program", ka: "PDF პროგრამის ჩამოტვირთვა" })}
+              </button>
               <a
                 href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Tour Inquiry: ${C.title}`)}`}
                 className="w-full text-center flex items-center justify-center gap-2 py-2.5 text-[11px] uppercase tracking-[0.15em] text-foreground/80 hover:text-gold border border-border rounded-sm transition-colors"

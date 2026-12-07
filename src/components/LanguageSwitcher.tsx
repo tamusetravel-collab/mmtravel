@@ -1,29 +1,57 @@
 import { useLang } from "@/i18n/LanguageProvider";
-import { Button } from "@/components/ui/button";
 
-export const LanguageSwitcher = ({ className = "", light = false, darkActive = false }: { className?: string; light?: boolean; darkActive?: boolean }) => {
+export const LanguageSwitcher = ({
+  className = "",
+  light = false,
+  darkActive = false,
+}: {
+  className?: string;
+  light?: boolean;
+  darkActive?: boolean;
+}) => {
   const { lang, setLang } = useLang();
-  const idle = light ? "text-primary-foreground/90 hover:text-primary-foreground" : "text-foreground hover:text-foreground";
+
+  const pillContainer = light
+    ? "border-white/25 bg-black/35 backdrop-blur-md"
+    : "border-border bg-card/80";
+
+  const activeCls = light
+    ? "bg-white text-foreground font-semibold shadow-xs"
+    : darkActive
+      ? "bg-foreground text-background font-semibold"
+      : "bg-gold text-white font-semibold";
+
+  const idleCls = light
+    ? "text-white/90 hover:text-amber-200"
+    : "text-foreground/75 hover:text-gold";
+
   return (
-    <div className={`inline-flex items-center text-[11px] tracking-[0.24em] ${className}`}>
-      <Button variant="ghost" size="sm"
+    <div
+      className={`inline-flex items-center rounded-full border p-0.5 text-[11px] ${pillContainer} ${className}`}
+    >
+      <button
+        type="button"
         onClick={() => setLang("en")}
-        className={`h-11 min-w-11 px-2 py-1 font-normal tracking-normal transition-colors ${lang === "en" ? (darkActive ? "font-semibold text-foreground" : "text-gold") : idle}`}
+        className={`min-h-[30px] min-w-[36px] rounded-full px-2.5 py-1 transition-colors ${
+          lang === "en" ? activeCls : idleCls
+        }`}
         aria-label="English"
         aria-pressed={lang === "en"}
       >
         EN
-      </Button>
-      <span className={darkActive ? "text-muted-foreground" : "text-gold/40"}>/</span>
-      <Button variant="ghost" size="sm"
+      </button>
+      <button
+        type="button"
         onClick={() => setLang("ka")}
-        className={`h-11 min-w-11 px-2 py-1 font-normal tracking-normal transition-colors ${lang === "ka" ? (darkActive ? "font-semibold text-foreground" : "text-gold") : idle}`}
+        className={`min-h-[30px] min-w-[38px] rounded-full px-2.5 py-1 transition-colors ${
+          lang === "ka" ? activeCls : idleCls
+        }`}
         aria-label="ქართული"
         aria-pressed={lang === "ka"}
         lang="ka"
       >
         ქარ
-      </Button>
+      </button>
     </div>
   );
 };

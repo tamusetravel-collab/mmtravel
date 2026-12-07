@@ -1421,7 +1421,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
       {
         id: "altihut-comfort",
         label: { en: "Altihut (3,014 m) + Bethlemi Hut", ka: "ალტიჰათი (3,014 მ) + ბეთლემის ქოხი" },
-        description: { en: "Modern alpine lodge comfort & gradual acclimatization (+420 GEL)", ka: "თანამედროვე ალპური კომფორტი ალტიჰათში (+420 ₾)" },
+        description: { en: "Modern alpine lodge comfort & gradual acclimatization", ka: "თანამედროვე ალპური კომფორტი და ეტაპობრივი აკლიმატიზაცია ალტიჰათში" },
         perPersonDeltaGel: 420,
       },
     ],
