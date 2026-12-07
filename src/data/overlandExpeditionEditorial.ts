@@ -696,40 +696,40 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       labels: SKI_LABELS,
       distance: { en: "1 full backcountry day", ka: "1 სრული სასრიალო დღე" },
       maxAltitude: { en: "3,279 m (Mt. Sadzele / Kobi)", ka: "3,279 მ (საძელე / კობი)" },
-      elevationGain: { en: "IFMGA / GMGA max 1:4", ka: "IFMGA / GMGA მაქს. 1:4" },
+      elevationGain: { en: "IFMGA max 1:4", ka: "IFMGA მაქს. 1:4" },
       bestWindow: { en: "Jan - Apr", ka: "იანვარი - აპრილი" },
       stayStyle: { en: "Day trip (Tbilisi / Gudauri)", ka: "1-დღიანი (თბილისი / გუდაური)" },
       fitnessLevel: 3,
       whoIsItFor: {
         en: "Confident off-piste skiers & splitboarders seeking untouched Caucasus powder bowls above 3,000 m with certified avalanche safety leadership.",
-        ka: "გამოცდილი მოთხილამურეებისა და სპლიტბორდერებისთვის, ვისაც გუდაურის ხელუხლებელ ფაუდერში სრიალი IFMGA/GMGA სქი-გიდთან სურს.",
+        ka: "გამოცდილი მოთხილამურეებისა და სპლიტბორდერებისთვის, ვისაც გუდაურის ხელუხლებელ ფაუდერში სრიალი IFMGA სქი-გიდთან სურს.",
       },
-      cardChip: { en: "3,279 m · IFMGA/GMGA", ka: "3,279 მ · IFMGA/GMGA" },
+      cardChip: { en: "3,279 m · IFMGA", ka: "3,279 მ · IFMGA" },
     },
     title: {
       en: "Gudauri 1-Day Backcountry Ski Touring & Freeride",
       ka: "1-დღიანი სქი-ტურინგი და ფრირაიდი გუდაურში",
     },
     excerpt: {
-      en: "Escape the groomed slopes above 3,000 m in Gudauri and Kobi with a certified IFMGA/GMGA ski guide - private Tbilisi 4x4 transfer or resort-meet option.",
-      ka: "1-დღიანი სქი-ტურინგი და ფრირაიდი გუდაურსა და კობში IFMGA/GMGA სერტიფიცირებულ სქი-გიდთან ერთად - თბილისიდან ტრანსფერით ან გუდაურში შეხვედრით.",
+      en: "Escape the groomed slopes above 3,000 m in Gudauri and Kobi with a certified IFMGA ski guide - private Tbilisi 4x4 transfer or resort-meet option.",
+      ka: "1-დღიანი სქი-ტურინგი და ფრირაიდი გუდაურსა და კობში IFMGA სერტიფიცირებულ სქი-გიდთან ერთად - თბილისიდან ტრანსფერით ან გუდაურში შეხვედრით.",
     },
     duration: { en: "1 Day (Full Ski Day)", ka: "1 დღე (სრული სასრიალო დღე)" },
     difficultyLabel: { en: "Challenging - Off-Piste / Touring", ka: "მომთხოვნი - სქი-ტურინგი" },
     overview: {
-      en: "Sitting high on the southern slopes of the Greater Caucasus at 2,200 to 3,279 meters, Gudauri offers vast, treeless alpine bowls and world-class powder just two hours from Tbilisi. Whether you want lift-assisted freeride laps off Kudebi and Sadzele or pure skin-up ski touring in the quiet Kobi and Bidara valleys, your certified IFMGA / GMGA ski guide selects the safest snowpack and freshest lines of the day.\n\nAlready staying in Gudauri? Choose 'Meet in Gudauri' in our calculator for guide-only pricing, and optionally add a ski pass, touring/splitboard kit, or avalanche transceiver set.",
-      ka: "გუდაური (2,200-3,279 მ) კავკასიონის ერთ-ერთი საუკეთესო ფრირაიდისა და სქი-ტურინგის ზონაა თბილისიდან სულ 2 საათის სავალზე. IFMGA / GMGA სერტიფიცირებული სქი-გიდი ამინდისა და ზვავსაშიშროების გათვალისწინებით შეგირჩევთ დღის საუკეთესო ხელუხლებელ ფერდობებს კუდების, საძელეს ან ბიდარას ხეობაში.\n\nთუ უკვე გუდაურში იმყოფებით, კალკულატორში აირჩიეთ „შეხვედრა გუდაურში“ და სურვილისამებრ დაამატეთ სქი-პასი და აღჭურვილობის ქირაობა.",
+      en: "Sitting high on the southern slopes of the Greater Caucasus at 2,200 to 3,279 meters, Gudauri offers vast, treeless alpine bowls and world-class powder just two hours from Tbilisi. Whether you want lift-assisted freeride laps off Kudebi and Sadzele or pure skin-up ski touring in the quiet Kobi and Bidara valleys, your certified IFMGA ski guide selects the safest snowpack and freshest lines of the day.\n\nAlready staying in Gudauri? Choose 'Meet in Gudauri' in our calculator for guide-only pricing, and optionally add a ski pass, touring/splitboard kit, or avalanche transceiver set.",
+      ka: "გუდაური (2,200-3,279 მ) კავკასიონის ერთ-ერთი საუკეთესო ფრირაიდისა და სქი-ტურინგის ზონაა თბილისიდან სულ 2 საათის სავალზე. IFMGA სერტიფიცირებული სქი-გიდი ამინდისა და ზვავსაშიშროების გათვალისწინებით შეგირჩევთ დღის საუკეთესო ხელუხლებელ ფერდობებს კუდების, საძელეს ან ბიდარას ხეობაში.\n\nთუ უკვე გუდაურში იმყოფებით, კალკულატორში აირჩიეთ „შეხვედრა გუდაურში“ და სურვილისამებრ დაამატეთ სქი-პასი და აღჭურვილობის ქირაობა.",
     },
     highlights: {
       en: [
-        "Led by certified IFMGA / GMGA backcountry ski guide (strict 1:4 safety ratio)",
+        "Led by certified IFMGA backcountry ski guide (strict 1:4 safety ratio)",
         "Tailored lines: lift-accessed freeride off Sadzele/Kudebi or pure touring in Bidara & Kobi",
         "Complete avalanche transceiver check & snowpack safety briefing before dropping in",
         "Private winter 4x4 transfer from Tbilisi via Ananuri - or 'Meet in Gudauri' guide-only rate",
         "Optional ski pass, ski touring/splitboard set, and avalanche safety kit rentals in calculator",
       ],
       ka: [
-        "IFMGA / GMGA სერტიფიცირებული სქი-გიდი (უსაფრთხოების წესი: მაქს. 1:4)",
+        "IFMGA სერტიფიცირებული სქი-გიდი (უსაფრთხოების წესი: მაქს. 1:4)",
         "მორგებული ხაზები: ფრირაიდი საძელე/კუდებიდან ან სქი-ტური ბიდარა/კობში",
         "ზვავსაწინააღმდეგო ინსტრუქტაჟი და თოვლის საფარის შეფასება",
         "თბილისიდან 4x4 ტრანსფერი ან „შეხვედრა გუდაურში“ (მხოლოდ გიდი)",
@@ -749,8 +749,8 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
     },
     includes: {
-      en: ["IFMGA / GMGA certified backcountry ski guide (max 1:4 ratio)", "Private winter 4x4 transport Tbilisi-Gudauri-Tbilisi (unless 'Meet in Gudauri' selected)", "Route planning and avalanche safety management"],
-      ka: ["IFMGA / GMGA სერტიფიცირებული სქი-გიდი (მაქს. 1:4)", "ზამთრის 4x4 ტრანსფერი თბილისიდან (თუ „შეხვედრა გუდაურში“ არ არის არჩეული)", "უსაფრთხოების და მარშრუტის დაგეგმვა"],
+      en: ["IFMGA certified backcountry ski guide (max 1:4 ratio)", "Private winter 4x4 transport Tbilisi-Gudauri-Tbilisi (unless 'Meet in Gudauri' selected)", "Route planning and avalanche safety management"],
+      ka: ["IFMGA სერტიფიცირებული სქი-გიდი (მაქს. 1:4)", "ზამთრის 4x4 ტრანსფერი თბილისიდან (თუ „შეხვედრა გუდაურში“ არ არის არჩეული)", "უსაფრთხოების და მარშრუტის დაგეგმვა"],
     },
     excludes: {
       en: ["Gudauri ski pass (120 GEL - addable in calculator)", "Ski touring / splitboard rental & avalanche kit (addable in calculator)", "Off-piste winter travel insurance (mandatory)"],
@@ -780,7 +780,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       labels: SKI_LABELS,
       distance: { en: "6 backcountry ski days", ka: "6 სასრიალო დღე" },
       maxAltitude: { en: "3,400 - 3,700 m", ka: "3,400 - 3,700 მ" },
-      elevationGain: { en: "IFMGA / GMGA max 1:4", ka: "IFMGA / GMGA მაქს. 1:4" },
+      elevationGain: { en: "IFMGA max 1:4", ka: "IFMGA მაქს. 1:4" },
       bestWindow: { en: "Feb - Apr", ka: "თებერვალი - აპრილი" },
       stayStyle: { en: "7 Nights Mestia, Ushguli & Hut", ka: "7 ღამე მესტია, უშგული და ქოხი" },
       fitnessLevel: 4,
@@ -796,25 +796,25 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     },
     excerpt: {
       en: "Eight days / six epic backcountry ski days in Upper Svaneti: Tetnuldi freeride, Laila Pass, Koruldi hut, Chalaadi glacier valley, and Latpari Pass above UNESCO Ushguli.",
-      ka: "8-დღიანი (6 სასრიალო დღე) სქი-ტურინგი სვანეთში IFMGA/GMGA გიდებით: თეთნულდი, ლაილას უღელტეხილი, ქორულდი, ჭალაადი და ლატფარი უშგულში.",
+      ka: "8-დღიანი (6 სასრიალო დღე) სქი-ტურინგი სვანეთში IFMGA გიდებით: თეთნულდი, ლაილას უღელტეხილი, ქორულდი, ჭალაადი და ლატფარი უშგულში.",
     },
     duration: { en: "8 Days / 7 Nights", ka: "8 დღე / 7 ღამე" },
     difficultyLabel: { en: "Challenging - Backcountry Expedition", ka: "მომთხოვნი - სქი-ექსპედიცია" },
     overview: {
-      en: "Upper Svaneti is one of the last true frontiers of European ski touring - towering 4,500-5,000 m peaks, medieval tower villages buried in snow, and endless 1,200+ meter vertical powder descents with virtually zero lift queues.\n\nOver 6 guided ski days (8 days / 7 nights total) led by certified IFMGA / GMGA local mountain guides (strict 1:4 ratio), warm up on Tetnuldi's 3,100 m freeride bowls, skin into Laila Pass and Koruldi alpine ridges, ski toward Chalaadi glacier valley, and finish with unforgettable runs off Latpari Pass (3,400 m) above UNESCO Ushguli.",
-      ka: "ზემო სვანეთი ევროპის ერთ-ერთი საუკეთესო სქი-ტურინგის მხარეა - 4,500-5,000 მ მწვერვალები, თოვლით დაფარული კოშკოვანი სოფლები და 1,200+ მეტრიანი გაუკვალავი დაშვებები.\n\n6 სასრიალო დღის განმავლობაში (სულ 8 დღე / 7 ღამე) IFMGA / GMGA გიდებთან ერთად მოივლით თეთნულდს, ლაილას უღელტეხილს, ქორულდს, ჭალაადის ხეობასა და უშგულის ლატფარის უღელტეხილს (3,400 მ).",
+      en: "Upper Svaneti is one of the last true frontiers of European ski touring - towering 4,500-5,000 m peaks, medieval tower villages buried in snow, and endless 1,200+ meter vertical powder descents with virtually zero lift queues.\n\nOver 6 guided ski days (8 days / 7 nights total) led by certified IFMGA local mountain guides (strict 1:4 ratio), warm up on Tetnuldi's 3,100 m freeride bowls, skin into Laila Pass and Koruldi alpine ridges, ski toward Chalaadi glacier valley, and finish with unforgettable runs off Latpari Pass (3,400 m) above UNESCO Ushguli.",
+      ka: "ზემო სვანეთი ევროპის ერთ-ერთი საუკეთესო სქი-ტურინგის მხარეა - 4,500-5,000 მ მწვერვალები, თოვლით დაფარული კოშკოვანი სოფლები და 1,200+ მეტრიანი გაუკვალავი დაშვებები.\n\n6 სასრიალო დღის განმავლობაში (სულ 8 დღე / 7 ღამე) IFMGA გიდებთან ერთად მოივლით თეთნულდს, ლაილას უღელტეხილს, ქორულდს, ჭალაადის ხეობასა და უშგულის ლატფარის უღელტეხილს (3,400 მ).",
     },
     highlights: {
       en: [
         "6 full backcountry ski days across Tetnuldi, Laila Pass, Koruldi, Chalaadi, and Ushguli",
-        "Led by certified IFMGA / GMGA ski guides (strict 1:4 safety ratio)",
+        "Led by certified IFMGA ski guides (strict 1:4 safety ratio)",
         "Ski long 1,000-1,500 m vertical powder descents ending in medieval stone-tower villages",
         "7 nights in warm Mestia & Ushguli family guesthouses and alpine mountain hut with half-board",
         "All internal Svaneti winter 4x4 shuttles included; Kutaisi/Tbilisi transfer & gear rental in calculator",
       ],
       ka: [
         "6 სრული სასრიალო დღე: თეთნულდი, ლაილა, ქორულდი, ჭალაადი და უშგული",
-        "IFMGA / GMGA სერტიფიცირებული სქი-გიდები (უსაფრთხოების სტანდარტი 1:4)",
+        "IFMGA სერტიფიცირებული სქი-გიდები (უსაფრთხოების სტანდარტი 1:4)",
         "1,000-1,500 მ ვერტიკალური დაშვებები შუასაუკუნეების სოფლებში",
         "7 ღამე მესტიის, უშგულის გესთჰაუსებსა და მთის ქოხში ორჯერადი კვებით",
         "ყველა შიდა ზამთრის 4x4 შატლი შედის; ტრანსფერი და აღჭურვილობა კალკულატორში",
@@ -822,7 +822,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     },
     itinerary: {
       en: [
-        { label: "Day 1", title: "Arrival in Mestia & Gear / Avalanche Check", body: "Arrive in Mestia (or transfer from Kutaisi/Tbilisi), meet your IFMGA/GMGA ski guides, check touring gear & beacons, and enjoy a Svan welcome dinner." },
+        { label: "Day 1", title: "Arrival in Mestia & Gear / Avalanche Check", body: "Arrive in Mestia (or transfer from Kutaisi/Tbilisi), meet your IFMGA ski guides, check touring gear & beacons, and enjoy a Svan welcome dinner." },
         { label: "Day 2", title: "Tetnuldi Resort Freeride Warm-Up -> Zhabeshi (1,600 m)", body: "Use Tetnuldi lifts up to 3,100 m to warm up legs on powder bowls and ski all the way down into medieval Zhabeshi village. Shuttle back to Mestia." },
         { label: "Day 3", title: "Laila Pass Backcountry Touring (up to 3,400 m)", body: "4x4 transfer to Tskhumari (1,400 m) and scenic skin up toward Laila Pass with huge views across the Ushba massif and long powder run back to valley." },
         { label: "Day 4", title: "Koruldi Ridge & Alpine Hut Views", body: "Tour up above Mestia toward Koruldi ridges facing Mount Ushba's ice walls for wide open alpine runs." },
@@ -831,7 +831,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         { label: "Day 8", title: "Breakfast in Mestia & Departure", body: "Farewell breakfast and departure from Mestia (or private transfer back to Kutaisi/Tbilisi)." },
       ],
       ka: [
-        { label: "დღე 1", title: "ჩასვლა მესტიაში და ბრიფინგი", body: "შეხვედრა IFMGA/GMGA გიდებთან, ეკიპირების შემოწმება და სვანური ვახშამი." },
+        { label: "დღე 1", title: "ჩასვლა მესტიაში და ბრიფინგი", body: "შეხვედრა IFMGA გიდებთან, ეკიპირების შემოწმება და სვანური ვახშამი." },
         { label: "დღე 2", title: "თეთნულდის ფრირაიდი -> ჟაბეში (1,600 მ)", body: "თეთნულდის საბაგიროთი ასვლა 3,100 მ-ზე, გახურება და გაუკვალავი დაშვება ჟაბეშამდე." },
         { label: "დღე 3", title: "ლაილას უღელტეხილი (3,400 მ-მდე)", body: "4x4 ტრანსფერი ცხუმარში და სქი-ტური ლაილას მიმართულებით." },
         { label: "დღე 4", title: "ქორულდის ქედი და უშბის პანორამა", body: "ალპური ასვლა ქორულდის ფერდობებზე და ფართო ფაუდერ-დაშვებები." },
@@ -842,13 +842,13 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     },
     includes: {
       en: [
-        "IFMGA / GMGA certified ski guides (max 1:4 ratio)",
+        "IFMGA certified ski guides (max 1:4 ratio)",
         "All internal Svaneti winter 4x4 shuttles across 6 ski days",
         "7 nights Mestia & Ushguli guesthouses / mountain hut with breakfast & dinner",
         "Optional Kutaisi/Tbilisi transfers, ski set & avalanche kit rental (in calculator)",
       ],
       ka: [
-        "IFMGA / GMGA სერტიფიცირებული სქი-გიდები (მაქს. 1:4)",
+        "IFMGA სერტიფიცირებული სქი-გიდები (მაქს. 1:4)",
         "ყველა შიდა ზამთრის 4x4 შატლი სვანეთში (6 სასრიალო დღე)",
         "7 ღამე მესტიისა და უშგულის გესთჰაუსებში საუზმითა და ვახშმით",
         "სურვილისამებრ ტრანსფერი, აღჭურვილობის ქირაობა და სქი-პასი (კალკულატორში)",
@@ -882,7 +882,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       labels: SKI_LABELS,
       distance: { en: "7 backcountry ski days", ka: "7 სასრიალო დღე" },
       maxAltitude: { en: "3,400 m (Latpari & Guli)", ka: "3,400 მ (ლატფარი და გული)" },
-      elevationGain: { en: "IFMGA / GMGA max 1:4", ka: "IFMGA / GMGA მაქს. 1:4" },
+      elevationGain: { en: "IFMGA max 1:4", ka: "IFMGA მაქს. 1:4" },
       bestWindow: { en: "Feb - Apr", ka: "თებერვალი - აპრილი" },
       stayStyle: { en: "8 Nights Mestia & Ushguli", ka: "8 ღამე მესტია და უშგული" },
       fitnessLevel: 4,
@@ -897,26 +897,26 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ka: "9-დღიანი დიდი სქი-ტურინგ ექსპედიცია სვანეთში",
     },
     excerpt: {
-      en: "Seven full backcountry ski days across Svaneti's premier summits - Mt. Detsil, Guli Pass, Laila Pass, Mt. Cherinda, Tetnuldi, Mt. Guro, and Latpari Pass with IFMGA/GMGA guides.",
-      ka: "7 სრული სასრიალო დღე სვანეთის გამორჩეულ მწვერვალებზე: დეცილი, გულის უღელტეხილი, ლაილა, ჩერინდა, თეთნულდი, გურო და ლატფარი IFMGA/GMGA გიდებით.",
+      en: "Seven full backcountry ski days across Svaneti's premier summits - Mt. Detsil, Guli Pass, Laila Pass, Mt. Cherinda, Tetnuldi, Mt. Guro, and Latpari Pass with IFMGA guides.",
+      ka: "7 სრული სასრიალო დღე სვანეთის გამორჩეულ მწვერვალებზე: დეცილი, გულის უღელტეხილი, ლაილა, ჩერინდა, თეთნულდი, გურო და ლატფარი IFMGA გიდებით.",
     },
     duration: { en: "9 Days / 8 Nights", ka: "9 დღე / 8 ღამე" },
     difficultyLabel: { en: "Challenging - Multi-Peak Touring", ka: "მომთხოვნი - 7 მწვერვალი" },
     overview: {
-      en: "Our most comprehensive winter ski-touring expedition in Georgia. With 7 full backcountry ski days across 9 days / 8 nights, you gain the weather flexibility and range to link Svaneti's classic summits from Becho and Mestia all the way to snowbound UNESCO Ushguli.\n\nTargets include Mt. Detsil, Guli Pass beneath Mount Ushba, Laila Pass, Mt. Cherinda, Tetnuldi powder bowls, Mt. Guro, and sweeping runs off Latpari Pass (3,400 m) - all supported by IFMGA / GMGA certified ski guides (max 1:4), dedicated winter 4x4 shuttles, and warm Svan guesthouses.",
-      ka: "სვანეთის ყველაზე სრული ზამთრის სქი-ტურინგ ექსპედიცია - 9 დღე (8 ღამე) და 7 სრული სასრიალო დღე, რაც გაძლევთ იდეალურ მოქნილობას ამინდის მიხედვით საუკეთესო მწვერვალების ასარჩევად.\n\nპროგრამა მოიცავს დეცილს, გულის უღელტეხილს, ლაილას, ჩერინდას, თეთნულდს, გუროსა და ლატფარის უღელტეხილს (3,400 მ) IFMGA / GMGA სქი-გიდებთან და ზამთრის 4x4 შატლთან ერთად.",
+      en: "Our most comprehensive winter ski-touring expedition in Georgia. With 7 full backcountry ski days across 9 days / 8 nights, you gain the weather flexibility and range to link Svaneti's classic summits from Becho and Mestia all the way to snowbound UNESCO Ushguli.\n\nTargets include Mt. Detsil, Guli Pass beneath Mount Ushba, Laila Pass, Mt. Cherinda, Tetnuldi powder bowls, Mt. Guro, and sweeping runs off Latpari Pass (3,400 m) - all supported by IFMGA certified ski guides (max 1:4), dedicated winter 4x4 shuttles, and warm Svan guesthouses.",
+      ka: "სვანეთის ყველაზე სრული ზამთრის სქი-ტურინგ ექსპედიცია - 9 დღე (8 ღამე) და 7 სრული სასრიალო დღე, რაც გაძლევთ იდეალურ მოქნილობას ამინდის მიხედვით საუკეთესო მწვერვალების ასარჩევად.\n\nპროგრამა მოიცავს დეცილს, გულის უღელტეხილს, ლაილას, ჩერინდას, თეთნულდს, გუროსა და ლატფარის უღელტეხილს (3,400 მ) IFMGA სქი-გიდებთან და ზამთრის 4x4 შატლთან ერთად.",
     },
     highlights: {
       en: [
         "7 full ski-touring days covering Svaneti's flagship backcountry peaks (1,300 - 3,400 m)",
-        "IFMGA / GMGA certified ski guides (strict 1:4 safety ratio)",
+        "IFMGA certified ski guides (strict 1:4 safety ratio)",
         "Link Becho, Mestia, Tetnuldi, and UNESCO Ushguli in one cohesive winter journey",
         "8 nights in warm Svan family guesthouses with breakfasts & traditional dinners",
         "Dedicated winter 4x4 shuttles throughout Svaneti + optional Kutaisi/Tbilisi transfers",
       ],
       ka: [
         "7 სრული სასრიალო დღე სვანეთის საუკეთესო მწვერვალებზე (1,300-3,400 მ)",
-        "IFMGA / GMGA სერტიფიცირებული სქი-გიდები (1:4 უსაფრთხოების სტანდარტი)",
+        "IFMGA სერტიფიცირებული სქი-გიდები (1:4 უსაფრთხოების სტანდარტი)",
         "ბეჩოს, მესტიის, თეთნულდისა და უშგულის სრული ზამთრის მარშრუტი",
         "8 ღამე თბილ სვანურ სასტუმროებში ორჯერადი კვებით",
         "ზამთრის 4x4 ტრანსპორტი სვანეთში + სურვილისამებრ ქუთაისი/თბილისის ტრანსფერი",
@@ -944,13 +944,13 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     },
     includes: {
       en: [
-        "IFMGA / GMGA certified ski guides (max 1:4 safety ratio)",
+        "IFMGA certified ski guides (max 1:4 safety ratio)",
         "All internal Svaneti winter 4x4 transfers across 7 ski days",
         "8 nights Mestia & Ushguli family guesthouses with breakfast & dinner",
         "Optional Kutaisi/Tbilisi transfer, ski rental & avalanche kit (in calculator)",
       ],
       ka: [
-        "IFMGA / GMGA სერტიფიცირებული სქი-გიდები (მაქს. 1:4)",
+        "IFMGA სერტიფიცირებული სქი-გიდები (მაქს. 1:4)",
         "ყველა შიდა ზამთრის 4x4 ტრანსფერი სვანეთში (7 სასრიალო დღე)",
         "8 ღამე მესტიისა და უშგულის გესთჰაუსებში საუზმითა და ვახშმით",
         "სურვილისამებრ ტრანსფერი, აღჭურვილობა და სქი-პასი (კალკულატორში)",
@@ -994,7 +994,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
       distance: { en: "5,054 m", ka: "5,054 მ" },
       maxAltitude: { en: "Altihut 3,014 m / Bethlemi 3,653 m", ka: "ალტიჰათი 3,014 მ / მეტეო 3,653 მ" },
-      elevationGain: { en: "IFMGA / GMGA 1:3", ka: "IFMGA / GMGA 1:3" },
+      elevationGain: { en: "IFMGA 1:3", ka: "IFMGA 1:3" },
       bestWindow: { en: "Jun - Sep", ka: "ივნისი - სექტემბერი" },
       stayStyle: { en: "7 Days / 6 Nights (+1 Reserve)", ka: "7 დღე / 6 ღამე (+1 სარეზერვო)" },
       fitnessLevel: 4,
@@ -1009,18 +1009,18 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ka: "მყინვარწვერზე ასვლა (5,054 მ) - ალტიჰათი და ბეთლემის ქოხი",
     },
     excerpt: {
-      en: "7-day guided glacier climb of Georgia's iconic 5,054 m summit with IFMGA / GMGA guides (strict 1:3 rope ratio), Altihut (3,014 m) & Bethlemi Hut (3,653 m) acclimatization, glacier training, and a built-in weather day.",
-      ka: "7-დღიანი სამთო ექსპედიცია მყინვარწვერზე (5,054 მ) IFMGA / GMGA გიდებთან (1:3 წესი), აკლიმატიზაციით ალტიჰათსა და ბეთლემის ქოხში, მყინვარის ტრენინგითა და სარეზერვო დღით.",
+      en: "7-day guided glacier climb of Georgia's iconic 5,054 m summit with IFMGA guides (strict 1:3 rope ratio), Altihut (3,014 m) & Bethlemi Hut (3,653 m) acclimatization, glacier training, and a built-in weather day.",
+      ka: "7-დღიანი სამთო ექსპედიცია მყინვარწვერზე (5,054 მ) IFMGA გიდებთან (1:3 წესი), აკლიმატიზაციით ალტიჰათსა და ბეთლემის ქოხში, მყინვარის ტრენინგითა და სარეზერვო დღით.",
     },
     duration: { en: "7 Days / 6 Nights", ka: "7 დღე / 6 ღამე" },
     difficultyLabel: { en: "Hard - 5,054 m Glaciated Summit", ka: "რთული - 5,054 მ მყინვარული მწვერვალი" },
     overview: {
-      en: "Standing 5,054 meters above the Dariali Gorge and Stepantsminda, Mount Kazbek (Mqinvartsveri) is one of the great accessible 5,000-meter glacier climbs in Europe and the Caucasus. Its classic normal route is not a rock-climbing puzzle, yet it demands real alpine respect: sustained steep elevation, crevassed roped travel across the Gergeti Glacier, thin air above 4,500 meters, and a final 35-40 degree snow-and-ice summit cone.\n\nOur 7-day program combines modern alpine infrastructure with proven high-altitude discipline. You acclimatize progressively from Stepantsminda (1,750 m) via Gergeti Trinity Church (2,170 m) and Sabertse Pass to either classic Bethlemi Hut (historic Meteo Station at 3,653 m) or our upgraded Altihut (3,014 m) + Bethlemi Hut schedule. Day 4 pairs an acclimatization ascent to 4,100 m with practical crampon, ice-axe, and roped-travel training. Every summit rope is led by an IFMGA / GMGA certified guide at a strict maximum 1:3 ratio, backed by a dedicated weather reserve day so your team never has to gamble against storms.",
-      ka: "დარიალის ხეობისა და სტეფანწმინდის თავზე აღმართული მყინვარწვერი (5,054 მ) კავკასიონისა და ევროპის ერთ-ერთი ყველაზე გამორჩეული 5,000-მეტრიანი მწვერვალია. კლასიკური მარშრუტი არ მოითხოვს კლდეზე ცოცვის სპორტულ გამოცდილებას, მაგრამ ითხოვს სერიოზულ სამთო დისციპლინას: დიდ ფიზიკურ გამძლეობას, თოკში ჩაბმულ მოძრაობას ნაპრალებიან გერგეტის მყინვარზე და ფინალურ 35-40 გრადუსიან თოვლ-ყინულის ფერდობს.\n\nჩვენი 7-დღიანი პროგრამა აერთიანებს თანამედროვე ალპურ კომფორტსა და გამოცდილ აკლიმატიზაციის გრაფიკს: ეტაპობრივი ასვლა სტეფანწმინდიდან (1,750 მ) გერგეტის სამებისა და საბერწეს გავლით ბეთლემის ქოხში (მეტეოსადგური, 3,653 მ) ან თანამედროვე ალტიჰათის (3,014 მ) + მეტეოს კომბინაციით. მე-4 დღე მთლიანად ეთმობა 4,100 მ-ზე აკლიმატიზაციასა და მყინვარზე წრიაპებითა და წერაყინით ვარჯიშს. საიერიშო ასვლაზე მოქმედებს IFMGA / GMGA-ს მკაცრი 1:3 სტანდარტი, ხოლო მე-6 დღე სარეზერვოდაა დატოვებული ამინდის ფანჯრისთვის.",
+      en: "Standing 5,054 meters above the Dariali Gorge and Stepantsminda, Mount Kazbek (Mqinvartsveri) is one of the great accessible 5,000-meter glacier climbs in Europe and the Caucasus. Its classic normal route is not a rock-climbing puzzle, yet it demands real alpine respect: sustained steep elevation, crevassed roped travel across the Gergeti Glacier, thin air above 4,500 meters, and a final 35-40 degree snow-and-ice summit cone.\n\nOur 7-day program combines modern alpine infrastructure with proven high-altitude discipline. You acclimatize progressively from Stepantsminda (1,750 m) via Gergeti Trinity Church (2,170 m) and Sabertse Pass to either classic Bethlemi Hut (historic Meteo Station at 3,653 m) or our upgraded Altihut (3,014 m) + Bethlemi Hut schedule. Day 4 pairs an acclimatization ascent to 4,100 m with practical crampon, ice-axe, and roped-travel training. Every summit rope is led by an IFMGA certified guide at a strict maximum 1:3 ratio, backed by a dedicated weather reserve day so your team never has to gamble against storms.",
+      ka: "დარიალის ხეობისა და სტეფანწმინდის თავზე აღმართული მყინვარწვერი (5,054 მ) კავკასიონისა და ევროპის ერთ-ერთი ყველაზე გამორჩეული 5,000-მეტრიანი მწვერვალია. კლასიკური მარშრუტი არ მოითხოვს კლდეზე ცოცვის სპორტულ გამოცდილებას, მაგრამ ითხოვს სერიოზულ სამთო დისციპლინას: დიდ ფიზიკურ გამძლეობას, თოკში ჩაბმულ მოძრაობას ნაპრალებიან გერგეტის მყინვარზე და ფინალურ 35-40 გრადუსიან თოვლ-ყინულის ფერდობს.\n\nჩვენი 7-დღიანი პროგრამა აერთიანებს თანამედროვე ალპურ კომფორტსა და გამოცდილ აკლიმატიზაციის გრაფიკს: ეტაპობრივი ასვლა სტეფანწმინდიდან (1,750 მ) გერგეტის სამებისა და საბერწეს გავლით ბეთლემის ქოხში (მეტეოსადგური, 3,653 მ) ან თანამედროვე ალტიჰათის (3,014 მ) + მეტეოს კომბინაციით. მე-4 დღე მთლიანად ეთმობა 4,100 მ-ზე აკლიმატიზაციასა და მყინვარზე წრიაპებითა და წერაყინით ვარჯიშს. საიერიშო ასვლაზე მოქმედებს IFMGA-ს მკაცრი 1:3 სტანდარტი, ხოლო მე-6 დღე სარეზერვოდაა დატოვებული ამინდის ფანჯრისთვის.",
     },
     highlights: {
       en: [
-        "Guided ascent of Mount Kazbek (5,054 m) led by IFMGA / GMGA certified mountain guides (max 1:3 rope ratio)",
+        "Guided ascent of Mount Kazbek (5,054 m) led by IFMGA certified mountain guides (max 1:3 rope ratio)",
         "Selectable hut format in calculator: Classic Bethlemi Hut (3,653 m) or Modern Altihut (3,014 m) + Bethlemi Hut",
         "Structured acclimatization hike to 4,100 m + hands-on crampon, ice-axe, and glacier rope training on Day 4",
         "Built-in reserve weather day (Day 6) for higher summit probability and safe decision-making",
@@ -1028,7 +1028,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         "Optional technical climbing kit, B2/B3 mountaineering boots, and high-altitude hut meals in one calculator",
       ],
       ka: [
-        "მყინვარწვერზე (5,054 მ) ასვლა IFMGA / GMGA სერტიფიცირებულ სამთო გიდებთან (მაქს. 1:3 თოკის წესი)",
+        "მყინვარწვერზე (5,054 მ) ასვლა IFMGA სერტიფიცირებულ სამთო გიდებთან (მაქს. 1:3 თოკის წესი)",
         "თავშესაფრის არჩევანი კალკულატორში: კლასიკური მეტეოსადგური (3,653 მ) ან ალტიჰათი (3,014 მ) + მეტეო",
         "აკლიმატიზაცია 4,100 მ-მდე და პრაქტიკული მყინვარის ტრენინგი წრიაპებითა და წერაყინით მე-4 დღეს",
         "სარეზერვო ამინდის დღე (დღე 6) უსაფრთხო და შედეგიანი ასვლისთვის",
@@ -1041,7 +1041,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         {
           label: "Day 1 - Transfer & Check",
           title: "Tbilisi - Stepantsminda (1,750 m) - Gear Inspection & Briefing",
-          body: "Private drive along the Georgian Military Highway across Jvari Pass (2,379 m) into Kazbegi. Meet your IFMGA / GMGA guide for a thorough boot, crampon, clothing, and route briefing. Homemade dinner and overnight in a Stepantsminda guesthouse.",
+          body: "Private drive along the Georgian Military Highway across Jvari Pass (2,379 m) into Kazbegi. Meet your IFMGA guide for a thorough boot, crampon, clothing, and route briefing. Homemade dinner and overnight in a Stepantsminda guesthouse.",
         },
         {
           label: "Day 2 - 8 km · +1,250 m",
@@ -1078,7 +1078,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         {
           label: "დღე 1 - ჩასვლა და ბრიფინგი",
           title: "თბილისი - სტეფანწმინდა (1,750 მ) - ეკიპირების შემოწმება",
-          body: "მგზავრობა საქართველოს სამხედრო გზითა და ჯვრის უღელტეხილით (2,379 მ) სტეფანწმინდაში. შეხვედრა IFMGA / GMGA გიდთან, ფეხსაცმლის, წრიაპებისა და აღჭურვილობის შემოწმება, ვახშამი და ღამისთევა სასტუმროში.",
+          body: "მგზავრობა საქართველოს სამხედრო გზითა და ჯვრის უღელტეხილით (2,379 მ) სტეფანწმინდაში. შეხვედრა IFMGA გიდთან, ფეხსაცმლის, წრიაპებისა და აღჭურვილობის შემოწმება, ვახშამი და ღამისთევა სასტუმროში.",
         },
         {
           label: "დღე 2 - 8 კმ · +1,250 მ",
@@ -1114,13 +1114,13 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     },
     includes: {
       en: [
-        "IFMGA / GMGA certified alpine mountain guides (strict max 1:3 safety ratio)",
+        "IFMGA certified alpine mountain guides (strict max 1:3 safety ratio)",
         "Round-trip private transfer Tbilisi - Stepantsminda + local 4x4 shuttle to Gergeti Trinity",
         "2 nights Stepantsminda guesthouse (half-board) + 4 nights mountain hut accommodation (Bethlemi Hut or Altihut + Bethlemi Hut)",
         "Shared glacier safety ropes, crevasse-rescue hardware, radio & group first-aid kit",
       ],
       ka: [
-        "IFMGA / GMGA სერტიფიცირებული სამთო გიდები (მკაცრი 1:3 უსაფრთხოების წესი)",
+        "IFMGA სერტიფიცირებული სამთო გიდები (მკაცრი 1:3 უსაფრთხოების წესი)",
         "ორმხრივი ტრანსფერი თბილისი - სტეფანწმინდა + 4x4 გერგეტის სამებამდე",
         "2 ღამე სტეფანწმინდის სასტუმროში (საუზმე + ვახშამი) + 4 ღამე მთის ქოხში (მეტეო ან ალტიჰათი + მეტეო)",
         "საერთო დინამიური თოკები, სამაშველო სისტემები, რაცია და აფთიაქი",
@@ -1160,7 +1160,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       en: [
         {
           q: "How hard is Mount Kazbek (5,054 m) and do I need climbing experience?",
-          a: "Kazbek is a serious high-altitude glacier climb rated PD- (Alpine). You do not need rock-climbing experience, because our IFMGA / GMGA guides teach crampon, ice-axe, and roped-glacier skills on Day 4, but you MUST arrive with strong aerobic endurance for 10-13 hours at thin altitude.",
+          a: "Kazbek is a serious high-altitude glacier climb rated PD- (Alpine). You do not need rock-climbing experience, because our IFMGA guides teach crampon, ice-axe, and roped-glacier skills on Day 4, but you MUST arrive with strong aerobic endurance for 10-13 hours at thin altitude.",
         },
         {
           q: "Altihut (3,014 m) vs Classic Bethlemi Hut (3,653 m) - which should I pick?",
@@ -1178,7 +1178,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ka: [
         {
           q: "რამდენად რთულია მყინვარწვერი (5,054 მ) და მჭირდება თუ არა ალპინისტური გამოცდილება?",
-          a: "ეს არის სერიოზული მაღალმთიანი მყინვარული ასვლა. კლდეზე ცოცვის გამოცდილება არ არის სავალდებულო, რადგან მე-4 დღეს IFMGA / GMGA გიდი პრაქტიკულად გასწავლით წრიაპებითა და წერაყინით სიარულს, მაგრამ აუცილებელია ძლიერი ფიზიკური გამძლეობა 10-13 საათიანი საიერიშო დღისთვის.",
+          a: "ეს არის სერიოზული მაღალმთიანი მყინვარული ასვლა. კლდეზე ცოცვის გამოცდილება არ არის სავალდებულო, რადგან მე-4 დღეს IFMGA გიდი პრაქტიკულად გასწავლით წრიაპებითა და წერაყინით სიარულს, მაგრამ აუცილებელია ძლიერი ფიზიკური გამძლეობა 10-13 საათიანი საიერიშო დღისთვის.",
         },
         {
           q: "რომელი ჯობს - კლასიკური მეტეოსადგური თუ ალტიჰათის კომბინაცია?",

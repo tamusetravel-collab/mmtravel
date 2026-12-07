@@ -32,8 +32,8 @@ export const adventureCategories: AdventureCategory[] = [
     slug: "ski-tour",
     title: { en: "Ski Tour", ka: "სკიტური" },
     description: {
-      en: "Guided backcountry ski touring, splitboarding, and deep Caucasus powder in Svaneti and Gudauri with IFMGA / GMGA ski guides.",
-      ka: "ბექქანთრი სკიტური, სპლიტბორდინგი და გაუკვალავი თოვლი სვანეთსა და გუდაურში IFMGA / GMGA სქი-გიდებთან ერთად.",
+      en: "Guided backcountry ski touring, splitboarding, and deep Caucasus powder in Svaneti and Gudauri with IFMGA ski guides.",
+      ka: "ბექქანთრი სკიტური, სპლიტბორდინგი და გაუკვალავი თოვლი სვანეთსა და გუდაურში IFMGA სქი-გიდებთან ერთად.",
     },
     icon: Snowflake,
     image: svanetiSevenDaySkiImages[0],
@@ -43,8 +43,8 @@ export const adventureCategories: AdventureCategory[] = [
     slug: "mountain-expeditions",
     title: { en: "Mountain Expeditions", ka: "სამთო ექსპედიციები" },
     description: {
-      en: "High-altitude glacier ascents and 4,000m-5,000m+ Caucasian summits led by IFMGA / GMGA mountain guides with structured acclimatization.",
-      ka: "მაღალმთიანი მყინვარული ასვლები და 4,000-5,000 მ+ კავკასიონის მწვერვალები IFMGA / GMGA სერტიფიცირებულ სამთო გიდებთან ერთად.",
+      en: "High-altitude glacier ascents and 4,000m-5,000m+ Caucasian summits led by IFMGA mountain guides with structured acclimatization.",
+      ka: "მაღალმთიანი მყინვარული ასვლები და 4,000-5,000 მ+ კავკასიონის მწვერვალები IFMGA სერტიფიცირებულ სამთო გიდებთან ერთად.",
     },
     icon: Mountain,
     image: mountainExpeditionsCover,

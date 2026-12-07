@@ -97,8 +97,8 @@ const Home = () => {
           <div className="max-w-2xl">
             <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white/85 md:text-xs">
               {t({
-                en: "GMGA CERTIFIED GUIDES · 3000M+ EXPEDITIONS · CAUCASUS MOUNTAINS",
-                ka: "GMGA-ს სერტიფიცირებული გიდები · 3000მ+ ექსპედიციები · კავკასიონი",
+                en: "IFMGA, GMGA & IRF CERTIFIED GUIDES · CAUCASUS MOUNTAINS",
+                ka: "IFMGA, GMGA და IRF სერტიფიცირებული გიდები · კავკასიონი",
               })}
             </p>
             <h1 className="break-words text-[32px] font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -109,8 +109,8 @@ const Home = () => {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
               {t({
-                en: "Trekking, 3000m+ summits, 4x4 overland routes, rafting, and canyoning - led by GMGA-certified local guides.",
-                ka: "ტრეკინგი, 3000მ+ მწვერვალები, 4x4 ავტოტურები, რაფტინგი და კანიონინგი - GMGA-ს სერტიფიცირებულ ადგილობრივ გიდებთან ერთად.",
+                en: "Trekking, 5,000m+ summits, ski touring, 4x4 overland routes, rafting, and canyoning - led by certified IFMGA, GMGA, and IRF local guides.",
+                ka: "ტრეკინგი, 5,000მ+ მწვერვალები, სკიტური, 4x4 ავტოტურები, რაფტინგი და კანიონინგი - IFMGA, GMGA და IRF სერტიფიცირებულ ადგილობრივ გიდებთან ერთად.",
               })}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

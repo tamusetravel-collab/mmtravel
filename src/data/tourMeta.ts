@@ -33,6 +33,8 @@ export interface TourMeta {
   tourType: TourTypeKey[];
   familyFriendly: boolean;
   gmga: boolean;
+  ifmga?: boolean;
+  irf?: boolean;
   price: number | null;
   groupSize: string;
   startEnd: string;
@@ -100,6 +102,8 @@ export const activityLabels: Record<CategorySlug, { en: string; ka: string }> = 
 export const badgeLabels = {
   familyFriendly: { en: "Family Friendly", ka: "ოჯახისთვის შესაფერისი" },
   gmga: { en: "GMGA Certified Guide", ka: "GMGA-ს სერტიფიცირებული გიდი" },
+  ifmga: { en: "IFMGA Certified Guide", ka: "IFMGA სერტიფიცირებული გიდი" },
+  irf: { en: "IRF Certified Guide", ka: "IRF სერტიფიცირებული გიდი" },
 };
 
 /* ------------------------------------------------------------------ *
@@ -303,7 +307,9 @@ const buildMeta = (tour: Tour): TourMeta => {
     familyFriendly:
       /family|children|kids|beginner-friendly|beginner friendly/.test(hay) ||
       (deriveDifficulty(tour, days, categories) === "easy" && !categories.includes("mountain-expeditions") && !categories.includes("ski-tour")),
-    gmga: /gmga/.test(hay),
+    gmga: /gmga/.test(hay) && !categories.includes("mountain-expeditions") && !categories.includes("ski-tour") && !categories.includes("rafting"),
+    ifmga: categories.includes("mountain-expeditions") || categories.includes("ski-tour"),
+    irf: categories.includes("rafting"),
     price: tour.price,
     groupSize: deriveGroupSize(tour),
     startEnd: deriveStartEnd(tour),
@@ -360,7 +366,8 @@ const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
     groupSize: "2-9",
     startEnd: "Tbilisi / Stepantsminda",
     familyFriendly: false,
-    gmga: true,
+    gmga: false,
+    ifmga: true,
   },
   "black-rock-lake-3-day-trek": {
     difficulty: "hard",

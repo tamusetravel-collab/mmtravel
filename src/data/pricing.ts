@@ -20,7 +20,7 @@ export const PRICING_CONFIG = {
   overlandDriverGuidePerDay: 350, // GMGA-certified overland driver-guide per vehicle per day
   culturalDriverGuidePerDay: 300, // Licensed cultural driver-guide for 2-4 pax (sedan/minivan)
   culturalGuidePerDay: 260, // Licensed English-speaking cultural guide for 5+ pax
-  skiGuidePerDay: 550, // GMGA/IFMGA backcountry ski guide per ski day
+  skiGuidePerDay: 550, // IFMGA backcountry ski guide per ski day
   skiGuideMaxPax: 4, // Strict backcountry safety ratio: max 4 skiers per guide
   guideThresholds: [6, 12, 18] as readonly number[], // 1-6 = 1 guide, 7-12 = 2, 13-18 = 3
   driverFeePerDay: 200, // Driver-only daily fee per active transport day
@@ -1374,7 +1374,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
 
   /* ================================================================== *
    * MOUNTAIN EXPEDITIONS - HIGH-ALTITUDE CLIMBING (1)
-   * Strict IFMGA / GMGA alpine climbing safety ratio: max 3 climbers per guide (1:3)
+   * Strict IFMGA alpine climbing safety ratio: max 3 climbers per guide (1:3)
    * ================================================================== */
 
   "mount-kazbek-5054m-climb": {
@@ -1382,7 +1382,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     days: 7,
     nights: 6,
     skiDays: 7, // 7 active alpine guide days (briefing, approach, glacier training, summit, reserve, descent)
-    guideMaxPax: 3, // Strict IFMGA / GMGA 1:3 glacier & summit rope safety ratio
+    guideMaxPax: 3, // Strict IFMGA 1:3 glacier & summit rope safety ratio
     meals: 0,
     guesthouseNights: 2, // 2 nights Stepantsminda guesthouse (Days 1 & 6, half-board)
     guesthouseHalfBoard: true,
@@ -1453,7 +1453,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
 
   /* ================================================================== *
    * SKI TOUR / BACKCOUNTRY SKIING (3)
-   * GMGA/IFMGA ski guide (550 GEL/ski day, max 1:4 safety ratio), winter 4x4,
+   * IFMGA ski guide (550 GEL/ski day, max 1:4 safety ratio), winter 4x4,
    * optional ski touring set, avalanche safety kit, ski pass & intercity transfers.
    * ================================================================== */
 

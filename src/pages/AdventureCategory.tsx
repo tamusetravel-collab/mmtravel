@@ -23,13 +23,13 @@ const categoryTrustStrips: Record<string, TrustItem[]> = {
     { icon: Compass, title: { en: "Guided or Self-Guided", ka: "გიდით ან გიდის გარეშე" }, sub: { en: "Tailor horses, transfers & gear", ka: "მოირგეთ ცხენი, ტრანსფერი და აღჭურვილობა" } },
   ],
   "ski-tour": [
-    { icon: ShieldCheck, title: { en: "IFMGA / GMGA Ski Guides", ka: "IFMGA / GMGA სქი-გიდები" }, sub: { en: "Strict 1:4 avalanche safety ratio", ka: "უსაფრთხოების სტანდარტი: მაქს. 1:4" } },
+    { icon: ShieldCheck, title: { en: "IFMGA Ski Guides", ka: "IFMGA სქი-გიდები" }, sub: { en: "Strict 1:4 avalanche safety ratio", ka: "უსაფრთხოების სტანდარტი: მაქს. 1:4" } },
     { icon: Mountain, title: { en: "3,000 m+ Caucasus Powder", ka: "3,000 მ+ კავკასიონის ფაუდერი" }, sub: { en: "Gudauri, Tetnuldi, Laila & Ushguli", ka: "გუდაური, თეთნულდი, ლაილა და უშგული" } },
     { icon: Calculator, title: { en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }, sub: { en: "Add ski sets, avy kit & transfers", ka: "დაამატეთ აღჭურვილობა, ბიპერი და სქი-პასი" } },
     { icon: Truck, title: { en: "Winter 4x4 Shuttles", ka: "ზამთრის 4x4 ტრანსპორტი" }, sub: { en: "Dedicated mountain logistics", ka: "სრული სამთო ზამთრის ლოგისტიკა" } },
   ],
   "mountain-expeditions": [
-    { icon: ShieldCheck, title: { en: "IFMGA / GMGA Mountain Guides", ka: "IFMGA / GMGA სამთო გიდები" }, sub: { en: "Strict 1:3 glacier rope ratio", ka: "მყინვარზე უსაფრთხოების წესი: მაქს. 1:3" } },
+    { icon: ShieldCheck, title: { en: "IFMGA Mountain Guides", ka: "IFMGA სამთო გიდები" }, sub: { en: "Strict 1:3 glacier rope ratio", ka: "მყინვარზე უსაფრთხოების წესი: მაქს. 1:3" } },
     { icon: Mountain, title: { en: "5,054 m Alpine Summits", ka: "5,054 მ მყინვარული ასვლები" }, sub: { en: "Altihut (3,014 m) & Bethlemi Hut (3,653 m)", ka: "ალტიჰათი (3,014 მ) და მეტეო (3,653 მ)" } },
     { icon: Compass, title: { en: "Glacier & Rope Training", ka: "მყინვარისა და თოკის ტრენინგი" }, sub: { en: "Crampons, ice axe & acclimatization", ka: "წრიაპები, წერაყინი და აკლიმატიზაცია" } },
     { icon: Calculator, title: { en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }, sub: { en: "Hut tier, porter horses & gear rental", ka: "თავშესაფარი, ცხენები და აღჭურვილობა" } },

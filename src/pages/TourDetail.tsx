@@ -253,6 +253,16 @@ const TourDetail = () => {
                 {t(badgeLabels.familyFriendly)}
               </span>
             )}
+            {meta.ifmga && (
+              <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-gold whitespace-nowrap">
+                {t(badgeLabels.ifmga)}
+              </span>
+            )}
+            {meta.irf && (
+              <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-gold whitespace-nowrap">
+                {t(badgeLabels.irf)}
+              </span>
+            )}
             {meta.gmga && (
               <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-gold whitespace-nowrap">
                 {t(badgeLabels.gmga)}

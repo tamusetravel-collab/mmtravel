@@ -185,13 +185,13 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
     if (isExpedition) {
       if (input.guideMaxPax === 3) {
         return t({
-          en: r.guides === 1 ? "1 IFMGA / GMGA alpine guide (max 1:3)" : `${r.guides} IFMGA / GMGA alpine guides (1:3 ratio)`,
-          ka: `${r.guides} IFMGA / GMGA სამთო გიდი (1:3 თოკის წესი)`,
+          en: r.guides === 1 ? "1 IFMGA alpine guide (max 1:3)" : `${r.guides} IFMGA alpine guides (1:3 ratio)`,
+          ka: `${r.guides} IFMGA სამთო გიდი (1:3 თოკის წესი)`,
         });
       }
       return t({
-        en: r.guides === 1 ? "1 IFMGA / GMGA ski guide (max 1:4)" : `${r.guides} IFMGA / GMGA ski guides (1:4 ratio)`,
-        ka: `${r.guides} IFMGA / GMGA სქი-გიდი (1:4 უსაფრთხოების წესი)`,
+        en: r.guides === 1 ? "1 IFMGA ski guide (max 1:4)" : `${r.guides} IFMGA ski guides (1:4 ratio)`,
+        ka: `${r.guides} IFMGA სქი-გიდი (1:4 უსაფრთხოების წესი)`,
       });
     }
     if (isCultural) {
@@ -794,10 +794,15 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
           {isExpedition && (
             <li>
               -{" "}
-              {t({
-                en: "Backcountry ski touring always requires certified IFMGA / GMGA ski guide(s) at a maximum 1:4 guide-to-skier safety ratio.",
-                ka: "სქი-ტურინგი ზვავსაშიშ ზონაში ყოველთვის მოითხოვს IFMGA / GMGA სერტიფიცირებულ სქი-გიდს (უსაფრთხოების სტანდარტი: მაქს. 4 მოთხილამურე 1 გიდზე).",
-              })}
+              {input.guideMaxPax === 3
+                ? t({
+                    en: "High-altitude glacier expeditions always require certified IFMGA mountain guide(s) at a maximum 1:3 guide-to-climber rope safety ratio.",
+                    ka: "მაღალმთიანი მყინვარული ექსპედიციები ყოველთვის მოითხოვს IFMGA სერტიფიცირებულ სამთო გიდს (უსაფრთხოების სტანდარტი: მაქს. 3 მონაწილე 1 გიდზე).",
+                  })
+                : t({
+                    en: "Backcountry ski touring always requires certified IFMGA ski guide(s) at a maximum 1:4 guide-to-skier safety ratio.",
+                    ka: "სკიტური ზვავსაშიშ ზონაში ყოველთვის მოითხოვს IFMGA სერტიფიცირებულ სქი-გიდს (უსაფრთხოების სტანდარტი: მაქს. 4 მოთხილამურე 1 გიდზე).",
+                  })}
             </li>
           )}
         </ul>
