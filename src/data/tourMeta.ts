@@ -1,7 +1,7 @@
 import { tours, type Tour } from "@/data/tours";
 import { localizeTour } from "@/data/toursKa";
 import { localizeTourExtra } from "@/data/toursKaExtra";
-import { getTrekkingEditorial } from "@/data/trekkingEditorial";
+import { getTourEditorial } from "@/data/tourEditorial";
 import type { Lang } from "@/i18n/translations";
 
 /* ------------------------------------------------------------------ *
@@ -812,7 +812,7 @@ export const parseItinerary = (itinerary: string, lang: Lang, isSingleDay = fals
 };
 
 export const parseTourContent = (tour: Tour, lang: Lang): ParsedTourContent => {
-  const editorial = getTrekkingEditorial(tour.slug);
+  const editorial = getTourEditorial(tour.slug);
   if (editorial) {
     return {
       title: editorial.title[lang],

@@ -3,7 +3,7 @@ import { ArrowRight, Mountain } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { useCurrency } from "@/i18n/CurrencyProvider";
 import { getFromPrice } from "@/data/pricing";
-import { getTrekkingEditorial } from "@/data/trekkingEditorial";
+import { getTourEditorial } from "@/data/tourEditorial";
 import { translations as T } from "@/i18n/translations";
 import type { Tour } from "@/data/tours";
 import { getTourImage, images } from "@/data/images";
@@ -21,7 +21,7 @@ export const TourCard = ({ tour, className = "" }: TourCardProps) => {
   const { t, lang } = useLang();
   const { currency } = useCurrency();
   const L = localizeTour(tour, lang);
-  const editorial = getTrekkingEditorial(tour.slug);
+  const editorial = getTourEditorial(tour.slug);
 
   const displayTitle = editorial ? editorial.title[lang] : L.title;
   const displayExcerpt = editorial ? editorial.excerpt[lang] : (L.excerpt || L.overview.slice(0, 160));

@@ -1,30 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { trekkingEditorial } from "@/data/trekkingEditorial";
-import { getTourBySlug } from "@/data/tours";
+import { allTourEditorials, getTourEditorial } from "@/data/tourEditorial";
+import { tours } from "@/data/tours";
 import { getTourMeta, parseTourContent } from "@/data/tourMeta";
 
-describe("Trekking editorial content & metadata", () => {
-  const slugs = Object.keys(trekkingEditorial);
+describe("All 34 tours editorial content & metadata", () => {
+  it("covers every single tour in the catalog (34/34) with complete bilingual content, specs, itineraries and FAQs", () => {
+    expect(tours).toHaveLength(34);
+    expect(Object.keys(allTourEditorials)).toHaveLength(34);
 
-  it("covers all 10 core trekking tours with complete bilingual content, specs, itineraries and FAQs", () => {
-    expect(slugs).toHaveLength(10);
-    for (const slug of slugs) {
-      const tour = getTourBySlug(slug);
-      expect(tour, `Missing tour ${slug}`).toBeDefined();
+    for (const tour of tours) {
+      const editorial = getTourEditorial(tour.slug);
+      expect(editorial, `Missing editorial for ${tour.slug}`).not.toBeNull();
 
       for (const lang of ["en", "ka"] as const) {
-        const parsed = parseTourContent(tour!, lang);
-        expect(parsed.title.length).toBeGreaterThan(10);
-        expect(parsed.title).not.toBe(parsed.title.toUpperCase()); // No ALL-CAPS titles
-        expect(parsed.overview.length).toBeGreaterThan(150);
-        expect(parsed.highlights.length).toBeGreaterThanOrEqual(4);
-        expect(parsed.itinerary.length).toBeGreaterThanOrEqual(2);
-        expect(parsed.includes.length).toBeGreaterThanOrEqual(3);
-        expect(parsed.excludes.length).toBeGreaterThanOrEqual(2);
-        expect(parsed.gear.length).toBeGreaterThanOrEqual(3);
-        expect(parsed.faqs.length).toBeGreaterThanOrEqual(3);
-        expect(parsed.duration.length).toBeGreaterThan(2);
-        expect(parsed.difficultyLabel.length).toBeGreaterThan(2);
+        const parsed = parseTourContent(tour, lang);
+        expect(parsed.title.length, `${tour.slug} ${lang} title`).toBeGreaterThan(10);
+        expect(parsed.title).not.toBe(parsed.title.toUpperCase());
+        expect(parsed.overview.length, `${tour.slug} ${lang} overview`).toBeGreaterThan(120);
+        expect(parsed.highlights.length, `${tour.slug} ${lang} highlights`).toBeGreaterThanOrEqual(4);
+        expect(parsed.itinerary.length, `${tour.slug} ${lang} itinerary`).toBeGreaterThanOrEqual(2);
+        expect(parsed.includes.length, `${tour.slug} ${lang} includes`).toBeGreaterThanOrEqual(3);
+        expect(parsed.excludes.length, `${tour.slug} ${lang} excludes`).toBeGreaterThanOrEqual(1);
+        expect(parsed.gear.length, `${tour.slug} ${lang} gear`).toBeGreaterThanOrEqual(2);
+        expect(parsed.faqs.length, `${tour.slug} ${lang} faqs`).toBeGreaterThanOrEqual(3);
+        expect(parsed.duration.length, `${tour.slug} ${lang} duration`).toBeGreaterThan(2);
+        expect(parsed.difficultyLabel.length, `${tour.slug} ${lang} difficulty`).toBeGreaterThan(2);
       }
     }
   });

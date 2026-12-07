@@ -45,7 +45,7 @@ import { RelatedTours } from "@/components/RelatedTours";
 import { TourPricing } from "@/components/TourPricing";
 import { TrekkingSpecsCard } from "@/components/TrekkingSpecsCard";
 import { getFromPrice, getPricingTable, getTourPricingInput, isHorseItem } from "@/data/pricing";
-import { getTrekkingEditorial } from "@/data/trekkingEditorial";
+import { getTourEditorial } from "@/data/tourEditorial";
 import { formatTourCardPrice } from "@/lib/formatPrice";
 
 const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი", Ghebi: "ღები" };
@@ -62,7 +62,7 @@ const TourDetail = () => {
   if (!tour) return <NotFound />;
 
   const parsed = parseTourContent(tour, lang);
-  const editorial = getTrekkingEditorial(tour.slug);
+  const editorial = getTourEditorial(tour.slug);
   const pricingInput = getTourPricingInput(tour.slug);
   const hasTrekkingPricing = getPricingTable(tour.slug) !== null;
   const priced = hasTrekkingPricing || Boolean(tour.pricingTiers?.length) || Boolean(tour.groupPriceLines);

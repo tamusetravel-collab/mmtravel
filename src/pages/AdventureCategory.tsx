@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Calculator, ChevronRight, Compass, Mountain, ShieldCheck } from "lucide-react";
+import { Calculator, ChevronRight, Compass, Grape, Mountain, ShieldCheck, Truck, Waves, type LucideIcon } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { adventureCategories, getCategory } from "@/data/adventures";
 import { getToursByCategory, getTourMeta } from "@/data/tourMeta";
@@ -12,6 +12,47 @@ import { TourFilters, applyFilters, emptyFilters, type FilterState } from "@/com
 import NotFound from "@/pages/NotFound";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "duration";
+
+type TrustItem = { icon: LucideIcon; title: { en: string; ka: string }; sub: { en: string; ka: string } };
+
+const categoryTrustStrips: Record<string, TrustItem[]> = {
+  trekking: [
+    { icon: ShieldCheck, title: { en: "GMGA Certified Guides", ka: "GMGA სერტიფიცირებული გიდები" }, sub: { en: "Local Caucasus experts since 2009", ka: "ადგილობრივი გამოცდილი გიდები 2009 წლიდან" } },
+    { icon: Mountain, title: { en: "Verified Trail Telemetry", ka: "ზუსტი მარშრუტის მონაცემები" }, sub: { en: "Real km, elevation & pass altitudes", ka: "კილომეტრაჟი, სიმაღლე და სირთულის შკალა" } },
+    { icon: Calculator, title: { en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }, sub: { en: "Instant private & group pricing", ka: "მყისიერი ფასი ჯგუფისა და ოფციების მიხედვით" } },
+    { icon: Compass, title: { en: "Guided or Self-Guided", ka: "გიდით ან გიდის გარეშე" }, sub: { en: "Tailor horses, transfers & gear", ka: "მოირგეთ ცხენი, ტრანსფერი და აღჭურვილობა" } },
+  ],
+  "mountain-expeditions": [
+    { icon: ShieldCheck, title: { en: "IFMGA / GMGA Ski Guides", ka: "IFMGA / GMGA სქი-გიდები" }, sub: { en: "Strict 1:4 avalanche safety ratio", ka: "უსაფრთხოების სტანდარტი: მაქს. 1:4" } },
+    { icon: Mountain, title: { en: "3,000 m+ Caucasus Powder", ka: "3,000 მ+ კავკასიონის ფაუდერი" }, sub: { en: "Gudauri, Tetnuldi, Laila & Ushguli", ka: "გუდაური, თეთნულდი, ლაილა და უშგული" } },
+    { icon: Calculator, title: { en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }, sub: { en: "Add ski sets, avy kit & transfers", ka: "დაამატეთ აღჭურვილობა, ბიპერი და სქი-პასი" } },
+    { icon: Truck, title: { en: "Winter 4x4 Shuttles", ka: "ზამთრის 4x4 ტრანსპორტი" }, sub: { en: "Dedicated mountain logistics", ka: "სრული სამთო ზამთრის ლოგისტიკა" } },
+  ],
+  "overland-tours": [
+    { icon: Truck, title: { en: "Delica & Premium 4x4 Fleet", ka: "Delica და პრემიუმ 4x4 მანქანები" }, sub: { en: "Auto vehicle scaling by group size", ka: "მანქანების ავტომატური გათვლა ჯგუფზე" } },
+    { icon: ShieldCheck, title: { en: "GMGA Overland Driver-Guides", ka: "GMGA ოვერლენდ მძღოლი-გიდები" }, sub: { en: "Abano Pass, Vashlovani & Lechkhumi pros", ka: "აბანოს, ვაშლოვნისა და ლეჩხუმის ექსპერტები" } },
+    { icon: Calculator, title: { en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }, sub: { en: "Tent vs cottage, city pickup & meals", ka: "კარავი vs კოტეჯი, ქალაქი და კვება" } },
+    { icon: Compass, title: { en: "Flexible Team Options", ka: "მოქნილი გუნდის არჩევა" }, sub: { en: "Driver-guide, driver-only or extra guide", ka: "მძღოლი-გიდი, მხოლოდ მძღოლი ან დამატ. გიდი" } },
+  ],
+  canyoning: [
+    { icon: ShieldCheck, title: { en: "Certified Canyoning Guides", ka: "სერტიფიცირებული კანიონინგ გიდები" }, sub: { en: "Full belay control on every rappel", ka: "სრული დაზღვევა ყოველ ჩანჩქერზე" } },
+    { icon: Waves, title: { en: "5 mm Neoprene & Pro Gear", ka: "5 მმ ნეოპრენი და პროფ. ეკიპირება" }, sub: { en: "Wetsuits, harnesses, helmets & headlamps", ka: "კოსტიუმები, ქამრები, ჩაფხუტები და ფანრები" } },
+    { icon: Mountain, title: { en: "Easy to Extreme Routes", ka: "მარტივიდან ექსტრემალურამდე" }, sub: { en: "Lekhidari, Shkhmeri Cave & Dzmuisi", ka: "ლეხიდარი, შქმერის მღვიმე და ძმუისი" } },
+    { icon: Compass, title: { en: "Private Group Departures", ka: "ინდივიდუალური ჯგუფები" }, sub: { en: "Direct from Kutaisi with photo options", ka: "ქუთაისიდან ფოტო პაკეტის არჩევით" } },
+  ],
+  rafting: [
+    { icon: ShieldCheck, title: { en: "IRF Certified Instructors", ka: "IRF სერტიფიცირებული ინსტრუქტორები" }, sub: { en: "International river safety standards", ka: "საერთაშორისო მდინარის უსაფრთხოება" } },
+    { icon: Waves, title: { en: "Full Neoprene Equipment", ka: "სრული ნეოპრენის ეკიპირება" }, sub: { en: "Wetsuit, boots, helmet & waterproof bag", ka: "კოსტიუმი, ჩექმა, ჩაფხუტი, ჟილეტი" } },
+    { icon: Compass, title: { en: "No Experience Required", ka: "გამოცდილება არ არის საჭირო" }, sub: { en: "Urban Kutaisi, Racha Canyon & Winter", ka: "ქუთაისი, ტვიშის კანიონი და ზამთრის ტური" } },
+    { icon: Truck, title: { en: "Kutaisi Transfers Included", ka: "ქუთაისიდან ტრანსფერი შედის" }, sub: { en: "Optional riverside BBQ picnic", ka: "სურვილისამებრ მწვადის პიკნიკი" } },
+  ],
+  "cultural-wine-tours": [
+    { icon: Grape, title: { en: "8,000 Years of Wine & UNESCO", ka: "8000-წლიანი ღვინო და იუნესკო" }, sub: { en: "Tbilisi, Kakheti, Kazbegi, Svaneti & Batumi", ka: "თბილისი, კახეთი, ყაზბეგი, სვანეთი, ბათუმი" } },
+    { icon: Calculator, title: { en: "3★ / 4★ / 5★ Hotel Switcher", ka: "3★ / 4★ / 5★ სასტუმროს არჩევა" }, sub: { en: "Or book transport & guide only", ka: "ან მხოლოდ ტრანსპორტი და გიდი" } },
+    { icon: ShieldCheck, title: { en: "Licensed Cultural Guides", ka: "ლიცენზირებული გიდები" }, sub: { en: "Private English-speaking local experts", ka: "კერძო ინგლისურენოვანი გიდები" } },
+    { icon: Truck, title: { en: "A/C Fleet + Local 4WD", ka: "კომფორტული ტრანსპორტი + 4WD" }, sub: { en: "Sedan, minivan, Sprinter & mountain 4WD", ka: "სედანი, მინივენი, სპრინტერი და 4WD" } },
+  ],
+};
 
 const AdventureCategory = () => {
   const { category: slug } = useParams();
@@ -99,39 +140,18 @@ const AdventureCategory = () => {
         </div>
       </section>
 
-      {/* Trekking trust & value strip */}
-      {category.slug === "trekking" && (
+      {/* Category trust & value strip */}
+      {categoryTrustStrips[category.slug] && (
         <section className="container-luxe -mt-8 relative z-20">
           <div className="rounded-2xl border border-gold/25 bg-card/90 backdrop-blur-xl shadow-lg grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border/70 overflow-hidden">
-            {[
-              {
-                icon: ShieldCheck,
-                title: t({ en: "GMGA Certified Guides", ka: "GMGA სერტიფიცირებული გიდები" }),
-                sub: t({ en: "Local Caucasus experts since 2009", ka: "ადგილობრივი გამოცდილი გიდები 2009 წლიდან" }),
-              },
-              {
-                icon: Mountain,
-                title: t({ en: "Verified Trail Telemetry", ka: "ზუსტი მარშრუტის მონაცემები" }),
-                sub: t({ en: "Real km, elevation & pass altitudes", ka: "კილომეტრაჟი, სიმაღლე და სირთულის შკალა" }),
-              },
-              {
-                icon: Calculator,
-                title: t({ en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }),
-                sub: t({ en: "Instant private & group pricing", ka: "მყისიერი ფასი ჯგუფისა და ოფციების მიხედვით" }),
-              },
-              {
-                icon: Compass,
-                title: t({ en: "Guided or Self-Guided", ka: "გიდით ან გიდის გარეშე" }),
-                sub: t({ en: "Tailor horses, transfers & gear", ka: "მოირგეთ ცხენი, ტრანსფერი და აღჭურვილობა" }),
-              },
-            ].map((item) => (
-              <div key={item.title} className="p-5 flex items-start gap-3.5">
+            {categoryTrustStrips[category.slug].map((item) => (
+              <div key={item.title.en} className="p-5 flex items-start gap-3.5">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
                   <item.icon size={17} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-foreground leading-snug">{item.title}</p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-snug">{item.sub}</p>
+                  <p className="text-xs font-semibold text-foreground leading-snug">{t(item.title)}</p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-snug">{t(item.sub)}</p>
                 </div>
               </div>
             ))}

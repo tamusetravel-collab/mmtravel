@@ -7,12 +7,18 @@ export interface TrekkingSpecs {
   elevationGain: BilingualText;
   bestWindow: BilingualText;
   stayStyle: BilingualText;
+  /** Optional custom headings for the 5 telemetry cards (defaults to trekking labels) */
+  labels?: [BilingualText, BilingualText, BilingualText, BilingualText, BilingualText];
+  /** Optional custom heading for the specs section */
+  sectionHeading?: BilingualText;
   /** 1 = Easy, 2 = Moderate, 3 = Challenging, 4 = Hard / Expedition */
   fitnessLevel: 1 | 2 | 3 | 4;
   whoIsItFor: BilingualText;
   /** Short compact badge for TourCard (e.g. "58 km · 2,720 m") */
   cardChip: BilingualText;
 }
+
+export type TourSpecs = TrekkingSpecs;
 
 export interface TrekkingEditorialContent {
   specs: TrekkingSpecs;
@@ -28,6 +34,8 @@ export interface TrekkingEditorialContent {
   gear: { en: string[]; ka: string[] };
   faqs: { en: { q: string; a: string }[]; ka: { q: string; a: string }[] };
 }
+
+export type TourEditorialContent = TrekkingEditorialContent;
 
 export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
   /* ------------------------------------------------------------------ *
