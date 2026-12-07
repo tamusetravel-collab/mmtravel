@@ -3,10 +3,10 @@ import { allTourEditorials, getTourEditorial } from "@/data/tourEditorial";
 import { tours } from "@/data/tours";
 import { getTourMeta, parseTourContent } from "@/data/tourMeta";
 
-describe("All 36 tours editorial content & metadata", () => {
-  it("covers every single tour in the catalog (36/36) with complete bilingual content, specs, itineraries and FAQs", () => {
-    expect(tours).toHaveLength(36);
-    expect(Object.keys(allTourEditorials)).toHaveLength(36);
+describe("All 37 tours editorial content & metadata", () => {
+  it("covers every single tour in the catalog (37/37) with complete bilingual content, specs, itineraries and FAQs", () => {
+    expect(tours).toHaveLength(37);
+    expect(Object.keys(allTourEditorials)).toHaveLength(37);
 
     for (const tour of tours) {
       const editorial = getTourEditorial(tour.slug);

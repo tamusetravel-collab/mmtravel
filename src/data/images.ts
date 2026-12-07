@@ -23,6 +23,7 @@ import { authenticRachaGhebiImages } from "@/data/authenticRachaGhebiImages";
 import { akhalchalaTsekuriImages } from "@/data/akhalchalaTsekuriImages";
 import { mtiralaImages } from "@/data/mtiralaTourImages";
 import { okrotskaliImages } from "@/data/okrotskaliTourImages";
+import { blackRockLakeImages } from "@/data/blackRockLakeTourImages";
 import { georgiaFourByFourImages } from "@/data/georgiaFourByFourTourImages";
 import { svanetiSevenDaySkiImages, svanetiNineDaySkiImages } from "@/data/svanetiSkiTourImages";
 import {
@@ -66,6 +67,7 @@ export const FALLBACK_IMAGE = images.hero;
 
 /** Featured image per tour slug - matches mmtravelgeorgia.com homepage cards */
 export const tourImageMap: Record<string, string> = {
+  "black-rock-lake-3-day-trek": blackRockLakeImages[0],
   "okrotskali-lakes-3-day-trek": okrotskaliImages[0],
   "mtirala-national-park-2-day-trek": mtiralaImages[0],
   "authentic-racha-village-life-in-ghebi": authenticRachaGhebiImages[0],
@@ -106,6 +108,7 @@ export const tourImageMap: Record<string, string> = {
 
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
+  "black-rock-lake-3-day-trek": [...blackRockLakeImages.slice(1)],
   "okrotskali-lakes-3-day-trek": [...okrotskaliImages.slice(1)],
   "mtirala-national-park-2-day-trek": [...mtiralaImages.slice(1)],
   "authentic-racha-village-life-in-ghebi": [...authenticRachaGhebiImages.slice(1)],

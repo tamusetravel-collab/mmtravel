@@ -56,6 +56,87 @@ export const siteConfig = {
 
 export const tours: Tour[] = [
 {
+  "id": "9410",
+  "slug": "black-rock-lake-3-day-trek",
+  "title": "Black Rock Lake 3-Day Shelter Trek (Lagodekhi Protected Areas)",
+  "badge": {
+    "en": "Lagodekhi Alpine Loop · 2,800 m",
+    "ka": "ლაგოდეხის ალპური წრე · 2,800 მ"
+  },
+  "seo": {
+    "en": {
+      "title": "Black Rock Lake 3-Day Trek in Lagodekhi with Mountain Shelters | MM Travel Georgia",
+      "description": "3-day 42 km circular hike to Black Rock Lake (2,800 m) in Lagodekhi Protected Areas, Kakheti. Overnight in Meteo and Demidovi mountain shelters with departures from Tbilisi, Kutaisi, or Batumi."
+    },
+    "ka": {
+      "title": "შავი კლდეების ტბის 3-დღიანი ლაშქრობა ლაგოდეხში (თავშესაფრებით) | MM Travel Georgia",
+      "description": "3-დღიანი, 42-45 კმ წრიული ლაშქრობა ლაგოდეხის დაცულ ტერიტორიაზე შავი კლდეების ტბაზე (2,800 მ). ღამისთევა მეტეოსა და დემიდოვის ტურისტულ თავშესაფრებში, გასვლა თბილისიდან, ქუთაისიდან ან ბათუმიდან."
+    }
+  },
+  "excerpt": "Three days on Georgia's classic 42-45 km Lagodekhi alpine loop, climbing from subtropical beech forest (550 m) to glacial Black Rock Lake (2,800 m) on the Caucasus watershed border, sleeping in Meteo and Demidovi mountain shelters.",
+  "overview": "Lagodekhi is Georgia's oldest nature reserve, and the Black Rock Lake (Shavi Kldeebis Tba) loop is its flagship high-mountain route. Over three full days and 42-45 kilometers, the trail climbs more than 2,200 vertical meters out of lush Kakheti hornbeam and beech forest onto the open alpine crest of the Greater Caucasus.\n\nBecause the route is long and steep on both the Day 1 ascent (+1,450 m to Meteo Shelter at 2,000 m) and the Day 3 descent (-2,100 m back to Lagodekhi), this is a hard mountain trek for fit walkers. You stay two nights in the park's official wooden mountain shelters (Meteo and Demidovi), which means you do not have to haul tents up the climb. On Day 2 you cross the Kochalo ridge to glacial Black Rock Lake (2,800 m), sitting right on the natural watershed border between Georgia and Dagestan, with wide views over the Alazani Valley and a real chance to spot East Caucasian tur, chamois, or red deer along the upper cliffs.\n\nHighlights\n- Complete the full 42-45 km circular Black Rock Lake loop in Lagodekhi Protected Areas\n- Stay 2 nights in official wooden mountain tourist shelters: Meteo (2,000 m) and Demidovi (2,650 m)\n- Stand beside glacial Black Rock Lake (2,800 m) on the Greater Caucasus border ridge overlooking the Alazani Valley\n- Walk through old-growth beech and hornbeam forests, subalpine wildflower meadows, and alpine wildlife habitat\n- Flexible departures from Tbilisi, Kutaisi, or Batumi priced cleanly by exact road distance, with optional pack-horse support",
+  "duration": "3 Days / 2 Nights",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "12",
+  "destinations": [
+    "Kakheti"
+  ],
+  "activities": [
+    "Trekking",
+    "Mountain Hiking",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Trekking",
+    "Multi Day Tours",
+    "Active & Trekking Holidays",
+    "Private Journeys"
+  ],
+  "difficulty": "Hard",
+  "tags": [
+    "Black Rock Lake",
+    "Shavi Kldeebis Tba",
+    "Lagodekhi Protected Areas",
+    "Kakheti Trekking",
+    "Meteo Shelter",
+    "Demidovi Shelter",
+    "Caucasus Alpine Loop",
+    "East Caucasian Tur"
+  ],
+  "itinerary": "Day 1: Departure (Tbilisi / Kutaisi / Batumi) - Lagodekhi Visitor Center (550 m) - Meteo Shelter (2,000 m) (~12 km, +1,450 m, 6-7 hrs): Morning drive to Lagodekhi Protected Areas Visitor Center in eastern Kakheti for mandatory passport registration with the park rangers and Border Police. From the gate we cross the Lagodekhi stream and begin a steady, steep climb through untouched hornbeam and tall oriental beech forest. Late afternoon arrival at the yellow wooden Meteo Tourist Shelter (2,000 m) on the forest edge for dinner and overnight on wooden bunk platforms.\n\nDay 2: Meteo Shelter (2,000 m) - Kochalo Ridge - Black Rock Lake (2,800 m) - Demidovi Shelter (2,650 m) (~16 km, +950 m / -300 m, 6-7 hrs): Leave the tree line behind and hike across broad subalpine and alpine ridges with wide views back over the Alazani Valley and Kakheti vineyards. Watch the rocky slopes for herds of East Caucasian tur and chamois as we pass small glacial tarns on our way to Black Rock Lake (2,800 m), cradled beneath dark slate cliffs on the Georgia-Dagestan watershed border. After lunch and photography by the lake, continue along the ridge to Demidovi Tourist Shelter (2,650 m) for sunset and a quiet mountain overnight.\n\nDay 3: Demidovi Shelter (2,650 m) - Lagodekhi Visitor Center (550 m) - Return Transfer (~15 km, -2,100 m, 5-6 hrs): Sunrise over the Greater Caucasus crest and breakfast at Demidovi shelter. We follow the second arm of the circular loop downhill across alpine pastures and back into cool shaded beech forest, completing the long 2,100-meter descent to Lagodekhi headquarters. Meet our vehicle and return to Tbilisi, Kutaisi, or Batumi by evening.",
+  "costIncludes": [
+    "Round-trip private transport to Lagodekhi Visitor Center from Tbilisi (Kutaisi or Batumi distance options in calculator)",
+    "GMGA-certified trekking guide for all 3 days",
+    "2 nights reserved bunk stays in official Lagodekhi Protected Areas wooden shelters (Meteo & Demidovi)",
+    "National park registration and border-zone permit coordination at Visitor Center"
+  ],
+  "costExcludes": [
+    "Trail meals and snacks (optional 8-meal trail package available in calculator)",
+    "Personal sleeping bag (comfort 0C to -5C; rental available in calculator)",
+    "Optional pack-horse / riding horse support (selectable in calculator)",
+    "Personal hiking boots, poles, rain gear, and travel insurance"
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to bring my original passport on the Black Rock Lake hike?",
+      "a": "Yes, original passport (or Georgian national ID) is strictly mandatory. Because Black Rock Lake sits directly on the international watershed border with Dagestan (Russia), every hiker must register with Border Police at the Lagodekhi Visitor Center before starting."
+    },
+    {
+      "q": "What are the Meteo and Demidovi tourist shelters like?",
+      "a": "Both are simple, sturdy wooden mountain huts managed by Georgia's Agency of Protected Areas. They offer dry indoor wooden sleeping bunks with foam mattresses, basic solar USB charging, picnic tables, and nearby spring water. There is no heating, shower, or restaurant, so you bring (or rent) a warm sleeping bag and trail food."
+    },
+    {
+      "q": "How physically demanding is this 3-day loop?",
+      "a": "It is rated Hard because of sustained vertical elevation rather than technical climbing: Day 1 climbs roughly +1,450 m over 12 km, and Day 3 descends ~2,100 m over 15 km. Good cardio fitness and trekking poles make a huge difference, and optional pack horses can carry heavy gear."
+    }
+  ],
+  "featuredImage": "/images/tours/black-rock-lake/hero.webp",
+  "images": [],
+  "url": "/tour/black-rock-lake-3-day-trek"
+},
+{
   "id": "9409",
   "slug": "okrotskali-lakes-3-day-trek",
   "title": "Okrotskali Lakes 3-Day Wild Alpine Trek (Kodori Range, Svaneti)",

@@ -105,6 +105,7 @@ export const badgeLabels = {
  * ------------------------------------------------------------------ */
 
 const categoryOverrides: Record<string, CategorySlug[]> = {
+  "black-rock-lake-3-day-trek": ["trekking"],
   "okrotskali-lakes-3-day-trek": ["trekking"],
   "mtirala-national-park-2-day-trek": ["trekking"],
   "akhalchala-tsekuri": ["overland-tours", "trekking"],
@@ -343,6 +344,18 @@ if (kakhisiMeta) {
 }
 
 const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "black-rock-lake-3-day-trek": {
+    difficulty: "hard",
+    days: 3,
+    durationKey: "2-4-days",
+    regions: ["Kakheti"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-12",
+    startEnd: "Tbilisi / Kutaisi / Batumi",
+    familyFriendly: false,
+    gmga: true,
+  },
   "okrotskali-lakes-3-day-trek": {
     difficulty: "hard",
     days: 3,

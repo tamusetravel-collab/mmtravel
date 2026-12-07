@@ -308,8 +308,62 @@ const culturalCommonAddons = (
 
 export const tourPricingInputs: Record<string, TourPricingInput> = {
   /* ================================================================== *
-   * TREKKING TOURS (12)
+   * TREKKING TOURS (13)
    * ================================================================== */
+
+  "black-rock-lake-3-day-trek": {
+    category: "trekking",
+    days: 3,
+    nights: 2,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 2, // 2 nights reserved in official APA wooden tourist shelters (Meteo & Demidovi + park/border logistics)
+    transportDays: 2, // Active highway driving Day 1 (drop-off Lagodekhi) & Day 3 (pick-up)
+    driverOvernights: 2,
+    km: 330, // Tbilisi <-> Lagodekhi Visitor Center round-trip (~165 km each way)
+    roadType: "highway",
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: true,
+    allowsHorse: true,
+    optionalHorseDays: 3,
+    variantLabel: { en: "Departure city (priced by distance)", ka: "გასვლის ქალაქი (კილომეტრაჟის მიხედვით)" },
+    variants: [
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (Base)", ka: "თბილისიდან (საბაზისო)" },
+        description: { en: "330 km round-trip to Lagodekhi (~2.5 hrs each way)", ka: "330 კმ ორივე გზა ლაგოდეხამდე (~2.5 სთ)" },
+      },
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi", ka: "ქუთაისიდან" },
+        description: { en: "770 km round-trip (+440 km highway)", ka: "770 კმ ორივე გზა (+440 კმ ტრასა)" },
+        extraTransferKm: 440,
+        extraRoadType: "highway",
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "1,050 km round-trip (+720 km highway)", ka: "1,050 კმ ორივე გზა (+720 კმ ტრასა)" },
+        extraTransferKm: 720,
+        extraRoadType: "highway",
+      },
+    ],
+    addons: [
+      {
+        id: "meals",
+        label: { en: "Trail meal package (8 meals)", ka: "სალაშქრო კვების პაკეტი (8 კვება)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 8,
+      },
+      {
+        id: "sleeping-bag",
+        label: { en: "Mountain sleeping bag rental (3 days, 0C/-5C)", ka: "სამთო საძილე ტომრის ქირაობა (3 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.sleepingBagPerDay * 3,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$260-$390", private2: "$550-$750" },
+  },
 
   "okrotskali-lakes-3-day-trek": {
     category: "trekking",

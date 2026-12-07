@@ -39,6 +39,177 @@ export type TourEditorialContent = TrekkingEditorialContent;
 
 export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
   /* ------------------------------------------------------------------ *
+   * -2. BLACK ROCK LAKE (3 Days - Lagodekhi Protected Areas, Kakheti)
+   * ------------------------------------------------------------------ */
+  "black-rock-lake-3-day-trek": {
+    specs: {
+      distance: { en: "42-45 km loop", ka: "42-45 კმ წრიული" },
+      maxAltitude: { en: "2,800 m", ka: "2,800 მ" },
+      elevationGain: { en: "+2,450 m / -2,450 m", ka: "+2,450 მ / -2,450 მ" },
+      bestWindow: { en: "Late Jun - Sep", ka: "ივნისი - სექტემბერი" },
+      stayStyle: { en: "Mountain shelters (2N)", ka: "მთის თავშესაფრები (2ღ)" },
+      fitnessLevel: 4,
+      whoIsItFor: {
+        en: "Fit, experienced trekkers ready for big vertical days (+1,450 m climb on Day 1, -2,100 m descent on Day 3) who want dry mountain shelters instead of carrying tents.",
+        ka: "კარგი ფიზიკური მომზადების მოლაშქრეებისთვის, ვინც მზადაა დიდი სიმაღლის სხვაობისთვის (+1,450 მ ასვლა, -2,100 მ დაშვება) და კარვების ნაცვლად მთის თავშესაფრებში ღამისთევა ურჩევნია.",
+      },
+      cardChip: { en: "43 km · 2,800 m · Shelters", ka: "43 კმ · 2,800 მ · თავშესაფარი" },
+    },
+    title: {
+      en: "Black Rock Lake 3-Day Shelter Trek (Lagodekhi Protected Areas)",
+      ka: "შავი კლდეების ტბა - 3-დღიანი ლაშქრობა ლაგოდეხში (თავშესაფრებით)",
+    },
+    excerpt: {
+      en: "Georgia's classic 42-45 km alpine loop in Lagodekhi Protected Areas: climb from old-growth beech forest (550 m) to glacial Black Rock Lake (2,800 m) with 2 nights in Meteo and Demidovi mountain shelters.",
+      ka: "ლაგოდეხის ნაკრძალის 42-45 კმ-იანი წრიული ლაშქრობა: წიფლის ტყიდან (550 მ) 2,800 მ სიმაღლის შავი კლდეების ტბამდე, 2 ღამით მეტეოსა და დემიდოვის ტურისტულ თავშესაფრებში.",
+    },
+    duration: { en: "3 Days / 2 Nights", ka: "3 დღე / 2 ღამე" },
+    difficultyLabel: { en: "Hard (Long Vertical Days)", ka: "რთული (დიდი სიმაღლის სხვაობა)" },
+    overview: {
+      en: "Established in 1912, Lagodekhi is Georgia's oldest nature reserve, and the three-day Black Rock Lake (Shavi Kldeebis Tba) loop is its finest mountain journey. Starting at 550 meters in humid Kakheti hornbeam and beech woodland, the trail climbs steadily above the clouds to a 2,800-meter glacial basin set directly on the natural watershed crest between Georgia and Dagestan.\n\nThis route earns its Hard rating through sustained elevation rather than technical rock climbing: Day 1 climbs roughly 1,450 vertical meters up to Meteo Shelter (2,000 m), Day 2 crosses the wide alpine pastures of Kochalo Ridge past Black Rock Lake to Demidovi Shelter (2,650 m), and Day 3 drops 2,100 meters back down to the reserve entrance. Sleeping inside the two official wooden mountain shelters keeps backpacks much lighter than a full tent trek, while optional pack horses can lighten the load even further. Keep your eyes on the dark slate cliffs along the ridge - Lagodekhi holds healthy populations of East Caucasian tur, chamois, and red deer.",
+      ka: "1912 წელს დაარსებული ლაგოდეხის ნაკრძალი საქართველოს უძველესი დაცული ტერიტორიაა, შავი კლდეების ტბის 3-დღიანი წრიული ბილიკი კი მისი ყველაზე შთამბეჭდავი მაღალმთიანი მარშრუტია. 550 მეტრის სიმაღლიდან, ტენიანი რცხილნარ-წიფლნარიდან ბილიკი ადის 2,800 მეტრამდე, სადაც მუქი ფიქლის კლდეებს შორის შავი კლდეების მყინვარული ტბაა ჩამალული.\n\nმარშრუტი რთული კატეგორიისაა დიდი ვერტიკალური აღმართ-დაღმართების გამო: პირველ დღეს 1,450 მეტრი სიმაღლეა ასაკრეფი მეტეოს თავშესაფრამდე (2,000 მ), მეორე დღეს ქოჩალოს ქედით გავდივართ შავი კლდეების ტბაზე და ვრჩებით დემიდოვის ბინაში (2,650 მ), მესამე დღეს კი 2,100 მეტრიან დაღმართს ვეშვებით უკან ლაგოდეხში. ორივე ღამე დაცული ტერიტორიების ხის ტურისტულ თავშესაფრებშია, რის გამოც კარვის ტარება არ გიწევთ, სურვილის შემთხვევაში კი კალკულატორში ბარგის ცხენის დამატებაც შეგიძლიათ. ქედზე სიარულისას დიდი შანსია ჯიხვების, არჩვებისა და ირმების ნახვის.",
+    },
+    highlights: {
+      en: [
+        "Walk the full 42-45 km circular alpine loop through Georgia's oldest nature reserve (est. 1912)",
+        "Spend 2 dry nights in official wooden mountain shelters: Meteo (2,000 m) and Demidovi (2,650 m)",
+        "Stand at glacial Black Rock Lake (2,800 m) on the Greater Caucasus border ridge with huge Alazani Valley views",
+        "High chance to spot East Caucasian tur, chamois, red deer, and bearded vultures along Kochalo Ridge",
+        "Cross untouched hornbeam-beech canopy, rushing log bridges, and wildflower-covered alpine ridges",
+        "Departures from Tbilisi, Kutaisi, or Batumi calculated transparently by distance, with optional pack-horse support",
+      ],
+      ka: [
+        "სრული 42-45 კმ წრიული ალპური მარშრუტი საქართველოს უძველეს ნაკრძალში (1912 წ.)",
+        "2 ღამე ოფიციალურ ხის ტურისტულ თავშესაფრებში: „მეტეო“ (2,000 მ) და „დემიდოვის ბინა“ (2,650 მ)",
+        "შავი კლდეების ტბა (2,800 მ) საქართველო-დაღესტნის სასაზღვრო ქედზე და ალაზნის ველის პანორამა",
+        "ჯიხვების, არჩვების, ირმებისა და ბატკანძერების ნახვის მაღალი ალბათობა ქოჩალოს ქედზე",
+        "უძველესი წიფლნარი, ტყის მორის ხიდები და ალპური მდელოები",
+        "გასვლა თბილისიდან, ქუთაისიდან ან ბათუმიდან კილომეტრაჟის მიხედვით + სურვილისამებრ ბარგის ცხენი",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          label: "Day 1 - 12 km · +1,450 m",
+          title: "Tbilisi / Kutaisi / Batumi - Lagodekhi Visitor Center (550 m) - Meteo Shelter (2,000 m)",
+          body: "Morning transfer to Lagodekhi Protected Areas Visitor Center in Kakheti. Present original passports for mandatory Border Police and park registration, then enter the dense deciduous forest. After crossing log bridges over clear mountain streams, the trail climbs relentlessly for 6-7 hours up through old-growth hornbeam and beech trees until the bright yellow wooden Meteo Tourist Shelter appears at 2,000 m. Warm tea, dinner, and overnight in the shelter.",
+        },
+        {
+          label: "Day 2 - 16 km · +950 m / -300 m",
+          title: "Meteo Shelter (2,000 m) - Kochalo Ridge - Black Rock Lake (2,800 m) - Demidovi Shelter (2,650 m)",
+          body: "Step above the tree line onto sweeping alpine meadows with endless views over Kakheti and the Alazani plains. Follow the undulating ridge past smaller glacial tarns and wildlife slopes to Black Rock Lake (2,800 m), nestled directly beneath dark cliffs on the Georgia-Dagestan watershed border. After a long lunch break at the lake (remember: walking around the far border shore is prohibited), hike on to Demidovi wooden mountain shelter (2,650 m) for sunset and Night 2.",
+        },
+        {
+          label: "Day 3 - 15 km · -2,100 m",
+          title: "Demidovi Shelter (2,650 m) - Lagodekhi Visitor Center (550 m) - Return Transfer",
+          body: "Early sunrise coffee above the clouds before beginning the long 2,100-meter circular descent along the eastern arm of the loop. Trekking poles save your knees as the path drops through open meadows and back into cool shaded beech forest to the Lagodekhi Visitor Center (5-6 hrs). Meet your driver and head back to Tbilisi, Kutaisi, or Batumi.",
+        },
+      ],
+      ka: [
+        {
+          label: "დღე 1 - 12 კმ · +1,450 მ",
+          title: "თბილისი / ქუთაისი / ბათუმი - ლაგოდეხის ვიზიტორთა ცენტრი (550 მ) - „მეტეო“ (2,000 მ)",
+          body: "დილით ჩასვლა ლაგოდეხის ვიზიტორთა ცენტრში და სავალდებულო სასაზღვრო რეგისტრაცია (აუცილებელია პირადობა ან პასპორტი). ტყეში შესვლის შემდეგ გადავდივართ მდინარეზე და 6-7 საათის განმავლობაში უწყვეტად ავდივართ წიფლნარ-რცხილნარში ყვითელ ხის თავშესაფარ „მეტეომდე“ (2,000 მ). ვახშამი და ღამისთევა თავშესაფარში.",
+        },
+        {
+          label: "დღე 2 - 16 კმ · +950 მ / -300 მ",
+          title: "„მეტეო“ (2,000 მ) - ქოჩალოს ქედი - შავი კლდეების ტბა (2,800 მ) - „დემიდოვის ბინა“ (2,650 მ)",
+          body: "გასვლა ტყის ზონიდან გაშლილ ალპურ ქედზე ალაზნის ველის პანორამით. გზად გავდივართ მცირე ტბებს და მივადგებით შავი კლდეების ტბას (2,800 მ) საქართველო-დაღესტნის სასაზღვრო თხემზე (ტბის მეორე ნაპირზე გადასვლა საზღვრის გამო აკრძალულია). დასვენებისა და ფოტოების შემდეგ გადავდივართ „დემიდოვის ბინის“ თავშესაფარში (2,650 მ).",
+        },
+        {
+          label: "დღე 3 - 15 კმ · -2,100 მ",
+          title: "„დემიდოვის ბინა“ (2,650 მ) - ლაგოდეხის ვიზიტორთა ცენტრი (550 მ) - დაბრუნება",
+          body: "მზის ამოსვლა კავკასიონზე, საუზმე და წრიული მარშრუტის მეორე ტოტით გრძელი 2,100-მეტრიანი დაშვება (5-6 სთ) ალპური მდელოებიდან და წიფლის ტყიდან უკან ვიზიტორთა ცენტრამდე. ტრანსფერი თბილისში, ქუთაისში ან ბათუმში.",
+        },
+      ],
+    },
+    includes: {
+      en: [
+        "Round-trip private transfer to Lagodekhi Visitor Center from Tbilisi (Kutaisi or Batumi options in calculator)",
+        "GMGA-certified trekking guide for all 3 days",
+        "2 nights reserved bunk stays at Meteo (2,000 m) and Demidovi (2,650 m) official mountain shelters",
+        "Mandatory APA park registration and border-zone permit handling",
+      ],
+      ka: [
+        "ორმხრივი ტრანსფერი ლაგოდეხამდე თბილისიდან (ქუთაისი / ბათუმი ასარჩევად კალკულატორში)",
+        "GMGA-ს სერტიფიცირებული ტრეკინგ-გიდი სამივე დღეს",
+        "2 ღამე დაჯავშნილი ადგილები ოფიციალურ ტურისტულ თავშესაფრებში („მეტეო“ და „დემიდოვის ბინა“)",
+        "პარკისა და სასაზღვრო პოლიციის სავალდებულო რეგისტრაციის ორგანიზება",
+      ],
+    },
+    excludes: {
+      en: [
+        "Trail food and snacks (optional 8-meal trail package available in calculator)",
+        "Personal sleeping bag rated 0C to -5C (rental available in calculator)",
+        "Optional pack-horse support (selectable right in the calculator)",
+        "Personal hiking boots, poles, rain layers, and travel insurance",
+      ],
+      ka: [
+        "სალაშქრო კვება (8-კვებიანი პაკეტის დამატება შესაძლებელია კალკულატორში)",
+        "პირადი საძილე ტომარა 0C..-5C (ქირაობა შესაძლებელია კალკულატორში)",
+        "ბარგის ცხენის დაქირავება (მოსაპტიჩკად კალკულატორში)",
+        "პირადი სამთო ფეხსაცმელი, ჯოხები, საწვიმარი და სამოგზაურო დაზღვევა",
+      ],
+    },
+    gear: {
+      en: [
+        "Original passport or Georgian national ID (strictly required for Border Police permit - copies are not accepted)",
+        "40-50L trekking backpack with rain cover (no tent needed since we sleep in shelters)",
+        "Broken-in waterproof hiking boots and sturdy trekking poles (essential for the 2,100 m Day 3 descent)",
+        "0C to -5C sleeping bag (or rent in calculator) - shelters provide wooden bunks and foam mats only",
+        "Waterproof rain jacket, warm fleece/down jacket, beanie & gloves for chilly evenings at 2,650 m",
+        "Headlamp, SPF 50+ sunscreen, sunglasses, blister kit, power bank, and 2.5L water capacity",
+      ],
+      ka: [
+        "ორიგინალი პირადობის მოწმობა ან პასპორტი (სავალდებულოა მესაზღვრეებთან რეგისტრაციისთვის - ასლი არ გამოდგება)",
+        "40-50ლ სალაშქრო ზურგჩანთა წყალგაუმტარი შალითით (კარავი საჭირო არ არის)",
+        "გამოცდილი წყალგაუმტარი სალაშქრო ბათინკი და ჯოხები (აუცილებელია მე-3 დღის 2,100 მ დაღმართზე)",
+        "0C..-5C საძილე ტომარა (ან იქირავეთ კალკულატორში) - თავშესაფარში არის მხოლოდ საწოლი და მატრასი",
+        "საწვიმარი ქურთუკი, თბილი ფლისი ან ბუმბულის ქურთუკი, ქუდი და ხელთათმანი 2,650 მ-ზე გრილი ღამისთვის",
+        "შუბლის ფანარი, მზისგან დამცავი SPF 50+, სათვალე, პაუერბანკი და 2.5ლ წყლის ჭურჭელი",
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: "Why is my original passport mandatory for Black Rock Lake?",
+          a: "Black Rock Lake lies directly on the international watershed border between Georgia and Dagestan (Russia). Before you can enter the trail, the Lagodekhi Visitor Center registers every hiker's original passport with Georgian Border Police. Without your original ID/passport, entry is refused.",
+        },
+        {
+          q: "What should I expect inside Meteo and Demidovi shelters?",
+          a: "Both are sturdy, weatherproof wooden huts with bunk platforms, foam mattresses, solar USB charging points, outdoor tables, and nearby spring water. Because capacity is limited (~16 beds per hut), we reserve your bunks well in advance. Bring (or rent) a warm sleeping bag.",
+        },
+        {
+          q: "Can we hire horses to carry our backpacks?",
+          a: "Yes. Lagodekhi rangers and local horsemen operate pack horses along the Black Rock Lake route, and you can toggle horse support directly in the price calculator above.",
+        },
+        {
+          q: "When is the trail open and free of deep snow?",
+          a: "Typically from late June through early October. July, August, and September offer the best ridge conditions, blooming alpine flowers, and highest chance to see East Caucasian tur.",
+        },
+      ],
+      ka: [
+        {
+          q: "რატომ არის სავალდებულო ორიგინალი პირადობა ან პასპორტი?",
+          a: "შავი კლდეების ტბა უშუალოდ საქართველო-დაღესტნის სახელმწიფო საზღვარზე მდებარეობს. ლაშქრობის დაწყებამდე ვიზიტორთა ცენტრი ყველა მონაწილეს არეგისტრირებს სასაზღვრო პოლიციაში - ორიგინალი დოკუმენტის გარეშე ბილიკზე შესვლა აკრძალულია.",
+        },
+        {
+          q: "როგორია მეტეოსა და დემიდოვის ტურისტული თავშესაფრები?",
+          a: "ორივე ხის მყარი თავშესაფარია საწოლებით, მატრასებით, მზის პანელის დამტენით, მაგიდებითა და ახლომდებარე წყაროთი. ადგილების რაოდენობა შეზღუდულია (~16 ადგილი თითოეულში), ამიტომ ჯავშანს წინასწარ ვაკეთებთ. საჭიროა მხოლოდ საკუთარი ან ნაქირავები თბილი საძილე ტომარა.",
+        },
+        {
+          q: "შესაძლებელია თუ არა ბარგის ცხენის დაქირავება?",
+          a: "დიახ, ბილიკზე ცხენები ჩვეულებრივ ადიან და ბარგის ცხენის დამატება პირდაპირ კალკულატორში შეგიძლიათ.",
+        },
+        {
+          q: "როდის არის ბილიკი გახსნილი და თოვლისგან თავისუფალი?",
+          a: "ივნისის ბოლოდან ოქტომბრის დასაწყისამდე. საუკეთესო პერიოდია ივლისი, აგვისტო და სექტემბერი.",
+        },
+      ],
+    },
+  },
+
+  /* ------------------------------------------------------------------ *
    * -1. OKROTSKALI LAKES (3 Days - Hard Alpine Trek, Kodori Range, Svaneti)
    * ------------------------------------------------------------------ */
   "okrotskali-lakes-3-day-trek": {
