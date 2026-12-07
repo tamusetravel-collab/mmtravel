@@ -1,6 +1,7 @@
 import { tours, type Tour } from "@/data/tours";
 import { localizeTour } from "@/data/toursKa";
 import { localizeTourExtra } from "@/data/toursKaExtra";
+import { getTrekkingEditorial } from "@/data/trekkingEditorial";
 import type { Lang } from "@/i18n/translations";
 
 /* ------------------------------------------------------------------ *
@@ -325,18 +326,122 @@ if (mestiaUshguliMeta) {
   mestiaUshguliMeta.groupSize = "2-18";
 }
 
-// The brief supplies route facts, not duration, difficulty or departure format.
 const kakhisiMeta = tourMetaMap["kakhisi-lake-trek"];
 if (kakhisiMeta) {
-  kakhisiMeta.difficulty = null;
-  kakhisiMeta.days = null;
-  kakhisiMeta.durationKey = null;
+  kakhisiMeta.difficulty = "moderate";
+  kakhisiMeta.days = 2;
+  kakhisiMeta.durationKey = "2-4-days";
   kakhisiMeta.regions = ["Samtskhe-Javakheti"];
-  kakhisiMeta.seasons = [];
-  kakhisiMeta.tourType = [];
-  kakhisiMeta.groupSize = "";
+  kakhisiMeta.seasons = ["summer", "autumn"];
+  kakhisiMeta.tourType = ["private", "group"];
+  kakhisiMeta.groupSize = "2-18";
   kakhisiMeta.startEnd = "Borjomi - Chobiskhevi";
   kakhisiMeta.familyFriendly = false;
+  kakhisiMeta.gmga = true;
+}
+
+const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": {
+    difficulty: "hard",
+    days: 1,
+    durationKey: "1-day",
+    regions: ["Svaneti"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-12",
+    startEnd: "Mestia - Mestia",
+    familyFriendly: false,
+    gmga: true,
+  },
+  "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": {
+    difficulty: "easy",
+    days: 1,
+    durationKey: "1-day",
+    regions: ["Svaneti"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-12",
+    startEnd: "Mestia - Mestia",
+    familyFriendly: true,
+    gmga: true,
+  },
+  "trek-to-kelitsadi-lake": {
+    difficulty: "hard",
+    days: 3,
+    durationKey: "2-4-days",
+    regions: ["Kazbegi"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-18",
+    startEnd: "Tbilisi - Kazbegi (Truso)",
+    familyFriendly: false,
+    gmga: true,
+  },
+  "snowshoeing-bakhmaro-sunset-hill": {
+    difficulty: "easy",
+    days: 2,
+    durationKey: "2-4-days",
+    regions: ["Guria"],
+    seasons: ["winter"],
+    tourType: ["private", "group"],
+    groupSize: "2-12",
+    startEnd: "Kutaisi - Kutaisi",
+    familyFriendly: false,
+    gmga: true,
+  },
+  "snowshoeing-hike-in-kazbegi": {
+    difficulty: "moderate",
+    days: 2,
+    durationKey: "2-4-days",
+    regions: ["Kazbegi", "Gudauri"],
+    seasons: ["winter"],
+    tourType: ["private", "group"],
+    groupSize: "2-18",
+    startEnd: "Tbilisi - Kazbegi",
+    familyFriendly: false,
+    gmga: true,
+  },
+  "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": {
+    difficulty: "easy",
+    days: 5,
+    durationKey: "5-plus-days",
+    regions: ["Svaneti"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-18",
+    startEnd: "Mestia - Mestia",
+    familyFriendly: true,
+    gmga: true,
+  },
+  "trek-to-tobavarchkhili-lake": {
+    difficulty: "hard",
+    days: 5,
+    durationKey: "5-plus-days",
+    regions: ["Samegrelo", "Svaneti"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-18",
+    startEnd: "Kutaisi - Kutaisi",
+    familyFriendly: false,
+    gmga: true,
+  },
+  "10-day-svaneti-trekking-tour": {
+    difficulty: "challenging",
+    days: 10,
+    durationKey: "5-plus-days",
+    regions: ["Svaneti"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-18",
+    startEnd: "Etseri - Mestia",
+    familyFriendly: false,
+    gmga: true,
+  },
+};
+
+for (const [slug, patch] of Object.entries(trekkingMetaOverrides)) {
+  const m = tourMetaMap[slug];
+  if (m) Object.assign(m, patch);
 }
 
 // The 10-day brief supplies group limits, but no difficulty, season, start/end label or tour format.
@@ -707,6 +812,22 @@ export const parseItinerary = (itinerary: string, lang: Lang, isSingleDay = fals
 };
 
 export const parseTourContent = (tour: Tour, lang: Lang): ParsedTourContent => {
+  const editorial = getTrekkingEditorial(tour.slug);
+  if (editorial) {
+    return {
+      title: editorial.title[lang],
+      subtitle: editorial.excerpt[lang],
+      overview: editorial.overview[lang],
+      highlights: editorial.highlights[lang],
+      itinerary: editorial.itinerary[lang],
+      includes: editorial.includes[lang],
+      excludes: editorial.excludes[lang],
+      gear: editorial.gear[lang],
+      faqs: editorial.faqs[lang],
+      duration: editorial.duration[lang],
+      difficultyLabel: editorial.difficultyLabel[lang],
+    };
+  }
   const L = localizeTour(tour, lang);
   const X = localizeTourExtra(tour, lang);
   const meta = getTourMeta(tour.slug);

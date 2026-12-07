@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { Calculator, ChevronRight, Compass, Mountain, ShieldCheck } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { adventureCategories, getCategory } from "@/data/adventures";
 import { getToursByCategory, getTourMeta } from "@/data/tourMeta";
@@ -98,6 +98,46 @@ const AdventureCategory = () => {
           <p className="mt-4 max-w-xl text-background/85">{description}</p>
         </div>
       </section>
+
+      {/* Trekking trust & value strip */}
+      {category.slug === "trekking" && (
+        <section className="container-luxe -mt-8 relative z-20">
+          <div className="rounded-2xl border border-gold/25 bg-card/90 backdrop-blur-xl shadow-lg grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border/70 overflow-hidden">
+            {[
+              {
+                icon: ShieldCheck,
+                title: t({ en: "GMGA Certified Guides", ka: "GMGA სერტიფიცირებული გიდები" }),
+                sub: t({ en: "Local Caucasus experts since 2009", ka: "ადგილობრივი გამოცდილი გიდები 2009 წლიდან" }),
+              },
+              {
+                icon: Mountain,
+                title: t({ en: "Verified Trail Telemetry", ka: "ზუსტი მარშრუტის მონაცემები" }),
+                sub: t({ en: "Real km, elevation & pass altitudes", ka: "კილომეტრაჟი, სიმაღლე და სირთულის შკალა" }),
+              },
+              {
+                icon: Calculator,
+                title: t({ en: "Live ₾ / $ / € Calculator", ka: "ფასის კალკულატორი ₾ / $ / €" }),
+                sub: t({ en: "Instant private & group pricing", ka: "მყისიერი ფასი ჯგუფისა და ოფციების მიხედვით" }),
+              },
+              {
+                icon: Compass,
+                title: t({ en: "Guided or Self-Guided", ka: "გიდით ან გიდის გარეშე" }),
+                sub: t({ en: "Tailor horses, transfers & gear", ka: "მოირგეთ ცხენი, ტრანსფერი და აღჭურვილობა" }),
+              },
+            ].map((item) => (
+              <div key={item.title} className="p-5 flex items-start gap-3.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+                  <item.icon size={17} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-foreground leading-snug">{item.title}</p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-snug">{item.sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Content */}
       <section className="container-luxe mt-10 grid lg:grid-cols-[280px_1fr] gap-8">

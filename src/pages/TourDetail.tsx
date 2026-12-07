@@ -43,7 +43,9 @@ import { Reveal } from "@/components/Reveal";
 import { Seo, SITE_URL } from "@/components/Seo";
 import { RelatedTours } from "@/components/RelatedTours";
 import { TourPricing } from "@/components/TourPricing";
+import { TrekkingSpecsCard } from "@/components/TrekkingSpecsCard";
 import { getFromPrice, getPricingTable, getTourPricingInput, isHorseItem } from "@/data/pricing";
+import { getTrekkingEditorial } from "@/data/trekkingEditorial";
 import { formatTourCardPrice } from "@/lib/formatPrice";
 
 const placeKa: Record<string, string> = { Tbilisi: "თბილისი", Kutaisi: "ქუთაისი", Mestia: "მესტია", Batumi: "ბათუმი", Kazbegi: "ყაზბეგი", Stepantsminda: "სტეფანწმინდა", Omalo: "ომალო", Ushguli: "უშგული", Borjomi: "ბორჯომი", Chobiskhevi: "ჭობისხევი", Svaneti: "სვანეთი", Kakheti: "კახეთი", Imereti: "იმერეთი", Tusheti: "თუშეთი", Gudauri: "გუდაური", Zugdidi: "ზუგდიდი", Etseri: "ეცერი", Ghebi: "ღები" };
@@ -60,11 +62,12 @@ const TourDetail = () => {
   if (!tour) return <NotFound />;
 
   const parsed = parseTourContent(tour, lang);
+  const editorial = getTrekkingEditorial(tour.slug);
   const pricingInput = getTourPricingInput(tour.slug);
   const hasTrekkingPricing = getPricingTable(tour.slug) !== null;
   const priced = hasTrekkingPricing || Boolean(tour.pricingTiers?.length) || Boolean(tour.groupPriceLines);
   const C =
-    hasTrekkingPricing && !pricingInput?.includedHorseDays
+    !editorial && hasTrekkingPricing && !pricingInput?.includedHorseDays
       ? { ...parsed, includes: parsed.includes.filter((i) => !isHorseItem(i)) }
       : parsed;
   const meta = getTourMeta(tour.slug);
@@ -296,6 +299,13 @@ const TourDetail = () => {
 
       <div className="container-luxe mt-16 grid lg:grid-cols-3 gap-14">
         <div className="lg:col-span-2 space-y-16">
+          {/* Trail telemetry & fitness card for trekking tours */}
+          {editorial && (
+            <Reveal>
+              <TrekkingSpecsCard specs={editorial.specs} />
+            </Reveal>
+          )}
+
           {/* Overview */}
           <Reveal>
             <section>
@@ -330,12 +340,17 @@ const TourDetail = () => {
             <Reveal>
               <section>
                 <p className="eyebrow mb-6">{t(T.tourDetail.itinerary)}</p>
-                <div className="relative pl-8 space-y-8 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gold/25">
+                <div className="relative pl-8 space-y-5 before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-px before:bg-gold/30">
                   {C.itinerary.map((step, i) => (
-                    <div key={i} className="relative">
-                      <span className="absolute -left-8 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-gold bg-background" />
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-gold">{step.label}</p>
-                      <h3 className="mt-1 font-serif text-xl text-ivory leading-snug">{step.title}</h3>
+                    <div
+                      key={i}
+                      className="relative rounded-2xl border border-border bg-card/70 backdrop-blur-md p-5 md:p-6 transition-colors hover:border-gold/35"
+                    >
+                      <span className="absolute -left-8 top-6 h-[15px] w-[15px] rounded-full border-2 border-gold bg-background" />
+                      <span className="inline-block rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-gold">
+                        {step.label}
+                      </span>
+                      <h3 className="mt-2.5 font-serif text-xl text-ivory leading-snug">{step.title}</h3>
                       {step.body && (
                         <p className="mt-2 text-ivory/80 leading-relaxed whitespace-pre-line text-[15px]">
                           {step.body}
