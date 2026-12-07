@@ -39,6 +39,332 @@ export type TourEditorialContent = TrekkingEditorialContent;
 
 export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
   /* ------------------------------------------------------------------ *
+   * -1. OKROTSKALI LAKES (3 Days - Hard Alpine Trek, Kodori Range, Svaneti)
+   * ------------------------------------------------------------------ */
+  "okrotskali-lakes-3-day-trek": {
+    specs: {
+      distance: { en: "20-24 km (steep)", ka: "20-24 კმ (ციცაბო)" },
+      maxAltitude: { en: "2,900 m", ka: "2,900 მ" },
+      elevationGain: { en: "+1,450 m / -1,450 m", ka: "+1,450 მ / -1,450 მ" },
+      bestWindow: { en: "Mid-Jul - Mid-Sep", ka: "ივლისი - სექტემბერი" },
+      stayStyle: { en: "Wild alpine tent camp (2N)", ka: "ველური ბანაკი კარვებში (2ღ)" },
+      fitnessLevel: 4,
+      whoIsItFor: {
+        en: "Experienced, physically strong mountain trekkers comfortable carrying a full camping pack on steep off-trail alpine slopes and exposed rocky ridges. Not suitable for beginners.",
+        ka: "მხოლოდ გამოცდილი და ძლიერი ფიზიკური მომზადების მოლაშქრეებისთვის, ვისაც მძიმე ზურგჩანთით ციცაბო, უბილიკო ალპურ ფერდობებსა და კლდოვან ქედებზე სიარულის გამოცდილება აქვს.",
+      },
+      cardChip: { en: "Hard · 2,900 m · 3D", ka: "რთული · 2,900 მ · 3 დღე" },
+    },
+    title: {
+      en: "Okrotskali Lakes 3-Day Wild Alpine Trek (Kodori Range, Svaneti)",
+      ka: "ოქროწყლის ტბები - 3-დღიანი რთული ალპური ლაშქრობა (სვანეთი)",
+    },
+    excerpt: {
+      en: "Hard 3-day wild tent expedition in Upper Svaneti's Kodori Range: turquoise Big Okrotskali Lake (2,400 m) and Small Okrotskali Lake (2,900 m) right on the high-mountain border with Abkhazia.",
+      ka: "რთული 3-დღიანი კარვებით ლაშქრობა ზემო სვანეთში, კოდორის ქედზე - ფირუზისფერი დიდი ოქროწყლის ტბა (2,400 მ) და პატარა ოქროწყლის ტბა (2,900 მ) აფხაზეთის საზღვარზე.",
+    },
+    duration: { en: "3 Days / 2 Nights", ka: "3 დღე / 2 ღამე" },
+    difficultyLabel: { en: "Hard (Experienced Hikers Only)", ka: "რთული (გამოცდილი მოლაშქრეებისთვის)" },
+    overview: {
+      en: "Deep in the western corner of Upper Svaneti, past Khaishi and the remote village of Lukhi, the Ormeleti valley cuts straight into the eastern slopes of the Kodori (Khojali) Range. Here sit the twin glacial basins of Okrotskali (Svan: Teltob, meaning \"golden water\") - one of the wildest, least-visited high-mountain landscapes in Georgia.\n\nBe clear before booking: this is a genuinely hard expedition trek. There are no guesthouses, no shops, no phone signal, and no groomed tourist trails. After a rough 22-25 km 4x4 drive up the Ormeleti gorge, you walk with full multi-day camping packs across glacial streams, through chest-high subalpine grass, beneath a 400-meter waterfall cascade, and up a punishing, trackless 400-meter rocky wall to Big Okrotskali Lake (2,400 m, up to 26.5 m deep). On Day 2, strong hikers climb a steep scree ridge another 500 vertical meters to Small Okrotskali Lake (~2,900 m), which lies right on the dividing ridge along the administrative border with Abkhazia - offering vast views over Abkhazia and, on clear days, all the way to the Black Sea.",
+      ka: "ზემო სვანეთის დასავლეთ ნაწილში, ხაიშისა და სოფელ ლუხის მიღმა, ორმელეთის ხეობა ღრმად იჭრება კოდორის (ხოჯალის) ქედის აღმოსავლეთ კალთებში. სწორედ აქ იმალება ოქროწყლის ტყუპი მყინვარული ტბები (სვანურად თელტობ) - საქართველოს ერთ-ერთი ყველაზე ხელუხლებელი და ველური მაღალმთიანი კუთხე.\n\nდაჯავშნამდე აუცილებლად გაითვალისწინეთ: ეს არის ნამდვილად რთული სალაშქრო ტური. აქ არ არის საოჯახო სასტუმროები, მაღაზიები, მობილური კავშირი და მოწყობილი ბილიკები. სოფელ ლუხიდან 22-25 კმ-იანი მძიმე 4x4 გზის შემდეგ, სრული სალაშქრო ზურგჩანთებით გადავკვეთთ ცივ მთის მდინარეს, გავდივართ მაღალ სუბალპურ ბალახს და 400-მეტრიანი ჩანჩქერის კასკადის გვერდით ციცაბო, უბილიკო ფერდობით ავდივართ ფირუზისფერ დიდ ოქროწყლის ტბაზე (2,400 მ, მაქს. სიღრმე 26.5 მ). მეორე დღეს კლდოვანი, ციცაბო ქედით ავდივართ პატარა ოქროწყლის ტბაზე (~2,900 მ), რომელიც უშუალოდ აფხაზეთის საზღვარზე მდებარეობს და მოწმენდილ ამინდში აფხაზეთის მთებსა და შავ ზღვასაც კი აჩენს.",
+    },
+    highlights: {
+      en: [
+        "Hard, true backcountry 3-day tent expedition in Upper Svaneti's remote Kodori (Khojali) Range",
+        "Wild alpine camp on the turquoise shore of Big Okrotskali Lake (2,400 m, 26.5 m deep)",
+        "Steep rocky ridge ascent to dark-blue Small Okrotskali Lake (~2,900 m) right on the border with Abkhazia",
+        "400-meter glacial waterfall cascade, Ormeleti river crossing, and zero tourist crowds",
+        "22-25 km off-road 4x4 valley approach from Lukhi with GMGA-certified guide",
+        "Choose your departure city (Kutaisi, Batumi, or Tbilisi) priced strictly by kilometer distance",
+      ],
+      ka: [
+        "რთული, ველური 3-დღიანი კარვებით ექსპედიცია ზემო სვანეთის კოდორის (ხოჯალის) ქედზე",
+        "მაღალმთიანი ბანაკი ფირუზისფერი დიდი ოქროწყლის ტბის (2,400 მ, სიღრმე 26.5 მ) ნაპირზე",
+        "ციცაბო ქედური ასვლა პატარა ოქროწყლის ტბაზე (~2,900 მ), უშუალოდ აფხაზეთის საზღვარზე",
+        "400-მეტრიანი ჩანჩქერის კასკადი, მდინარე ორმელეთის გადაკვეთა და სრული სიველურე",
+        "22-25 კმ 4x4 ოფროუდ მისასვლელი ლუხიდან GMGA-ს სერტიფიცირებულ გიდთან ერთად",
+        "გასვლის ქალაქის არჩევა კალკულატორში (ქუთაისი, ბათუმი ან თბილისი) კილომეტრაჟის მიხედვით",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          label: "Day 1 - 4x4 Approach + 5 km Hike",
+          title: "Kutaisi / Batumi / Tbilisi - Khaishi - Lukhi - Ormeleti Valley Camp (~1,850 m)",
+          body: "Early departure by high-clearance 4x4 through the Enguri Gorge to Khaishi and village Lukhi. Past Lukhi, the road turns into a rugged 22-25 km mountain track climbing deep into the Ormeleti / Larovani gorge. Shoulder full packs at the trailhead (~1,500 m) and trek 4-6 km through forest, tall subalpine meadows, and a cold glacial stream crossing to pitch Camp 1 beneath the waterfall amphitheater.",
+        },
+        {
+          label: "Day 2 - Hard Climb (+1,050 m) · 2 Lakes",
+          title: "Big Okrotskali Lake (2,400 m) & Small Okrotskali Lake on the Abkhazia Border (~2,900 m)",
+          body: "Pack camp early and climb the steep, demanding 400 m trackless alpine wall alongside the massive waterfall cascade to turquoise Big Okrotskali Lake (2,400 m). Set up tents on the glacial basin shelf, drop heavy gear, and make the exposed rocky ridge ascent (+450-500 m, ~5 km round-trip) to Small Okrotskali Lake (~2,900 m) on the Abkhazia border crest. Take in wide views over the Kodori Range and Abkhazia before returning to Big Lake for sunset and a cold alpine night in tents.",
+        },
+        {
+          label: "Day 3 - Steep Descent + 4x4 Return",
+          title: "Big Okrotskali Lake (2,400 m) - Ormeleti Trailhead - Return Transfer",
+          body: "Sunrise over the glacial lake and hot breakfast at camp. Carefully descend the steep alpine wall with trekking poles, cross the valley floor back to our waiting 4x4 vehicles, and drive out through Lukhi and Khaishi to Kutaisi, Batumi, or Tbilisi by late evening.",
+        },
+      ],
+      ka: [
+        {
+          label: "დღე 1 - 4x4 გზა + 5 კმ ლაშქრობა",
+          title: "ქუთაისი / ბათუმი / თბილისი - ხაიში - ლუხი - ორმელეთის ხეობის ბანაკი (~1,850 მ)",
+          body: "დილით ადრე გასვლა 4x4 მანქანებით ენგურის ხეობით ხაიშისა და სოფელ ლუხისკენ. ლუხის შემდეგ 22-25 კმ რთული სამთო ოფროუდ გზით ავდივართ ორმელეთის ხეობაში (~1,500 მ). აქედან სრული ზურგჩანთებით გავდივართ 4-6 კმ-ს ტყეში, მაღალ ბალახსა და მდინარეზე გადასვლით პირველ საბანაკე ადგილამდე.",
+        },
+        {
+          label: "დღე 2 - რთული ასვლა (+1,050 მ) · 2 ტბა",
+          title: "დიდი ოქროწყლის ტბა (2,400 მ) და პატარა ოქროწყლის ტბა აფხაზეთის საზღვარზე (~2,900 მ)",
+          body: "ადრეული აშლა და მარშრუტის ყველაზე რთული, ციცაბო 400-მეტრიანი უბილიკო ასვლა ჩანჩქერის გასწვრივ ფირუზისფერ დიდ ოქროწყლის ტბამდე (2,400 მ). ტბასთან ვშლით კარვებს, ვტოვებთ მძიმე ბარგს და კლდოვან, ვიწრო ქედზე (+450-500 მ, ~5 კმ ორივე გზა) ავდივართ პატარა ოქროწყლის ტბაზე (~2,900 მ), რომელიც უშუალოდ აფხაზეთის საზღვარზე მდებარეობს. ღამისთევა დიდ ტბასთან კარვებში.",
+        },
+        {
+          label: "დღე 3 - ციცაბო დაშვება + 4x4 დაბრუნება",
+          title: "დიდი ოქროწყლის ტბა (2,400 მ) - ორმელეთი - დაბრუნება ქალაქში",
+          body: "დილის საუზმე ტბის პირას, ბანაკის აშლა და ჯოხებით ფრთხილი დაშვება ციცაბო კედლიდან ხეობაში, სადაც 4x4 მანქანები გველოდება. დაბრუნება ქუთაისში, ბათუმში ან თბილისში გვიან საღამოს.",
+        },
+      ],
+    },
+    includes: {
+      en: [
+        "Round-trip high-clearance 4x4 transport from Kutaisi (Batumi or Tbilisi options in calculator)",
+        "GMGA-certified mountain guide experienced on wild Svaneti routes",
+        "3-season mountain tents, insulated sleeping pads, group stove & fuel",
+        "Navigation device, group first-aid kit, and safety rope for the Ormeleti River crossing",
+      ],
+      ka: [
+        "ორმხრივი 4x4 ტრანსპორტირება ქუთაისიდან (ბათუმის და თბილისის არჩევა კალკულატორში)",
+        "GMGA-ს სერტიფიცირებული სამთო გიდი",
+        "3-სეზონიანი სამთო კარვები, თბილი პარალონები, საერთო გაზქურა და გაზი",
+        "ნავიგაცია, ჯგუფის აფთიაქი და დამცავი თოკი მდინარე ორმელეთის გადასაკვეთად",
+      ],
+    },
+    excludes: {
+      en: [
+        "Trail food and snacks (optional 8-meal expedition food package available in calculator)",
+        "Personal sleeping bag rated 0C to -5C (rental available in calculator)",
+        "Personal hard-trek gear (boots, waterproof shell, poles) and alpine rescue travel insurance",
+      ],
+      ka: [
+        "სალაშქრო კვება (8-კვებიანი პაკეტის დამატება შესაძლებელია კალკულატორში)",
+        "პირადი საძილე ტომარა 0C..-5C (ქირაობა შესაძლებელია კალკულატორში)",
+        "პირადი სამთო აღჭურვილობა (ბათინკი, საწვიმარი, ჯოხები) და სამთო დაზღვევა",
+      ],
+    },
+    gear: {
+      en: [
+        "55-65L expedition backpack + waterproof rain cover and dry bags inside",
+        "Stiff, ankle-supporting waterproof mountain boots (broken-in; Vibram-style sole essential for scree)",
+        "Sturdy trekking poles (mandatory for knees on the steep 400 m rocky ascent/descent)",
+        "River-crossing sandals or old trail shoes for wading cold glacial water",
+        "3-layer waterproof shell jacket & rain pants, warm down jacket, fleece, thermal base layers, beanie & gloves (nights at 2,400 m drop near 0C)",
+        "0C to -5C sleeping bag (or rent in calculator), headlamp + spare batteries, gaiters, SPF 50+ sunscreen, sunglasses, and 2.5L water capacity",
+      ],
+      ka: [
+        "55-65ლ საექსპედიციო ზურგჩანთა წყალგაუმტარი შალითით და ჰერმეტული პარკებით",
+        "მყარი, კოჭის დამცავი წყალგაუმტარი სამთო ბათინკი (აუცილებლად გამოცდილი, კარგი ძირით)",
+        "მყარი სალაშქრო ჯოხები (აუცილებელია ციცაბო 400 მ აღმართ-დაღმართზე)",
+        "სანდლები ან სათადარიგო ფეხსაცმელი ცივი მდინარე ორმელეთის გადასაკვეთად",
+        "წყალგაუმტარი მემბრანული ქურთუკი და საწვიმარი შარვალი, ბუმბულის თბილი ქურთუკი, თერმოტანსაცმელი, ქუდი და ხელთათმანი (2,400 მ-ზე ღამით ტემპერატურა 0C-მდე ეცემა)",
+        "0C..-5C საძილე ტომარა (ან იქირავეთ კალკულატორში), შუბლის ფანარი, გამაშები (გეტრები), მზისგან დამცავი SPF 50+, სათვალე და 2.5ლ წყლის ჭურჭელი",
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: "Why is Okrotskali rated Hard and who should skip it?",
+          a: "Unlike Mestia-Ushguli, Okrotskali has no village guesthouses, no luggage transfers, and steep trackless sections of wet grass, loose rock, and scree. You carry 12-15 kg on your back across glacial streams and up 1,000+ vertical meters. You should have prior multi-day alpine tent-trekking experience and strong cardio fitness.",
+        },
+        {
+          q: "Tell me more about Small Okrotskali Lake and the Abkhazia border.",
+          a: "Small Okrotskali (~2,900 m) sits ~2.5 km above Big Okrotskali directly along the Kodori Range divide bordering Abkhazia. The ridge climb is steep and exposed, so our guide evaluates weather and group energy on Day 2 before heading up. We always remain strictly on the Georgian-controlled side of the ridge.",
+        },
+        {
+          q: "How does departure city pricing work in the calculator?",
+          a: "Select Kutaisi (base, 430 km round-trip), Batumi (490 km round-trip), or Tbilisi (890 km round-trip) directly in the calculator. The price adjusts automatically based on exact highway and mountain 4x4 distance.",
+        },
+        {
+          q: "What temperatures should we expect at Big Okrotskali Lake (2,400 m)?",
+          a: "Daytime sun in July-August can feel warm (15-22C), while fog, rain, or wind drop temperatures rapidly and nights beside the glacial lake commonly reach 0C to +5C. A proper down jacket and 0C/-5C sleeping bag are essential.",
+        },
+      ],
+      ka: [
+        {
+          q: "რატომ არის ოქროწყალი რთული კატეგორიის და ვისთვის არ არის რეკომენდებული?",
+          a: "მესტია-უშგულისგან განსხვავებით, აქ არ არის საოჯახო სასტუმროები, ბარგის ტრანსფერი და გაკვალული ბილიკი. 12-15 კგ ზურგჩანთით გიწევთ მდინარის გადაკვეთა, მაღალი ბალახი და ძალიან ციცაბო კლდოვანი აღმართები. საჭიროა კარვებით ლაშქრობის წინასწარი გამოცდილება და ძლიერი ფიზიკური ფორმა.",
+        },
+        {
+          q: "როგორია ასვლა პატარა ოქროწყლის ტბაზე აფხაზეთის საზღვართან?",
+          a: "პატარა ოქროწყლის ტბა (~2,900 მ) დიდი ტბიდან ~2.5 კმ-ში, უშუალოდ კოდორის ქედის გამყოფზე, აფხაზეთის ადმინისტრაციულ საზღვარზე მდებარეობს. ასვლა ციცაბო და ქვიანია, ამიტომ გიდი მეორე დღეს ამინდისა და ჯგუფის ძალების მიხედვით იღებს გადაწყვეტილებას. მოძრაობა ხდება მხოლოდ საქართველოს კონტროლირებად ქედზე.",
+        },
+        {
+          q: "როგორ ითვლება ფასი ქუთაისიდან, ბათუმიდან ან თბილისიდან?",
+          a: "კალკულატორში აირჩიეთ სასურველი საწყისი ქალაქი: ქუთაისი (430 კმ ორივე გზა), ბათუმი (490 კმ) ან თბილისი (890 კმ) - ფასი ავტომატურად გადაითვლება ზუსტი კილომეტრაჟის მიხედვით.",
+        },
+        {
+          q: "რა ტემპერატურაა ღამით დიდი ოქროწყლის ტბასთან (2,400 მ)?",
+          a: "ივლის-აგვისტოში დღისით მზეზე 15-22C-ია, მაგრამ ღამით მყინვარული ტბის პირას ტემპერატურა 0C..+5C-მდე ეცემა. თბილი ქურთუკი და 0C/-5C საძილე ტომარა აუცილებელია.",
+        },
+      ],
+    },
+  },
+
+  /* ------------------------------------------------------------------ *
+   * 0. MTIRALA NATIONAL PARK (2 Days - Tsivtskaro Trail, Adjara)
+   * ------------------------------------------------------------------ */
+  "mtirala-national-park-2-day-trek": {
+    specs: {
+      distance: { en: "16 km loop", ka: "16 კმ წრიული" },
+      maxAltitude: { en: "1,250 m", ka: "1,250 მ" },
+      elevationGain: { en: "+1,050 m / -1,050 m", ka: "+1,050 მ / -1,050 მ" },
+      bestWindow: { en: "May - Oct", ka: "მაისი - ოქტომბერი" },
+      stayStyle: { en: "Cottage or tent by cottage", ka: "კოტეჯი ან კარავი კოტეჯთან" },
+      fitnessLevel: 2,
+      whoIsItFor: {
+        en: "Hikers looking for a lush, mist-draped Colchic forest trek near Batumi with a real mountain overnight, without needing high-altitude gear.",
+        ka: "მოლაშქრეებისთვის, ვისაც ბათუმთან ახლოს სუბტროპიკულ კოლხურ ტყეში 2-დღიანი გასვლა და მთის კოტეჯში ან კარავში ღამისთევა სურს.",
+      },
+      cardChip: { en: "16 km · 1,250 m", ka: "16 კმ · 1,250 მ" },
+    },
+    title: {
+      en: "Mtirala National Park 2-Day Rainforest Trek (Tsivtskaro Trail)",
+      ka: "მტირალას ეროვნული პარკი - 2-დღიანი ლაშქრობა (ცივწყაროს ბილიკი)",
+    },
+    excerpt: {
+      en: "Walk the 16 km Tsivtskaro loop through UNESCO Colchic rainforest 45 minutes from Batumi, staying overnight in the 1,250 m wooden cottage or in a tent right beside it.",
+      ka: "16 კმ-იანი ცივწყაროს წრიული ბილიკი UNESCO-ს კოლხურ ტყეში, ბათუმიდან 45 წუთში - ღამისთევა 1,250 მ სიმაღლის კოტეჯში ან კოტეჯთან კარავში.",
+    },
+    duration: { en: "2 Days / 1 Night", ka: "2 დღე / 1 ღამე" },
+    difficultyLabel: { en: "Moderate", ka: "საშუალო" },
+    overview: {
+      en: "Less than an hour from Batumi's seafront, the warm coastal breeze hits the Adjara mountains and creates Europe's wettest subtropical forest. Mtirala literally means \"the weeping mountain\", and its year-round mist keeps ancient Colchic boxwood, sweet chestnut, Pontic rhododendron, and massive oriental beech groves thriving under thick blankets of moss. In 2021, these forests became part of UNESCO's World Heritage Colchic Rainforests and Wetlands.\n\nThis two-day 16 km loop climbs from Chakvistavi Visitor Center (260 m) to the Tsivtskaro tourist cottage at 1,250 m and returns along a separate forest ridge. You start by pulling yourself across the Chakvistskali River in a manual cable car basket, pass Tsablnari waterfall and the emerald swimming pool, then leave day-trippers behind as the trail winds deeper into quiet conservation woods. At 1,250 m, pick your overnight option right in the calculator: a bunk inside the wooden tourist cottage or a tent on the flat lawn beside it, next to a cold spring and campfire pit.",
+      ka: "ბათუმის სანაპიროდან საათზე ნაკლებ დროში სრულიად სხვა სამყაროში ხვდებით - აჭარის ქედებზე ზღვიდან წამოსული ტენიანი ჰაერი ევროპაში ერთ-ერთ ყველაზე უხვნალექიან სუბტროპიკულ ტყეს ქმნის. სწორედ ამიტომ ჰქვია ამ მთას მტირალა. ხავსიანი წაბლის, კოლხური ბზის, შქერისა და გიგანტური წიფლნარის მასივები 2021 წლიდან UNESCO-ს ბუნებრივი მემკვიდრეობის სიაშია.\n\n2-დღიანი 16 კმ-იანი წრიული ბილიკი ჩაქვისთავის ვიზიტორთა ცენტრიდან (260 მ) ადის ცივწყაროს ტურისტულ კოტეჯამდე (1,250 მ) და მეორე დღეს განსხვავებული ტყის ტოტით ბრუნდება უკან. პირველ დღეს მდინარე ჩაქვისწყალზე ხელით სამართავი საბაგიროთი გადავდივართ, ვნახულობთ წაბლნარის ჩანჩქერსა და ტყის ტბას, შემდეგ კი ავდივართ მშვიდ, დაცულ ტყეში. კალკულატორში თავად ირჩევთ ღამისთევის ფორმატს: ხის კოტეჯში ან კოტეჯის გვერდით კარავში, წყაროსა და კოცონთან.",
+    },
+    highlights: {
+      en: [
+        "Walk the full 16 km Tsivtskaro loop in UNESCO-listed Colchic rainforest",
+        "Cross the Chakvistskali River in the manual cable car basket and visit Tsablnari waterfall (15 m)",
+        "Climb through chestnut, boxwood, wild rhododendron, and old-growth beech from 260 m to 1,250 m",
+        "Choose your stay right in the calculator: Tsivtskaro wooden cottage or tent next to the cottage",
+        "Campfire evening by a cold mountain spring far from coastal crowds",
+        "Quick 45-minute transfer from Batumi, or flexible pick-up from Kutaisi and Tbilisi",
+      ],
+      ka: [
+        "სრული 16 კმ-იანი ცივწყაროს წრიული ბილიკი UNESCO-ს კოლხურ ტყეში",
+        "მდინარეზე ხელით სამართავი საბაგიროთი გადასვლა და 15-მეტრიანი წაბლნარის ჩანჩქერი",
+        "ასვლა 260 მ-დან 1,250 მ-მდე წაბლნარის, ბზის, შქერისა და წიფლნარის გავლით",
+        "ღამისთევის არჩევანი კალკულატორში: ცივწყაროს ხის კოტეჯი ან კარავი კოტეჯთან",
+        "საღამო კოცონთან და ცივ მთის წყაროსთან სრულ სიწყნარეში",
+        "მარტივი 45-წუთიანი ტრანსფერი ბათუმიდან, ან გამგზავრება ქუთაისიდან და თბილისიდან",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          label: "Day 1 - 9 km · +990 m",
+          title: "Batumi - Chakvistavi (260 m) - Tsablnari Waterfall - Tsivtskaro Cottage (1,250 m)",
+          body: "Morning pick-up in Batumi and 45-minute drive to Chakvistavi Visitor Center. Cross the Chakvistskali River by manual cable basket, stop at Tsablnari waterfall and the forest lake, then climb steadily for 5-6 hours through mossy chestnut, liana, and rhododendron canopy into tall beech woods. Reach Tsivtskaro cottage (1,250 m) in the late afternoon, settle into the wooden shelter or pitch tents right beside it, refill from the spring, and cook dinner by the campfire.",
+        },
+        {
+          label: "Day 2 - 7 km · -990 m",
+          title: "Tsivtskaro Ridge (1,250 m) - Eastern Forest Loop - Chakvistavi - Batumi",
+          body: "Breakfast in the cool mountain forest followed by a short walk to the ridge overlook. Descend along the quiet eastern branch of the Tsivtskaro loop (3.5-4.5 hrs), crossing clear streams and fern-covered slopes back down to Chakvistavi. Optional summer dip in the forest pool or homemade Adjarian lunch in the village before driving back to Batumi.",
+        },
+      ],
+      ka: [
+        {
+          label: "დღე 1 - 9 კმ · +990 მ",
+          title: "ბათუმი - ჩაქვისთავი (260 მ) - წაბლნარის ჩანჩქერი - ცივწყაროს კოტეჯი (1,250 მ)",
+          body: "დილით გასვლა ბათუმიდან ჩაქვისთავის ვიზიტორთა ცენტრამდე (45 წთ). მდინარეზე ხელით სამართავი საბაგიროთი გადასვლა, წაბლნარის ჩანჩქერისა და ტყის ტბის მონახულება, შემდეგ კი 5-6 საათიანი ასვლა ხავსიან წაბლნარსა და შქერის ტყეში ცივწყაროს კოტეჯამდე (1,250 მ). დაბინავება კოტეჯში ან კოტეჯის გვერდით კარავში, კოცონი და ვახშამი.",
+        },
+        {
+          label: "დღე 2 - 7 კმ · -990 მ",
+          title: "ცივწყაროს ქედი (1,250 მ) - წრიული დაშვება - ჩაქვისთავი - ბათუმი",
+          body: "საუზმე ტყის სიწყნარეში და მოკლე გასვლა ზედა გადმოსახედზე. დაშვება ცივწყაროს წრიული ბილიკის აღმოსავლეთ ტოტით (3.5-4.5 სთ) ნაკადულებისა და გვიმრების გავლით უკან ჩაქვისთავში. სურვილისამებრ ტყის ტბაში გაგრილება ან აჭარული სადილი სოფელში, შემდეგ კი ტრანსფერი ბათუმში.",
+        },
+      ],
+    },
+    includes: {
+      en: [
+        "Round-trip private transfer between Batumi and Chakvistavi Visitor Center (Kutaisi / Tbilisi options in calculator)",
+        "GMGA-certified mountain trekking guide for both days",
+        "1 night at Tsivtskaro wooden tourist cottage or designated tent clearing next to the cottage",
+        "National park visitor registration and manual cable river crossing",
+      ],
+      ka: [
+        "ორმხრივი ტრანსფერი ბათუმიდან ჩაქვისთავამდე (ქუთაისი / თბილისის არჩევა შესაძლებელია კალკულატორში)",
+        "GMGA-ს სერტიფიცირებული ტრეკინგ-გიდი ორივე დღეს",
+        "1 ღამისთევა ცივწყაროს ხის კოტეჯში ან კოტეჯის გვერდით საბანაკე ზონაში",
+        "პარკის რეგისტრაცია და მდინარეზე საბაგიროთი გადასვლა",
+      ],
+    },
+    excludes: {
+      en: [
+        "Meals on the trail (optional 4-meal package available in calculator)",
+        "Tent, sleeping pad, and sleeping bag (available to rent in calculator)",
+        "Personal hiking boots, waterproof rain gear, and travel insurance",
+      ],
+      ka: [
+        "კვება მარშრუტზე (4-კვებიანი პაკეტის დამატება შესაძლებელია კალკულატორში)",
+        "კარავი, პარალონი და საძილე ტომარა (ქირაობა შესაძლებელია კალკულატორში)",
+        "პირადი სალაშქრო ფეხსაცმელი, საწვიმარი და სამოგზაურო დაზღვევა",
+      ],
+    },
+    gear: {
+      en: [
+        "Waterproof hiking boots with deep tread (forest roots and clay get slick after rain)",
+        "Reliable rain jacket and waterproof backpack cover (35-45L pack)",
+        "Warm fleece or light down layer for cool evenings at 1,250 m",
+        "Trekking poles, headlamp, spare dry socks, and 2L water bottle",
+        "Sleeping bag (or rent one in the calculator) and swimsuit for the forest lake in summer",
+      ],
+      ka: [
+        "წყალგაუმტარი სალაშქრო ფეხსაცმელი კარგი პროტექტორით (წვიმის შემდეგ ფესვები სრიალაა)",
+        "საწვიმარი ქურთუკი და 35-45ლ ზურგჩანთა წყალგაუმტარი შალითით",
+        "თბილი ფლისი ან მსუბუქი ქურთუკი 1,250 მ-ზე გრილი საღამოსთვის",
+        "სალაშქრო ჯოხები, ფანარი, სათადარიგო მშრალი წინდები და 2ლ წყლის ბოთლი",
+        "საძილე ტომარა (ან იქირავეთ კალკულატორში) და საცურაო კოსტიუმი ზაფხულისთვის",
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: "Can we choose between the wooden cottage and camping in a tent?",
+          a: "Yes. Both options are right in the price calculator above. Tsivtskaro has a wooden tourist shelter for up to 8 guests inside, plus a flat grassy camping spot directly beside the cottage with spring water and a campfire pit. Larger groups of 9-12 split naturally between the cottage and tents next door.",
+        },
+        {
+          q: "How strenuous is the 2-day Tsivtskaro loop?",
+          a: "It is a moderate 16 km loop split into 9 km uphill on Day 1 (+990 m) and 7 km downhill on Day 2. There is no technical scrambling, though wet roots and mud make sturdy boots and trekking poles very helpful.",
+        },
+        {
+          q: "Is there drinking water on the trail and at the cottage?",
+          a: "Yes. Several natural mountain springs flow along the route, and there is a reliable cold spring right beside the Tsivtskaro tourist cottage.",
+        },
+        {
+          q: "When is the best season to hike Mtirala?",
+          a: "May through October. May and June bring blooming Pontic rhododendrons and roaring waterfalls; July to September are ideal for swimming in the forest pool; October turns the upper beech canopy gold and copper.",
+        },
+      ],
+      ka: [
+        {
+          q: "შეგვიძლია ავირჩიოთ კოტეჯში დაძინება თუ კოტეჯთან კარავში?",
+          a: "დიახ, ორივე ვარიანტი პირდაპირ კალკულატორშია. ცივწყაროს ხის კოტეჯი იტევს 8 ადამიანამდე, მის გვერდით კი მოწყობილია საბანაკე ადგილი კარვებისთვის, წყაროთი და კოცონით. 9-12 კაციანი ჯგუფი კომფორტულად ნაწილდება კოტეჯსა და გვერდით გაშლილ კარვებში.",
+        },
+        {
+          q: "რამდენად რთულია 2-დღიანი ცივწყაროს მარშრუტი?",
+          a: "საშუალო სირთულის 16 კმ-იანი წრიული ბილიკია: პირველ დღეს 9 კმ აღმართი (+990 მ), მეორე დღეს 7 კმ დაშვება. ტექნიკური მონაკვეთები არ არის, თუმცა ნესტიან ტყეში კარგი ბათინკი და ჯოხები ძალიან ამარტივებს სიარულს.",
+        },
+        {
+          q: "არის თუ არა სასმელი წყალი ბილიკზე და კოტეჯთან?",
+          a: "დიახ, მარშრუტზე რამდენიმე ბუნებრივი წყაროა, ერთი ცივი წყარო კი პირდაპირ ცივწყაროს კოტეჯთან მოედინება.",
+        },
+        {
+          q: "რომელი პერიოდია საუკეთესო მტირალაზე ლაშქრობისთვის?",
+          a: "მაისიდან ოქტომბრის ჩათვლით. მაის-ივნისში შქერი ყვავის და ჩანჩქერები სავსეა, ზაფხულში ტყის ტბაში ცურვა სასიამოვნოა, ოქტომბერში კი წიფლის ტყე ოქროსფერშია.",
+        },
+      ],
+    },
+  },
+
+  /* ------------------------------------------------------------------ *
    * 1. KORULDI LAKES (1 Day - Mestia, Svaneti)
    * ------------------------------------------------------------------ */
   "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": {
@@ -234,7 +560,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
     difficultyLabel: { en: "Easy - Family Friendly", ka: "მარტივი - ოჯახისთვის შესაფერისი" },
     overview: {
       en: "Chalaadi is the most accessible glacier in the Georgian Caucasus - letting you walk right up to blue-grey glacial ice in just half a day from Mestia. A short 20-minute private transfer skips the dusty gravel road and drops you directly at the suspension bridge swaying over the glacial Mestiachala River (1,660 m).\n\nFrom the bridge, a gentle 3 km trail winds through tall Caucasian spruce forest before emerging onto a dramatic rocky moraine beneath the towering walls of Mount Chatini and Ushba. Reaching the glacier tongue at 1,960 m takes about 1.5 hours each way, making it the ideal warm-up hike or family adventure.",
-      ka: "ჭალაადი საქართველოს კავკასიონზე ერთ-ერთი ყველაზე ხელმისაწვდომი მყინვარია — მესტიიდან სულ რამდენიმე საათში პირდაპირ ყინულის კედელთან აღმოჩნდებით. 20-წუთიანი ტრანსფერით მივდივართ მესტიაჭალის დაკიდულ ხიდამდე (1,660 მ), რითაც თავიდან ვირიდებთ მტვრიან სამანქანო გზას.\n\nხიდიდან 3 კმ-იანი ბილიკი წიწვოვან ტყეში გადის და ჩათინის მთის ფერდობების ქვეშ მდებარე ქვიან მორენაზე გამოდის. მყინვარის ენამდე (1,960 მ) დაახლოებით 1.5 საათია საჭირო, რაც ტურს იდეალურს ხდის როგორც დამწყებთათვის, ისე ოჯახებისთვის.",
+      ka: "ჭალაადი საქართველოს კავკასიონზე ერთ-ერთი ყველაზე ხელმისაწვდომი მყინვარია - მესტიიდან სულ რამდენიმე საათში პირდაპირ ყინულის კედელთან აღმოჩნდებით. 20-წუთიანი ტრანსფერით მივდივართ მესტიაჭალის დაკიდულ ხიდამდე (1,660 მ), რითაც თავიდან ვირიდებთ მტვრიან სამანქანო გზას.\n\nხიდიდან 3 კმ-იანი ბილიკი წიწვოვან ტყეში გადის და ჩათინის მთის ფერდობების ქვეშ მდებარე ქვიან მორენაზე გამოდის. მყინვარის ენამდე (1,960 მ) დაახლოებით 1.5 საათია საჭირო, რაც ტურს იდეალურს ხდის როგორც დამწყებთათვის, ისე ოჯახებისთვის.",
     },
     highlights: {
       en: [
@@ -792,7 +1118,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
       ka: [
         {
           q: "რა ხდება თუ ჯვრის უღელტეხილი დიდთოვლობის გამო დაიკეტა?",
-          a: "უსაფრთხოება პრიორიტეტია — უღელტეხილის დროებითი დაკეტვის შემთხვევაში მარშრუტი უსაფრთხოდ იცვლება ლომისას ქედით ან გუდაურის ზამთრის ბილიკით.",
+          a: "უსაფრთხოება პრიორიტეტია - უღელტეხილის დროებითი დაკეტვის შემთხვევაში მარშრუტი უსაფრთხოდ იცვლება ლომისას ქედით ან გუდაურის ზამთრის ბილიკით.",
         },
         {
           q: "რომელი მარშრუტი ავირჩიო - გერგეტი თუ ლომისა?",
@@ -835,7 +1161,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
     difficultyLabel: { en: "Hard - High Altitude", ka: "რთული - მაღალმთიანი" },
     overview: {
       en: "Hidden above 3,000 meters on the volcanic Keli Plateau, Kelitsadi Lake feels like another planet. Far from paved roads, villages, and guesthouses, this demanding 3-day alpine expedition ascends from the mineral-rich Truso Valley over steep volcanic scree and across the dramatic 3,430-meter Khorisari Pass.\n\nThe reward is one of the highest and most surreal glacial-volcanic lakes in the Caucasus: turquoise Kelitsadi Lake (3,081 m), encircled by red-and-black lava cones and snowfields. Because terrain on the Keli Plateau is too steep and rocky for pack animals, this is a true self-supported backpacking trek (no horses) led by a GMGA-certified mountain guide.",
-      ka: "ყელის ვულკანურ პლატოზე, ზღვის დონიდან 3,081 მეტრზე მდებარე ყელიწადის ტბა საქართველოს ერთ-ერთი ყველაზე ველური და შთამბეჭდავი მაღალმთიანი მარშრუტია. ტური თრუსოს ხეობიდან იწყება და 3,430 მ სიმაღლის ხორისარის ვულკანურ უღელტეხილს კვეთს.\n\nწითელი და შავი ლავური კონუსებით გარშემორტყმული ფირუზისფერი ტბა სრულიად სხვა პლანეტის შეგრძნებას ტოვებს. რთული კლდოვანი რელიეფის გამო ყელიწადის მარშრუტზე ცხენები არ დადიან — ეს არის ნამდვილი ავტონომიური სალაშქრო ექსპედიცია GMGA სერტიფიცირებულ გიდთან ერთად.",
+      ka: "ყელის ვულკანურ პლატოზე, ზღვის დონიდან 3,081 მეტრზე მდებარე ყელიწადის ტბა საქართველოს ერთ-ერთი ყველაზე ველური და შთამბეჭდავი მაღალმთიანი მარშრუტია. ტური თრუსოს ხეობიდან იწყება და 3,430 მ სიმაღლის ხორისარის ვულკანურ უღელტეხილს კვეთს.\n\nწითელი და შავი ლავური კონუსებით გარშემორტყმული ფირუზისფერი ტბა სრულიად სხვა პლანეტის შეგრძნებას ტოვებს. რთული კლდოვანი რელიეფის გამო ყელიწადის მარშრუტზე ცხენები არ დადიან - ეს არის ნამდვილი ავტონომიური სალაშქრო ექსპედიცია GMGA სერტიფიცირებულ გიდთან ერთად.",
     },
     highlights: {
       en: [
@@ -921,7 +1247,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
       en: [
         "60-70L expedition backpack (comfortable with 14-16 kg load)",
         "Broken-in waterproof trekking boots with solid ankle support + trekking poles",
-        "Warm sleeping bag (-5°C comfort rating — temperatures freeze at 3,081 m even in August)",
+        "Warm sleeping bag (-5°C comfort rating - temperatures freeze at 3,081 m even in August)",
         "Down jacket, waterproof shell, warm hat, gloves, and headlamp",
         "Water capacity of 3-4 liters (volcanic plateau has scarce water between camps)",
         "Original passport (required for routine Truso Valley border-zone checkpoint)",
@@ -961,7 +1287,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
         },
         {
           q: "შეიძლება ბარგის ცხენით გადატანა?",
-          a: "არა — ხორისარის უღელტეხილის ციცაბო ვულკანურ რელიეფზე ცხენი ვერ ადის, ამიტომ ბარგს მონაწილეები თავად ატარებენ.",
+          a: "არა - ხორისარის უღელტეხილის ციცაბო ვულკანურ რელიეფზე ცხენი ვერ ადის, ამიტომ ბარგს მონაწილეები თავად ატარებენ.",
         },
         {
           q: "არის თუ არა სასმელი წყალი პლატოზე?",
@@ -969,7 +1295,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
         },
         {
           q: "რამდენად ცივა ტბაზე ზაფხულში?",
-          a: "3,081 მ სიმაღლეზე ღამით ტემპერატურა ივლის-აგვისტოშიც 0°-დან -3°C-მდე ეცემა — საჭიროა თბილი ქურთუკი და -5°C საძილე ტომარა.",
+          a: "3,081 მ სიმაღლეზე ღამით ტემპერატურა ივლის-აგვისტოშიც 0°-დან -3°C-მდე ეცემა - საჭიროა თბილი ქურთუკი და -5°C საძილე ტომარა.",
         },
       ],
     },
@@ -1004,7 +1330,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
     difficultyLabel: { en: "Moderate - Challenging", ka: "საშუალო - მომთხოვნი" },
     overview: {
       en: "Regularly ranked among Europe's greatest multi-day hikes, the classic 4-day Mestia to Ushguli trail links ancient stone-towered Svan villages across high wildflower ridges and glacier-fed valleys - all without carrying a tent or heavy cooking gear.\n\nEach day brings 11 to 19 km of exhilarating mountain walking, peaking at the 2,720-meter Chkhunderi Pass right across from the cascading icefall of Adishi Glacier. Every evening ends in a warm family-run Svan guesthouse with fresh kubdari, khachapuri, and mountain hospitality, culminating in UNESCO-listed Ushguli beneath Georgia's highest peak, Mount Shkhara (5,193 m).",
-      ka: "მესტია-უშგულის 4-დღიანი მარშრუტი ევროპის ერთ-ერთ საუკეთესო მრავალდღიან ტრეკინგად ითვლება. 58 კმ-იანი ბილიკი უძველეს კოშკოვან სოფლებს აკავშირებს ალპური ქედებითა და მყინვარული ხეობებით — კარვების ტარების გარეშე.\n\nყოველ საღამოს თბილ სვანურ საოჯახო სასტუმროში გელოდებათ კუბდარი და ნამდვილი მთის მასპინძლობა. კულმინაციაა 2,720 მ ჩხუტნიერის უღელტეხილი ადიშის მყინვარის ხედით და იუნესკოს ძეგლი უშგული საქართველოს უმაღლესი მწვერვალის, შხარას (5,193 მ) ძირში.",
+      ka: "მესტია-უშგულის 4-დღიანი მარშრუტი ევროპის ერთ-ერთ საუკეთესო მრავალდღიან ტრეკინგად ითვლება. 58 კმ-იანი ბილიკი უძველეს კოშკოვან სოფლებს აკავშირებს ალპური ქედებითა და მყინვარული ხეობებით - კარვების ტარების გარეშე.\n\nყოველ საღამოს თბილ სვანურ საოჯახო სასტუმროში გელოდებათ კუბდარი და ნამდვილი მთის მასპინძლობა. კულმინაციაა 2,720 მ ჩხუტნიერის უღელტეხილი ადიშის მყინვარის ხედით და იუნესკოს ძეგლი უშგული საქართველოს უმაღლესი მწვერვალის, შხარას (5,193 მ) ძირში.",
     },
     highlights: {
       en: [
@@ -1134,7 +1460,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
       ka: [
         {
           q: "მჭირდება თუ არა კარვისა და მძიმე ჩანთის ტარება?",
-          a: "არა — ყოველ ღამეს საოჯახო სასტუმროში რჩებით, ამიტომ მსუბუქი 30-40ლ ზურგჩანთა სრულიად საკმარისია. სურვილისამებრ კალკულატორში ბარგის ცხენის დამატებაც შეგიძლიათ.",
+          a: "არა - ყოველ ღამეს საოჯახო სასტუმროში რჩებით, ამიტომ მსუბუქი 30-40ლ ზურგჩანთა სრულიად საკმარისია. სურვილისამებრ კალკულატორში ბარგის ცხენის დამატებაც შეგიძლიათ.",
         },
         {
           q: "როგორ ვკვეთთ ადიშჭალის მდინარეს მესამე დღეს?",
@@ -1142,7 +1468,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
         },
         {
           q: "არის თუ არა ვეგეტარიანული კვება სვანურ სასტუმროებში?",
-          a: "დიახ — ლობიანი, ხაჭაპური, ბოსტნეულის კერძები, ნიგვზიანი სალათები და მთის თაფლი ყოველთვის ხელმისაწვდომია.",
+          a: "დიახ - ლობიანი, ხაჭაპური, ბოსტნეულის კერძები, ნიგვზიანი სალათები და მთის თაფლი ყოველთვის ხელმისაწვდომია.",
         },
         {
           q: "როგორ ჩამოვიდეთ თბილისიდან ან ქუთაისიდან მესტიაში?",
@@ -1181,7 +1507,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
     difficultyLabel: { en: "Easy - Moderate", ka: "მარტივი - საშუალო" },
     overview: {
       en: "Want the magic of Upper Svaneti without heavy multi-day backpacking? This thoughtfully paced 5-day journey pairs scenic, beginner-friendly day hikes (Shdugra Waterfall, Chalaadi Glacier, and Shkhara Glacier valley) with private 4x4 mountain transport and deep cultural immersion.\n\nExplore medieval Svan defensive towers, the Svaneti Museum of History & Ethnography, the fortified Margiani family house, and the living UNESCO open-air museum of Ushguli - returning each evening to warm family guesthouses and homemade Svan feasts.",
-      ka: "თუ გსურთ ზემო სვანეთის მთავარი ბუნებრივი და კულტურული საგანძურის ნახვა მძიმე ზურგჩანთის გარეშე, ეს 5-დღიანი პროგრამა იდეალურია. ტური აერთიანებს მსუბუქ დღის ლაშქრობებს (შდუგრას ჩანჩქერი, ჭალაადის და შხარას მყინვარები) და კომფორტულ 4x4 გადაადგილებას.\n\nმოინახულებთ მარგიანების კოშკ-მუზეუმს, სვანეთის ისტორიულ მუზეუმს, ლატალის ფრესკებიან ეკლესიებს და იუნესკოს უშგულს — საღამოობით კი ოჯახურ სვანურ სუფრასთან დაისვენებთ.",
+      ka: "თუ გსურთ ზემო სვანეთის მთავარი ბუნებრივი და კულტურული საგანძურის ნახვა მძიმე ზურგჩანთის გარეშე, ეს 5-დღიანი პროგრამა იდეალურია. ტური აერთიანებს მსუბუქ დღის ლაშქრობებს (შდუგრას ჩანჩქერი, ჭალაადის და შხარას მყინვარები) და კომფორტულ 4x4 გადაადგილებას.\n\nმოინახულებთ მარგიანების კოშკ-მუზეუმს, სვანეთის ისტორიულ მუზეუმს, ლატალის ფრესკებიან ეკლესიებს და იუნესკოს უშგულს - საღამოობით კი ოჯახურ სვანურ სუფრასთან დაისვენებთ.",
     },
     highlights: {
       en: [
@@ -1313,7 +1639,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
       ka: [
         {
           q: "რამდენად რთულია დღის ლაშქრობები?",
-          a: "ყველა ბილიკი მარტივი ან საშუალოა (2-4 სთ) და სრულად მოქნილი — 4x4 მანქანა მუდმივად ჯგუფთანაა.",
+          a: "ყველა ბილიკი მარტივი ან საშუალოა (2-4 სთ) და სრულად მოქნილი - 4x4 მანქანა მუდმივად ჯგუფთანაა.",
         },
         {
           q: "შესაფერისია თუ არა ბავშვიანი ოჯახებისთვის?",
@@ -1494,11 +1820,11 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
       ka: [
         {
           q: "როდის არის ტობავარჩხილის სეზონი?",
-          a: "ივლისის ბოლოდან სექტემბრის შუა რიცხვებამდე — მანამდე 2,907 მ უღელტეხილი თოვლითაა დაფარული.",
+          a: "ივლისის ბოლოდან სექტემბრის შუა რიცხვებამდე - მანამდე 2,907 მ უღელტეხილი თოვლითაა დაფარული.",
         },
         {
           q: "4x4 მანქანით ავდივართ თუ ურალით?",
-          a: "2-4 ადამიანზე ვიყენებთ მაღალი გამავლობის 4x4-ს (რაც ფასს ამცირებს), ხოლო 5+ ჯგუფზე — სამთო ურალს. კალკულატორი ავტომატურად ითვლის.",
+          a: "2-4 ადამიანზე ვიყენებთ მაღალი გამავლობის 4x4-ს (რაც ფასს ამცირებს), ხოლო 5+ ჯგუფზე - სამთო ურალს. კალკულატორი ავტომატურად ითვლის.",
         },
         {
           q: "შესაძლებელია ბარგის ცხენით გადატანა?",
@@ -1506,7 +1832,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
         },
         {
           q: "როგორია ამინდი ეგრისის ქედზე?",
-          a: "შავი ზღვის სიახლოვის გამო ნისლი და ხანმოკლე წვიმა ხშირია — აუცილებელია ხარისხიანი საწვიმარი და წყალგაუმტარი ფეხსაცმელი.",
+          a: "შავი ზღვის სიახლოვის გამო ნისლი და ხანმოკლე წვიმა ხშირია - აუცილებელია ხარისხიანი საწვიმარი და წყალგაუმტარი ფეხსაცმელი.",
         },
       ],
     },
@@ -1525,7 +1851,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
       fitnessLevel: 4,
       whoIsItFor: {
         en: "Dedicated long-distance trekkers wanting the complete Upper Svaneti crossing - from quiet Etseri & Mount Ushba over Guli Pass (2,950 m) all the way to Ushguli.",
-        ka: "დიდი ტრეკინგის მოყვარულთათვის, ვისაც სრული ზემო სვანეთის გავლა სურს — ეცერიდან და გულის უღელტეხილიდან (2,950 მ) უშგულამდე.",
+        ka: "დიდი ტრეკინგის მოყვარულთათვის, ვისაც სრული ზემო სვანეთის გავლა სურს - ეცერიდან და გულის უღელტეხილიდან (2,950 მ) უშგულამდე.",
       },
       cardChip: { en: "115 km · 2,950 m", ka: "115 კმ · 2,950 მ" },
     },
@@ -1541,7 +1867,7 @@ export const trekkingEditorial: Record<string, TrekkingEditorialContent> = {
     difficultyLabel: { en: "Challenging - Long Distance", ka: "მომთხოვნი - გრძელი მარშრუტი" },
     overview: {
       en: "For trekkers who want the complete story of Upper Svaneti, this 10-day grand traverse links the quiet western valleys of Etseri and Becho with the world-famous Mestia-to-Ushguli trail - covering ~115 km of glaciers, ancient stone villages, and high passes with zero camping gear required.\n\nStand face-to-face with the 'Matterhorn of the Caucasus', Mount Ushba (4,710 m), conquer the spectacular 2,950-meter Guli Pass into Mestia, recharge on a well-earned rest day, and finish by crossing Chkhunderi Pass (2,720 m) into UNESCO Ushguli beneath Mount Shkhara.",
-      ka: "ეს 10-დღიანი გრანდ ტრავერსი ზემო სვანეთის სრულ სურათს გაჩვენებთ — დასავლეთის მშვიდ ეცერსა და ბეჩოს ხეობებს აერთიანებს მსოფლიოში ცნობილ მესტია-უშგულის ბილიკთან (~115 კმ სულ, კარვების გარეშე).\n\nგელოდებათ კავკასიონის მატერჰორნად წოდებული უშბის (4,710 მ) ძირში ლაშქრობა, 2,950 მ გულის უღელტეხილის დალაშქვრა, დასვენების დღე მესტიაში და საბოლოოდ ჩხუტნიერის უღელტეხილით (2,720 მ) უშგულში ჩასვლა.",
+      ka: "ეს 10-დღიანი გრანდ ტრავერსი ზემო სვანეთის სრულ სურათს გაჩვენებთ - დასავლეთის მშვიდ ეცერსა და ბეჩოს ხეობებს აერთიანებს მსოფლიოში ცნობილ მესტია-უშგულის ბილიკთან (~115 კმ სულ, კარვების გარეშე).\n\nგელოდებათ კავკასიონის მატერჰორნად წოდებული უშბის (4,710 მ) ძირში ლაშქრობა, 2,950 მ გულის უღელტეხილის დალაშქვრა, დასვენების დღე მესტიაში და საბოლოოდ ჩხუტნიერის უღელტეხილით (2,720 მ) უშგულში ჩასვლა.",
     },
     highlights: {
       en: [

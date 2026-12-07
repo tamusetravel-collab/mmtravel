@@ -19,7 +19,7 @@ const RAFTING_LABELS: [BilingualText, BilingualText, BilingualText, BilingualTex
 
 export const waterEditorial: Record<string, TourEditorialContent> = {
   /* ================================================================== *
-   * CANYONING TOURS (3) — Prices untouched, editorial & telemetry upgraded
+   * CANYONING TOURS (3) - Prices untouched, editorial & telemetry upgraded
    * ================================================================== */
 
   "canyoning-dzmuisi-canyon": {
@@ -34,7 +34,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 4,
       whoIsItFor: {
         en: "Fit, confident thrill-seekers ready for Georgia's most adrenaline-packed technical canyon with powerful flows and 20 m waterfall rappels.",
-        ka: "ფიზიკურად მომზადებული ადრენალინის მოყვარულთათვის — 12 ჩანჩქერი, მაღალი წყლის დინება და 20 მ ტექნიკური დაშვებები.",
+        ka: "ფიზიკურად მომზადებული ადრენალინის მოყვარულთათვის - 12 ჩანჩქერი, მაღალი წყლის დინება და 20 მ ტექნიკური დაშვებები.",
       },
       cardChip: { en: "12 Waterfalls · 400 m Drop", ka: "12 ჩანჩქერი · 400 მ ვარდნა" },
     },
@@ -136,7 +136,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Moderate - Adventurous Beginners Welcome", ka: "საშუალო - დამწყებთათვისაც შესაფერისი" },
     overview: {
       en: "High in the emerald mountains of Racha at 1,700 meters, Shkhmeri delivers an adventure you won't find anywhere else in Georgia: waterfall canyoning paired with subterranean exploration of a raw, untouched 300-meter limestone cave.\n\nAfter a scenic drive from Kutaisi past Nakerala Pass and mirror-like Shaori Lake, gear up in 5 mm wetsuits and headlamps to rappel down 7 waterfalls (up to 20 m) in comfortable, manageable water levels before venturing deep into Shkhmeri's underground chambers.",
-      ka: "რაჭის მაღალმთიან სოფელ შქმერში (1,700 მ) გელოდებათ სრულიად განსხვავებული ფორმატი — კანიონინგისა და სპელეოლოგიის კომბინაცია. 7 ჩანჩქერზე თოკით დაშვების (მაქს. 20 მ) შემდეგ ფანრებით შედიხართ 300-მეტრიან ველურ, ხელუხლებელ კირქვოვან მღვიმეში.\n\nქუთაისიდან რაჭისკენ გზად გაჩერდებით ულამაზეს შაორის ტბაზეც. წყლის დონე კომფორტულია, ამიტომ ტური თავგადასავლების მოყვარულ დამწყებებსაც შეეფერება.",
+      ka: "რაჭის მაღალმთიან სოფელ შქმერში (1,700 მ) გელოდებათ სრულიად განსხვავებული ფორმატი - კანიონინგისა და სპელეოლოგიის კომბინაცია. 7 ჩანჩქერზე თოკით დაშვების (მაქს. 20 მ) შემდეგ ფანრებით შედიხართ 300-მეტრიან ველურ, ხელუხლებელ კირქვოვან მღვიმეში.\n\nქუთაისიდან რაჭისკენ გზად გაჩერდებით ულამაზეს შაორის ტბაზეც. წყლის დონე კომფორტულია, ამიტომ ტური თავგადასავლების მოყვარულ დამწყებებსაც შეეფერება.",
     },
     highlights: {
       en: [
@@ -187,9 +187,9 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
         { q: "How cold is the water at 1,700 m?", a: "Mountain water is crisp, which is why we provide thick 5 mm full-body neoprene wetsuits and neoprene socks so you stay comfortably warm." },
       ],
       ka: [
-        { q: "ვიწროა თუ არა 300-მეტრიანი მღვიმე?", a: "არა — შქმერის მღვიმეში საკმაოდ ფართო დარბაზებია და ვიწრო გასაძრომები არ არის." },
+        { q: "ვიწროა თუ არა 300-მეტრიანი მღვიმე?", a: "არა - შქმერის მღვიმეში საკმაოდ ფართო დარბაზებია და ვიწრო გასაძრომები არ არის." },
         { q: "შეუძლიათ თუ არა დამწყებებს მონაწილეობა?", a: "დიახ! გიდები სრულად აზღვევენ თითოეულ დაშვებას." },
-        { q: "არ გავიყინებით 1,700 მ სიმაღლეზე წყალში?", a: "არა — სქელი 5 მმ ნეოპრენის კოსტიუმი და წინდები შესანიშნავად ინარჩუნებს სითბოს." },
+        { q: "არ გავიყინებით 1,700 მ სიმაღლეზე წყალში?", a: "არა - სქელი 5 მმ ნეოპრენის კოსტიუმი და წინდები შესანიშნავად ინარჩუნებს სითბოს." },
       ],
     },
   },
@@ -206,7 +206,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "First-time canyoners, families, and groups wanting emerald waterfalls, a natural rock slide, and 100% optional jumps safely bypassable by rope.",
-        ka: "დამწყებთათვის და ოჯახებისთვის — ზურმუხტისფერი ჩანჩქერები, ბუნებრივი სასრიალო და ნახტომები, რომლებიც სურვილისამებრ თოკით იცვლება.",
+        ka: "დამწყებთათვის და ოჯახებისთვის - ზურმუხტისფერი ჩანჩქერები, ბუნებრივი სასრიალო და ნახტომები, რომლებიც სურვილისამებრ თოკით იცვლება.",
       },
       cardChip: { en: "8 Waterfalls · Beginner Friendly", ka: "8 ჩანჩქერი · დამწყებთათვის" },
     },
@@ -222,7 +222,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Easy - Beginner & Family Friendly", ka: "მარტივი - დამწყებთათვის და ოჯახებისთვის" },
     overview: {
       en: "Looking for your very first canyoning adventure in Georgia? Just 45 km from Kutaisi, the emerald-green Lekhidari River Valley offers pure fun without intimidation. Featuring 8 waterfalls, 5 guided rappels (max 15 m), 2 optional cliff jumps, and a smooth natural rock slide, EVERY single jump is 100% optional and can be safely bypassed using a rope.\n\nRound-trip 4x4 transfer from Kutaisi, a gentle 20-30 minute forest walk to the canyon entrance, warm 5 mm wetsuits, certified guides, and energy snacks are all included.",
-      ka: "ლეხიდარის კანიონი (ქუთაისიდან 45 კმ) საუკეთესო არჩევანია პირველი კანიონინგისთვის და ოჯახური თავგადასავლისთვის. ზურმუხტისფერ ხეობაში გელოდებათ 8 ჩანჩქერი, 5 თოკით დაშვება (მაქს. 15 მ), 2 სურვილისამებრ ნახტომი და 1 ბუნებრივი სასრიალო — თითოეული ნახტომი უსაფრთხოდ იცვლება თოკით დაშვებით.\n\nფასში შედის 4x4 ტრანსფერი ქუთაისიდან, 20-30 წუთიანი მსუბუქი ტყის ბილიკი, 5 მმ ნეოპრენი, სერტიფიცირებული გიდები და წახემსება.",
+      ka: "ლეხიდარის კანიონი (ქუთაისიდან 45 კმ) საუკეთესო არჩევანია პირველი კანიონინგისთვის და ოჯახური თავგადასავლისთვის. ზურმუხტისფერ ხეობაში გელოდებათ 8 ჩანჩქერი, 5 თოკით დაშვება (მაქს. 15 მ), 2 სურვილისამებრ ნახტომი და 1 ბუნებრივი სასრიალო - თითოეული ნახტომი უსაფრთხოდ იცვლება თოკით დაშვებით.\n\nფასში შედის 4x4 ტრანსფერი ქუთაისიდან, 20-30 წუთიანი მსუბუქი ტყის ბილიკი, 5 მმ ნეოპრენი, სერტიფიცირებული გიდები და წახემსება.",
     },
     highlights: {
       en: [
@@ -281,7 +281,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
   },
 
   /* ================================================================== *
-   * RAFTING & WINTER MULTI-ACTIVITY (3) — Prices untouched, editorial upgraded
+   * RAFTING & WINTER MULTI-ACTIVITY (3) - Prices untouched, editorial upgraded
    * ================================================================== */
 
   "rafting-in-kutaisi-city": {
@@ -296,7 +296,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "First-time rafters, families, and Kutaisi visitors looking for a lively 25-minute splash right beneath the city's iconic 19th-century cliffside balconies.",
-        ka: "დამწყებთათვის, ოჯახებისთვის და ქუთაისის სტუმრებისთვის — სახალისო 25-წუთიანი დაშვება რიონზე XIX საუკუნის აივნების ქვეშ.",
+        ka: "დამწყებთათვის, ოჯახებისთვის და ქუთაისის სტუმრებისთვის - სახალისო 25-წუთიანი დაშვება რიონზე XIX საუკუნის აივნების ქვეშ.",
       },
       cardChip: { en: "5 km · Class I-II · Urban", ka: "5 კმ · კლასი I-II" },
     },
@@ -306,13 +306,13 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
     },
     excerpt: {
       en: "See historic Kutaisi from the water: a lively, beginner-friendly 5 km rafting descent on the Rioni River past ancient bridges, river cliffs, and 19th-century overhanging balconies.",
-      ka: "5 კმ-იანი რაფტინგი რიონზე პირდაპირ ქუთაისის ისტორიულ ცენტრში — XIX საუკუნის აივნების, ხიდებისა და კლდოვანი ნაპირების ახალი რაკურსი.",
+      ka: "5 კმ-იანი რაფტინგი რიონზე პირდაპირ ქუთაისის ისტორიულ ცენტრში - XIX საუკუნის აივნების, ხიდებისა და კლდოვანი ნაპირების ახალი რაკურსი.",
     },
     duration: { en: "1.5 Hours (25 min on water)", ka: "1.5 სთ (25 წთ წყალზე)" },
     difficultyLabel: { en: "Easy - Beginner & Family Friendly", ka: "მარტივი - დამწყებთათვის და ოჯახებისთვის" },
     overview: {
       en: "Experience Kutaisi like few travelers ever do - from a raft gliding right through the historic heart of Georgia's ancient capital. Over 5 km (~25 lively minutes on the Rioni River), splash through playful Class I-II rapids beneath white limestone cliffs, historic bridges, and Kutaisi's famous 19th-century overhanging wooden balconies.\n\nNo prior experience is needed: IRF-certified instructors provide complete international-standard gear (neoprene wetsuit, socks, helmet, life jacket) and round-trip pickup inside Kutaisi.",
-      ka: "ნახეთ ისტორიული ქუთაისი სრულიად ახალი რაკურსით — მდინარე რიონზე რაფტინგით პირდაპირ ქალაქის გულში. 5 კმ-იანი მარშრუტი (~25 წუთი წყალზე) გადის ძველი ხიდების, კლდოვანი ნაპირებისა და XIX საუკუნის ცნობილი დაკიდული აივნების ქვეშ.\n\nგამოცდილება საჭირო არ არის — IRF-ის სერტიფიცირებული ინსტრუქტორები უზრუნველყოფენ სრულ ეკიპირებას და ტრანსფერს ქუთაისის ფარგლებში.",
+      ka: "ნახეთ ისტორიული ქუთაისი სრულიად ახალი რაკურსით - მდინარე რიონზე რაფტინგით პირდაპირ ქალაქის გულში. 5 კმ-იანი მარშრუტი (~25 წუთი წყალზე) გადის ძველი ხიდების, კლდოვანი ნაპირებისა და XIX საუკუნის ცნობილი დაკიდული აივნების ქვეშ.\n\nგამოცდილება საჭირო არ არის - IRF-ის სერტიფიცირებული ინსტრუქტორები უზრუნველყოფენ სრულ ეკიპირებას და ტრანსფერს ქუთაისის ფარგლებში.",
     },
     highlights: {
       en: [
@@ -357,7 +357,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
         { q: "Can children join?", a: "Yes - Kutaisi city rafting is gentle, short, and great for families." },
       ],
       ka: [
-        { q: "საჭიროა თუ არა გამოცდილება?", a: "არა — IRF ინსტრუქტორი სრულად მართავს ნავს." },
+        { q: "საჭიროა თუ არა გამოცდილება?", a: "არა - IRF ინსტრუქტორი სრულად მართავს ნავს." },
         { q: "როდის არის სეზონი?", a: "15 მარტიდან 1 აგვისტომდე (სხვა პერიოდში მოთხოვნით, წყლის დონის მიხედვით)." },
         { q: "ბავშვებისთვის შესაფერისია?", a: "დიახ, მარშრუტი მარტივი, მოკლე და ოჯახებისთვის იდეალურია." },
       ],
@@ -376,7 +376,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 2,
       whoIsItFor: {
         en: "Adventure seekers and groups wanting a full-day scenic canyon rafting journey beneath dramatic Khvamli Mountain and waterfalls - no experience needed.",
-        ka: "თავგადასავლების მოყვარულთათვის — სრული დღის რაფტინგი ტვიშის კანიონსა და ხვამლის მთის ძირში, გამოცდილების გარეშე.",
+        ka: "თავგადასავლების მოყვარულთათვის - სრული დღის რაფტინგი ტვიშის კანიონსა და ხვამლის მთის ძირში, გამოცდილების გარეშე.",
       },
       cardChip: { en: "16-25 km · Tvishi Canyon", ka: "16-25 კმ · ტვიშის კანიონი" },
     },
@@ -392,7 +392,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Easy - Moderate (Season-Dependent)", ka: "მარტივი - საშუალო (სეზონზე დამოკიდებული)" },
     overview: {
       en: "Carve through one of western Georgia's most breathtaking river gorges on our signature full-day rafting trip from Chrebalo to Nikordziri (just 55 km from Kutaisi). Over 2 to 3 exhilarating hours on the emerald Rioni River (25 km in spring high water / 16 km in summer), paddle past towering Tvishi vineyards, dramatic limestone canyon walls, Gvirishi Waterfall, and the sheer cliff face of mythical Khvamli Mountain.\n\nOpen year-round with IRF-certified guides, full neoprene gear, waterproof phone pouches, and an optional riverside Georgian barbecue picnic (+$18/person).",
-      ka: "სრული დღის რაფტინგი რიონის ერთ-ერთ ულამაზეს ხეობაში — ჭრებალოდან ნიკორძირამდე (ქუთაისიდან 55 კმ). 2–3 საათის განმავლობაში (25 კმ გაზაფხულზე / 16 კმ ზაფხულში) გაივლით ტვიშის კანიონს, გვირიშის ჩანჩქერსა და ლეგენდარული ხვამლის მთის კლდეების ძირს.\n\nტური ხელმისაწვდომია მთელი წლის განმავლობაში IRF გიდებით, სრული ნეოპრენის ეკიპირებით და სურვილისამებრ მდინარის პირას მწვადის პიკნიკით (+$18).",
+      ka: "სრული დღის რაფტინგი რიონის ერთ-ერთ ულამაზეს ხეობაში - ჭრებალოდან ნიკორძირამდე (ქუთაისიდან 55 კმ). 2-3 საათის განმავლობაში (25 კმ გაზაფხულზე / 16 კმ ზაფხულში) გაივლით ტვიშის კანიონს, გვირიშის ჩანჩქერსა და ლეგენდარული ხვამლის მთის კლდეების ძირს.\n\nტური ხელმისაწვდომია მთელი წლის განმავლობაში IRF გიდებით, სრული ნეოპრენის ეკიპირებით და სურვილისამებრ მდინარის პირას მწვადის პიკნიკით (+$18).",
     },
     highlights: {
       en: [
@@ -403,7 +403,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
         "Optional riverside Georgian barbecue picnic (+$18/person)",
       ],
       ka: [
-        "2–3 საათი რიონზე: 25 კმ (გაზაფხული) / 16 კმ (ზაფხული) ჭრებალო -> ნიკორძირი",
+        "2-3 საათი რიონზე: 25 კმ (გაზაფხული) / 16 კმ (ზაფხული) ჭრებალო -> ნიკორძირი",
         "ტვიშის კანიონი, გვირიშისა და ნიკორძირის ჩანჩქერები და ხვამლის მთა",
         "IRF სერტიფიცირებული გიდები და სრული ეკიპირება (ნეოპრენი, ჩექმა, ჟილეტი, წყალგაუმტარი ჩანთა)",
         "ქუთაისიდან ორივე გზის ტრანსფერი შედის; მუშაობს მთელი წელი",
@@ -443,8 +443,8 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
         { q: "Can we really raft in winter?", a: "Yes! Thick full-body neoprene suits and boots keep you warm while snow-dusted cliffs frame the canyon." },
       ],
       ka: [
-        { q: "საჭიროა თუ არა წინასწარი გამოცდილება?", a: "არა — გამოცდილება საჭირო არ არის, ნავს მართავს IRF სერტიფიცირებული გიდი." },
-        { q: "რატომ არის გაზაფხულზე 25 კმ და ზაფხულზე 16 კმ?", a: "გაზაფხულზე მდინარე სწრაფია და 2–3 საათში 25 კმ იფარება, ზაფხულში კი 16 კმ სჭირდება იმავე 2–3 საათს." },
+        { q: "საჭიროა თუ არა წინასწარი გამოცდილება?", a: "არა - გამოცდილება საჭირო არ არის, ნავს მართავს IRF სერტიფიცირებული გიდი." },
+        { q: "რატომ არის გაზაფხულზე 25 კმ და ზაფხულზე 16 კმ?", a: "გაზაფხულზე მდინარე სწრაფია და 2-3 საათში 25 კმ იფარება, ზაფხულში კი 16 კმ სჭირდება იმავე 2-3 საათს." },
         { q: "ზამთარში მართლა შესაძლებელია რაფტინგი?", a: "დიახ, სქელი ნეოპრენის კოსტიუმი და ჩექმა სრულად იცავს სიცივისგან." },
       ],
     },
@@ -462,7 +462,7 @@ export const waterEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 3,
       whoIsItFor: {
         en: "Adrenaline lovers wanting the rarest winter triple-threat in Europe: Svaneti skiing, snowy Rioni winter rafting, and extreme 55 m Tkhopra canyoning.",
-        ka: "ადრენალინის მოყვარულთათვის — უნიკალური ზამთრის ტრიო: სვანეთის სრიალი, ზამთრის რაფტინგი რიონზე და 55 მ თხოფრას კანიონინგი.",
+        ka: "ადრენალინის მოყვარულთათვის - უნიკალური ზამთრის ტრიო: სვანეთის სრიალი, ზამთრის რაფტინგი რიონზე და 55 მ თხოფრას კანიონინგი.",
       },
       cardChip: { en: "Ski · Winter Raft · 55 m Canyon", ka: "სრიალი · რაფტინგი · კანიონი" },
     },

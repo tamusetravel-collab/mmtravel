@@ -15,3 +15,4 @@
 - Scope Meridian calendar geometry to its page and switch packing layout at 768px, so shared calendars and desktop orbital controls retain their existing behavior.
 - Keep Meridian's cinematic banner in its own component and derive header contrast from its measured bottom edge, so sound state stays local and navigation follows the actual banner height.
 - Serve Meridian's compressed fast-start MP4 first on mobile and keep a prioritized lightweight poster beneath the video until playback starts, so slow or blocked media never leaves the banner blank.
+- **No long dashes & human writing style:** Never use em-dashes or en-dashes (`\u2014` or `\u2013`) anywhere in published site copy, tour descriptions, itineraries, FAQs, UI labels, or blog posts. Always use standard short hyphens (`-`). Write all Georgian and English copy in natural, concise, human language without generic AI phrasing or robotic transitions.

@@ -21,8 +21,12 @@ import { shkhmeriCanyoningImages } from "@/data/shkhmeriCanyoningTourImages";
 import { bakhmaroSnowshoeingImages } from "@/data/bakhmaroSnowshoeingTourImages";
 import { authenticRachaGhebiImages } from "@/data/authenticRachaGhebiImages";
 import { akhalchalaTsekuriImages } from "@/data/akhalchalaTsekuriImages";
-import { tbilisiKakhetiImages } from "@/data/tbilisiKakhetiImages";
+import { mtiralaImages } from "@/data/mtiralaTourImages";
+import { okrotskaliImages } from "@/data/okrotskaliTourImages";
+import { georgiaFourByFourImages } from "@/data/georgiaFourByFourTourImages";
+import { svanetiSevenDaySkiImages, svanetiNineDaySkiImages } from "@/data/svanetiSkiTourImages";
 import {
+  tbilisiKakhetiExpandedImages,
   kutaisiBakurianiBatumiImages,
   kutaisiMartviliBatumiImages,
   tbilisiKazbegiImages,
@@ -62,6 +66,8 @@ export const FALLBACK_IMAGE = images.hero;
 
 /** Featured image per tour slug - matches mmtravelgeorgia.com homepage cards */
 export const tourImageMap: Record<string, string> = {
+  "okrotskali-lakes-3-day-trek": okrotskaliImages[0],
+  "mtirala-national-park-2-day-trek": mtiralaImages[0],
   "authentic-racha-village-life-in-ghebi": authenticRachaGhebiImages[0],
   "akhalchala-tsekuri": akhalchalaTsekuriImages[0],
   "kakhisi-lake-trek": kakhisiImages[0],
@@ -70,8 +76,8 @@ export const tourImageMap: Record<string, string> = {
   "vashlovani-2-day-4x4-semi-desert-tour": vashlovaniImages[0],
   "snowshoeing-hike-in-kazbegi": kazbegiSnowshoeImages[0],
   "one-day-ski-tour-in-gudauri": gudauriSkiImages[0],
-  "9-day-ski-tour-in-svaneti": images.svanetiSki,
-  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": images.skiFreeride,
+  "9-day-ski-tour-in-svaneti": svanetiNineDaySkiImages[0],
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": svanetiSevenDaySkiImages[0],
   "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": koruldiLakesTourImages[0],
   "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": svanetiCulturalImages[0],
   "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": chalaadiGlacierImages[0],
@@ -80,7 +86,7 @@ export const tourImageMap: Record<string, string> = {
   "trek-to-kelitsadi-lake": kelitsadiLakeImages[0],
   "trek-to-tobavarchkhili-lake": tobavarchkhiliImages[0],
   "tusheti-4-day-overland-adventure": tushetiImages[0],
-  "tbilisi-kakheti": tbilisiKakhetiImages[0],
+  "tbilisi-kakheti": tbilisiKakhetiExpandedImages[0],
   "kutaisi-bakuriani-batumi": kutaisiBakurianiBatumiImages[0],
   "kutaisi-martvili-batumi": kutaisiMartviliBatumiImages[0],
   "tbilisi-kazbegi": tbilisiKazbegiImages[0],
@@ -95,14 +101,16 @@ export const tourImageMap: Record<string, string> = {
   "canyoning-dzmuisi-canyon": shkhmeriCanyoningImages[2],
   "canyoning-lekhidari-canyon": shkhmeriCanyoningImages[1],
   "canyoning-shkhmeri-canyon": shkhmeriCanyoningImages[0],
-  "9-day-georgia-4x4-off-road-tour": tushetiImages[2],
+  "9-day-georgia-4x4-off-road-tour": georgiaFourByFourImages[0],
 };
 
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
+  "okrotskali-lakes-3-day-trek": [...okrotskaliImages.slice(1)],
+  "mtirala-national-park-2-day-trek": [...mtiralaImages.slice(1)],
   "authentic-racha-village-life-in-ghebi": [...authenticRachaGhebiImages.slice(1)],
   "akhalchala-tsekuri": [...akhalchalaTsekuriImages.slice(1)],
-  "tbilisi-kakheti": [...tbilisiKakhetiImages.slice(1)],
+  "tbilisi-kakheti": [...tbilisiKakhetiExpandedImages.slice(1)],
   "kutaisi-bakuriani-batumi": [...kutaisiBakurianiBatumiImages.slice(1)],
   "kutaisi-martvili-batumi": [...kutaisiMartviliBatumiImages.slice(1)],
   "tbilisi-kazbegi": [...tbilisiKazbegiImages.slice(1)],
@@ -116,8 +124,8 @@ export const tourGalleryMap: Record<string, string[]> = {
   "vashlovani-2-day-4x4-semi-desert-tour": [...vashlovaniImages.slice(1)],
   "snowshoeing-hike-in-kazbegi": [...kazbegiSnowshoeImages.slice(1)],
   "one-day-ski-tour-in-gudauri": [...gudauriSkiImages.slice(1)],
-  "9-day-ski-tour-in-svaneti": [images.skiFreeride, images.ushguli],
-  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": [images.svanetiSki, images.ushguli],
+  "9-day-ski-tour-in-svaneti": [...svanetiNineDaySkiImages.slice(1)],
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": [...svanetiSevenDaySkiImages.slice(1)],
   "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": [...koruldiLakesTourImages.slice(1)],
   "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": [...svanetiCulturalImages.slice(1)],
   "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek": [...chalaadiGlacierImages.slice(1)],
@@ -132,7 +140,7 @@ export const tourGalleryMap: Record<string, string[]> = {
   "canyoning-dzmuisi-canyon": [],
   "canyoning-shkhmeri-canyon": [],
   "canyoning-lekhidari-canyon": [],
-  "9-day-georgia-4x4-off-road-tour": [tushetiImages[3], tushetiImages[5], tushetiImages[12], kazbegiSnowshoeImages[0], kazbegiSnowshoeImages[5], kazbegiSnowshoeImages[8]],
+  "9-day-georgia-4x4-off-road-tour": [...georgiaFourByFourImages.slice(1)],
   "tusheti-4-day-overland-adventure": [...tushetiImages.slice(1)],
 };
 

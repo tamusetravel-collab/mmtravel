@@ -308,8 +308,138 @@ const culturalCommonAddons = (
 
 export const tourPricingInputs: Record<string, TourPricingInput> = {
   /* ================================================================== *
-   * TREKKING TOURS (10)
+   * TREKKING TOURS (12)
    * ================================================================== */
+
+  "okrotskali-lakes-3-day-trek": {
+    category: "trekking",
+    days: 3,
+    nights: 2,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 2, // 2 nights wild alpine tent camping (tents + pads + stove included)
+    transportDays: 2, // Active 4x4 driving Day 1 (in) & Day 3 (out)
+    driverOvernights: 2,
+    km: 430, // Kutaisi <-> Khaishi <-> Lukhi <-> Ormeleti 4x4 trailhead round-trip (~215 km each way)
+    roadType: "mixed",
+    all4x4: true, // Rough 25 km mountain track past Lukhi requires high-clearance 4x4 per 6 pax
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: false, // Hard remote Abkhazia-border alpine trek - certified guide mandatory
+    allowsHorse: false, // Steep rocky scree terrain - no horses on route
+    variantLabel: { en: "Departure city (priced by distance)", ka: "გასვლის ქალაქი (კილომეტრაჟის მიხედვით)" },
+    variants: [
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi (Base)", ka: "ქუთაისიდან (საბაზისო)" },
+        description: { en: "430 km round-trip 4x4 via Khaishi & Lukhi", ka: "430 კმ ორივე გზა 4x4 ხაიშისა და ლუხის გავლით" },
+      },
+      {
+        id: "batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "490 km round-trip (+60 km highway)", ka: "490 კმ ორივე გზა (+60 კმ ტრასა)" },
+        extraTransferKm: 60,
+        extraRoadType: "highway",
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "890 km round-trip (+460 km highway)", ka: "890 კმ ორივე გზა (+460 კმ ტრასა)" },
+        extraTransferKm: 460,
+        extraRoadType: "highway",
+      },
+    ],
+    addons: [
+      {
+        id: "meals",
+        label: { en: "Expedition trail meals (8 meals)", ka: "სალაშქრო კვების პაკეტი (8 კვება)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 8,
+      },
+      {
+        id: "sleeping-bag",
+        label: { en: "Mountain sleeping bag rental (3 days, 0C/-5C)", ka: "სამთო საძილე ტომრის ქირაობა (3 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.sleepingBagPerDay * 3,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$300-$450", private2: "$600-$800" },
+  },
+
+  "mtirala-national-park-2-day-trek": {
+    category: "trekking",
+    days: 2,
+    nights: 1,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 1, // Base covers Tsivtskaro wooden cottage booking + campfire/park logistics (70 GEL)
+    transportDays: 1, // Batumi <-> Chakvistavi drop-off Day 1 & pick-up Day 2
+    driverOvernights: 0,
+    km: 120,
+    roadType: "mixed",
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "batumi",
+        label: { en: "From Batumi (Base)", ka: "ბათუმიდან (საბაზისო)" },
+        description: { en: "45-min transfer to Chakvistavi & return", ka: "45 წთ ტრანსფერი ჩაქვისთავამდე და უკან" },
+      },
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi", ka: "ქუთაისიდან" },
+        description: { en: "+280 km round-trip highway transfer", ka: "+280 კმ ორივე გზის ტრანსფერი" },
+        extraTransferKm: 280,
+        extraTransferDays: 1,
+        extraDriverOvernights: 1,
+        extraRoadType: "highway",
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "+740 km round-trip highway transfer", ka: "+740 კმ ორივე გზის ტრანსფერი" },
+        extraTransferKm: 740,
+        extraTransferDays: 1,
+        extraDriverOvernights: 1,
+        extraRoadType: "highway",
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "cottage",
+        label: { en: "Mountain Cottage (Base)", ka: "კოტეჯში ღამისთევა (საბაზისო)" },
+        description: { en: "1 night in Tsivtskaro wooden tourist shelter (1,250 m)", ka: "1 ღამე ცივწყაროს ხის კოტეჯში (1,250 მ)" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "tent",
+        label: { en: "Tent Next to Cottage", ka: "კარავში ღამისთევა კოტეჯთან" },
+        description: { en: "Designated tent clearing beside the cottage (-20 GEL)", ka: "საბანაკე მდელო კოტეჯის გვერდით (-20 ₾)" },
+        perPersonDeltaGel: -20,
+      },
+    ],
+    addons: [
+      {
+        id: "tent-mat",
+        label: { en: "Tent + sleeping pad rental (2 days)", ka: "კარავი + პარალონის ქირაობა (2 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.tentMatPerDay * 2,
+      },
+      {
+        id: "sleeping-bag",
+        label: { en: "Sleeping bag rental (2 days)", ka: "საძილე ტომრის ქირაობა (2 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.sleepingBagPerDay * 2,
+      },
+      {
+        id: "meals",
+        label: { en: "Trail meal package (4 meals)", ka: "კვების პაკეტი (4 კვება)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 4,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$140-$210", private2: "$300-$420" },
+  },
 
   "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": {
     category: "trekking",
@@ -992,7 +1122,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   /* ================================================================== *
-   * CULTURAL & WINE TOURS (9 — Authentic Racha Ghebi kept untouched)
+   * CULTURAL & WINE TOURS (9 - Authentic Racha Ghebi kept untouched)
    * Auto vehicle & staff scaling:
    * - 2-4 pax: Comfort Sedan / Minivan + Licensed Driver-Guide (300 GEL/day)
    * - 5-6 pax: A/C Minivan + Driver (200) & Dedicated Cultural Guide (260)

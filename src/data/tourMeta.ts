@@ -105,6 +105,8 @@ export const badgeLabels = {
  * ------------------------------------------------------------------ */
 
 const categoryOverrides: Record<string, CategorySlug[]> = {
+  "okrotskali-lakes-3-day-trek": ["trekking"],
+  "mtirala-national-park-2-day-trek": ["trekking"],
   "akhalchala-tsekuri": ["overland-tours", "trekking"],
   "authentic-racha-village-life-in-ghebi": [
     "cultural-wine-tours",
@@ -341,6 +343,30 @@ if (kakhisiMeta) {
 }
 
 const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "okrotskali-lakes-3-day-trek": {
+    difficulty: "hard",
+    days: 3,
+    durationKey: "2-4-days",
+    regions: ["Svaneti"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-12",
+    startEnd: "Kutaisi / Batumi / Tbilisi",
+    familyFriendly: false,
+    gmga: true,
+  },
+  "mtirala-national-park-2-day-trek": {
+    difficulty: "moderate",
+    days: 2,
+    durationKey: "2-4-days",
+    regions: ["Adjara"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-12",
+    startEnd: "Batumi - Batumi",
+    familyFriendly: false,
+    gmga: true,
+  },
   "koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem": {
     difficulty: "hard",
     days: 1,

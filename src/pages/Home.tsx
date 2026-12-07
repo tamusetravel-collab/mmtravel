@@ -35,8 +35,8 @@ const whyItems = [
     icon: Users,
     title: { en: "Private & Small-Group Tours", ka: "ინდივიდუალური და მცირე ჯგუფები" },
     body: {
-      en: "Tailored to your pace with authentic local connection — never a crowded bus tour.",
-      ka: "თქვენს ტემპზე მორგებული მოგზაურობა და ცოცხალი ურთიერთობა ადგილობრივებთან — გადატვირთული ავტობუსების გარეშე.",
+      en: "Tailored to your pace with authentic local connection - never a crowded bus tour.",
+      ka: "თქვენს ტემპზე მორგებული მოგზაურობა და ცოცხალი ურთიერთობა ადგილობრივებთან - გადატვირთული ავტობუსების გარეშე.",
     },
   },
   {
@@ -51,8 +51,8 @@ const whyItems = [
     icon: Sparkles,
     title: { en: "Seamless & Secure Booking", ka: "მარტივი და საიმედო ჯავშანი" },
     body: {
-      en: "Direct booking with local guides — clear pricing and fast WhatsApp support.",
-      ka: "პირდაპირი ჯავშანი ადგილობრივ გიდებთან — გამჭვირვალე ფასები და სწრაფი მხარდაჭერა WhatsApp-ზე.",
+      en: "Direct booking with local guides - clear pricing and fast WhatsApp support.",
+      ka: "პირდაპირი ჯავშანი ადგილობრივ გიდებთან - გამჭვირვალე ფასები და სწრაფი მხარდაჭერა WhatsApp-ზე.",
     },
   },
 ];
@@ -109,8 +109,8 @@ const Home = () => {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
               {t({
-                en: "Trekking, 3000m+ summits, 4x4 overland routes, rafting, and canyoning — led by GMGA-certified local guides.",
-                ka: "ტრეკინგი, 3000მ+ მწვერვალები, 4x4 ავტოტურები, რაფტინგი და კანიონინგი — GMGA-ს სერტიფიცირებულ ადგილობრივ გიდებთან ერთად.",
+                en: "Trekking, 3000m+ summits, 4x4 overland routes, rafting, and canyoning - led by GMGA-certified local guides.",
+                ka: "ტრეკინგი, 3000მ+ მწვერვალები, 4x4 ავტოტურები, რაფტინგი და კანიონინგი - GMGA-ს სერტიფიცირებულ ადგილობრივ გიდებთან ერთად.",
               })}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

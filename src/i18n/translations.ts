@@ -234,7 +234,7 @@ export const translations = {
     whoWeAre: {
       heading: { en: "Who We Are", ka: "ჩვენ შესახებ" },
       body: {
-        en: "We are a team of GMGA-certified local mountain guides based in Georgia. We started exploring and leading domestic trips in 2009 — getting to know every mountain pass, trail, remote village, and local family firsthand. Since 2019, we have been welcoming international travelers for trekking, mountaineering, 4x4 overland journeys, rafting, and canyoning across the Caucasus.",
+        en: "We are a team of GMGA-certified local mountain guides based in Georgia. We started exploring and leading domestic trips in 2009 - getting to know every mountain pass, trail, remote village, and local family firsthand. Since 2019, we have been welcoming international travelers for trekking, mountaineering, 4x4 overland journeys, rafting, and canyoning across the Caucasus.",
         ka: "ჩვენ საქართველოში მოქმედი GMGA-ს სერტიფიცირებული ადგილობრივი მთის გიდების გუნდი ვართ. 2009 წლიდან შიდა ტურებზე ღრმად შევისწავლეთ საქართველოს ყველა უღელტეხილი, ბილიკი, შორეული სოფელი და ადგილობრივი თემი. 2019 წლიდან კი უცხოელ მოგზაურებს ვუძღვებით ტრეკინგის, სამთო ექსპედიციების, 4x4 ავტოტურების, რაფტინგისა და კანიონინგის მარშრუტებზე კავკასიონზე.",
       },
     },

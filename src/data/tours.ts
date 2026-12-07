@@ -56,6 +56,170 @@ export const siteConfig = {
 
 export const tours: Tour[] = [
 {
+  "id": "9409",
+  "slug": "okrotskali-lakes-3-day-trek",
+  "title": "Okrotskali Lakes 3-Day Wild Alpine Trek (Kodori Range, Svaneti)",
+  "badge": {
+    "en": "Hard Alpine Expedition",
+    "ka": "რთული ალპური ტური"
+  },
+  "seo": {
+    "en": {
+      "title": "Okrotskali Lakes 3-Day Hard Alpine Trek in Upper Svaneti | MM Travel Georgia",
+      "description": "Challenging 3-day tent-camping alpine trek to Big Okrotskali Lake (2,400 m) and Small Okrotskali Lake (2,900 m) on the Abkhazia border ridge in Upper Svaneti. Departures from Kutaisi, Batumi, or Tbilisi."
+    },
+    "ka": {
+      "title": "ოქროწყლის ტბების 3-დღიანი რთული ლაშქრობა სვანეთში | MM Travel Georgia",
+      "description": "რთული 3-დღიანი კარვებით ლაშქრობა ზემო სვანეთში, კოდორის ქედზე - დიდი ოქროწყლის ტბა (2,400 მ) და პატარა ოქროწყლის ტბა აფხაზეთის საზღვარზე (2,900 მ). გასვლა ქუთაისიდან, ბათუმიდან ან თბილისიდან."
+    }
+  },
+  "excerpt": "A demanding 3-day wild tent trek in Upper Svaneti's remote Kodori Range. Reach turquoise Big Okrotskali Lake (2,400 m) and climb to Small Okrotskali Lake (2,900 m) right on the high-mountain border with Abkhazia.",
+  "overview": "Okrotskali (meaning \"golden water\", known in Svan as Teltob) is one of the wildest and least-visited alpine lake basins in all of Upper Svaneti. Tucked deep inside the Ormeleti valley on the eastern flank of the Kodori (Khojali) Range, far west of Mestia's popular trails, these two glacial lakes reward only hikers willing to earn every vertical meter.\n\nThis is a hard mountain trek and should not be underestimated. After a rough 22-25 km 4x4 approach past Khaishi and village Lukhi, you leave vehicles and mobile reception behind for three days of self-supported tent camping. The route crosses cold glacial streams, pushes through tall subalpine grass, faces a 400-meter waterfall cascade, and climbs steep, exposed alpine slopes with full backpacks up to Big Okrotskali Lake (2,400 m, up to 26.5 m deep). On Day 2, fit hikers tackle the steep rocky ridge ascent to Small Okrotskali Lake (~2,900 m), a dark glacial tarn sitting right on the dividing mountain ridge along the border with Abkhazia, where clear days open sweeping views toward the Black Sea.\n\nHighlights\n- Serious, hard 3-day backcountry trek far off Svaneti's main tourist corridors\n- Camp on the wild alpine shore of turquoise Big Okrotskali Lake (2,400 m) beneath glacial peaks and waterfalls\n- Climb the steep rocky ridge to Small Okrotskali Lake (~2,900 m), located right on the administrative border with Abkhazia\n- Rugged 4x4 mountain approach up the remote Ormeleti / Larovani valley from Lukhi\n- Flexible departures from Kutaisi, Batumi, or Tbilisi calculated transparently by exact road distance",
+  "duration": "3 Days / 2 Nights",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "12",
+  "destinations": [
+    "Svaneti"
+  ],
+  "activities": [
+    "Trekking",
+    "Mountain Hiking",
+    "Highland Expeditions",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Trekking",
+    "Multi Day Tours",
+    "Highland Expeditions",
+    "Private Journeys"
+  ],
+  "difficulty": "Hard",
+  "tags": [
+    "Okrotskali Lakes",
+    "Big Okrotskali",
+    "Small Okrotskali",
+    "Kodori Range",
+    "Upper Svaneti",
+    "Hard Trek Georgia",
+    "Abkhazia Border Ridge",
+    "Alpine Camping",
+    "Khaishi",
+    "Lukhi"
+  ],
+  "itinerary": "Day 1: Departure (Kutaisi / Batumi / Tbilisi) - Khaishi - Lukhi - Ormeleti 4x4 Track - Valley Camp: Early morning departure in high-clearance 4x4 vehicles toward Upper Svaneti via the Enguri Gorge. Turning off near Khaishi toward Lukhi, the asphalt ends and a rugged 22-25 km mountain track leads up the Ormeleti / Larovani valley to the trailhead (~1,500 m). From there we shoulder our full camping packs and hike 4-6 km through dense mountain forest, overgrown meadows, and cold glacial stream crossings to our first riverside camp below the great waterfall wall.\n\nDay 2: Big Okrotskali Lake (2,400 m) & Small Okrotskali Lake on the Abkhazia Border (~2,900 m): Our toughest and most rewarding day. After breaking camp, we climb the steep, relentless alpine slope beside a towering 400-meter waterfall cascade to reach the turquoise glacial amphitheater of Big Okrotskali Lake (2,400 m). Here we pitch our lakeside tents, lighten packs, and ascend the steep rocky ridge and scree passes (+450-500 m, ~2.5 km each way) to Small Okrotskali Lake (~2,900 m). Sitting right on the dividing crest of the Kodori Range along the border with Abkhazia, the ridge offers huge views across the Abkhazian mountains and, in crisp weather, all the way to the Black Sea. Return to Big Okrotskali for a cold starry night in tents.\n\nDay 3: Big Okrotskali Lake - Ormeleti Descent - 4x4 Transfer Back to Kutaisi / Batumi / Tbilisi: Morning coffee beside the turquoise glacier lake before packing camp and carefully descending the steep alpine wall and valley trail back to our waiting 4x4 vehicles. Drive back down the Ormeleti track to Lukhi and Khaishi, returning to your chosen city (Kutaisi, Batumi, or Tbilisi) by late evening.",
+  "costIncludes": [
+    "High-clearance 4x4 round-trip transport from Kutaisi (Batumi or Tbilisi distance options in calculator)",
+    "GMGA-certified mountain guide experienced in wild Svaneti backcountry routes",
+    "Alpine camping logistics (3-season mountain tents, sleeping pads, camp stove & gas)",
+    "Safety navigation gear, group first-aid kit, and river-crossing rope support"
+  ],
+  "costExcludes": [
+    "Trail meals and personal snacks (optional full 8-meal expedition food package available in calculator)",
+    "Personal sleeping bag (comfort 0C to -5C recommended; rental available in calculator)",
+    "Personal trekking clothing, waterproof boots, poles, and mountain rescue travel insurance"
+  ],
+  "faqs": [
+    {
+      "q": "How hard is the Okrotskali Lakes trek really?",
+      "a": "It is genuinely hard and intended only for fit, experienced mountain hikers. You carry a full multi-day backpack (12-15 kg), cross cold glacial streams, walk through tall wet subalpine grass with faint trails, and climb very steep rocky and grassy slopes up to 2,400 m and 2,900 m. Beginners should choose our Mestia-Ushguli or Mtirala treks instead."
+    },
+    {
+      "q": "Is Small Okrotskali Lake really on the border with Abkhazia?",
+      "a": "Yes. Small Okrotskali Lake sits high on the Kodori (Khojali) Range directly along the administrative boundary with Abkhazia. We always hike strictly on the Georgian-controlled side of the ridge with an experienced local guide and check current local conditions before every departure."
+    },
+    {
+      "q": "When is the route snow-free and safe to hike?",
+      "a": "Only in high summer and early autumn, typically from mid-July through mid-September. Earlier in summer, deep snowfields cover the upper pass to Small Okrotskali and the Ormeleti River runs dangerously high."
+    }
+  ],
+  "featuredImage": "/images/logo-mark.png",
+  "images": [],
+  "url": "/tour/okrotskali-lakes-3-day-trek"
+},
+{
+  "id": "9408",
+  "slug": "mtirala-national-park-2-day-trek",
+  "title": "Mtirala National Park 2-Day Rainforest Trek (Tsivtskaro Trail)",
+  "badge": {
+    "en": "UNESCO Colchic Rainforest",
+    "ka": "UNESCO-ს კოლხური ტყე"
+  },
+  "seo": {
+    "en": {
+      "title": "Mtirala National Park 2-Day Trek (Tsivtskaro Trail) | MM Travel Georgia",
+      "description": "Two-day guided 16 km loop hike on the Tsivtskaro Trail in Mtirala National Park near Batumi. Walk through UNESCO Colchic rainforest, cross the river by cable car, and stay in the mountain cottage or a tent next to it."
+    },
+    "ka": {
+      "title": "მტირალას ეროვნული პარკის 2-დღიანი ტრეკინგი (ცივწყაროს ბილიკი) | MM Travel Georgia",
+      "description": "2-დღიანი 16 კმ წრიული ლაშქრობა მტირალას ეროვნულ პარკში, ცივწყაროს ბილიკზე. კოლხური სუბტროპიკული ტყე, წაბლნარის ჩანჩქერი და ღამისთევა მთის კოტეჯში ან კოტეჯთან კარავში."
+    }
+  },
+  "excerpt": "Two days on the 16 km Tsivtskaro loop in Mtirala National Park, just 45 minutes from Batumi. Hike through mossy UNESCO Colchic rainforest from 260 m to 1,250 m and spend the night in the wooden mountain cottage or in a tent right beside it.",
+  "overview": "Less than an hour inland from Batumi, the Black Sea coast gives way to one of the wettest mountain forests in Europe. Locals call it Mtirala, meaning \"the weeping mountain\", because warm sea air catches on the Adjara ridges and wraps the valleys in mist and rain for much of the year. That microclimate has kept ancient Colchic forest alive here since before the last Ice Age, earning the park UNESCO World Heritage status.\n\nThis two-day loop follows the 16 km Tsivtskaro Trail from Chakvistavi Visitor Center (260 m) up to the wooden tourist cottage at 1,250 m. Day one begins with a ride across the Chakvistskali River in a hand-pulled cable basket, passes the 15-meter Tsablnari waterfall and forest pool, then climbs steadily under sweet chestnut, boxwood, wild rhododendron, and tall oriental beech. At the top you choose how you want to spend the night: inside the wooden mountain cottage or in a tent pitched on the clearing right beside it, next to a cold spring and campfire pit.\n\nHighlights\n- Complete the 16 km Tsivtskaro loop through UNESCO-listed Colchic rainforest\n- Cross the Chakvistskali River by manual cable car and stop at Tsablnari waterfall and the forest swimming lake\n- Climb from 260 m subtropical valley forest up to 1,250 m old-growth beech groves\n- Choose your overnight setup in the calculator: wooden mountain cottage or a tent right next to the cottage\n- Easy 45-minute transfer from Batumi, with optional departures from Kutaisi or Tbilisi",
+  "duration": "2 Days / 1 Night",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "12",
+  "destinations": [
+    "Adjara",
+    "Batumi"
+  ],
+  "activities": [
+    "Trekking",
+    "Mountain Hiking",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Trekking",
+    "Multi Day Tours",
+    "Active & Trekking Holidays",
+    "Private Journeys"
+  ],
+  "difficulty": "Moderate",
+  "tags": [
+    "Mtirala National Park",
+    "Tsivtskaro Trail",
+    "Colchic Rainforest",
+    "UNESCO Georgia",
+    "Batumi Trekking",
+    "Adjara",
+    "Chakvistavi",
+    "Tsablnari Waterfall"
+  ],
+  "itinerary": "Day 1: Batumi - Chakvistavi (260 m) - Tsablnari Waterfall - Tsivtskaro Cottage (1,250 m) (~9 km, +990 m, 5-6 hrs): Morning pick-up in Batumi and a 45-minute drive up the Chakvistskali valley to Chakvistavi Visitor Center. After registering at the park office, we pull ourselves across the river in the manual cable basket and follow the mossy path past Tsablnari waterfall (15 m) and the emerald forest pool. From there the trail climbs steadily into dense chestnut, liana, and Pontic rhododendron woods before opening into tall beech forest around 1,000 m. Late afternoon arrival at Tsivtskaro tourist cottage (1,250 m), where we settle into the wooden shelter or pitch tents on the grass beside it, fill bottles from the cold mountain spring, and gather around the campfire for dinner.\n\nDay 2: Tsivtskaro Ridge (1,250 m) - Forest Loop Descent - Chakvistavi - Batumi (~7 km, -990 m, 3.5-4.5 hrs): Wake up to mist moving through the beech trees and enjoy a slow breakfast by the cottage. After a short walk to the upper forest ridge for views over the Adjara hills, we take the eastern return branch of the Tsivtskaro loop back down through quiet ravines and mountain streams to Chakvistavi. Depending on the season, there is time for a cool swim in the forest lake or homemade Adjarian khachapuri at a village family house before driving back to Batumi.",
+  "costIncludes": [
+    "Round-trip private transport from Batumi to Chakvistavi Visitor Center",
+    "GMGA-certified trekking guide for 2 days",
+    "1 night overnight stay in Tsivtskaro wooden mountain cottage or designated tent clearing next to the cottage",
+    "National park registration and manual river cable crossing"
+  ],
+  "costExcludes": [
+    "Meals on the trail (optional 4-meal trail food package available in the calculator)",
+    "Tent, sleeping pad, and sleeping bag (available for rent in the calculator)",
+    "Personal hiking boots, rain gear, and travel insurance"
+  ],
+  "faqs": [
+    {
+      "q": "Can I choose between sleeping in the cottage or in a tent?",
+      "a": "Yes. Both options are built directly into the price calculator on this page. Tsivtskaro has a simple wooden tourist cottage (capacity up to 8 inside) with a flat grassy clearing right next to it for tents, spring water, and a campfire pit."
+    },
+    {
+      "q": "How hard is the 16 km Tsivtskaro Trail?",
+      "a": "It is a solid moderate hike. Day 1 climbs roughly 990 vertical meters over 9 km on earthen forest trails, tree roots, and wooden steps that can be muddy after rain. Anyone who walks regularly and brings grippy waterproof boots will handle it well."
+    },
+    {
+      "q": "Why should I pack a good rain jacket even on a sunny morning in Batumi?",
+      "a": "Mtirala receives around 4,500 mm of rainfall per year, and passing showers or mist can roll in quickly on the mountain even when the Batumi seafront is bright and warm."
+    }
+  ],
+  "featuredImage": "/images/logo-mark.png",
+  "images": [],
+  "url": "/tour/mtirala-national-park-2-day-trek"
+},
+{
   "id": "9407",
   "slug": "akhalchala-tsekuri",
   "title": "Akhalchala & Mount Tsekuri: 4x4 Overland and Alpine Hike",

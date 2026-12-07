@@ -50,7 +50,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     difficultyLabel: { en: "Moderate - Challenging", ka: "საშუალო - მომთხოვნი" },
     overview: {
       en: "Tucked high in the untouched mountains of Lechkhumi at 1,890 m, Akhalchala feels like a corner of Georgia time quietly skipped. Beyond Lukhvano village, asphalt vanishes into a steep, rocky 4x4 mountain track climbing through deep forest into wide highland pastures, wooden summer cabins, and naturally carbonated mineral springs (Mzhave Tskali).\n\nAfter an unhurried acclimatization day exploring the alpine valley, set out on foot for a rewarding 14 km summit hike to Mount Tsekuri (3,173 m) - standing above rolling clouds with panoramic views across Lechkhumi, the Egrisi Range, and the snow-covered peaks of Svaneti.",
-      ka: "ახალჭალა ლეჩხუმის ერთ-ერთი ყველაზე მიუვალი მაღალმთიანი კურორტია (1,890 მ) — ასფალტისა და ხმაურის გარეშე, მხოლოდ ხის ქოხები, ალპური მდელოები და ბუნებრივი მჟავე წყლები.\n\nლუხვანოდან რთული 4x4 გზით ასვლისა და აკლიმატიზაციის დღის შემდეგ ფეხით ავალთ 3,173 მ ცეკურის მთაზე (~14 კმ ორმხრივი ბილიკი), საიდანაც ეგრისისა და სვანეთის მთების შთამბეჭდავი პანორამა იშლება.",
+      ka: "ახალჭალა ლეჩხუმის ერთ-ერთი ყველაზე მიუვალი მაღალმთიანი კურორტია (1,890 მ) - ასფალტისა და ხმაურის გარეშე, მხოლოდ ხის ქოხები, ალპური მდელოები და ბუნებრივი მჟავე წყლები.\n\nლუხვანოდან რთული 4x4 გზით ასვლისა და აკლიმატიზაციის დღის შემდეგ ფეხით ავალთ 3,173 მ ცეკურის მთაზე (~14 კმ ორმხრივი ბილიკი), საიდანაც ეგრისისა და სვანეთის მთების შთამბეჭდავი პანორამა იშლება.",
     },
     highlights: {
       en: [
@@ -105,7 +105,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         {
           label: "დღე 3 · 14 კმ · 3,173 მ",
           title: "ალპური ლაშქრობა ცეკურის მთაზე (3,173 მ)",
-          body: "დილით ადრე გასვლა ფეხით ახალჭალიდან ცეკურის მწვერვალზე (14 კმ ორმხრივი) — პანორამული ხედები ლეჩხუმზე, ეგრისისა და სვანეთის ქედებზე.",
+          body: "დილით ადრე გასვლა ფეხით ახალჭალიდან ცეკურის მწვერვალზე (14 კმ ორმხრივი) - პანორამული ხედები ლეჩხუმზე, ეგრისისა და სვანეთის ქედებზე.",
         },
         {
           label: "დღე 4 · დაბრუნება",
@@ -166,7 +166,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         },
         {
           q: "სჭირდება თუ არა ცეკურზე ტექნიკური მთამსვლელობის აღჭურვილობა?",
-          a: "ივლის-სექტემბერში არა — საჭიროა მხოლოდ კარგი ფიზიკური ფორმა 14 კმ მთის ბილიკისთვის.",
+          a: "ივლის-სექტემბერში არა - საჭიროა მხოლოდ კარგი ფიზიკური ფორმა 14 კმ მთის ბილიკისთვის.",
         },
         {
           q: "როგორია ახალჭალის გესთჰაუსი?",
@@ -286,7 +286,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ka: [
         {
           q: "საჭიროა თუ არა დიდი მანძილის ფეხით გავლა?",
-          a: "არა — 4x4 მანქანა პირდაპირ ადის ტბებთან და გადმოსახედებთან, ფეხით მხოლოდ მოკლე სასეირნო გაჩერებებია.",
+          a: "არა - 4x4 მანქანა პირდაპირ ადის ტბებთან და გადმოსახედებთან, ფეხით მხოლოდ მოკლე სასეირნო გაჩერებებია.",
         },
         {
           q: "შეიძლება კარვის ნაცვლად თავშესაფარში დარჩენა?",
@@ -328,7 +328,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     difficultyLabel: { en: "Easy - 4x4 Expedition", ka: "მარტივი - 4x4 ექსპედიცია" },
     overview: {
       en: "Most visitors know Georgia for snow-capped peaks - which makes Vashlovani National Park a jaw-dropping surprise. Tucked in the sun-baked southeastern corner bordering Azerbaijan, this surreal expanse of arid badlands, dry river canyons, pistachio savannahs, and clay cliffs feels like Arizona or East Africa.\n\nTravel in rugged high-clearance 4x4 vehicles (Mitsubishi Delica) through Pantishara Gorge ('City of Swallows'), Bear Gorge (Datvis Khevi), and Usakhelo Panorama down to the tranquil Alazani River floodplain at Mijniskure. Sleep in provided tents or upgrade to a riverside park cottage (+50 GEL) right in our calculator.",
-      ka: "ვაშლოვანის დაცული ტერიტორიები საქართველოს ყველაზე ეგზოტიკური მხარეა — ნახევარუდაბნო, არიდული ბედლენდები, მშრალი კანიონები და ალაზნის ჭალის ტყეები.\n\nმაღალი გამავლობის 4x4 (Mitsubishi Delica) მანქანით მოინახულებთ პანტიშარას ხეობას, დათვის ხევს, უსახელოს გადმოსახედსა და მიჯნისყურეს. კალკულატორში შეგიძლიათ აირჩიოთ თბილისიდან, ქუთაისიდან ან ბათუმიდან გასვლა და კარავი ან კოტეჯი (+50 ₾).",
+      ka: "ვაშლოვანის დაცული ტერიტორიები საქართველოს ყველაზე ეგზოტიკური მხარეა - ნახევარუდაბნო, არიდული ბედლენდები, მშრალი კანიონები და ალაზნის ჭალის ტყეები.\n\nმაღალი გამავლობის 4x4 (Mitsubishi Delica) მანქანით მოინახულებთ პანტიშარას ხეობას, დათვის ხევს, უსახელოს გადმოსახედსა და მიჯნისყურეს. კალკულატორში შეგიძლიათ აირჩიოთ თბილისიდან, ქუთაისიდან ან ბათუმიდან გასვლა და კარავი ან კოტეჯი (+50 ₾).",
     },
     highlights: {
       en: [
@@ -422,7 +422,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         },
         {
           q: "რომელი სეზონია საუკეთესო?",
-          a: "გაზაფხული (აპრილი-ივნისი) და შემოდგომა (სექტემბერი-ნოემბერი) — ზაფხულის შუაში ძალიან ცხელა.",
+          a: "გაზაფხული (აპრილი-ივნისი) და შემოდგომა (სექტემბერი-ნოემბერი) - ზაფხულის შუაში ძალიან ცხელა.",
         },
         {
           q: "თბილისიდან უფრო იაფია გასვლა?",
@@ -614,7 +614,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     difficultyLabel: { en: "Moderate - Private Premium 4x4", ka: "საშუალო - პრემიუმ 4x4" },
     overview: {
       en: "Designed for travelers who want wild Caucasus off-road adventure without sacrificing comfort, this flagship 9-day expedition unites three iconic regions in one seamless loop from Tbilisi. Travel in premium high-clearance 4x4 SUVs (max 4 guests per vehicle) led by an experienced GMGA driver-guide.\n\nCross the dramatic Abano Pass (2,926 m) into medieval Tusheti, hike to mirror-like Oreti Lake and the towering spires of Juta Valley, unwind in Kakheti's ancient qvevri wine country, and finish beneath Mount Kazbek (5,054 m) - with 8 nights in handpicked boutique hotels and authentic mountain guesthouses.",
-      ka: "ეს 9-დღიანი ფლაგმანური 4x4 ექსპედიცია აერთიანებს ველურ კავკასიონს და პრემიუმ კომფორტს. პრემიუმ 4x4 ჯიპებით (მაქს. 4 სტუმარი მანქანაში) და GMGA მძღოლი-გიდით მოივლით საქართველოს სამ ყველაზე შთამბეჭდავ მხარეს.\n\nგელოდებათ აბანოს უღელტეხილი (2,926 მ), თუშეთის კოშკები და ორეთის ტბა, კახეთის ქვევრის მარნები, ჯუთის ჭაუხები და ყაზბეგი — 8 ღამე რჩეულ ბუტიკ სასტუმროებსა და მთის გესთჰაუსებში.",
+      ka: "ეს 9-დღიანი ფლაგმანური 4x4 ექსპედიცია აერთიანებს ველურ კავკასიონს და პრემიუმ კომფორტს. პრემიუმ 4x4 ჯიპებით (მაქს. 4 სტუმარი მანქანაში) და GMGA მძღოლი-გიდით მოივლით საქართველოს სამ ყველაზე შთამბეჭდავ მხარეს.\n\nგელოდებათ აბანოს უღელტეხილი (2,926 მ), თუშეთის კოშკები და ორეთის ტბა, კახეთის ქვევრის მარნები, ჯუთის ჭაუხები და ყაზბეგი - 8 ღამე რჩეულ ბუტიკ სასტუმროებსა და მთის გესთჰაუსებში.",
     },
     highlights: {
       en: [
@@ -681,7 +681,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ka: [
         { q: "რამდენი ადამიანი ჯდება ერთ 4x4 მანქანაში?", a: "კომფორტისთვის თითო პრემიუმ 4x4 SUV-ში მაქსიმუმ 4 სტუმარი ჯდება. 5-8 ადამიანზე ავტომატურად ემატება მეორე მანქანა." },
         { q: "შეგვიძლია უფრო ბიუჯეტური საოჯახო სასტუმროების არჩევა?", a: "დიახ, კალკულატორში „განთავსების ტიპში“ აირჩიეთ სტანდარტული საოჯახო სასტუმრო." },
-        { q: "საჭიროა თუ არა მძიმე ლაშქრობის გამოცდილება?", a: "არა — ყველა ლაშქრობის ტემპი და სიგრძე სრულად მოქნილია." },
+        { q: "საჭიროა თუ არა მძიმე ლაშქრობის გამოცდილება?", a: "არა - ყველა ლაშქრობის ტემპი და სიგრძე სრულად მოქნილია." },
       ],
     },
   },
@@ -718,7 +718,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     difficultyLabel: { en: "Challenging - Off-Piste / Touring", ka: "მომთხოვნი - სქი-ტურინგი" },
     overview: {
       en: "Sitting high on the southern slopes of the Greater Caucasus at 2,200 to 3,279 meters, Gudauri offers vast, treeless alpine bowls and world-class powder just two hours from Tbilisi. Whether you want lift-assisted freeride laps off Kudebi and Sadzele or pure skin-up ski touring in the quiet Kobi and Bidara valleys, your certified IFMGA / GMGA ski guide selects the safest snowpack and freshest lines of the day.\n\nAlready staying in Gudauri? Choose 'Meet in Gudauri' in our calculator for guide-only pricing, and optionally add a ski pass, touring/splitboard kit, or avalanche transceiver set.",
-      ka: "გუდაური (2,200–3,279 მ) კავკასიონის ერთ-ერთი საუკეთესო ფრირაიდისა და სქი-ტურინგის ზონაა თბილისიდან სულ 2 საათის სავალზე. IFMGA / GMGA სერტიფიცირებული სქი-გიდი ამინდისა და ზვავსაშიშროების გათვალისწინებით შეგირჩევთ დღის საუკეთესო ხელუხლებელ ფერდობებს კუდების, საძელეს ან ბიდარას ხეობაში.\n\nთუ უკვე გუდაურში იმყოფებით, კალკულატორში აირჩიეთ „შეხვედრა გუდაურში“ და სურვილისამებრ დაამატეთ სქი-პასი და აღჭურვილობის ქირაობა.",
+      ka: "გუდაური (2,200-3,279 მ) კავკასიონის ერთ-ერთი საუკეთესო ფრირაიდისა და სქი-ტურინგის ზონაა თბილისიდან სულ 2 საათის სავალზე. IFMGA / GMGA სერტიფიცირებული სქი-გიდი ამინდისა და ზვავსაშიშროების გათვალისწინებით შეგირჩევთ დღის საუკეთესო ხელუხლებელ ფერდობებს კუდების, საძელეს ან ბიდარას ხეობაში.\n\nთუ უკვე გუდაურში იმყოფებით, კალკულატორში აირჩიეთ „შეხვედრა გუდაურში“ და სურვილისამებრ დაამატეთ სქი-პასი და აღჭურვილობის ქირაობა.",
     },
     highlights: {
       en: [
@@ -744,7 +744,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
       ka: [
         { label: "07:00 - გასვლა", title: "თბილისი -> გუდაური (ან 09:00 შეხვედრა კურორტზე)", body: "ზამთრის 4x4 ტრანსფერი თბილისიდან ან შეხვედრა გუდაურის გონდოლასთან." },
-        { label: "09:30 - სრიალი", title: "ზვავის ინსტრუქტაჟი და ფრირაიდი / სქი-ტურინგი", body: "ბიპერების შემოწმება, გახურება და ხელუხლებელი ფაუდერის ხაზები 2,500–3,279 მ სიმაღლეზე." },
+        { label: "09:30 - სრიალი", title: "ზვავის ინსტრუქტაჟი და ფრირაიდი / სქი-ტურინგი", body: "ბიპერების შემოწმება, გახურება და ხელუხლებელი ფაუდერის ხაზები 2,500-3,279 მ სიმაღლეზე." },
         { label: "16:00 - დაბრუნება", title: "ფინალური დაშვება და დაბრუნება თბილისში", body: "სასრიალო დღის დასრულება, დასვენება და საღამოს დაბრუნება თბილისში (~19:00)." },
       ],
     },
@@ -768,7 +768,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
       ka: [
         { q: "რა დონის სრიალია საჭირო?", a: "თავდაჯერებული სრიალი წითელ/შავ ტრასებზე და გაუკვალავ თოვლში მართვის საბაზისო უნარი." },
-        { q: "სავალდებულოა თუ არა ზვავსაწინააღმდეგო კომპლექტი?", a: "დიახ — ბიპერი, ნიჩაბი და ზონდი სავალდებულოა (შეგიძლიათ იქირაოთ კალკულატორში)." },
+        { q: "სავალდებულოა თუ არა ზვავსაწინააღმდეგო კომპლექტი?", a: "დიახ - ბიპერი, ნიჩაბი და ზონდი სავალდებულოა (შეგიძლიათ იქირაოთ კალკულატორში)." },
         { q: "რატომ არის 1 გიდზე მაქსიმუმ 4 ადამიანი?", a: "IFMGA საერთაშორისო უსაფრთხოების სტანდარტით 1 სქი-გიდს მაქსიმუმ 4 მოთხილამურე მიჰყავს; 5-8 ადამიანზე ავტომატურად ემატება მე-2 გიდი." },
       ],
     },
@@ -802,7 +802,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     difficultyLabel: { en: "Challenging - Backcountry Expedition", ka: "მომთხოვნი - სქი-ექსპედიცია" },
     overview: {
       en: "Upper Svaneti is one of the last true frontiers of European ski touring - towering 4,500-5,000 m peaks, medieval tower villages buried in snow, and endless 1,200+ meter vertical powder descents with virtually zero lift queues.\n\nOver 6 guided ski days (8 days / 7 nights total) led by certified IFMGA / GMGA local mountain guides (strict 1:4 ratio), warm up on Tetnuldi's 3,100 m freeride bowls, skin into Laila Pass and Koruldi alpine ridges, ski toward Chalaadi glacier valley, and finish with unforgettable runs off Latpari Pass (3,400 m) above UNESCO Ushguli.",
-      ka: "ზემო სვანეთი ევროპის ერთ-ერთი საუკეთესო სქი-ტურინგის მხარეა — 4,500–5,000 მ მწვერვალები, თოვლით დაფარული კოშკოვანი სოფლები და 1,200+ მეტრიანი გაუკვალავი დაშვებები.\n\n6 სასრიალო დღის განმავლობაში (სულ 8 დღე / 7 ღამე) IFMGA / GMGA გიდებთან ერთად მოივლით თეთნულდს, ლაილას უღელტეხილს, ქორულდს, ჭალაადის ხეობასა და უშგულის ლატფარის უღელტეხილს (3,400 მ).",
+      ka: "ზემო სვანეთი ევროპის ერთ-ერთი საუკეთესო სქი-ტურინგის მხარეა - 4,500-5,000 მ მწვერვალები, თოვლით დაფარული კოშკოვანი სოფლები და 1,200+ მეტრიანი გაუკვალავი დაშვებები.\n\n6 სასრიალო დღის განმავლობაში (სულ 8 დღე / 7 ღამე) IFMGA / GMGA გიდებთან ერთად მოივლით თეთნულდს, ლაილას უღელტეხილს, ქორულდს, ჭალაადის ხეობასა და უშგულის ლატფარის უღელტეხილს (3,400 მ).",
     },
     highlights: {
       en: [
@@ -815,7 +815,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ka: [
         "6 სრული სასრიალო დღე: თეთნულდი, ლაილა, ქორულდი, ჭალაადი და უშგული",
         "IFMGA / GMGA სერტიფიცირებული სქი-გიდები (უსაფრთხოების სტანდარტი 1:4)",
-        "1,000–1,500 მ ვერტიკალური დაშვებები შუასაუკუნეების სოფლებში",
+        "1,000-1,500 მ ვერტიკალური დაშვებები შუასაუკუნეების სოფლებში",
         "7 ღამე მესტიის, უშგულის გესთჰაუსებსა და მთის ქოხში ორჯერადი კვებით",
         "ყველა შიდა ზამთრის 4x4 შატლი შედის; ტრანსფერი და აღჭურვილობა კალკულატორში",
       ],
@@ -870,7 +870,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
       ka: [
         { q: "რომელი თვეა საუკეთესო სვანეთში სქი-ტურინგისთვის?", a: "თებერვალი და მარტი ღრმა ფაუდერისთვის, მარტის ბოლო - აპრილი კი გრძელი მზიანი დღეებისა და გაზაფხულის თოვლისთვის." },
-        { q: "რამდენ ვერტიკალურ მეტრს ვკრეფთ დღეში?", a: "საშუალოდ 900–1,400 მ დღეში, თოვლის მდგომარეობისა და ჯგუფის ტემპის მიხედვით." },
+        { q: "რამდენ ვერტიკალურ მეტრს ვკრეფთ დღეში?", a: "საშუალოდ 900-1,400 მ დღეში, თოვლის მდგომარეობისა და ჯგუფის ტემპის მიხედვით." },
         { q: "შესაძლებელია აღჭურვილობის ქირაობა?", a: "დიახ, პირდაპირ კალკულატორში შეგიძლიათ მონიშნოთ სქი-ტურისა და ზვავსაწინააღმდეგო კომპლექტის ქირაობა." },
       ],
     },
@@ -904,7 +904,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
     difficultyLabel: { en: "Challenging - Multi-Peak Touring", ka: "მომთხოვნი - 7 მწვერვალი" },
     overview: {
       en: "Our most comprehensive winter ski-touring expedition in Georgia. With 7 full backcountry ski days across 9 days / 8 nights, you gain the weather flexibility and range to link Svaneti's classic summits from Becho and Mestia all the way to snowbound UNESCO Ushguli.\n\nTargets include Mt. Detsil, Guli Pass beneath Mount Ushba, Laila Pass, Mt. Cherinda, Tetnuldi powder bowls, Mt. Guro, and sweeping runs off Latpari Pass (3,400 m) - all supported by IFMGA / GMGA certified ski guides (max 1:4), dedicated winter 4x4 shuttles, and warm Svan guesthouses.",
-      ka: "სვანეთის ყველაზე სრული ზამთრის სქი-ტურინგ ექსპედიცია — 9 დღე (8 ღამე) და 7 სრული სასრიალო დღე, რაც გაძლევთ იდეალურ მოქნილობას ამინდის მიხედვით საუკეთესო მწვერვალების ასარჩევად.\n\nპროგრამა მოიცავს დეცილს, გულის უღელტეხილს, ლაილას, ჩერინდას, თეთნულდს, გუროსა და ლატფარის უღელტეხილს (3,400 მ) IFMGA / GMGA სქი-გიდებთან და ზამთრის 4x4 შატლთან ერთად.",
+      ka: "სვანეთის ყველაზე სრული ზამთრის სქი-ტურინგ ექსპედიცია - 9 დღე (8 ღამე) და 7 სრული სასრიალო დღე, რაც გაძლევთ იდეალურ მოქნილობას ამინდის მიხედვით საუკეთესო მწვერვალების ასარჩევად.\n\nპროგრამა მოიცავს დეცილს, გულის უღელტეხილს, ლაილას, ჩერინდას, თეთნულდს, გუროსა და ლატფარის უღელტეხილს (3,400 მ) IFMGA / GMGA სქი-გიდებთან და ზამთრის 4x4 შატლთან ერთად.",
     },
     highlights: {
       en: [
@@ -915,7 +915,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
         "Dedicated winter 4x4 shuttles throughout Svaneti + optional Kutaisi/Tbilisi transfers",
       ],
       ka: [
-        "7 სრული სასრიალო დღე სვანეთის საუკეთესო მწვერვალებზე (1,300–3,400 მ)",
+        "7 სრული სასრიალო დღე სვანეთის საუკეთესო მწვერვალებზე (1,300-3,400 მ)",
         "IFMGA / GMGA სერტიფიცირებული სქი-გიდები (1:4 უსაფრთხოების სტანდარტი)",
         "ბეჩოს, მესტიის, თეთნულდისა და უშგულის სრული ზამთრის მარშრუტი",
         "8 ღამე თბილ სვანურ სასტუმროებში ორჯერადი კვებით",

@@ -3,10 +3,10 @@ import { allTourEditorials, getTourEditorial } from "@/data/tourEditorial";
 import { tours } from "@/data/tours";
 import { getTourMeta, parseTourContent } from "@/data/tourMeta";
 
-describe("All 34 tours editorial content & metadata", () => {
-  it("covers every single tour in the catalog (34/34) with complete bilingual content, specs, itineraries and FAQs", () => {
-    expect(tours).toHaveLength(34);
-    expect(Object.keys(allTourEditorials)).toHaveLength(34);
+describe("All 36 tours editorial content & metadata", () => {
+  it("covers every single tour in the catalog (36/36) with complete bilingual content, specs, itineraries and FAQs", () => {
+    expect(tours).toHaveLength(36);
+    expect(Object.keys(allTourEditorials)).toHaveLength(36);
 
     for (const tour of tours) {
       const editorial = getTourEditorial(tour.slug);
@@ -36,5 +36,10 @@ describe("All 34 tours editorial content & metadata", () => {
     expect(getTourMeta("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek").familyFriendly).toBe(true);
     expect(getTourMeta("kakhisi-lake-trek").days).toBe(2);
     expect(getTourMeta("kakhisi-lake-trek").difficulty).toBe("moderate");
+  });
+
+  it("never uses em-dashes or en-dashes in any tour editorial content", () => {
+    const serialized = JSON.stringify(allTourEditorials);
+    expect(serialized).not.toMatch(/[\u2013\u2014]/);
   });
 });

@@ -16,14 +16,28 @@ describe("trekking & overland pricing", () => {
     expect([guidesFor(6), guidesFor(7), guidesFor(12), guidesFor(13), guidesFor(18)]).toEqual([1, 2, 2, 3, 3]);
   });
 
-  it("covers all 10 trekking + 5 overland + 9 cultural + 3 ski expedition tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
-    expect(Object.keys(tourPricingInputs)).toHaveLength(27);
+  it("covers all 12 trekking + 5 overland + 9 cultural + 3 ski expedition tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
+    expect(Object.keys(tourPricingInputs)).toHaveLength(29);
     for (const input of Object.values(tourPricingInputs)) {
       expect(input.minGroup ?? 2).toBe(2);
     }
     expect(getPricingTable("canyoning-lekhidari-canyon")).toBeNull();
     expect(getPricingTable("rafting-in-kutaisi-city")).toBeNull();
     expect(getPricingTable("authentic-racha-village-life-in-ghebi")).toBeNull();
+
+    // Mtirala 2-day trek: cottage vs tent next to cottage, no horses
+    const mtiralaInput = getTourPricingInput("mtirala-national-park-2-day-trek")!;
+    expect(mtiralaInput.allowsHorse).toBe(false);
+    const mtiralaCottage = getTourPriceForPax("mtirala-national-park-2-day-trek", 4, { accommodationId: "cottage" })!;
+    const mtiralaTent = getTourPriceForPax("mtirala-national-park-2-day-trek", 4, { accommodationId: "tent" })!;
+    expect(mtiralaTent.perPersonGel).toBeLessThan(mtiralaCottage.perPersonGel);
+
+    // Okrotskali 3-day hard trek: distance-scaled Kutaisi < Batumi < Tbilisi
+    const okrKutaisi = getTourPriceForPax("okrotskali-lakes-3-day-trek", 4, { variantId: "kutaisi" })!;
+    const okrBatumi = getTourPriceForPax("okrotskali-lakes-3-day-trek", 4, { variantId: "batumi" })!;
+    const okrTbilisi = getTourPriceForPax("okrotskali-lakes-3-day-trek", 4, { variantId: "tbilisi" })!;
+    expect(okrBatumi.perPersonGel).toBeGreaterThan(okrKutaisi.perPersonGel);
+    expect(okrTbilisi.perPersonGel).toBeGreaterThan(okrBatumi.perPersonGel);
   });
 
   it("applies user base rates for a 1-day local hike (Koruldi foot, 2 pax)", () => {

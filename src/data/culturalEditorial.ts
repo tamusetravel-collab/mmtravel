@@ -67,7 +67,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "Cultural & culinary travelers, families, and groups (6-30) craving authentic Georgian village life, bread baking, wine, horseback rides, and unhurried mountain beauty.",
-        ka: "კულტურის, გასტრონომიისა და slow travel-ის მოყვარული ჯგუფებისთვის (6-30 ადამ.) — ნამდვილი რაჭული სოფლის ცხოვრება და მასტერკლასები.",
+        ka: "კულტურის, გასტრონომიისა და slow travel-ის მოყვარული ჯგუფებისთვის (6-30 ადამ.) - ნამდვილი რაჭული სოფლის ცხოვრება და მასტერკლასები.",
       },
       cardChip: { en: "7 Days · Slow Travel · Ghebi", ka: "7 დღე · ზემო რაჭა · ღები" },
     },
@@ -83,7 +83,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Easy - Slow Travel & Family Friendly", ka: "მარტივი - Slow Travel და ოჯახური" },
     overview: {
       en: "Step off the tourist highway into Upper Racha's remote Rioni River gorge and experience Georgian mountain life from the inside. In the 5,000-year-old village of Ghebi (1,350 m), guests aren't passive observers - you bake fresh bread in clay tone ovens, forage wild herbs and mountain teas, cook traditional Rachian dishes with your host family, ride horses across alpine meadows, and explore forgotten villages like Gona, Chiora, and Notsara by 4x4.\n\nEverything is full-board and deeply personal - authentic 'simple luxury' designed for private or semi-private groups of 6 to 30 travelers.",
-      ka: "„ავთენტური რაჭა“ არის 7-დღიანი slow travel პროგრამა ზემო რაჭის უძველეს სოფელ ღებში (1,350 მ). აქ სტუმრები მხოლოდ დამკვირვებლები არ არიან — ადგილობრივ ოჯახებთან ერთად აცხობენ თონის პურს, ამზადებენ რაჭულ კერძებს, კრეფენ მთის ჩაის მცენარეებს, ჯირითობენ ალპურ მდელოებზე და 4x4-ით სტუმრობენ გონას, ჭიორასა და ნოწარას.\n\nფორმატი: სრული კვება (Full Board), კერძო ან ჯგუფური გამგზავრება 6-დან 30 ადამიანამდე.",
+      ka: "„ავთენტური რაჭა“ არის 7-დღიანი slow travel პროგრამა ზემო რაჭის უძველეს სოფელ ღებში (1,350 მ). აქ სტუმრები მხოლოდ დამკვირვებლები არ არიან - ადგილობრივ ოჯახებთან ერთად აცხობენ თონის პურს, ამზადებენ რაჭულ კერძებს, კრეფენ მთის ჩაის მცენარეებს, ჯირითობენ ალპურ მდელოებზე და 4x4-ით სტუმრობენ გონას, ჭიორასა და ნოწარას.\n\nფორმატი: სრული კვება (Full Board), კერძო ან ჯგუფური გამგზავრება 6-დან 30 ადამიანამდე.",
     },
     highlights: {
       en: [
@@ -224,7 +224,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "First-time visitors to Georgia, wine enthusiasts, and couples seeking UNESCO cathedrals, Old Tbilisi charm, and 8,000-year-old Kakheti qvevri winemaking.",
-        ka: "საქართველოს პირველი სტუმრებისთვის, ღვინის მოყვარულთათვის და წყვილებისთვის — ძველი თბილისი, მცხეთა და კახეთის მარნები.",
+        ka: "საქართველოს პირველი სტუმრებისთვის, ღვინის მოყვარულთათვის და წყვილებისთვის - ძველი თბილისი, მცხეთა და კახეთის მარნები.",
       },
       cardChip: { en: "4 Days · Wine & UNESCO", ka: "4 დღე · ღვინო და იუნესკო" },
     },
@@ -313,7 +313,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Easy - Year-Round Mountain & City", ka: "მარტივი - მთელი წელი" },
     overview: {
       en: "Most day trips rush Kazbegi in a blur of highway hours. Staying two full nights in Stepantsminda lets you watch sunrise light hit Mount Kazbek (5,054 m) and explore far beyond Gergeti Trinity Church - reaching Gveleti Waterfalls, dramatic Dariali Gorge, and Sno Valley by 4WD.\n\nCombined with Old Tbilisi, UNESCO Mtskheta, Ananuri Fortress, and TBS airport transfers, this 5-day private itinerary is effortless in every season.",
-      ka: "ყაზბეგში 2 სრული ღამისთევა გაძლევთ საშუალებას, აჩქარების გარეშე დატკბეთ მყინვარწვერის (5,054 მ) ხედებით და 4WD ექსკურსიებით მოინახულოთ გერგეტის სამება, გველეთის ჩანჩქერები და დარიალის ხეობა — ძველ თბილისთან და იუნესკოს მცხეთასთან ერთად.",
+      ka: "ყაზბეგში 2 სრული ღამისთევა გაძლევთ საშუალებას, აჩქარების გარეშე დატკბეთ მყინვარწვერის (5,054 მ) ხედებით და 4WD ექსკურსიებით მოინახულოთ გერგეტის სამება, გველეთის ჩანჩქერები და დარიალის ხეობა - ძველ თბილისთან და იუნესკოს მცხეთასთან ერთად.",
     },
     highlights: {
       en: [
@@ -382,7 +382,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
     },
     excerpt: {
       en: "Journey from the subtropical Black Sea coast up the dramatic Enguri Gorge to Mestia and UNESCO-listed Ushguli (2,100 m) with 4WD excursions included.",
-      ka: "5-დღიანი მოგზაურობა ბათუმიდან ენგურის ხეობით მესტიასა და იუნესკოს უშგულში (2,100 მ) — 4WD ექსკურსიებით და სასტუმროებით.",
+      ka: "5-დღიანი მოგზაურობა ბათუმიდან ენგურის ხეობით მესტიასა და იუნესკოს უშგულში (2,100 მ) - 4WD ექსკურსიებით და სასტუმროებით.",
     },
     duration: { en: "5 Days / 4 Nights", ka: "5 დღე / 4 ღამე" },
     difficultyLabel: { en: "Easy - Mountain Sightseeing", ka: "მარტივი - სამთო კულტურული" },
@@ -447,7 +447,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "Families and leisure travelers flying into Kutaisi (KUT) wanting a complete 7-day mountains-to-Black-Sea holiday with mineral springs, caves, canyons, and coast.",
-        ka: "ქუთაისის აეროპორტში ჩამოფრენილი ოჯახებისა და მოგზაურებისთვის — 7-დღიანი დასვენება მთიდან შავ ზღვამდე (ბორჯომი, ბაკურიანი, მარტვილი, ბათუმი).",
+        ka: "ქუთაისის აეროპორტში ჩამოფრენილი ოჯახებისა და მოგზაურებისთვის - 7-დღიანი დასვენება მთიდან შავ ზღვამდე (ბორჯომი, ბაკურიანი, მარტვილი, ბათუმი).",
       },
       cardChip: { en: "7 Days · Mountains to Sea", ka: "7 დღე · მთიდან ზღვამდე" },
     },
@@ -526,7 +526,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "Families and year-round travelers flying into Tbilisi wanting both the Greater Caucasus (Kazbegi) and the pine spa resorts of Borjomi & Bakuriani.",
-        ka: "თბილისში ჩამოფრენილი ოჯახებისა და მოგზაურებისთვის — დიდი კავკასიონი (ყაზბეგი) და ბორჯომ-ბაკურიანის კურორტები ერთ 7-დღიან ტურში.",
+        ka: "თბილისში ჩამოფრენილი ოჯახებისა და მოგზაურებისთვის - დიდი კავკასიონი (ყაზბეგი) და ბორჯომ-ბაკურიანის კურორტები ერთ 7-დღიან ტურში.",
       },
       cardChip: { en: "7 Days · Caucasus & Resorts", ka: "7 დღე · კავკასიონი და კურორტები" },
     },
@@ -542,7 +542,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Easy - Year-Round Family Classic", ka: "მარტივი - მთელი წელი" },
     overview: {
       en: "Experience both the Greater and Lesser Caucasus in one effortless 7-day private journey starting and ending at Tbilisi International Airport. Begin in atmospheric Old Tbilisi and UNESCO Mtskheta, ascend the Georgian Military Highway to Stepantsminda for a 4WD visit to Gergeti Trinity Church beneath Mount Kazbek (5,054 m), then unwind amid the healing pine forests of Borjomi and alpine Bakuriani.",
-      ka: "7-დღიანი კომფორტული მოგზაურობა თბილისიდან, რომელიც აერთიანებს დიდ კავკასიონს (ყაზბეგი, გერგეტის სამება) და მცირე კავკასიონის კურორტებს (ბორჯომი და ბაკურიანი) — ძველ თბილისთან და იუნესკოს მცხეთასთან ერთად.",
+      ka: "7-დღიანი კომფორტული მოგზაურობა თბილისიდან, რომელიც აერთიანებს დიდ კავკასიონს (ყაზბეგი, გერგეტის სამება) და მცირე კავკასიონის კურორტებს (ბორჯომი და ბაკურიანი) - ძველ თბილისთან და იუნესკოს მცხეთასთან ერთად.",
     },
     highlights: {
       en: [
@@ -601,7 +601,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
       fitnessLevel: 1,
       whoIsItFor: {
         en: "Travelers flying into Batumi (BUS) wanting equal parts Black Sea relaxation (3 nights) and high Caucasus tower villages in Svaneti (3 nights).",
-        ka: "ბათუმში ჩამოფრენილი სტუმრებისთვის — იდეალური ბალანსი: 3 ღამე შავ ზღვაზე (ბათუმი, მახუნცეთი) და 3 ღამე ზემო სვანეთში (მესტია, უშგული).",
+        ka: "ბათუმში ჩამოფრენილი სტუმრებისთვის - იდეალური ბალანსი: 3 ღამე შავ ზღვაზე (ბათუმი, მახუნცეთი) და 3 ღამე ზემო სვანეთში (მესტია, უშგული).",
       },
       cardChip: { en: "7 Days · Batumi + Svaneti", ka: "7 დღე · ბათუმი + სვანეთი" },
     },
@@ -696,7 +696,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
     difficultyLabel: { en: "Easy - Family & Year-Round", ka: "მარტივი - ოჯახური · მთელი წელი" },
     overview: {
       en: "An effortless 7-day loop from Batumi blending coastal warmth, emerald canyons, underground caves, and pine-mountain resorts. With 4WD excursions included in BOTH Martvili and Borjomi, plus 6 nights across Batumi, Kutaisi, and Bakuriani, every day brings fresh scenery with zero long-distance fatigue.",
-      ka: "კომფორტული 7-დღიანი წრიული ტური ბათუმიდან — აერთიანებს ზღვის სანაპიროს, მარტვილის კანიონსა და ბორჯომის 4WD ექსკურსიებს, პრომეთეს მღვიმესა და ბაკურიანის მთის ჰაერს.",
+      ka: "კომფორტული 7-დღიანი წრიული ტური ბათუმიდან - აერთიანებს ზღვის სანაპიროს, მარტვილის კანიონსა და ბორჯომის 4WD ექსკურსიებს, პრომეთეს მღვიმესა და ბაკურიანის მთის ჰაერს.",
     },
     highlights: {
       en: [
@@ -767,7 +767,7 @@ export const culturalEditorial: Record<string, TourEditorialContent> = {
     },
     excerpt: {
       en: "Our complete east-to-west Georgia masterpiece: Old Tbilisi, Kakheti wine valley, High Caucasus Kazbegi, Borjomi & Rabati Castle, Prometheus Cave, Martvili Canyon & Black Sea Batumi - with main tickets & airport transfers included.",
-      ka: "სრული 10-დღიანი მარშრუტი აღმოსავლეთიდან შავ ზღვამდე: თბილისი, მცხეთა, კახეთი, ყაზბეგი, ბორჯომი, რაბათი, პრომეთე, მარტვილი და ბათუმი — მთავარი ბილეთებით და ტრანსფერებით.",
+      ka: "სრული 10-დღიანი მარშრუტი აღმოსავლეთიდან შავ ზღვამდე: თბილისი, მცხეთა, კახეთი, ყაზბეგი, ბორჯომი, რაბათი, პრომეთე, მარტვილი და ბათუმი - მთავარი ბილეთებით და ტრანსფერებით.",
     },
     duration: { en: "10 Days / 9 Nights", ka: "10 დღე / 9 ღამე" },
     difficultyLabel: { en: "Easy - Complete Grand Circuit", ka: "მარტივი - სრული მარშრუტი" },

@@ -13,6 +13,10 @@ import { vashlovaniPreviewMap } from "@/data/vashlovaniTourImages";
 import { tobavarchkhiliPreviewMap } from "@/data/tobavarchkhiliImages";
 import { winterTourPreviewMap } from "@/data/winterTourImages";
 import { svanetiPreviewMap } from "@/data/svanetiTourImages";
+import { mtiralaPreviewMap } from "@/data/mtiralaTourImages";
+import { okrotskaliPreviewMap } from "@/data/okrotskaliTourImages";
+import { georgiaFourByFourPreviewMap } from "@/data/georgiaFourByFourTourImages";
+import { svanetiSkiPreviewMap } from "@/data/svanetiSkiTourImages";
 
 const allPreviewMaps: Record<string, string> = {
   ...culturalToursPreviewMap,
@@ -30,6 +34,10 @@ const allPreviewMaps: Record<string, string> = {
   ...tobavarchkhiliPreviewMap,
   ...winterTourPreviewMap,
   ...svanetiPreviewMap,
+  ...mtiralaPreviewMap,
+  ...okrotskaliPreviewMap,
+  ...georgiaFourByFourPreviewMap,
+  ...svanetiSkiPreviewMap,
 };
 
 export const getTourPreview = (src: string) => allPreviewMaps[src] ?? src;
