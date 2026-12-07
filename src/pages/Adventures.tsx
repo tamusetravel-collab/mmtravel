@@ -35,7 +35,7 @@ const Adventures = () => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/60 to-black/40" />
-        <div className="container-luxe relative z-10 pb-12 pt-28 md:pb-14 md:pt-34">
+        <div className="container-luxe relative z-10 pb-12 pt-28 md:pb-14 md:pt-36">
           <span className="inline-flex rounded-full border border-white/25 bg-black/55 backdrop-blur-md px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-amber-300 mb-3">
             {t({ en: "8 Adventure Categories", ka: "8 მიმართულება" })}
           </span>

@@ -364,7 +364,7 @@ const Home = () => {
               </Link>
             </div>
 
-            <div className="mt-4 grid gap-3.5 md:grid-cols-3">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {seasonTours.map((tr) => {
                 const loc = localizeTour(tr, lang);
                 const meta = getTourMeta(tr.slug);
@@ -372,21 +372,21 @@ const Home = () => {
                   <Link
                     key={tr.slug}
                     to={`/tours/${tr.slug}`}
-                    className="group flex items-center gap-3.5 rounded-xl border border-border bg-background/60 p-3 transition-all hover:border-gold/50 hover:bg-background"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-border bg-background/70 transition-all hover:border-gold/50 hover:shadow-md"
                   >
-                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                       <TourImage
                         src={getTourImage(tr.slug, tr.featuredImage)}
                         alt={loc.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="min-w-0 flex-1">
+                    <div className="p-3.5">
                       <p className="line-clamp-2 text-sm font-semibold leading-snug text-foreground group-hover:text-gold transition-colors">
                         {loc.title}
                       </p>
-                      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                         <span>{loc.duration}</span>
                         {meta.difficulty && (
                           <>
