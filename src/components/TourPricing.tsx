@@ -170,6 +170,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
 
   const isOverland = input.category === "overland";
   const isCultural = input.category === "cultural";
+  const isExpedition = input.category === "expedition";
 
   const toggleAddon = (id: string) => {
     setSelectedAddonIds((prev) =>
@@ -181,6 +182,12 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   const lowestInSelection = Math.min(...rows.map((r) => getRowAmount(r, currency).perPerson));
 
   const staffLabel = (r: typeof activeRow) => {
+    if (isExpedition) {
+      return t({
+        en: r.guides === 1 ? "1 IFMGA / GMGA ski guide (max 1:4)" : `${r.guides} IFMGA / GMGA ski guides (1:4 ratio)`,
+        ka: `${r.guides} IFMGA / GMGA სქი-გიდი (1:4 უსაფრთხოების წესი)`,
+      });
+    }
     if (isCultural) {
       if (r.withoutGuide) {
         return t({ en: "Private car + Driver only", ka: "მხოლოდ ტრანსპორტი + მძღოლი" });
@@ -775,6 +782,15 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
               {t({
                 en: "No horse support is available on the Kelitsadi route - participants carry their own backpacks.",
                 ka: "ყელიწადის მარშრუტზე ცხენით გადაადგილება არ ხორციელდება - მონაწილეები საკუთარ ბარგს თავად ატარებენ.",
+              })}
+            </li>
+          )}
+          {isExpedition && (
+            <li>
+              -{" "}
+              {t({
+                en: "Backcountry ski touring always requires certified IFMGA / GMGA ski guide(s) at a maximum 1:4 guide-to-skier safety ratio.",
+                ka: "სქი-ტურინგი ზვავსაშიშ ზონაში ყოველთვის მოითხოვს IFMGA / GMGA სერტიფიცირებულ სქი-გიდს (უსაფრთხოების სტანდარტი: მაქს. 4 მოთხილამურე 1 გიდზე).",
               })}
             </li>
           )}

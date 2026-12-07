@@ -1,12 +1,12 @@
 /**
  * Shared tour pricing engine - single source of base cost inputs (GEL).
- * Covers Trekking (10 tours), Overland 4x4 (5 tours), and Cultural & Wine (9 tours).
+ * Covers Trekking (10), Overland 4x4 (5), Cultural & Wine (9), and Mountain Expeditions / Ski Touring (3).
  * Change any base rate here and every tour & calculator updates automatically.
  */
 
 export type CurrencyCode = "GEL" | "USD" | "EUR";
 export type RoadType = "highway" | "mixed" | "mountain";
-export type PricingCategory = "trekking" | "overland" | "cultural";
+export type PricingCategory = "trekking" | "overland" | "cultural" | "expedition";
 
 export interface BilingualText {
   en: string;
@@ -20,6 +20,8 @@ export const PRICING_CONFIG = {
   overlandDriverGuidePerDay: 350, // GMGA-certified overland driver-guide per vehicle per day
   culturalDriverGuidePerDay: 300, // Licensed cultural driver-guide for 2-4 pax (sedan/minivan)
   culturalGuidePerDay: 260, // Licensed English-speaking cultural guide for 5+ pax
+  skiGuidePerDay: 550, // GMGA/IFMGA backcountry ski guide per ski day
+  skiGuideMaxPax: 4, // Strict backcountry safety ratio: max 4 skiers per guide
   guideThresholds: [6, 12, 18] as readonly number[], // 1-6 = 1 guide, 7-12 = 2, 13-18 = 3
   driverFeePerDay: 200, // Driver-only daily fee per active transport day
   staffExpensesPerNight: 150, // Overnight + meals per staff member (guide / driver)
@@ -72,6 +74,12 @@ export const PRICING_CONFIG = {
     snowshoesPerDay: 40, // Snowshoes + poles (market 30-50 GEL/day)
     sleepingBagPerDay: 20, // Mountain sleeping bag (market 10-25 GEL/day)
     tentMatPerDay: 40, // Tent + sleeping mat (market 30-60 GEL/day)
+    skiTourSetPerDay: 135, // Ski touring / splitboard set (1 day, market 120-150 GEL/day)
+    skiTourSetMultiDay: 120, // Multi-day discounted ski touring set per ski day
+    avalancheKitPerDay: 80, // Beacon + shovel + probe (1 day, market 70-150 GEL/day)
+    avalancheKitMultiDay: 70, // Multi-day discounted avalanche kit per ski day
+    avalancheAirbagPerDay: 70, // Avalanche airbag backpack per day
+    skiPassPerDay: 120, // Official MTA 2026 foreign adult 1-day ski pass (Gudauri / Tetnuldi)
   },
   otherPerPersonPerDay: 50, // Contingency / miscellaneous per person per day
 
@@ -102,6 +110,8 @@ export interface TrekkingVariant {
   extraRoadType?: RoadType;
   /** True when this variant itself uses horses (e.g. Koruldi horseback mode) */
   usesHorse?: boolean;
+  /** True when customer meets directly at the ski resort (drops intercity transfer) */
+  skipBaseTransfer?: boolean;
 }
 
 export interface AccommodationOption {
@@ -146,6 +156,7 @@ export interface TourPricingInput {
   local4wdExcursionPerCar?: number; // Cultural: bundled local 4WD excursions (Kazbegi/Martvili/Borjomi/Svaneti)
   airportTransferIncluded?: boolean; // Cultural: airport pick-up/drop-off included in base
   includedTicketsPerPerson?: number; // Cultural: bundled museum/canyon entrance tickets per person
+  skiDays?: number; // Mountain Expeditions: active backcountry ski days (for ski guide billing)
   svaneti4x4Trips?: number; // Count of Mestia local 4x4 trips (400 GEL / 6 pax)
   chalaadiTransferTrips?: number; // Short Mestia <-> Chalaadi bridge transfer (120 GEL / 6 pax)
   bakhmaroSnowcat?: boolean; // 150 GEL/person snowcat/snowmobile transfer
@@ -1174,6 +1185,159 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     addons: culturalCommonAddons(9, { wine: true }),
     marketAvgNoteUsd: { group: "$750-$1,150", private2: "$1,350-$1,850" },
   },
+
+  /* ================================================================== *
+   * MOUNTAIN EXPEDITIONS / SKI TOURING (3)
+   * GMGA/IFMGA ski guide (550 GEL/ski day, max 1:4 safety ratio), winter 4x4,
+   * optional ski touring set, avalanche safety kit, ski pass & intercity transfers.
+   * ================================================================== */
+
+  "one-day-ski-tour-in-gudauri": {
+    category: "expedition",
+    days: 1,
+    skiDays: 1,
+    nights: 0,
+    transportDays: 1,
+    driverOvernights: 0,
+    km: 250, // Tbilisi - Gudauri - Tbilisi
+    roadType: "mixed",
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 8,
+    groupSizes: [2, 3, 4, 6, 8],
+    allowWithoutGuide: false, // Backcountry avalanche terrain always requires certified ski guide
+    allowsHorse: false,
+    variantLabel: { en: "Transfer option", ka: "ტრანსფერის არჩევა" },
+    variants: [
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (Base)", ka: "თბილისიდან (საბაზისო)" },
+        description: { en: "Private 250 km winter 4x4 round-trip", ka: "250 კმ ორივე გზის ზამთრის 4x4 ტრანსფერი" },
+      },
+      {
+        id: "gudauri",
+        label: { en: "Meet in Gudauri", ka: "შეხვედრა გუდაურში" },
+        description: { en: "Certified ski guide only (no Tbilisi transfer)", ka: "მხოლოდ სქი-გიდი (თბილისის ტრანსფერის გარეშე)" },
+        skipBaseTransfer: true,
+      },
+    ],
+    addons: [
+      {
+        id: "ski-pass",
+        label: { en: "Gudauri 1-day ski pass", ka: "გუდაურის 1-დღიანი სქი-პასი" },
+        perPersonGel: PRICING_CONFIG.gearRental.skiPassPerDay,
+      },
+      {
+        id: "ski-set",
+        label: { en: "Ski touring / splitboard set rental (1 day)", ka: "სქი-ტურის / სპლიტბორდის ქირაობა (1 დღე)" },
+        description: { en: "Skis/splitboard, touring boots, skins & poles", ka: "თხილამურები/სპლიტბორდი, ფეხსაცმელი, ქამუსები" },
+        perPersonGel: PRICING_CONFIG.gearRental.skiTourSetPerDay,
+      },
+      {
+        id: "avy-kit",
+        label: { en: "Avalanche safety kit (beacon, shovel, probe)", ka: "ზვავსაწინააღმდეგო კომპლექტი (ბიპერი, ნიჩაბი, ზონდი)" },
+        perPersonGel: PRICING_CONFIG.gearRental.avalancheKitPerDay,
+      },
+      {
+        id: "avy-airbag",
+        label: { en: "Avalanche airbag backpack", ka: "ზვავსაწინააღმდეგო აირბეგ-ზურგჩანთა" },
+        perPersonGel: PRICING_CONFIG.gearRental.avalancheAirbagPerDay,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$80-$150", private2: "$140-$280" },
+  },
+
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": {
+    category: "expedition",
+    days: 8,
+    skiDays: 6,
+    nights: 7,
+    transportDays: 6,
+    driverOvernights: 6,
+    km: 300, // Local Svaneti winter 4x4 shuttle (Mestia, Tetnuldi, Ushguli, Tskhumari)
+    roadType: "mountain",
+    guesthouseNights: 7,
+    guesthouseHalfBoard: true, // Mestia / Ushguli / mountain hut winter half-board
+    meals: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Transfer to Svaneti", ka: "ტრანსფერი სვანეთამდე" },
+    variants: svanetiTransferVariants,
+    addons: [
+      {
+        id: "ski-set",
+        label: { en: "Ski touring / splitboard rental (6 ski days)", ka: "სქი-ტურის აღჭურვილობის ქირაობა (6 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.skiTourSetMultiDay * 6,
+      },
+      {
+        id: "avy-kit",
+        label: { en: "Avalanche safety kit (6 ski days)", ka: "ზვავსაწინააღმდეგო კომპლექტი (6 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.avalancheKitMultiDay * 6,
+      },
+      {
+        id: "lift-pass",
+        label: { en: "Tetnuldi / Hatsvali ski pass (2 days)", ka: "თეთნულდი / ჰაწვალის სქი-პასი (2 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.skiPassPerDay * 2,
+      },
+      {
+        id: "lunches",
+        label: { en: "Packed mountain lunches (6 days)", ka: "სალაშქრო ლანჩ-ბოქსები (6 დღე)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 6,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$1,300-$1,800", private2: "$2,000-$2,600" },
+  },
+
+  "9-day-ski-tour-in-svaneti": {
+    category: "expedition",
+    days: 9,
+    skiDays: 7,
+    nights: 8,
+    transportDays: 7,
+    driverOvernights: 7,
+    km: 360, // Extended Svaneti 4x4 shuttle (Mestia, Tetnuldi, Ushguli, Latpari)
+    roadType: "mountain",
+    guesthouseNights: 8,
+    guesthouseHalfBoard: true,
+    meals: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 12,
+    groupSizes: [2, 4, 6, 8, 10, 12],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Transfer to Svaneti", ka: "ტრანსფერი სვანეთამდე" },
+    variants: svanetiTransferVariants,
+    addons: [
+      {
+        id: "ski-set",
+        label: { en: "Ski touring / splitboard rental (7 ski days)", ka: "სქი-ტურის აღჭურვილობის ქირაობა (7 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.skiTourSetMultiDay * 7,
+      },
+      {
+        id: "avy-kit",
+        label: { en: "Avalanche safety kit (7 ski days)", ka: "ზვავსაწინააღმდეგო კომპლექტი (7 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.avalancheKitMultiDay * 7,
+      },
+      {
+        id: "lift-pass",
+        label: { en: "Tetnuldi / Hatsvali ski pass (2 days)", ka: "თეთნულდი / ჰაწვალის სქი-პასი (2 დღე)" },
+        perPersonGel: PRICING_CONFIG.gearRental.skiPassPerDay * 2,
+      },
+      {
+        id: "lunches",
+        label: { en: "Packed mountain lunches (7 days)", ka: "სალაშქრო ლანჩ-ბოქსები (7 დღე)" },
+        perPersonGel: PRICING_CONFIG.mealPrice * 7,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$1,500-$2,500", private2: "$2,400-$3,200" },
+  },
 };
 
 export const guidesFor = (n: number): number => {
@@ -1251,6 +1415,82 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
 
   const defaultHorse = Boolean(input.includedHorseDays || activeVariant?.usesHorse);
   const withHorse = input.allowsHorse ? (selection?.withHorse ?? defaultHorse) : false;
+
+  /* ---------------- MOUNTAIN EXPEDITIONS / SKI TOURING FORMULA ---------------- */
+  if (input.category === "expedition") {
+    const guides = Math.ceil(n / c.skiGuideMaxPax);
+    const activeSkiDays = input.skiDays ?? input.days;
+    const guideGel = guides * (c.skiGuidePerDay * activeSkiDays + c.staffExpensesPerNight * input.nights);
+
+    let transportGel = 0;
+    const vehicles = activeVariant?.skipBaseTransfer ? 0 : Math.ceil(n / c.svanetiLocal4x4Capacity);
+    if (!activeVariant?.skipBaseTransfer && (input.transportDays ?? 0) > 0) {
+      const road = input.roadType ?? "mountain";
+      const fuel = ((input.km ?? 0) / 100) * c.fuelLitersPer100Km[road] * c.fuelPricePerLiter;
+      const wear = c.overlandWearPerDay * (input.transportDays ?? 0);
+      const driver =
+        c.driverFeePerDay * (input.transportDays ?? 0) +
+        c.staffExpensesPerNight * (input.driverOvernights ?? 0);
+      transportGel += vehicles * (fuel + wear + driver);
+    }
+
+    if (activeVariant && (activeVariant.extraTransferKm || activeVariant.extraTransferDays)) {
+      transportGel += calcTransferBlockGel(
+        Math.max(0, activeVariant.extraTransferKm ?? 0),
+        activeVariant.extraTransferDays ?? 0,
+        activeVariant.extraDriverOvernights ?? 0,
+        activeVariant.extraRoadType ?? "mixed",
+        n,
+        false,
+      );
+    }
+
+    let groupGel = guideGel + transportGel;
+
+    const ghRate = input.guesthouseHalfBoard ? c.guesthouseNightHalfBoard : c.guesthouseNightPeak;
+    let perPersonGelRaw =
+      ghRate * input.guesthouseNights +
+      c.mealPrice * input.meals +
+      c.otherPerPersonPerDay * input.days;
+
+    const selectedAddons = selection?.addonIds ?? [];
+    if (selectedAddons.length && input.addons?.length) {
+      for (const addonId of selectedAddons) {
+        const addon = input.addons.find((a) => a.id === addonId);
+        if (!addon) continue;
+        if (addon.perPersonGel) perPersonGelRaw += addon.perPersonGel;
+        if (addon.groupGel) groupGel += addon.groupGel(n);
+      }
+    }
+
+    const sellGel = (groupGel / n + perPersonGelRaw) * (1 + c.markup);
+    const perPersonGel = convertFromGel(sellGel, "GEL");
+    const perPersonUsd = convertFromGel(sellGel, "USD");
+    const perPersonEur = convertFromGel(sellGel, "EUR");
+
+    const transportMode: BilingualText | undefined = activeVariant?.skipBaseTransfer
+      ? { en: "Meet at resort (ski guide only)", ka: "შეხვედრა კურორტზე (მხოლოდ სქი-გიდი)" }
+      : {
+          en: `${vehicles} × Winter 4x4`,
+          ka: `${vehicles} × ზამთრის 4x4`,
+        };
+
+    return {
+      participants: n,
+      guides,
+      vehicles,
+      withoutGuide: false,
+      withExtraGuide: false,
+      withHorse: false,
+      transportMode,
+      perPersonGel,
+      totalGel: perPersonGel * n,
+      perPersonUsd,
+      totalUsd: perPersonUsd * n,
+      perPersonEur,
+      totalEur: perPersonEur * n,
+    };
+  }
 
   /* ---------------- CULTURAL & WINE FORMULA ---------------- */
   if (input.category === "cultural") {

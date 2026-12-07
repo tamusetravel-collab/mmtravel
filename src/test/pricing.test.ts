@@ -16,8 +16,8 @@ describe("trekking & overland pricing", () => {
     expect([guidesFor(6), guidesFor(7), guidesFor(12), guidesFor(13), guidesFor(18)]).toEqual([1, 2, 2, 3, 3]);
   });
 
-  it("covers all 10 trekking + 5 overland + 9 cultural tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
-    expect(Object.keys(tourPricingInputs)).toHaveLength(24);
+  it("covers all 10 trekking + 5 overland + 9 cultural + 3 ski expedition tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
+    expect(Object.keys(tourPricingInputs)).toHaveLength(27);
     for (const input of Object.values(tourPricingInputs)) {
       expect(input.minGroup ?? 2).toBe(2);
     }
@@ -161,6 +161,24 @@ describe("trekking & overland pricing", () => {
     expect(getTourPriceForPax("10-day-georgia-tour", 4)!.transportMode?.en).toBe("Comfort Sedan / Minivan");
     expect(getTourPriceForPax("10-day-georgia-tour", 10)!.transportMode?.en).toBe("A/C Minibus (Sprinter)");
     expect(getFromPrice("10-day-georgia-tour", "USD")).toBeLessThanOrEqual(820);
+  });
+
+  it("prices all 3 Mountain Expeditions ski tours with strict 1:4 ski guide ratio and ski/avalanche rental add-ons", () => {
+    expect(getTourPriceForPax("one-day-ski-tour-in-gudauri", 4)!.guides).toBe(1);
+    expect(getTourPriceForPax("one-day-ski-tour-in-gudauri", 5)!.guides).toBe(2);
+    // Ski touring always keeps a certified guide
+    expect(getTourPriceForPax("one-day-ski-tour-in-gudauri", 4, { withoutGuide: true })!.withoutGuide).toBe(false);
+
+    const gudauriTbilisi = getTourPriceForPax("one-day-ski-tour-in-gudauri", 4)!;
+    const gudauriResort = getTourPriceForPax("one-day-ski-tour-in-gudauri", 4, { variantId: "gudauri" })!;
+    const gudauriWithGear = getTourPriceForPax("one-day-ski-tour-in-gudauri", 4, {
+      addonIds: ["ski-pass", "ski-set", "avy-kit"],
+    })!;
+    expect(gudauriResort.perPersonUsd).toBeLessThan(gudauriTbilisi.perPersonUsd);
+    expect(gudauriWithGear.perPersonUsd).toBeGreaterThan(gudauriTbilisi.perPersonUsd);
+
+    expect(getFromPrice("7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure", "USD")).toBeLessThanOrEqual(1450);
+    expect(getFromPrice("9-day-ski-tour-in-svaneti", "USD")).toBeLessThanOrEqual(1650);
   });
 
   it("calculates km-based fuel and vehicle wear on road transfers", () => {
