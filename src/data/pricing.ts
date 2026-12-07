@@ -156,7 +156,9 @@ export interface TourPricingInput {
   local4wdExcursionPerCar?: number; // Cultural: bundled local 4WD excursions (Kazbegi/Martvili/Borjomi/Svaneti)
   airportTransferIncluded?: boolean; // Cultural: airport pick-up/drop-off included in base
   includedTicketsPerPerson?: number; // Cultural: bundled museum/canyon entrance tickets per person
-  skiDays?: number; // Mountain Expeditions: active backcountry ski days (for ski guide billing)
+  skiDays?: number; // Ski Tour / Mountain Expeditions: active guide days (for guide billing)
+  guideMaxPax?: number; // Expedition guide ratio override (default 4 for ski tour, 3 for 5,000m glacier climbs)
+  hutNights?: number; // High-altitude mountain hut nights (e.g., Bethlemi Hut ~80 GEL/pp/night)
   svaneti4x4Trips?: number; // Count of Mestia local 4x4 trips (400 GEL / 6 pax)
   chalaadiTransferTrips?: number; // Short Mestia <-> Chalaadi bridge transfer (120 GEL / 6 pax)
   bakhmaroSnowcat?: boolean; // 150 GEL/person snowcat/snowmobile transfer
@@ -1371,7 +1373,86 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   /* ================================================================== *
-   * MOUNTAIN EXPEDITIONS / SKI TOURING (3)
+   * MOUNTAIN EXPEDITIONS - HIGH-ALTITUDE CLIMBING (1)
+   * Strict IFMGA / GMGA alpine climbing safety ratio: max 3 climbers per guide (1:3)
+   * ================================================================== */
+
+  "mount-kazbek-5054m-climb": {
+    category: "expedition",
+    days: 7,
+    nights: 6,
+    skiDays: 7, // 7 active alpine guide days (briefing, approach, glacier training, summit, reserve, descent)
+    guideMaxPax: 3, // Strict IFMGA / GMGA 1:3 glacier & summit rope safety ratio
+    meals: 0,
+    guesthouseNights: 2, // 2 nights Stepantsminda guesthouse (Days 1 & 6, half-board)
+    guesthouseHalfBoard: true,
+    hutNights: 4, // 4 nights Bethlemi Hut / Meteo Station (3,653 m) base
+    campingNights: 0,
+    transportDays: 2, // Tbilisi <-> Stepantsminda round-trip + local Gergeti Trinity 4x4 shuttle
+    driverOvernights: 0,
+    km: 320,
+    roadType: "mixed",
+    minGroup: 2,
+    maxGroup: 9,
+    groupSizes: [2, 3, 4, 6, 9],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Starting point", ka: "დაწყების წერტილი" },
+    variants: [
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (Base)", ka: "თბილისიდან (საბაზისო)" },
+        description: { en: "320 km round-trip transfer + Gergeti 4x4", ka: "320 კმ ორივე გზა + გერგეტის 4x4" },
+      },
+      {
+        id: "stepantsminda",
+        label: { en: "Meet in Stepantsminda", ka: "შეხვედრა სტეფანწმინდაში" },
+        description: { en: "Join directly in Kazbegi (no Tbilisi transfer)", ka: "შეხვედრა ყაზბეგში (თბილისის ტრანსფერის გარეშე)" },
+        skipBaseTransfer: true,
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "classic-bethlemi",
+        label: { en: "Classic Bethlemi Hut (3,653 m)", ka: "კლასიკური ბეთლემის ქოხი (3,653 მ)" },
+        description: { en: "4 nights historic Meteo Station bunk rooms", ka: "4 ღამე მეტეოსადგურში (საბაზისო)" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "altihut-comfort",
+        label: { en: "Altihut (3,014 m) + Bethlemi Hut", ka: "ალტიჰათი (3,014 მ) + ბეთლემის ქოხი" },
+        description: { en: "Modern alpine lodge comfort & gradual acclimatization (+420 GEL)", ka: "თანამედროვე ალპური კომფორტი ალტიჰათში (+420 ₾)" },
+        perPersonDeltaGel: 420,
+      },
+    ],
+    addons: [
+      {
+        id: "horse-luggage",
+        label: { en: "Horse luggage transport (up to 15 kg)", ka: "ბარგის გადატანა ცხენით (15 კგ-მდე)" },
+        description: { en: "Carry main duffle up to Altihut / Bethlemi Hut", ka: "ძირითადი ბარგის ატანა ალტიჰათამდე / მეტეომდე" },
+        perPersonGel: 220,
+      },
+      {
+        id: "climbing-gear",
+        label: { en: "Technical climbing kit (crampons, ice axe, harness, helmet)", ka: "ტექნიკური ეკიპირება (წრიაპები, წერაყინი, ქამარი, ჩაფხუტი)" },
+        perPersonGel: 350,
+      },
+      {
+        id: "mountain-boots",
+        label: { en: "Mountaineering boots rental (B2/B3)", ka: "სამთო ალპინისტური ფეხსაცმლის ქირაობა (B2/B3)" },
+        perPersonGel: 240,
+      },
+      {
+        id: "mountain-meals",
+        label: { en: "High-altitude mountain meals (Days 2-6)", ka: "კვების პაკეტი მთაში (დღეები 2-6)" },
+        perPersonGel: 550,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$1,150-$1,450", private2: "$1,500-$1,900" },
+  },
+
+  /* ================================================================== *
+   * SKI TOUR / BACKCOUNTRY SKIING (3)
    * GMGA/IFMGA ski guide (550 GEL/ski day, max 1:4 safety ratio), winter 4x4,
    * optional ski touring set, avalanche safety kit, ski pass & intercity transfers.
    * ================================================================== */
@@ -1600,9 +1681,10 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
   const defaultHorse = Boolean(input.includedHorseDays || activeVariant?.usesHorse);
   const withHorse = input.allowsHorse ? (selection?.withHorse ?? defaultHorse) : false;
 
-  /* ---------------- MOUNTAIN EXPEDITIONS / SKI TOURING FORMULA ---------------- */
+  /* ---------------- SKI TOUR & MOUNTAIN EXPEDITIONS FORMULA ---------------- */
   if (input.category === "expedition") {
-    const guides = Math.ceil(n / c.skiGuideMaxPax);
+    const ratio = input.guideMaxPax ?? c.skiGuideMaxPax;
+    const guides = Math.ceil(n / ratio);
     const activeSkiDays = input.skiDays ?? input.days;
     const guideGel = guides * (c.skiGuidePerDay * activeSkiDays + c.staffExpensesPerNight * input.nights);
 
@@ -1632,10 +1714,13 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     let groupGel = guideGel + transportGel;
 
     const ghRate = input.guesthouseHalfBoard ? c.guesthouseNightHalfBoard : c.guesthouseNightPeak;
+    const hutRate = 80; // High-altitude mountain hut bunk (e.g., Bethlemi Hut / Meteo Station)
     let perPersonGelRaw =
       ghRate * input.guesthouseNights +
+      hutRate * (input.hutNights ?? 0) +
       c.mealPrice * input.meals +
-      c.otherPerPersonPerDay * input.days;
+      c.otherPerPersonPerDay * input.days +
+      (activeAccom?.perPersonDeltaGel ?? 0);
 
     const selectedAddons = selection?.addonIds ?? [];
     if (selectedAddons.length && input.addons?.length) {
@@ -1652,12 +1737,17 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     const perPersonUsd = convertFromGel(sellGel, "USD");
     const perPersonEur = convertFromGel(sellGel, "EUR");
 
+    const isAlpineClimb = ratio === 3;
     const transportMode: BilingualText | undefined = activeVariant?.skipBaseTransfer
-      ? { en: "Meet at resort (ski guide only)", ka: "შეხვედრა კურორტზე (მხოლოდ სქი-გიდი)" }
-      : {
-          en: `${vehicles} × Winter 4x4`,
-          ka: `${vehicles} × ზამთრის 4x4`,
-        };
+      ? isAlpineClimb
+        ? { en: "Meet in Stepantsminda (guide & huts)", ka: "შეხვედრა სტეფანწმინდაში" }
+        : { en: "Meet at resort (ski guide only)", ka: "შეხვედრა კურორტზე (მხოლოდ სქი-გიდი)" }
+      : isAlpineClimb
+        ? { en: `${vehicles} × Private Transfer + Gergeti 4x4`, ka: `${vehicles} × კერძო ტრანსფერი + გერგეტის 4x4` }
+        : {
+            en: `${vehicles} × Winter 4x4`,
+            ka: `${vehicles} × ზამთრის 4x4`,
+          };
 
     return {
       participants: n,

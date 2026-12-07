@@ -6,6 +6,7 @@ import { activityLabels, type CategorySlug } from "@/data/tourMeta";
 
 const activities: CategorySlug[] = [
   "trekking",
+  "ski-tour",
   "mountain-expeditions",
   "overland-tours",
   "rafting",

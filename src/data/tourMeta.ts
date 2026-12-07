@@ -10,6 +10,7 @@ import type { Lang } from "@/i18n/translations";
 
 export type CategorySlug =
   | "trekking"
+  | "ski-tour"
   | "mountain-expeditions"
   | "overland-tours"
   | "rafting"
@@ -88,6 +89,7 @@ export const tourTypeLabels: Record<TourTypeKey, { en: string; ka: string }> = {
 
 export const activityLabels: Record<CategorySlug, { en: string; ka: string }> = {
   trekking: { en: "Trekking", ka: "ტრეკინგი" },
+  "ski-tour": { en: "Ski Tour", ka: "სკიტური" },
   "mountain-expeditions": { en: "Mountain Expeditions", ka: "სამთო ექსპედიციები" },
   "overland-tours": { en: "Overland Tours", ka: "ოვერლენდ (4x4) ტურები" },
   rafting: { en: "Rafting", ka: "რაფტინგი" },
@@ -126,10 +128,13 @@ const categoryOverrides: Record<string, CategorySlug[]> = {
   "trek-to-kelitsadi-lake": ["trekking"],
   "5-day-svaneti-cultural-hiking-tour-explore-georgias-mountain-heritage": ["trekking"],
 
-  // Mountain Expeditions - ski touring / freeride / high peaks
-  "one-day-ski-tour-in-gudauri": ["mountain-expeditions"],
-  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": ["mountain-expeditions"],
-  "9-day-ski-tour-in-svaneti": ["mountain-expeditions"],
+  // Ski Tour - backcountry ski touring / freeride
+  "one-day-ski-tour-in-gudauri": ["ski-tour"],
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure": ["ski-tour"],
+  "9-day-ski-tour-in-svaneti": ["ski-tour"],
+
+  // Mountain Expeditions - high-altitude peak climbs & glacier ascents
+  "mount-kazbek-5054m-climb": ["mountain-expeditions"],
 
   // Overland Tours - car / 4x4 road trips
   "overland-guria-to-upper-adjara": ["overland-tours"],
@@ -156,7 +161,8 @@ const categoryOverrides: Record<string, CategorySlug[]> = {
 };
 
 const keywordCategories: [CategorySlug, string[]][] = [
-  ["mountain-expeditions", ["summit", "ski", "freeride", "backcountry", "expedition", "glacier", "peak", "alpine climb"]],
+  ["ski-tour", ["ski", "freeride", "backcountry", "splitboard"]],
+  ["mountain-expeditions", ["summit", "expedition", "glacier", "peak", "alpine climb", "kazbek", "mountaineering"]],
   ["rafting", ["raft", "kayak", "canyon boat", "boating", "river cruise"]],
   ["trekking", ["trek", "hike", "hiking", "trail", "walk"]],
   ["overland-tours", ["4x4", "off-road", "offroad", "jeep", "overland", "road trip", "car/tours", "drive"]],
@@ -237,7 +243,7 @@ const deriveDifficulty = (tour: Tour, days: number, cats: CategorySlug[]): Diffi
   if (/challenging|freeride|backcountry|expedition/.test(hay)) return "challenging";
   if (/beginner-friendly|beginner friendly|\beasy\b|family/.test(hay)) return "easy";
   if (/moderate/.test(hay)) return "moderate";
-  if (cats.includes("mountain-expeditions")) return "challenging";
+  if (cats.includes("mountain-expeditions") || cats.includes("ski-tour")) return "challenging";
   if (cats.includes("trekking")) return days >= 5 ? "challenging" : "moderate";
   return days >= 7 ? "moderate" : "easy";
 };
@@ -296,7 +302,7 @@ const buildMeta = (tour: Tour): TourMeta => {
     tourType: /group departure|shared group/.test(hay) ? ["private", "group"] : ["private"],
     familyFriendly:
       /family|children|kids|beginner-friendly|beginner friendly/.test(hay) ||
-      (deriveDifficulty(tour, days, categories) === "easy" && !categories.includes("mountain-expeditions")),
+      (deriveDifficulty(tour, days, categories) === "easy" && !categories.includes("mountain-expeditions") && !categories.includes("ski-tour")),
     gmga: /gmga/.test(hay),
     price: tour.price,
     groupSize: deriveGroupSize(tour),
@@ -344,6 +350,18 @@ if (kakhisiMeta) {
 }
 
 const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "mount-kazbek-5054m-climb": {
+    difficulty: "hard",
+    days: 7,
+    durationKey: "5-plus-days",
+    regions: ["Kazbegi"],
+    seasons: ["summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-9",
+    startEnd: "Tbilisi / Stepantsminda",
+    familyFriendly: false,
+    gmga: true,
+  },
   "black-rock-lake-3-day-trek": {
     difficulty: "hard",
     days: 3,

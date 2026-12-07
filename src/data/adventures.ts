@@ -1,8 +1,10 @@
 import { getToursByCategory } from "@/data/tourMeta";
-import { Mountain, Compass, Truck, Waves, Grape, type LucideIcon } from "lucide-react";
+import { Mountain, Compass, Truck, Waves, Grape, Snowflake, type LucideIcon } from "lucide-react";
 import { images } from "@/data/images";
 import { raftingCategoryCover } from "@/data/rachaRaftingTourImages";
 import { canyoningCategoryCover } from "@/data/shkhmeriCanyoningTourImages";
+import { mountainExpeditionsCover } from "@/data/mountKazbekTourImages";
+import { svanetiSevenDaySkiImages } from "@/data/svanetiSkiTourImages";
 import { tours, type Tour } from "@/data/tours";
 
 export interface AdventureCategory {
@@ -27,15 +29,26 @@ export const adventureCategories: AdventureCategory[] = [
     keywords: ["trek", "hike", "hiking", "trekking", "lakes", "trail"],
   },
   {
+    slug: "ski-tour",
+    title: { en: "Ski Tour", ka: "სკიტური" },
+    description: {
+      en: "Guided backcountry ski touring, splitboarding, and deep Caucasus powder in Svaneti and Gudauri with IFMGA / GMGA ski guides.",
+      ka: "ბექქანთრი სკიტური, სპლიტბორდინგი და გაუკვალავი თოვლი სვანეთსა და გუდაურში IFMGA / GMGA სქი-გიდებთან ერთად.",
+    },
+    icon: Snowflake,
+    image: svanetiSevenDaySkiImages[0],
+    keywords: ["ski", "ski tour", "freeride", "backcountry", "splitboard", "powder", "gudauri", "svaneti"],
+  },
+  {
     slug: "mountain-expeditions",
     title: { en: "Mountain Expeditions", ka: "სამთო ექსპედიციები" },
     description: {
-      en: "Guided 3000m+ summit ascents with GMGA-certified mountaineering guides.",
-      ka: "ასვლები 3000მ+ მწვერვალებზე GMGA-ს სერტიფიცირებულ მთის გიდებთან ერთად.",
+      en: "High-altitude glacier ascents and 4,000m-5,000m+ Caucasian summits led by IFMGA / GMGA mountain guides with structured acclimatization.",
+      ka: "მაღალმთიანი მყინვარული ასვლები და 4,000-5,000 მ+ კავკასიონის მწვერვალები IFMGA / GMGA სერტიფიცირებულ სამთო გიდებთან ერთად.",
     },
     icon: Mountain,
-    image: images.categoryExpeditions,
-    keywords: ["expedition", "summit", "peak", "ski", "freeride", "snowshoe", "glacier", "everest", "kazbek"],
+    image: mountainExpeditionsCover,
+    keywords: ["expedition", "summit", "peak", "glacier", "kazbek", "climb", "mountaineering", "5054"],
   },
   {
     slug: "overland-tours",

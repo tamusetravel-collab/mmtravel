@@ -30,6 +30,7 @@ const VALID_STATIC_PATHS = new Set([
   "/tours",
   "/adventures",
   "/adventures/trekking",
+  "/adventures/ski-tour",
   "/adventures/mountain-expeditions",
   "/adventures/overland-tours",
   "/adventures/rafting",

@@ -13,6 +13,7 @@ type SortKey = "featured" | "price-asc" | "price-desc" | "duration";
 
 const categorySlugs: CategorySlug[] = [
   "trekking",
+  "ski-tour",
   "mountain-expeditions",
   "overland-tours",
   "rafting",

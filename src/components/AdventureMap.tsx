@@ -11,7 +11,8 @@ import { mapPins, type MapPin as Pin } from "@/data/adventureMapPins";
 
 const catColor: Record<string, string> = {
   trekking: "#2f7d55",
-  "mountain-expeditions": "#2d5f8a",
+  "ski-tour": "#2b6e9e",
+  "mountain-expeditions": "#224669",
   "overland-tours": "#8a5a2b",
   rafting: "#1f7d8c",
   canyoning: "#3f6f6a",

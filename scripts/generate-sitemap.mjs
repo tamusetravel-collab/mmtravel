@@ -15,6 +15,7 @@ const staticRoutes = [
   "/tours",
   "/adventures",
   "/adventures/trekking",
+  "/adventures/ski-tour",
   "/adventures/mountain-expeditions",
   "/adventures/overland-tours",
   "/adventures/rafting",

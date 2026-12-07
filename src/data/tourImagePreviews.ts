@@ -16,6 +16,7 @@ import { svanetiPreviewMap } from "@/data/svanetiTourImages";
 import { mtiralaPreviewMap } from "@/data/mtiralaTourImages";
 import { okrotskaliPreviewMap } from "@/data/okrotskaliTourImages";
 import { blackRockLakePreviewMap } from "@/data/blackRockLakeTourImages";
+import { mountKazbekPreviewMap } from "@/data/mountKazbekTourImages";
 import { georgiaFourByFourPreviewMap } from "@/data/georgiaFourByFourTourImages";
 import { svanetiSkiPreviewMap } from "@/data/svanetiSkiTourImages";
 
@@ -38,6 +39,7 @@ const allPreviewMaps: Record<string, string> = {
   ...mtiralaPreviewMap,
   ...okrotskaliPreviewMap,
   ...blackRockLakePreviewMap,
+  ...mountKazbekPreviewMap,
   ...georgiaFourByFourPreviewMap,
   ...svanetiSkiPreviewMap,
 };

@@ -16,8 +16,8 @@ describe("trekking & overland pricing", () => {
     expect([guidesFor(6), guidesFor(7), guidesFor(12), guidesFor(13), guidesFor(18)]).toEqual([1, 2, 2, 3, 3]);
   });
 
-  it("covers all 13 trekking + 5 overland + 9 cultural + 3 ski expedition tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
-    expect(Object.keys(tourPricingInputs)).toHaveLength(30);
+  it("covers all 13 trekking + 5 overland + 9 cultural + 3 ski tour + 1 mountaineering expedition tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
+    expect(Object.keys(tourPricingInputs)).toHaveLength(31);
     for (const input of Object.values(tourPricingInputs)) {
       expect(input.minGroup ?? 2).toBe(2);
     }
@@ -182,6 +182,17 @@ describe("trekking & overland pricing", () => {
     expect(getTourPriceForPax("10-day-georgia-tour", 4)!.transportMode?.en).toBe("Comfort Sedan / Minivan");
     expect(getTourPriceForPax("10-day-georgia-tour", 10)!.transportMode?.en).toBe("A/C Minibus (Sprinter)");
     expect(getFromPrice("10-day-georgia-tour", "USD")).toBeLessThanOrEqual(820);
+  });
+
+  it("prices Mount Kazbek 5,054 m climb with strict 1:3 alpine guide ratio and Altihut comfort upgrade", () => {
+    const g3 = getTourPriceForPax("mount-kazbek-5054m-climb", 3)!;
+    const g4 = getTourPriceForPax("mount-kazbek-5054m-climb", 4)!;
+    const altihut = getTourPriceForPax("mount-kazbek-5054m-climb", 3, { accommodationId: "altihut-comfort" })!;
+    expect(g3.guides).toBe(1);
+    expect(g4.guides).toBe(2);
+    expect(altihut.perPersonGel).toBeGreaterThan(g3.perPersonGel);
+    expect(g3.perPersonEur).toBeGreaterThanOrEqual(1000);
+    expect(g3.perPersonEur).toBeLessThanOrEqual(1350);
   });
 
   it("prices all 3 Mountain Expeditions ski tours with strict 1:4 ski guide ratio and ski/avalanche rental add-ons", () => {

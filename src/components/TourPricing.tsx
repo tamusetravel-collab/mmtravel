@@ -183,6 +183,12 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
 
   const staffLabel = (r: typeof activeRow) => {
     if (isExpedition) {
+      if (input.guideMaxPax === 3) {
+        return t({
+          en: r.guides === 1 ? "1 IFMGA / GMGA alpine guide (max 1:3)" : `${r.guides} IFMGA / GMGA alpine guides (1:3 ratio)`,
+          ka: `${r.guides} IFMGA / GMGA სამთო გიდი (1:3 თოკის წესი)`,
+        });
+      }
       return t({
         en: r.guides === 1 ? "1 IFMGA / GMGA ski guide (max 1:4)" : `${r.guides} IFMGA / GMGA ski guides (1:4 ratio)`,
         ka: `${r.guides} IFMGA / GMGA სქი-გიდი (1:4 უსაფრთხოების წესი)`,

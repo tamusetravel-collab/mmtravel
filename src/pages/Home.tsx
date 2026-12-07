@@ -139,7 +139,7 @@ const Home = () => {
               <div className="max-w-2xl">
                 <p className="eyebrow mb-4">{t({ en: "Explore by category", ka: "აირჩიეთ კატეგორია" })}</p>
                 <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
-                  {t({ en: "Six ways to experience the Caucasus", ka: "კავკასია ექვსი მიმართულებით" })}
+                  {t({ en: "Seven ways to experience the Caucasus", ka: "კავკასია შვიდი მიმართულებით" })}
                 </h2>
               </div>
               <Link

@@ -977,4 +977,222 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
     },
   },
+
+  /* ================================================================== *
+   * MOUNTAIN EXPEDITIONS - HIGH-ALTITUDE SUMMIT CLIMBS (1)
+   * ================================================================== */
+
+  "mount-kazbek-5054m-climb": {
+    specs: {
+      sectionHeading: { en: "Expedition Telemetry & Safety Specs", ka: "ექსპედიციის პარამეტრები და უსაფრთხოება" },
+      labels: [
+        { en: "Summit Altitude", ka: "მწვერვალის სიმაღლე" },
+        { en: "Base Camps", ka: "საბაზო ქოხები" },
+        { en: "Guide Ratio", ka: "გიდის თანაფარდობა" },
+        { en: "Best Season", ka: "სეზონი" },
+        { en: "Duration", ka: "ხანგრძლივობა" },
+      ],
+      distance: { en: "5,054 m", ka: "5,054 მ" },
+      maxAltitude: { en: "Altihut 3,014 m / Bethlemi 3,653 m", ka: "ალტიჰათი 3,014 მ / მეტეო 3,653 მ" },
+      elevationGain: { en: "IFMGA / GMGA 1:3", ka: "IFMGA / GMGA 1:3" },
+      bestWindow: { en: "Jun - Sep", ka: "ივნისი - სექტემბერი" },
+      stayStyle: { en: "7 Days / 6 Nights (+1 Reserve)", ka: "7 დღე / 6 ღამე (+1 სარეზერვო)" },
+      fitnessLevel: 4,
+      whoIsItFor: {
+        en: "Fit endurance hikers and aspiring mountaineers ready for 10-13 hour summit days on glaciated alpine terrain. Full glacier and crampon training is taught on Day 4.",
+        ka: "ძლიერი ფიზიკური გამძლეობის მოლაშქრეებისა და მთამსვლელებისთვის, ვინც მზადაა 10-13 საათიანი საიერიშო დღისთვის მყინვარზე. წრიაპებითა და თოკით სიარული ისწავლება მე-4 დღეს.",
+      },
+      cardChip: { en: "5,054 m · 7D · 1:3 Guide", ka: "5,054 მ · 7 დღე · 1:3 გიდი" },
+    },
+    title: {
+      en: "Mount Kazbek (5,054 m) Guided Climb - Altihut & Bethlemi Hut",
+      ka: "მყინვარწვერზე ასვლა (5,054 მ) - ალტიჰათი და ბეთლემის ქოხი",
+    },
+    excerpt: {
+      en: "7-day guided glacier climb of Georgia's iconic 5,054 m summit with IFMGA / GMGA guides (strict 1:3 rope ratio), Altihut (3,014 m) & Bethlemi Hut (3,653 m) acclimatization, glacier training, and a built-in weather day.",
+      ka: "7-დღიანი სამთო ექსპედიცია მყინვარწვერზე (5,054 მ) IFMGA / GMGA გიდებთან (1:3 წესი), აკლიმატიზაციით ალტიჰათსა და ბეთლემის ქოხში, მყინვარის ტრენინგითა და სარეზერვო დღით.",
+    },
+    duration: { en: "7 Days / 6 Nights", ka: "7 დღე / 6 ღამე" },
+    difficultyLabel: { en: "Hard - 5,054 m Glaciated Summit", ka: "რთული - 5,054 მ მყინვარული მწვერვალი" },
+    overview: {
+      en: "Standing 5,054 meters above the Dariali Gorge and Stepantsminda, Mount Kazbek (Mqinvartsveri) is one of the great accessible 5,000-meter glacier climbs in Europe and the Caucasus. Its classic normal route is not a rock-climbing puzzle, yet it demands real alpine respect: sustained steep elevation, crevassed roped travel across the Gergeti Glacier, thin air above 4,500 meters, and a final 35-40 degree snow-and-ice summit cone.\n\nOur 7-day program combines modern alpine infrastructure with proven high-altitude discipline. You acclimatize progressively from Stepantsminda (1,750 m) via Gergeti Trinity Church (2,170 m) and Sabertse Pass to either classic Bethlemi Hut (historic Meteo Station at 3,653 m) or our upgraded Altihut (3,014 m) + Bethlemi Hut schedule. Day 4 pairs an acclimatization ascent to 4,100 m with practical crampon, ice-axe, and roped-travel training. Every summit rope is led by an IFMGA / GMGA certified guide at a strict maximum 1:3 ratio, backed by a dedicated weather reserve day so your team never has to gamble against storms.",
+      ka: "დარიალის ხეობისა და სტეფანწმინდის თავზე აღმართული მყინვარწვერი (5,054 მ) კავკასიონისა და ევროპის ერთ-ერთი ყველაზე გამორჩეული 5,000-მეტრიანი მწვერვალია. კლასიკური მარშრუტი არ მოითხოვს კლდეზე ცოცვის სპორტულ გამოცდილებას, მაგრამ ითხოვს სერიოზულ სამთო დისციპლინას: დიდ ფიზიკურ გამძლეობას, თოკში ჩაბმულ მოძრაობას ნაპრალებიან გერგეტის მყინვარზე და ფინალურ 35-40 გრადუსიან თოვლ-ყინულის ფერდობს.\n\nჩვენი 7-დღიანი პროგრამა აერთიანებს თანამედროვე ალპურ კომფორტსა და გამოცდილ აკლიმატიზაციის გრაფიკს: ეტაპობრივი ასვლა სტეფანწმინდიდან (1,750 მ) გერგეტის სამებისა და საბერწეს გავლით ბეთლემის ქოხში (მეტეოსადგური, 3,653 მ) ან თანამედროვე ალტიჰათის (3,014 მ) + მეტეოს კომბინაციით. მე-4 დღე მთლიანად ეთმობა 4,100 მ-ზე აკლიმატიზაციასა და მყინვარზე წრიაპებითა და წერაყინით ვარჯიშს. საიერიშო ასვლაზე მოქმედებს IFMGA / GMGA-ს მკაცრი 1:3 სტანდარტი, ხოლო მე-6 დღე სარეზერვოდაა დატოვებული ამინდის ფანჯრისთვის.",
+    },
+    highlights: {
+      en: [
+        "Guided ascent of Mount Kazbek (5,054 m) led by IFMGA / GMGA certified mountain guides (max 1:3 rope ratio)",
+        "Selectable hut format in calculator: Classic Bethlemi Hut (3,653 m) or Modern Altihut (3,014 m) + Bethlemi Hut",
+        "Structured acclimatization hike to 4,100 m + hands-on crampon, ice-axe, and glacier rope training on Day 4",
+        "Built-in reserve weather day (Day 6) for higher summit probability and safe decision-making",
+        "Optional horse luggage porterage (up to 15 kg) to Altihut / Bethlemi Hut so you climb light",
+        "Optional technical climbing kit, B2/B3 mountaineering boots, and high-altitude hut meals in one calculator",
+      ],
+      ka: [
+        "მყინვარწვერზე (5,054 მ) ასვლა IFMGA / GMGA სერტიფიცირებულ სამთო გიდებთან (მაქს. 1:3 თოკის წესი)",
+        "თავშესაფრის არჩევანი კალკულატორში: კლასიკური მეტეოსადგური (3,653 მ) ან ალტიჰათი (3,014 მ) + მეტეო",
+        "აკლიმატიზაცია 4,100 მ-მდე და პრაქტიკული მყინვარის ტრენინგი წრიაპებითა და წერაყინით მე-4 დღეს",
+        "სარეზერვო ამინდის დღე (დღე 6) უსაფრთხო და შედეგიანი ასვლისთვის",
+        "სურვილისამებრ ბარგის ცხენით ატანა (15 კგ-მდე) ალტიჰათამდე / მეტეოსადგურამდე",
+        "ტექნიკური ეკიპირების, სამთო ბათინკებისა და მთის კვების დამატება პირდაპირ კალკულატორში",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          label: "Day 1 - Transfer & Check",
+          title: "Tbilisi - Stepantsminda (1,750 m) - Gear Inspection & Briefing",
+          body: "Private drive along the Georgian Military Highway across Jvari Pass (2,379 m) into Kazbegi. Meet your IFMGA / GMGA guide for a thorough boot, crampon, clothing, and route briefing. Homemade dinner and overnight in a Stepantsminda guesthouse.",
+        },
+        {
+          label: "Day 2 - 8 km · +1,250 m",
+          title: "Gergeti Trinity (2,170 m) - Sabertse Pass (2,950 m) - Altihut (3,014 m)",
+          body: "Morning 4x4 shuttle to Gergeti Trinity Church (2,170 m), then steady alpine ascent over Sabertse Pass with wide views over Mount Kazbek and the Gergeti Glacier. Settle into modern Swiss-built Altihut (3,014 m) - or continue directly to Bethlemi Hut on the classic schedule - for first-night altitude adaptation.",
+        },
+        {
+          label: "Day 3 - 5 km · +650 m",
+          title: "Gergeti Glacier Approach - Bethlemi Hut / Meteo Station (3,653 m)",
+          body: "Cross the lateral moraine and lower ice tongue of the Gergeti Glacier to historic Bethlemi Hut (Meteo Station, 3,653 m). Afternoon rest, hydration, and light walk onto the moraine ridge above the hut.",
+        },
+        {
+          label: "Day 4 - Acclimatization & Skills",
+          title: "Climb to Bethlemi Church / 4,100 m & Glacier Rope Training",
+          body: "Ascend to the high metal cross and tiny stone Bethlemi Church (~3,950-4,100 m) to sharpen acclimatization, then practice crampon footwork, ice-axe arrest, and roped glacier travel with your guide. Early dinner and gear prep for summit night.",
+        },
+        {
+          label: "Day 5 - Summit Push · 10-13 hrs",
+          title: "Mount Kazbek Summit (5,054 m) & Return to Bethlemi Hut",
+          body: "Depart around 01:30 AM under headlamps. Rope up on the upper Gergeti Glacier, skirt the Khmaura rockfall zone before sunrise, reach the broad Kazbek Plateau (4,400 m) in first light, climb to the 4,900 m saddle, and ascend the 35-40 degree summit snow cone to 5,054 m. Controlled descent back to Bethlemi Hut.",
+        },
+        {
+          label: "Day 6 - Reserve Day / Descent",
+          title: "Weather Reserve Window or Descent to Stepantsminda (1,750 m)",
+          body: "Held as a spare summit day if high winds or storms hit Day 5. After summiting, descend via Sabertse Pass and Gergeti back to Stepantsminda for hot showers, celebratory Georgian supra dinner, and guesthouse rest.",
+        },
+        {
+          label: "Day 7 - Departure",
+          title: "Stepantsminda - Tbilisi Return Transfer",
+          body: "Relaxed breakfast looking up at the 5,054 m glacier cone, followed by private transfer back to Tbilisi.",
+        },
+      ],
+      ka: [
+        {
+          label: "დღე 1 - ჩასვლა და ბრიფინგი",
+          title: "თბილისი - სტეფანწმინდა (1,750 მ) - ეკიპირების შემოწმება",
+          body: "მგზავრობა საქართველოს სამხედრო გზითა და ჯვრის უღელტეხილით (2,379 მ) სტეფანწმინდაში. შეხვედრა IFMGA / GMGA გიდთან, ფეხსაცმლის, წრიაპებისა და აღჭურვილობის შემოწმება, ვახშამი და ღამისთევა სასტუმროში.",
+        },
+        {
+          label: "დღე 2 - 8 კმ · +1,250 მ",
+          title: "გერგეტის სამება (2,170 მ) - საბერწე (2,950 მ) - ალტიჰათი (3,014 მ)",
+          body: "4x4 ასვლა გერგეტის სამებამდე, შემდეგ ფეხით გადასვლა საბერწეს უღელტეხილზე გერგეტის მყინვარის ძირამდე. განთავსება ალტიჰათში (3,014 მ) ან კლასიკური გრაფიკით ასვლა ბეთლემის ქოხში.",
+        },
+        {
+          label: "დღე 3 - 5 კმ · +650 მ",
+          title: "გერგეტის მყინვარი - ბეთლემის ქოხი / მეტეოსადგური (3,653 მ)",
+          body: "გადასვლა მორენაზე და გერგეტის მყინვარის ქვედა ნაწილზე ისტორიულ ბეთლემის ქოხამდე (3,653 მ). დასვენება, სითხის ბალანსი და მოკლე გასეირნება აკლიმატიზაციისთვის.",
+        },
+        {
+          label: "დღე 4 - აკლიმატიზაცია და ტრენინგი",
+          title: "ასვლა 4,100 მ-მდე და მყინვარის უსაფრთხოების ვარჯიში",
+          body: "აკლიმატიზაციური ასვლა ბეთლემის ეკლესიისკენ (~3,950-4,100 მ), შემდეგ პრაქტიკული ტრენინგი გიდთან - წრიაპებით სიარული, წერაყინის გამოყენება და თოკში მოძრაობა. ადრეული ძილი საიერიშო ღამის წინ.",
+        },
+        {
+          label: "დღე 5 - მწვერვალის დღე · 10-13 სთ",
+          title: "მყინვარწვერი (5,054 მ) და დაბრუნება მეტეოსადგურში",
+          body: "გასვლა 01:30 საათზე ფანრებით. თოკში ჩაბმული გადასვლა გერგეტის მყინვარზე, ასვლა პლატოზე (4,400 მ) მზის ამოსვლაზე, უნაგირზე (4,900 მ) და ფინალურ 35-40 გრადუსიან თოვლის კონუსზე 5,054 მ-მდე. დაბრუნება მეტეოსადგურში.",
+        },
+        {
+          label: "დღე 6 - სარეზერვო დღე / დაშვება",
+          title: "სარეზერვო ამინდის ფანჯარა ან დაშვება სტეფანწმინდაში (1,750 მ)",
+          body: "გამოიყენება უამინდობის შემთხვევაში მეორე ცდისთვის. წარმატებული ასვლის შემდეგ დაშვება სტეფანწმინდაში, ცხელი შხაპი და სადღესასწაულო სუფრა.",
+        },
+        {
+          label: "დღე 7 - დაბრუნება",
+          title: "სტეფანწმინდა - თბილისი",
+          body: "მშვიდი საუზმე ყაზბეგში და კერძო ტრანსფერი უკან თბილისში.",
+        },
+      ],
+    },
+    includes: {
+      en: [
+        "IFMGA / GMGA certified alpine mountain guides (strict max 1:3 safety ratio)",
+        "Round-trip private transfer Tbilisi - Stepantsminda + local 4x4 shuttle to Gergeti Trinity",
+        "2 nights Stepantsminda guesthouse (half-board) + 4 nights mountain hut accommodation (Bethlemi Hut or Altihut + Bethlemi Hut)",
+        "Shared glacier safety ropes, crevasse-rescue hardware, radio & group first-aid kit",
+      ],
+      ka: [
+        "IFMGA / GMGA სერტიფიცირებული სამთო გიდები (მკაცრი 1:3 უსაფრთხოების წესი)",
+        "ორმხრივი ტრანსფერი თბილისი - სტეფანწმინდა + 4x4 გერგეტის სამებამდე",
+        "2 ღამე სტეფანწმინდის სასტუმროში (საუზმე + ვახშამი) + 4 ღამე მთის ქოხში (მეტეო ან ალტიჰათი + მეტეო)",
+        "საერთო დინამიური თოკები, სამაშველო სისტემები, რაცია და აფთიაქი",
+      ],
+    },
+    excludes: {
+      en: [
+        "High-altitude meals on Days 2-6 (optional mountain meal package in calculator)",
+        "Horse luggage transport up to 15 kg (optional in calculator)",
+        "Personal climbing kit & B2/B3 mountaineering boots (both rentable in calculator)",
+        "Mandatory high-altitude mountaineering & helicopter rescue insurance up to 5,500 m",
+      ],
+      ka: [
+        "კვება მთაში მე-2-მე-6 დღეებში (დამატება შესაძლებელია კალკულატორში)",
+        "ბარგის გადატანა ცხენით 15 კგ-მდე (კალკულატორში)",
+        "პირადი წრიაპები, წერაყინი, ქამარი, ჩაფხუტი და B2/B3 ბათინკები (ქირაობა კალკულატორში)",
+        "სავალდებულო მაღალმთიანი დაზღვევა ვერტმფრენით ევაკუაციის დაფარვით (5,500 მ-მდე)",
+      ],
+    },
+    gear: {
+      en: [
+        "Stiff B2/B3 insulated mountaineering boots (compatible with crampons - rentable in calculator)",
+        "12-point steel crampons, classic mountaineering ice axe, climbing harness, helmet & 2 locking carabiners",
+        "Warm summit down parka (-15C rated), 3-layer Gore-Tex shell jacket & pants, thermal base layers, insulated mittens & liner gloves",
+        "-10C comfort sleeping bag for Bethlemi Hut, 45-55L alpine backpack, trekking poles & gaiters",
+        "Category 4 glacier sunglasses + ski goggles, headlamp with fresh lithium batteries, 1L thermos & SPF 50+ sunblock",
+      ],
+      ka: [
+        "მყარი თბილი სამთო ფეხსაცმელი B2/B3 (წრიაპებზე თავსებადი - ქირაობა შესაძლებელია კალკულატორში)",
+        "12-კბილიანი ფოლადის წრიაპები, წერაყინი, ქამარი, ჩაფხუტი და 2 კარაბინი",
+        "თბილი ბუმბულის ქურთუკი (-15C), წყალგაუმტარი მემბრანული ქურთუკი და შარვალი, თერმოტანსაცმელი, თბილი ხელთათმანები",
+        "-10C საძილე ტომარა მეტეოსადგურისთვის, 45-55ლ ზურგჩანთა, სალაშქრო ჯოხები და გამაშები",
+        "მე-4 კატეგორიის ალპური სათვალე + სათხილამურო ნიღაბი, შუბლის ფანარი ელემენტებით, 1ლ თერმოსი და SPF 50+ კრემი",
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: "How hard is Mount Kazbek (5,054 m) and do I need climbing experience?",
+          a: "Kazbek is a serious high-altitude glacier climb rated PD- (Alpine). You do not need rock-climbing experience, because our IFMGA / GMGA guides teach crampon, ice-axe, and roped-glacier skills on Day 4, but you MUST arrive with strong aerobic endurance for 10-13 hours at thin altitude.",
+        },
+        {
+          q: "Altihut (3,014 m) vs Classic Bethlemi Hut (3,653 m) - which should I pick?",
+          a: "Both options sleep at Bethlemi Hut before summit push so your start time is optimal. Adding the Altihut option gives you modern Swiss-designed rooms, hot showers, and warm bistro meals at 3,014 m on the ascent/descent, making acclimatization noticeably more comfortable.",
+        },
+        {
+          q: "Can horses carry our heavy gear up to the mountain huts?",
+          a: "Yes. You can tick Horse luggage transport right in the calculator - local pack horses carry up to 15 kg per climber from Stepantsminda up to Altihut / Bethlemi Hut so you hike up with just a light daypack.",
+        },
+        {
+          q: "What is the best month to climb Mount Kazbek?",
+          a: "Late June through mid-September offers the most stable summer summit windows. July and August are the warmest months, while early September brings crisp skies and quieter huts.",
+        },
+      ],
+      ka: [
+        {
+          q: "რამდენად რთულია მყინვარწვერი (5,054 მ) და მჭირდება თუ არა ალპინისტური გამოცდილება?",
+          a: "ეს არის სერიოზული მაღალმთიანი მყინვარული ასვლა. კლდეზე ცოცვის გამოცდილება არ არის სავალდებულო, რადგან მე-4 დღეს IFMGA / GMGA გიდი პრაქტიკულად გასწავლით წრიაპებითა და წერაყინით სიარულს, მაგრამ აუცილებელია ძლიერი ფიზიკური გამძლეობა 10-13 საათიანი საიერიშო დღისთვის.",
+        },
+        {
+          q: "რომელი ჯობს - კლასიკური მეტეოსადგური თუ ალტიჰათის კომბინაცია?",
+          a: "ორივე შემთხვევაში საიერიშო ღამის წინ ვჩერდებით მეტეოსადგურში (3,653 მ). ალტიჰათის დამატება გთავაზობთ თანამედროვე ალპურ კომფორტს, ცხელ შხაპსა და რესტორანს 3,014 მ-ზე ასვლისა და დაშვებისას, რაც აკლიმატიზაციას ძალიან ამარტივებს.",
+        },
+        {
+          q: "შეიძლება თუ არა ბარგის ცხენით ატანა?",
+          a: "დიახ, კალკულატორში ერთი კლიკით შეგიძლიათ დაამატოთ ბარგის ცხენი (15 კგ-მდე ერთ ადამიანზე), რათა ალტიჰათამდე ან მეტეოსადგურამდე მსუბუქი ზურგჩანთით ახვიდეთ.",
+        },
+        {
+          q: "რომელი პერიოდია საუკეთესო მყინვარწვერზე ასასვლელად?",
+          a: "ივნისის ბოლოდან სექტემბრის შუა რიცხვებამდე. ივლის-აგვისტო ყველაზე თბილია, სექტემბრის დასაწყისი კი - მშვიდი და მოწმენდილი ცის პერიოდი.",
+        },
+      ],
+    },
+  },
 };
