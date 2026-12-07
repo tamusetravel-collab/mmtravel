@@ -374,7 +374,7 @@ const Home = () => {
                     to={`/tours/${tr.slug}`}
                     className="group flex items-center gap-3.5 rounded-xl border border-border bg-background/60 p-3 transition-all hover:border-gold/50 hover:bg-background"
                   >
-                    <div className="h-18 w-22 shrink-0 overflow-hidden rounded-lg">
+                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg">
                       <TourImage
                         src={getTourImage(tr.slug, tr.featuredImage)}
                         alt={loc.title}
