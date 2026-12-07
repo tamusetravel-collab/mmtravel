@@ -169,6 +169,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   if (!input || !rows || !activeRow) return null;
 
   const isOverland = input.category === "overland";
+  const isCultural = input.category === "cultural";
 
   const toggleAddon = (id: string) => {
     setSelectedAddonIds((prev) =>
@@ -180,6 +181,14 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   const lowestInSelection = Math.min(...rows.map((r) => getRowAmount(r, currency).perPerson));
 
   const staffLabel = (r: typeof activeRow) => {
+    if (isCultural) {
+      if (r.withoutGuide) {
+        return t({ en: "Private car + Driver only", ka: "მხოლოდ ტრანსპორტი + მძღოლი" });
+      }
+      return r.participants <= 4
+        ? t({ en: "Licensed driver-guide", ka: "ლიცენზირებული მძღოლი-გიდი" })
+        : t({ en: "Driver + Licensed guide", ka: "მძღოლი + ლიცენზირებული გიდი" });
+    }
     if (isOverland) {
       if (r.withoutGuide) {
         return t({ en: "4x4 + Driver only", ka: "მხოლოდ 4x4 + მძღოლი" });
@@ -486,20 +495,27 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-xs font-medium text-foreground leading-snug">
-                          {isOverland
-                            ? t({ en: "Without guide (4x4 + Driver only)", ka: "გიდის გარეშე (მხოლოდ 4x4 + მძღოლი)" })
-                            : t({ en: "Without guide (Self-Guided)", ka: "გიდის გარეშე (Self-Guided)" })}
+                          {isCultural
+                            ? t({ en: "Without guide (Transport + Driver only)", ka: "გიდის გარეშე (მხოლოდ ტრანსპორტი + მძღოლი)" })
+                            : isOverland
+                              ? t({ en: "Without guide (4x4 + Driver only)", ka: "გიდის გარეშე (მხოლოდ 4x4 + მძღოლი)" })
+                              : t({ en: "Without guide (Self-Guided)", ka: "გიდის გარეშე (Self-Guided)" })}
                         </span>
                         <span className="block mt-0.5 text-[11px] text-muted-foreground">
-                          {isOverland
+                          {isCultural
                             ? t({
-                                en: "Standard mountain driver instead of GMGA driver-guide",
-                                ka: "GMGA მძღოლი-გიდის ნაცვლად მხოლოდ მძღოლი",
+                                en: "Comfortable A/C vehicle with driver only (no guided commentary)",
+                                ka: "კომფორტული ტრანსპორტი მხოლოდ მძღოლით, გიდის გარეშე",
                               })
-                            : t({
-                                en: "Removes GMGA guide fee & guide accommodation",
-                                ka: "აკლდება GMGA გიდის მომსახურება და ხარჯი",
-                              })}
+                            : isOverland
+                              ? t({
+                                  en: "Standard mountain driver instead of GMGA driver-guide",
+                                  ka: "GMGA მძღოლი-გიდის ნაცვლად მხოლოდ მძღოლი",
+                                })
+                              : t({
+                                  en: "Removes GMGA guide fee & guide accommodation",
+                                  ka: "აკლდება GMGA გიდის მომსახურება და ხარჯი",
+                                })}
                         </span>
                       </span>
                     </span>
@@ -668,7 +684,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
             <tr className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground border-b border-border">
               <th className="text-left font-medium py-3">{t({ en: "Participants", ka: "მონაწილე" })}</th>
               <th className="text-left font-medium py-3">
-                {isOverland
+                {isOverland || isCultural
                   ? t({ en: "Vehicles & team", ka: "ტრანსპორტი და გუნდი" })
                   : t({ en: "Guides", ka: "გიდები" })}
               </th>

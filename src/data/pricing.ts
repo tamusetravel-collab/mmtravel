@@ -1,12 +1,12 @@
 /**
  * Shared tour pricing engine - single source of base cost inputs (GEL).
- * Covers Trekking (10 tours) and Overland 4x4 (5 tours).
+ * Covers Trekking (10 tours), Overland 4x4 (5 tours), and Cultural & Wine (9 tours).
  * Change any base rate here and every tour & calculator updates automatically.
  */
 
 export type CurrencyCode = "GEL" | "USD" | "EUR";
 export type RoadType = "highway" | "mixed" | "mountain";
-export type PricingCategory = "trekking" | "overland";
+export type PricingCategory = "trekking" | "overland" | "cultural";
 
 export interface BilingualText {
   en: string;
@@ -18,6 +18,8 @@ export const PRICING_CONFIG = {
   guideFeePerDay: 350, // GMGA trekking / mountain guide per day
   localDayGuideFeePerDay: 300, // 1-day local hikes (Koruldi, Chalaadi)
   overlandDriverGuidePerDay: 350, // GMGA-certified overland driver-guide per vehicle per day
+  culturalDriverGuidePerDay: 300, // Licensed cultural driver-guide for 2-4 pax (sedan/minivan)
+  culturalGuidePerDay: 260, // Licensed English-speaking cultural guide for 5+ pax
   guideThresholds: [6, 12, 18] as readonly number[], // 1-6 = 1 guide, 7-12 = 2, 13-18 = 3
   driverFeePerDay: 200, // Driver-only daily fee per active transport day
   staffExpensesPerNight: 150, // Overnight + meals per staff member (guide / driver)
@@ -49,10 +51,19 @@ export const PRICING_CONFIG = {
   guesthouseNightHalfBoard: 150, // Village guesthouse with breakfast + dinner included
   guesthouseNightPeak: 150, // Winter peak (Bakhmaro / Kazbegi)
   boutiqueHotelNight: 220, // Boutique hotel / guesthouse per person (sharing twin/double)
+  hotel3StarNight: 95, // 3* hotel w/ breakfast, per person sharing twin/double (~190 GEL/room)
+  hotel4StarNight: 155, // 4* hotel w/ breakfast, per person sharing twin/double (~310 GEL/room)
+  hotel5StarNight: 290, // 5* / luxury hotel w/ breakfast, per person sharing twin/double (~580 GEL/room)
+  singleRoomSupplementPerNight: 90, // Single room supplement per night
   campingNight: 70, // Tent + sleeping pad + camp logistics
   guriaShelterSupplement: 30, // Tourist shelter upgrade over tent (Guria-Adjara)
   vashlovaniCottageSupplement: 50, // Park cottage upgrade over tent (Vashlovani)
   mealPrice: 50, // Single meal per person (full day = 3 meals = 150 GEL)
+  wineTastingPerPerson: 45, // Winery Khareba / Kakheti family cellar tasting (35-50 GEL)
+  canyonCaveTicketsPerPerson: 130, // Prometheus (40) + Martvili (40) + boats (50)
+  grandGeorgiaTicketsPerPerson: 130, // Narikala, Borjomi Park, Rabati, Petra, Prometheus, Martvili
+  airportTransferGroup: 100, // Airport pick-up & drop-off transfer per group
+  culturalOtherPerPersonPerDay: 20, // Bottled water, parking & light logistics on cultural routes
 
   // 4. Add-ons & gear rental (GEL; gear rental from Georgia 2026 market avg)
   horsePer3PaxPerDay: 600, // 600 GEL per 3 participants
@@ -131,6 +142,10 @@ export interface TourPricingInput {
   all4x4?: boolean; // True when every 6 pax requires a separate 4x4 vehicle (trekking)
   premium4x4?: boolean; // Overland: Premium 4x4 SUV (cap 4, 275 GEL wear/day)
   parkFeePerCar?: number; // Overland: National park entry fee per 4x4 vehicle
+  staffOvernights?: number; // Cultural: nights driver/guide sleep outside base city
+  local4wdExcursionPerCar?: number; // Cultural: bundled local 4WD excursions (Kazbegi/Martvili/Borjomi/Svaneti)
+  airportTransferIncluded?: boolean; // Cultural: airport pick-up/drop-off included in base
+  includedTicketsPerPerson?: number; // Cultural: bundled museum/canyon entrance tickets per person
   svaneti4x4Trips?: number; // Count of Mestia local 4x4 trips (400 GEL / 6 pax)
   chalaadiTransferTrips?: number; // Short Mestia <-> Chalaadi bridge transfer (120 GEL / 6 pax)
   bakhmaroSnowcat?: boolean; // 150 GEL/person snowcat/snowmobile transfer
@@ -213,6 +228,72 @@ const svanetiTransferVariants: TrekkingVariant[] = [
     extraRoadType: "mixed",
   },
 ];
+
+const culturalHotelOptions = (nights: number): AccommodationOption[] => [
+  {
+    id: "3star",
+    label: { en: "3★ Hotel + Breakfast (Base)", ka: "3★ სასტუმრო + საუზმე (საბაზისო)" },
+    description: { en: "Twin/double rooms with daily breakfast", ka: "ორადგილიანი ნომერი საუზმით" },
+    perPersonDeltaGel: 0,
+  },
+  {
+    id: "4star",
+    label: { en: "4★ Hotel + Breakfast", ka: "4★ სასტუმრო + საუზმე" },
+    description: { en: "Upgraded 4-star comfort hotels", ka: "მაღალი კლასის 4★ სასტუმროები" },
+    perPersonDeltaGel: (PRICING_CONFIG.hotel4StarNight - PRICING_CONFIG.hotel3StarNight) * nights,
+  },
+  {
+    id: "5star",
+    label: { en: "5★ / Luxury Boutique", ka: "5★ / ლუქს სასტუმრო" },
+    description: { en: "Premium 5-star & boutique properties", ka: "პრემიუმ 5★ და ბუტიკ სასტუმროები" },
+    perPersonDeltaGel: (PRICING_CONFIG.hotel5StarNight - PRICING_CONFIG.hotel3StarNight) * nights,
+  },
+  {
+    id: "no-hotel",
+    label: { en: "No Hotel (Tour Only)", ka: "სასტუმროს გარეშე" },
+    description: { en: "Transport & guide only (book own hotels)", ka: "მხოლოდ ტრანსპორტი და გიდი" },
+    perPersonDeltaGel: -PRICING_CONFIG.hotel3StarNight * nights,
+  },
+];
+
+const culturalCommonAddons = (
+  nights: number,
+  opts: { wine?: boolean; tickets?: boolean; airport?: boolean } = {},
+): TrekkingAddon[] => {
+  const list: TrekkingAddon[] = [];
+  if (opts.wine) {
+    list.push({
+      id: "wine-tasting",
+      label: { en: "Winery Khareba / cellar wine tasting", ka: "ღვინის დეგუსტაცია / მარანი" },
+      perPersonGel: PRICING_CONFIG.wineTastingPerPerson,
+    });
+  }
+  if (opts.tickets) {
+    list.push({
+      id: "canyon-tickets",
+      label: { en: "Canyon & cave tickets + boat rides", ka: "კანიონის და მღვიმის ბილეთები + ნავი" },
+      perPersonGel: PRICING_CONFIG.canyonCaveTicketsPerPerson,
+    });
+  }
+  list.push({
+    id: "dinners",
+    label: { en: `Georgian dinners / Half-Board (${nights} nights)`, ka: `ვახშმების პაკეტი / ქართული სუფრა (${nights} ღამე)` },
+    perPersonGel: PRICING_CONFIG.mealPrice * nights,
+  });
+  list.push({
+    id: "single-room",
+    label: { en: `Single room supplement (${nights} nights)`, ka: `ერთადგილიანი ნომრის დამატება (${nights} ღამე)` },
+    perPersonGel: PRICING_CONFIG.singleRoomSupplementPerNight * nights,
+  });
+  if (opts.airport) {
+    list.push({
+      id: "airport",
+      label: { en: "Airport pick-up & drop-off transfer", ka: "აეროპორტის დახვედრა და გაცილება" },
+      groupGel: () => PRICING_CONFIG.airportTransferGroup,
+    });
+  }
+  return list;
+};
 
 export const tourPricingInputs: Record<string, TourPricingInput> = {
   /* ================================================================== *
@@ -898,6 +979,201 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     ],
     marketAvgNoteUsd: { group: "$2,000-$3,000", private2: "$2,500-$3,800" },
   },
+
+  /* ================================================================== *
+   * CULTURAL & WINE TOURS (9 — Authentic Racha Ghebi kept untouched)
+   * Auto vehicle & staff scaling:
+   * - 2-4 pax: Comfort Sedan / Minivan + Licensed Driver-Guide (300 GEL/day)
+   * - 5-6 pax: A/C Minivan + Driver (200) & Dedicated Cultural Guide (260)
+   * - 7-15 pax: A/C Minibus (Sprinter) + Driver & Dedicated Cultural Guide
+   * - 16-20 pax: A/C Tour Coach + Driver & Dedicated Cultural Guide
+   * ================================================================== */
+
+  "kutaisi-martvili-batumi": {
+    category: "cultural",
+    days: 3,
+    nights: 2,
+    staffOvernights: 0, // Kutaisi-based nights
+    km: 420,
+    local4wdExcursionPerCar: 200, // Martvili 4WD
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(2),
+    addons: culturalCommonAddons(2, { tickets: true, wine: true, airport: true }),
+    marketAvgNoteUsd: { group: "$220-$320", private2: "$380-$500" },
+  },
+
+  "tbilisi-kakheti": {
+    category: "cultural",
+    days: 4,
+    nights: 3,
+    staffOvernights: 0, // Tbilisi-based nights
+    km: 380,
+    airportTransferIncluded: true,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(3),
+    addons: culturalCommonAddons(3, { wine: true }),
+    marketAvgNoteUsd: { group: "$280-$420", private2: "$500-$650" },
+  },
+
+  "tbilisi-kazbegi": {
+    category: "cultural",
+    days: 5,
+    nights: 4,
+    staffOvernights: 2, // 2 nights in Stepantsminda
+    km: 420,
+    local4wdExcursionPerCar: 250, // Kazbegi Gergeti / Gveleti / Dariali 4WD
+    airportTransferIncluded: true,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(4),
+    addons: culturalCommonAddons(4, { wine: true }),
+    marketAvgNoteUsd: { group: "$400-$600", private2: "$700-$900" },
+  },
+
+  "batumi-svaneti": {
+    category: "cultural",
+    days: 5,
+    nights: 4,
+    staffOvernights: 3, // 3 nights in Mestia
+    km: 560,
+    local4wdExcursionPerCar: PRICING_CONFIG.svanetiLocal4x4PerCar, // 400 GEL Mestia/Ushguli 4WD
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(4),
+    addons: culturalCommonAddons(4, { wine: true, airport: true }),
+    marketAvgNoteUsd: { group: "$420-$620", private2: "$750-$950" },
+  },
+
+  "kutaisi-bakuriani-batumi": {
+    category: "cultural",
+    days: 7,
+    nights: 6,
+    staffOvernights: 4,
+    km: 780,
+    local4wdExcursionPerCar: 200, // Borjomi 4WD
+    airportTransferIncluded: true,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(6),
+    addons: culturalCommonAddons(6, { wine: true, tickets: true }),
+    marketAvgNoteUsd: { group: "$550-$780", private2: "$950-$1,300" },
+  },
+
+  "tbilisi-kazbegi-borjomi-bakuriani": {
+    category: "cultural",
+    days: 7,
+    nights: 6,
+    staffOvernights: 4,
+    km: 820,
+    local4wdExcursionPerCar: 200, // Gergeti 4WD
+    airportTransferIncluded: true,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(6),
+    addons: culturalCommonAddons(6, { wine: true }),
+    marketAvgNoteUsd: { group: "$550-$780", private2: "$950-$1,300" },
+  },
+
+  "batumi-mestia": {
+    category: "cultural",
+    days: 7,
+    nights: 6,
+    staffOvernights: 3, // 3 nights in Mestia (3 in Batumi)
+    km: 640,
+    local4wdExcursionPerCar: PRICING_CONFIG.svanetiLocal4x4PerCar, // 400 GEL Mestia/Ushguli 4WD
+    airportTransferIncluded: true,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(6),
+    addons: culturalCommonAddons(6, { wine: true }),
+    marketAvgNoteUsd: { group: "$550-$780", private2: "$950-$1,300" },
+  },
+
+  "batumi-borjomi-bakuriani": {
+    category: "cultural",
+    days: 7,
+    nights: 6,
+    staffOvernights: 4,
+    km: 820,
+    local4wdExcursionPerCar: 400, // Martvili + Borjomi 4WD
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 10,
+    groupSizes: [2, 4, 6, 8, 10],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(6),
+    addons: culturalCommonAddons(6, { tickets: true, wine: true, airport: true }),
+    marketAvgNoteUsd: { group: "$550-$780", private2: "$950-$1,300" },
+  },
+
+  "10-day-georgia-tour": {
+    category: "cultural",
+    days: 10,
+    nights: 9,
+    staffOvernights: 6,
+    km: 1350,
+    local4wdExcursionPerCar: 400, // Kazbegi Gergeti + Borjomi 4WD
+    airportTransferIncluded: true,
+    includedTicketsPerPerson: PRICING_CONFIG.grandGeorgiaTicketsPerPerson,
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 0,
+    minGroup: 2,
+    maxGroup: 15,
+    groupSizes: [2, 4, 6, 10, 15],
+    allowWithoutGuide: true,
+    allowsHorse: false,
+    accommodationOptions: culturalHotelOptions(9),
+    addons: culturalCommonAddons(9, { wine: true }),
+    marketAvgNoteUsd: { group: "$750-$1,150", private2: "$1,350-$1,850" },
+  },
 };
 
 export const guidesFor = (n: number): number => {
@@ -975,6 +1251,98 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
 
   const defaultHorse = Boolean(input.includedHorseDays || activeVariant?.usesHorse);
   const withHorse = input.allowsHorse ? (selection?.withHorse ?? defaultHorse) : false;
+
+  /* ---------------- CULTURAL & WINE FORMULA ---------------- */
+  if (input.category === "cultural") {
+    const withoutGuide = Boolean(input.allowWithoutGuide && selection?.withoutGuide);
+    const vehicle =
+      n <= 4
+        ? {
+            wear: 80,
+            l100: 14,
+            splitStaff: false,
+            label: { en: "Comfort Sedan / Minivan", ka: "კომფორტული სედანი / მინივენი" },
+          }
+        : n <= 6
+          ? {
+              wear: 100,
+              l100: 18,
+              splitStaff: true,
+              label: { en: "A/C Minivan", ka: "A/C მინივენი" },
+            }
+          : n <= 15
+            ? {
+                wear: 150,
+                l100: 20,
+                splitStaff: true,
+                label: { en: "A/C Minibus (Sprinter)", ka: "A/C მიკროავტობუსი (Sprinter)" },
+              }
+            : {
+                wear: 240,
+                l100: 24,
+                splitStaff: true,
+                label: { en: "A/C Tour Coach", ka: "A/C ტურისტული ავტობუსი" },
+              };
+
+    const km = input.km ?? 0;
+    const fuel = (km / 100) * vehicle.l100 * c.fuelPricePerLiter;
+    const wear = vehicle.wear * input.days;
+    const staffNights = input.staffOvernights ?? input.nights;
+
+    let staffGel = 0;
+    if (withoutGuide) {
+      staffGel = c.driverFeePerDay * input.days + c.staffExpensesPerNight * staffNights;
+    } else if (!vehicle.splitStaff) {
+      staffGel = c.culturalDriverGuidePerDay * input.days + c.staffExpensesPerNight * staffNights;
+    } else {
+      staffGel =
+        (c.driverFeePerDay + c.culturalGuidePerDay) * input.days +
+        c.staffExpensesPerNight * 2 * staffNights;
+    }
+
+    const local4wd =
+      (input.local4wdExcursionPerCar ?? 0) * Math.ceil(n / c.svanetiLocal4x4Capacity);
+    const airport = input.airportTransferIncluded ? c.airportTransferGroup : 0;
+
+    let groupGel = fuel + wear + staffGel + local4wd + airport;
+
+    let perPersonGelRaw =
+      c.hotel3StarNight * input.nights +
+      (input.includedTicketsPerPerson ?? 0) +
+      c.culturalOtherPerPersonPerDay * input.days +
+      (activeAccom?.perPersonDeltaGel ?? 0);
+
+    const selectedAddons = selection?.addonIds ?? [];
+    if (selectedAddons.length && input.addons?.length) {
+      for (const addonId of selectedAddons) {
+        const addon = input.addons.find((a) => a.id === addonId);
+        if (!addon) continue;
+        if (addon.perPersonGel) perPersonGelRaw += addon.perPersonGel;
+        if (addon.groupGel) groupGel += addon.groupGel(n);
+      }
+    }
+
+    const sellGel = (groupGel / n + perPersonGelRaw) * (1 + c.markup);
+    const perPersonGel = convertFromGel(sellGel, "GEL");
+    const perPersonUsd = convertFromGel(sellGel, "USD");
+    const perPersonEur = convertFromGel(sellGel, "EUR");
+
+    return {
+      participants: n,
+      guides: withoutGuide ? 0 : 1,
+      vehicles: 1,
+      withoutGuide,
+      withExtraGuide: false,
+      withHorse: false,
+      transportMode: vehicle.label,
+      perPersonGel,
+      totalGel: perPersonGel * n,
+      perPersonUsd,
+      totalUsd: perPersonUsd * n,
+      perPersonEur,
+      totalEur: perPersonEur * n,
+    };
+  }
 
   /* ---------------- OVERLAND 4x4 FORMULA ---------------- */
   if (input.category === "overland") {

@@ -2147,7 +2147,7 @@ export const tours: Tour[] = [
   }
 ];
 
-// Trekking tours priced by the shared formula (src/data/pricing.ts) - USD "from" price.
+// Tours priced by the shared formula (src/data/pricing.ts) - USD "from" price.
 for (const t of tours) {
   const from = getFromPriceUsd(t.slug);
   if (from !== null) {
@@ -2155,6 +2155,7 @@ for (const t of tours) {
     t.currency = "USD";
     delete t.priceLabel;
     delete t.priceNote;
+    delete t.pricingTiers;
   }
 }
 

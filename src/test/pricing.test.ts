@@ -16,13 +16,14 @@ describe("trekking & overland pricing", () => {
     expect([guidesFor(6), guidesFor(7), guidesFor(12), guidesFor(13), guidesFor(18)]).toEqual([1, 2, 2, 3, 3]);
   });
 
-  it("covers all 10 trekking + 5 overland tours, allows booking from 2 guests on every tour, and excludes canyoning/rafting", () => {
-    expect(Object.keys(tourPricingInputs)).toHaveLength(15);
+  it("covers all 10 trekking + 5 overland + 9 cultural tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
+    expect(Object.keys(tourPricingInputs)).toHaveLength(24);
     for (const input of Object.values(tourPricingInputs)) {
       expect(input.minGroup ?? 2).toBe(2);
     }
     expect(getPricingTable("canyoning-lekhidari-canyon")).toBeNull();
     expect(getPricingTable("rafting-in-kutaisi-city")).toBeNull();
+    expect(getPricingTable("authentic-racha-village-life-in-ghebi")).toBeNull();
   });
 
   it("applies user base rates for a 1-day local hike (Koruldi foot, 2 pax)", () => {
@@ -141,6 +142,25 @@ describe("trekking & overland pricing", () => {
     expect(gel).toBeGreaterThan(usd);
     expect(usd).toBeGreaterThan(eur);
     expect(convertAmount(100, "USD", "GEL")).toBe(260);
+  });
+
+  it("supports Cultural & Wine hotel tiers (3*/4*/5*/no-hotel), without-guide toggle, wine tasting, and auto vehicle sizing", () => {
+    const h3 = getTourPriceForPax("tbilisi-kakheti", 4, { accommodationId: "3star" })!;
+    const h4 = getTourPriceForPax("tbilisi-kakheti", 4, { accommodationId: "4star" })!;
+    const h5 = getTourPriceForPax("tbilisi-kakheti", 4, { accommodationId: "5star" })!;
+    const noHotel = getTourPriceForPax("tbilisi-kakheti", 4, { accommodationId: "no-hotel" })!;
+    const noGuide = getTourPriceForPax("tbilisi-kakheti", 4, { withoutGuide: true })!;
+    const withWine = getTourPriceForPax("tbilisi-kakheti", 4, { addonIds: ["wine-tasting"] })!;
+
+    expect(noHotel.perPersonUsd).toBeLessThan(h3.perPersonUsd);
+    expect(h4.perPersonUsd).toBeGreaterThan(h3.perPersonUsd);
+    expect(h5.perPersonUsd).toBeGreaterThan(h4.perPersonUsd);
+    expect(noGuide.perPersonUsd).toBeLessThan(h3.perPersonUsd);
+    expect(withWine.perPersonUsd).toBeGreaterThan(h3.perPersonUsd);
+
+    expect(getTourPriceForPax("10-day-georgia-tour", 4)!.transportMode?.en).toBe("Comfort Sedan / Minivan");
+    expect(getTourPriceForPax("10-day-georgia-tour", 10)!.transportMode?.en).toBe("A/C Minibus (Sprinter)");
+    expect(getFromPrice("10-day-georgia-tour", "USD")).toBeLessThanOrEqual(820);
   });
 
   it("calculates km-based fuel and vehicle wear on road transfers", () => {
