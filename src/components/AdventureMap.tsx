@@ -16,6 +16,7 @@ const catColor: Record<string, string> = {
   "overland-tours": "#8a5a2b",
   rafting: "#1f7d8c",
   canyoning: "#3f6f6a",
+  speleology: "#6b4f3a",
   "cultural-wine-tours": "#8a2f4a",
 };
 
@@ -30,18 +31,11 @@ const pinIcon = (color: string, active: boolean) =>
       <span style="width:6px;height:6px;border-radius:50%;background:#fff"></span></span>`,
   });
 
-const createTileLayer = (lang: "en" | "ka") =>
-  lang === "en"
-    ? L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 19,
-      })
-    : L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 17,
-      });
+const createTileLayer = (_lang: "en" | "ka") =>
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 17,
+  });
 
 export const AdventureMap = () => {
   const { t, lang } = useLang();
@@ -193,7 +187,9 @@ export const AdventureMap = () => {
         >
           {t({ en: "All", ka: "ყველა" })}
         </button>
-        {adventureCategories.map((c) => (
+        {adventureCategories
+          .filter((c) => mapPins.some((p) => p.category === c.slug))
+          .map((c) => (
           <button
             key={c.slug}
             type="button"

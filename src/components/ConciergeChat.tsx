@@ -35,6 +35,7 @@ const VALID_STATIC_PATHS = new Set([
   "/adventures/overland-tours",
   "/adventures/rafting",
   "/adventures/canyoning",
+  "/adventures/speleology",
   "/adventures/cultural-wine-tours",
   "/about",
   "/contact",
@@ -424,8 +425,8 @@ export const ConciergeChat = () => {
         aria-label={t(T.chat.open)}
         className={`fixed z-40 rounded-full grid place-items-center p-0 transition-all hover:bg-gold ${
           meridian
-            ? "bottom-4 right-4 h-11 w-11 md:bottom-6 md:right-6 md:h-14 md:w-14"
-            : "bottom-20 right-4 h-12 w-12 md:bottom-6 md:right-6 md:h-14 md:w-14"
+            ? "bottom-4 right-3 h-11 w-11 md:bottom-6 md:right-6 md:h-14 md:w-14"
+            : "bottom-[76px] right-3 h-11 w-11 md:bottom-6 md:right-6 md:h-14 md:w-14"
         } ${open ? "scale-0" : "scale-100"}`}
         style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
       >

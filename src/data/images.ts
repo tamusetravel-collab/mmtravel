@@ -57,6 +57,7 @@ export const images = {
   categoryOverland: "/images/general/category-overland.webp",
   categoryRafting: "/images/general/category-rafting.webp",
   categoryCulture: "/images/general/category-culture.webp",
+  categorySpeleology: "/images/general/category-speleology.webp",
   aboutCommunity: "/images/general/about-community.webp",
   aboutGuides: "/images/general/about-guides.webp",
   aboutJoy: "/images/general/about-joy.webp",

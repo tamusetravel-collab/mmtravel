@@ -70,12 +70,18 @@ export const Header = () => {
   };
 
   const linkClass = (isActive: boolean) =>
-    `whitespace-nowrap text-[11px] uppercase tracking-[0.12em] xl:tracking-[0.16em] transition-colors ${
-      videoHeader ? "text-primary-foreground hover:text-primary-foreground/80" : isActive ? "text-gold" : solid ? "text-foreground/75 hover:text-gold" : "text-primary-foreground/90 hover:text-gold"
+    `whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] xl:tracking-[0.16em] transition-colors ${
+      videoHeader
+        ? "text-white hover:text-white/80"
+        : isActive
+          ? "text-gold"
+          : solid
+            ? "text-foreground/80 hover:text-gold"
+            : "text-white hover:text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]"
     }`;
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${solid ? `${isMeridian ? "meridian-solid-nav" : "glass-nav"} py-2.5 lg:py-3` : videoHeader ? "meridian-video-nav bg-transparent py-2.5 lg:py-5" : "bg-card/95 py-2.5 lg:bg-transparent lg:bg-gradient-to-b lg:from-black/60 lg:via-black/25 lg:to-transparent lg:py-5"}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${solid ? `${isMeridian ? "meridian-solid-nav" : "glass-nav"} py-2.5 lg:py-3` : videoHeader ? "meridian-video-nav bg-transparent py-2.5 lg:py-5" : "bg-card/95 border-b border-border/60 py-2.5 lg:border-b-0 lg:bg-transparent lg:bg-gradient-to-b lg:from-black/80 lg:via-black/45 lg:to-transparent lg:py-4"}`}>
       <div className="container-luxe flex items-center justify-between gap-4">
         <Logo light={!solid} className="hidden lg:inline-flex shrink-0" />
         <Logo light={videoHeader} className="lg:hidden shrink-0" />
@@ -100,31 +106,41 @@ export const Header = () => {
                   <ChevronDown size={12} className={`transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`} />
                 </NavLink>
                 <div
-                  className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[340px] transition-all duration-300 ${
+                  className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[580px] transition-all duration-300 ${
                     menuOpen ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-2 invisible"
                   }`}
                 >
-                  <div className="rounded-2xl border border-border bg-card/85 backdrop-blur-xl shadow-[var(--shadow-luxe)] p-2.5">
-                    {adventureCategories.map((c) => {
-                      const Icon = c.icon;
-                      return (
-                        <Link
-                          key={c.slug}
-                          to={`/adventures/${c.slug}`}
-                          className="group flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-gold/8 transition-colors"
-                        >
-                          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border text-gold group-hover:border-gold/50 transition-colors">
-                            <Icon size={15} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-[12px] uppercase tracking-[0.16em] text-foreground group-hover:text-gold transition-colors">
-                              {t(c.title)}
+                  <div className="rounded-2xl border border-border bg-card/95 backdrop-blur-xl shadow-[var(--shadow-luxe)] p-3">
+                    <div className="grid grid-cols-2 gap-1">
+                      {adventureCategories.map((c) => {
+                        const Icon = c.icon;
+                        return (
+                          <Link
+                            key={c.slug}
+                            to={`/adventures/${c.slug}`}
+                            className="group flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-gold/10 transition-colors"
+                          >
+                            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border text-gold group-hover:border-gold/50 transition-colors">
+                              <Icon size={15} />
                             </span>
-                            <span className="block text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{t(c.description)}</span>
-                          </span>
-                        </Link>
-                      );
-                    })}
+                            <span className="min-w-0">
+                              <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-foreground group-hover:text-gold transition-colors">
+                                {t(c.title)}
+                              </span>
+                              <span className="block text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{t(c.description)}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-2 pt-2 border-t border-border/70 flex items-center justify-between px-3">
+                      <Link to="/tours" className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold hover:underline">
+                        {t({ en: "Browse all tours & search ->", ka: "ყველა ტური და ძებნა ->" })}
+                      </Link>
+                      <Link to="/adventures" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
+                        {t({ en: "All 8 categories", ka: "8 კატეგორია" })}
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -136,7 +152,7 @@ export const Header = () => {
           )}
         </nav>
         <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
-          <div className={`flex items-center gap-2.5 xl:gap-3 pr-1 ${solid ? "text-foreground/70" : "text-primary-foreground/85"}`}>
+          <div className={`flex items-center gap-2.5 xl:gap-3 pr-1 ${solid ? "text-foreground/70" : "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"}`}>
             <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-gold transition-colors">
               <Instagram size={16} />
             </a>

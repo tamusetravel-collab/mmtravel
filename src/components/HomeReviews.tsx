@@ -1,4 +1,4 @@
-import { Award, CheckCircle2, Instagram, Facebook, ShieldCheck } from "lucide-react";
+import { Award, CheckCircle2, Instagram, Facebook, ShieldCheck, Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 
 /* ==========================================================================
@@ -85,19 +85,26 @@ export const HomeReviews = () => {
       </div>
 
       {/* Real traveler testimonials */}
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-3">
         {TRAVELER_REVIEWS.map((review) => (
           <figure
             key={`${review.author.en}-${review.tour.en}`}
-            className="flex h-full flex-col rounded-2xl border border-border bg-card p-8 shadow-sm"
+            className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 md:p-7 shadow-sm"
           >
-            <p className="font-serif text-3xl leading-none text-gold/60 select-none" aria-hidden="true">
-              “
-            </p>
-            <blockquote className="mt-2 flex-1 text-[15px] leading-relaxed text-foreground/85">
-              {t(review.quote)}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((s) => (
+                  <Star key={s} size={14} className="fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                {t({ en: "Verified traveler", ka: "დადასტურებული" })}
+              </span>
+            </div>
+            <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/85">
+              "{t(review.quote)}"
             </blockquote>
-            <figcaption className="mt-7 border-t border-border pt-5 text-sm">
+            <figcaption className="mt-6 border-t border-border pt-4 text-sm">
               <span className="font-medium text-foreground">{t(review.author)}</span>
               <span className="text-muted-foreground"> - {t(review.tour)}</span>
             </figcaption>

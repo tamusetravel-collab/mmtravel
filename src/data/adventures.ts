@@ -1,5 +1,5 @@
 import { getToursByCategory } from "@/data/tourMeta";
-import { Mountain, Compass, Truck, Waves, Grape, Snowflake, type LucideIcon } from "lucide-react";
+import { Mountain, Compass, Truck, Waves, Grape, Snowflake, Flashlight, type LucideIcon } from "lucide-react";
 import { images } from "@/data/images";
 import { raftingCategoryCover } from "@/data/rachaRaftingTourImages";
 import { canyoningCategoryCover } from "@/data/shkhmeriCanyoningTourImages";
@@ -82,6 +82,17 @@ export const adventureCategories: AdventureCategory[] = [
     icon: Mountain,
     image: canyoningCategoryCover,
     keywords: ["canyoning", "canyon", "waterfall", "gorge"],
+  },
+  {
+    slug: "speleology",
+    title: { en: "Speleology", ka: "სპელეო ტურები" },
+    description: {
+      en: "Wild karst caves, subterranean rivers, and limestone galleries across Western Georgia - new routes launching soon.",
+      ka: "კარსტული მღვიმეები, მიწისქვეშა მდინარეები და ველური სპელეო მარშრუტები დასავლეთ საქართველოში - მალე დაემატება.",
+    },
+    icon: Flashlight,
+    image: images.categorySpeleology,
+    keywords: ["speleology", "caving", "cave", "karst", "underground", "spelunking"],
   },
   {
     slug: "cultural-wine-tours",

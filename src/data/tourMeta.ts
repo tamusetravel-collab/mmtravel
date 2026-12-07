@@ -15,6 +15,7 @@ export type CategorySlug =
   | "overland-tours"
   | "rafting"
   | "canyoning"
+  | "speleology"
   | "cultural-wine-tours";
 
 export type DifficultyKey = "easy" | "moderate" | "challenging" | "hard";
@@ -96,6 +97,7 @@ export const activityLabels: Record<CategorySlug, { en: string; ka: string }> = 
   "overland-tours": { en: "Overland Tours", ka: "ოვერლენდ (4x4) ტურები" },
   rafting: { en: "Rafting", ka: "რაფტინგი" },
   canyoning: { en: "Canyoning", ka: "კანიონინგი" },
+  speleology: { en: "Speleology", ka: "სპელეო ტურები" },
   "cultural-wine-tours": { en: "Cultural & Wine Tours", ka: "კულტურული და საღვინო ტურები" },
 };
 

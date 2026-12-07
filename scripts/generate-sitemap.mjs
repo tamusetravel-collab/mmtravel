@@ -20,6 +20,7 @@ const staticRoutes = [
   "/adventures/overland-tours",
   "/adventures/rafting",
   "/adventures/canyoning",
+  "/adventures/speleology",
   "/adventures/cultural-wine-tours",
   "/about",
   "/contact",

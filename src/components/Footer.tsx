@@ -138,7 +138,7 @@ export const Footer = () => {
             </li>
             <li className="flex items-center gap-2">
               <Mail size={14} className="text-gold shrink-0" />
-              <a href={`mailto:${siteConfig.email}`} className="min-w-0 break-all hover:text-gold">
+              <a href={`mailto:${siteConfig.email}`} className="min-w-0 truncate text-xs sm:text-sm hover:text-gold">
                 {siteConfig.email}
               </a>
             </li>
@@ -192,7 +192,7 @@ export const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="border-t border-border">
+      <div className="border-t border-border pb-20 md:pb-0">
         <div className="container-luxe py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. {t(T.footer.rights)}

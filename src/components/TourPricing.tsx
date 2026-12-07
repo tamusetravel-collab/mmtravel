@@ -97,7 +97,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
       ka: tour.groupPriceLines.ka.join("\n"),
     }).split("\n");
     return (
-      <section>
+      <section id="price-calculator" className="scroll-mt-32">
         <p className="eyebrow mb-6">{t({ en: "Group pricing", ka: "ფასები ჯგუფის მიხედვით" })}</p>
         <div className="rounded-2xl border border-gold/20 bg-card/70 backdrop-blur-md p-6 md:p-8">
           <p className="text-xs text-muted-foreground mb-5">
@@ -136,7 +136,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   // Static tier list for non-trekking/non-overland tours (e.g. Racha Ghebi, 10-Day Grand Georgia)
   if (tour.pricingTiers?.length) {
     return (
-      <section>
+      <section id="price-calculator" className="scroll-mt-32">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <p className="eyebrow">{t({ en: "Group pricing", ka: "ფასები ჯგუფის მიხედვით" })}</p>
           <CurrencySwitcher variant="inline" />
@@ -310,7 +310,7 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
   };
 
   return (
-    <section id="price-calculator">
+    <section id="price-calculator" className="scroll-mt-32">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <p className="eyebrow">{t({ en: "Interactive price calculator", ka: "ფასის კალკულატორი" })}</p>
         <CurrencySwitcher variant="inline" />
@@ -748,17 +748,18 @@ export const TourPricing = ({ tour }: { tour: Tour }) => {
 
         {/* Mobile tier cards */}
         <div className="sm:hidden grid grid-cols-2 gap-3">
-          {rows.map((r) => {
+          {rows.map((r, idx) => {
             const hl = r.participants === activeRow.participants;
             const m = getRowAmount(r, currency);
+            const isLastOdd = rows.length % 2 === 1 && idx === rows.length - 1;
             return (
               <button
                 type="button"
                 key={r.participants}
                 onClick={() => setSelectedPax(r.participants)}
-                className={`text-left rounded-xl border p-4 transition-colors ${
+                className={`text-left rounded-xl border p-3.5 transition-colors ${
                   hl ? "border-gold bg-gold/15" : "border-border"
-                }`}
+                } ${isLastOdd ? "col-span-2" : ""}`}
               >
                 <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                   <Users size={12} className="text-gold" /> {r.participants} · {staffLabel(r)}

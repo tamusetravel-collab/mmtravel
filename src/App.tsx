@@ -25,7 +25,6 @@ import { Footer } from "./components/Footer";
 import { ConciergeChat } from "./components/ConciergeChat";
 import { RegistrationModalController } from "./components/RegistrationModal";
 import { ScrollToTop } from "./components/ScrollToTop";
-import { FloatingRegister } from "./components/FloatingRegister";
 import { MobileBookBar } from "./components/MobileBookBar";
 
 const queryClient = new QueryClient();
@@ -61,7 +60,6 @@ const App = () => (
           </main>
           <Footer />
           <ConciergeChat />
-          <FloatingRegister />
           <MobileBookBar />
           <RegistrationModalController />
         </BrowserRouter>
