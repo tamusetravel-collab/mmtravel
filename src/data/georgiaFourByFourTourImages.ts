@@ -20,8 +20,8 @@ export const georgiaFourByFourPreviewMap: Record<string, string> = Object.fromEn
 
 /** 9-Day Georgia 4x4 Off-Road Tour - multi-region overland gallery (Tusheti, Vashlovani, Upper Adjara, Lechkhumi, Svaneti) */
 export const georgiaFourByFourImages: string[] = [
-  vashlovaniImages[0],
   tushetiImages[2],
+  vashlovaniImages[0],
   upperAdjaraForOverland[0],
   akhalchalaTsekuriImages[1],
   vashlovaniImages[1],
