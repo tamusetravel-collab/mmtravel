@@ -1605,6 +1605,62 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
   },
 
   /* ---------------- SPELEOLOGY & WILD CAVING ---------------- */
+  "muradi-wild-cave-speleology-tour": {
+    category: "trekking",
+    days: 1,
+    nights: 0,
+    transportDays: 1,
+    driverOvernights: 0,
+    km: 145, // Kutaisi <-> Tkibuli <-> Nakerala Pass / Muradi Cave 4x4 round-trip
+    roadType: "mountain",
+    guesthouseNights: 0,
+    meals: 0,
+    campingNights: 0,
+    extraPerPersonGel: 85, // Full vertical SRT rope kit, harness, caving suit, helmet, headlamp, boots & gloves
+    minGroup: 2,
+    maxGroup: 6,
+    groupSizes: [2, 3, 4, 5, 6],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "from-kutaisi",
+        label: { en: "From Kutaisi / Racha", ka: "ქუთაისიდან / რაჭიდან" },
+        description: { en: "4x4 via Nakerala Pass (~1.5 hr)", ka: "4x4 ნაქერალას უღელტეხილით (~1.5 სთ)" },
+        extraTransferKm: 0,
+        extraRoadType: "mountain",
+      },
+      {
+        id: "from-batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "Round-trip transfer (+280 km)", ka: "ორმხრივი ტრანსფერი (+280 კმ)" },
+        extraTransferKm: 280,
+        extraRoadType: "highway",
+      },
+      {
+        id: "from-tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "Round-trip transfer (+460 km)", ka: "ორმხრივი ტრანსფერი (+460 კმ)" },
+        extraTransferKm: 460,
+        extraRoadType: "highway",
+      },
+    ],
+    addons: [
+      {
+        id: "picnic-lunch",
+        label: { en: "Packed lunch & hot tea after cave", ka: "ლანჩ-ბოქსი და ცხელი ჩაი მღვიმის შემდეგ" },
+        perPersonGel: 45,
+      },
+      {
+        id: "gopro-media",
+        label: { en: "Waterproof GoPro photo & video package", ka: "წყალგაუმტარი GoPro ფოტო და ვიდეო" },
+        groupGel: () => 80,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$115-$150", private2: "$170-$220" },
+  },
+
   "melouri-wild-cave-speleology-tour": {
     category: "trekking",
     days: 1,

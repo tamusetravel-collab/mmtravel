@@ -113,6 +113,7 @@ export const badgeLabels = {
  * ------------------------------------------------------------------ */
 
 const categoryOverrides: Record<string, CategorySlug[]> = {
+  "muradi-wild-cave-speleology-tour": ["speleology"],
   "melouri-wild-cave-speleology-tour": ["speleology"],
   "shurubumu-wild-cave-colchis-forest-tour": ["speleology"],
   "black-rock-lake-3-day-trek": ["trekking"],
@@ -360,6 +361,20 @@ if (kakhisiMeta) {
 }
 
 const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "muradi-wild-cave-speleology-tour": {
+    difficulty: "hard",
+    days: 1,
+    durationKey: "1-day",
+    regions: ["Racha", "Imereti"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-6",
+    startEnd: "Kutaisi / Ambrolauri",
+    familyFriendly: false,
+    gmga: false,
+    ifmga: false,
+    irf: false,
+  },
   "melouri-wild-cave-speleology-tour": {
     difficulty: "challenging",
     days: 1,

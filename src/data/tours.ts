@@ -56,6 +56,85 @@ export const siteConfig = {
 
 export const tours: Tour[] = [
 {
+  "id": "9414",
+  "slug": "muradi-wild-cave-speleology-tour",
+  "title": "Muradi Cave Vertical Speleology Expedition (1 Day)",
+  "badge": {
+    "en": "Technical Cave · Rare Stalagmites",
+    "ka": "ტექნიკური მღვიმე · იშვიათი სტალაგმიტები"
+  },
+  "seo": {
+    "en": {
+      "title": "Muradi Cave Speleology Tour (Racha / Nakerala Pass) | MM Travel Georgia",
+      "description": "1-day technical wild speleology expedition into Muradi Cave on the Racha-Imereti border near Nakerala Pass. 20-45 m vertical rope descents, rare sparkling ball-shaped stalagmites, full SRT caving gear included."
+    },
+    "ka": {
+      "title": "მურადის მღვიმე - ტექნიკური სპელეო ტური (რაჭა / ნაქერალა) | MM Travel Georgia",
+      "description": "1-დღიანი ტექნიკური სპელეო ექსპედიცია მურადის მღვიმეში რაჭა-იმერეთის საზღვარზე (ნაქერალა). ვერტიკალური თოკის დაშვება, იშვიათი ბურთისებრი სტალაგმიტები და სრული სპელეო ეკიპირება."
+    }
+  },
+  "excerpt": "Descend on ropes into Muradi Cave on the Racha-Imereti limestone massif near Nakerala Pass - discovered in 2014 and famed for its world-rare sparkling spherical stalagmites and deep vertical karst shafts.",
+  "overview": "Discovered in 2014 on the forested limestone ridge between Racha and Imereti near Nakerala Pass (~1,400 m elevation), Muradi Cave is one of Georgia's most extraordinary wild speleological treasures. Named after local shepherd Murad Tsnobiladze who guided speleologists to its hidden entrance, the cave remains completely untouched by commercial infrastructure.\n\nWhat makes Muradi Cave famous among international cavers is its astonishing collection of rare, sparkling spherical stalagmites and crystal-encrusted travertine pools alongside dramatic 20-45 m vertical karst shafts. Because entry requires vertical rope descent and ascent (SRT / belayed lowering), this expedition is run strictly in small groups (2-6 guests) with experienced vertical caving guides providing all technical harnesses, ropes, helmets, headlamps, and waterproof overalls.\n\nHighlights\n- Authentic vertical speleology expedition into one of Georgia's rarest wild karst caves (discovered 2014)\n- Witness world-rare spherical, sparkling stalagmites and untouched travertine pools\n- Guided vertical rope descent into deep karst shafts with full technical safety backup\n- Complete caving & vertical kit included: harness, ropes, helmet, headlamp, waterproof overalls, boots, and gloves\n- Scenic 4x4 approach across Nakerala Pass from Kutaisi, Racha (Ambrolauri), Batumi, or Tbilisi\n\nWhat to Bring\n- Warm moisture-wicking thermal base layer (top & trousers) for 10-12C underground temperatures\n- 2 pairs of warm wool or synthetic socks\n- Complete dry change of clothes and comfortable shoes for after the cave\n- Drinking water and high-energy snacks",
+  "duration": "1 Day",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "6",
+  "destinations": [
+    "Racha",
+    "Imereti"
+  ],
+  "activities": [
+    "Speleology",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Day Tours",
+    "Nature & Adventure",
+    "Private Journeys"
+  ],
+  "difficulty": "Hard",
+  "tags": [
+    "speleology",
+    "muradi cave",
+    "racha",
+    "nakerala",
+    "tkibuli",
+    "vertical caving"
+  ],
+  "itinerary": "08:30 - Departure from Kutaisi (or Ambrolauri): Meet your speleology team and drive up the scenic Nakerala Pass (~1,400 m) to the forested karst massif on the Racha-Imereti border.\n\n10:15 - Approach Hike & Vertical Rope Briefing: Short 4x4 track and forest approach to Muradi Cave entrance. Fit waterproof caving overalls, vertical harnesses, helmets, headlamps, and boots, and practice rope descent/belay technique with your guides.\n\n11:00 - Vertical Descent & Underground Chambers (3.5-4.5 Hours): Rappel down the entrance shaft under full guide belay into Muradi's monumental dark halls. Explore untouched galleries famous for rare spherical, sparkling stalagmites, flowstone curtains, and deep karst wells.\n\n15:30 - Ascent, Dry Change & Warm Tea: Ascend back to the forest surface, change into dry clothes, enjoy hot tea and snacks in the Racha highlands.\n\n17:30 - Return Transfer: Drive back over Nakerala Pass to Kutaisi (or Ambrolauri / Batumi / Tbilisi).",
+  "costIncludes": [
+    "Experienced vertical speleology guides (strict small-group safety supervision)",
+    "Full caving & vertical rope gear (harnesses, ropes, descenders, waterproof overalls, helmet, headlamp, boots, gloves)",
+    "Round-trip 4x4 private transport from chosen departure city",
+    "Technical rope briefing and full underground safety backup"
+  ],
+  "costExcludes": [
+    "Personal thermal base layer and dry change of clothes",
+    "Lunch / picnic (optional add-on in calculator)",
+    "Personal adventure travel insurance"
+  ],
+  "faqs": [
+    {
+      "q": "Do I need prior vertical rope / SRT experience for Muradi Cave?",
+      "a": "Good physical fitness and comfort with heights and enclosed dark spaces are essential. Prior rappelling or climbing experience is a strong plus, though our guides provide full belay control and step-by-step rope instruction before descending."
+    },
+    {
+      "q": "Why is Muradi Cave limited to 6 participants per group?",
+      "a": "Muradi features vertical karst shafts (20-45 m) and extremely delicate, rare spherical stalagmites. Small groups of 2-6 ensure both safe vertical rope management and strict conservation of the cave's fragile crystal formations."
+    },
+    {
+      "q": "What is the best season to visit Muradi Cave?",
+      "a": "May through October is ideal when the Nakerala Pass forest access road is clear of snow and underground moisture levels are stable."
+    }
+  ],
+  "featuredImage": "/images/tours/muradi-cave/hero.webp",
+  "images": [
+    "/images/tours/muradi-cave/hero.webp"
+  ],
+  "url": "https://mmtravelgeorgia.com/tours/muradi-wild-cave-speleology-tour"
+},
+{
   "id": "9412",
   "slug": "melouri-wild-cave-speleology-tour",
   "title": "Melouri Wild Cave Speleology Expedition (1 Day)",

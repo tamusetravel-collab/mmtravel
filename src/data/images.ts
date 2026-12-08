@@ -25,7 +25,7 @@ import { mtiralaImages } from "@/data/mtiralaTourImages";
 import { okrotskaliImages } from "@/data/okrotskaliTourImages";
 import { blackRockLakeImages } from "@/data/blackRockLakeTourImages";
 import { mountKazbekImages } from "@/data/mountKazbekTourImages";
-import { melouriCaveCover, shurubumuCaveCover } from "@/data/speleologyTourImages";
+import { melouriCaveCover, muradiCaveCover, shurubumuCaveCover } from "@/data/speleologyTourImages";
 import { georgiaFourByFourImages } from "@/data/georgiaFourByFourTourImages";
 import { svanetiSevenDaySkiImages, svanetiNineDaySkiImages } from "@/data/svanetiSkiTourImages";
 import {
@@ -70,6 +70,7 @@ export const FALLBACK_IMAGE = images.hero;
 
 /** Featured image per tour slug - matches mmtravelgeorgia.com homepage cards */
 export const tourImageMap: Record<string, string> = {
+  "muradi-wild-cave-speleology-tour": muradiCaveCover,
   "melouri-wild-cave-speleology-tour": melouriCaveCover,
   "shurubumu-wild-cave-colchis-forest-tour": shurubumuCaveCover,
   "mount-kazbek-5054m-climb": mountKazbekImages[0],
@@ -114,6 +115,7 @@ export const tourImageMap: Record<string, string> = {
 
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
+  "muradi-wild-cave-speleology-tour": [],
   "melouri-wild-cave-speleology-tour": [],
   "shurubumu-wild-cave-colchis-forest-tour": [],
   "mount-kazbek-5054m-climb": [...mountKazbekImages.slice(1)],

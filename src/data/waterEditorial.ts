@@ -27,8 +27,94 @@ const SPELEOLOGY_LABELS: [BilingualText, BilingualText, BilingualText, Bilingual
 
 export const waterEditorial: Record<string, TourEditorialContent> = {
   /* ================================================================== *
-   * SPELEOLOGY & WILD CAVING TOURS (2)
+   * SPELEOLOGY & WILD CAVING TOURS (3)
    * ================================================================== */
+
+  "muradi-wild-cave-speleology-tour": {
+    specs: {
+      sectionHeading: { en: "Vertical cave specifications", ka: "ვერტიკალური მღვიმის მონაცემები" },
+      labels: SPELEOLOGY_LABELS,
+      distance: { en: "20-45 m vertical shafts · 800 m", ka: "20-45 მ ჭები · 800 მ" },
+      maxAltitude: { en: "10-12C (1,400 m massif)", ka: "10-12C (1,400 მ მასივი)" },
+      elevationGain: { en: "3.5 - 4.5 hours underground", ka: "3.5 - 4.5 სთ მღვიმეში" },
+      bestWindow: { en: "May - Oct", ka: "მაისი - ოქტომბერი" },
+      stayStyle: { en: "SRT Harness, Ropes, Suit, Lamp", ka: "თოკები, ქამარი, კომბინეზონი" },
+      fitnessLevel: 4,
+      whoIsItFor: {
+        en: "Fit, adventurous travelers comfortable with heights and vertical rope descents who want to explore one of Georgia's rarest untouched karst caves.",
+        ka: "ფიზიკურად მომზადებული მოგზაურებისთვის, რომლებსაც სურთ ვერტიკალური თოკით დაშვება და იშვიათი ბურთისებრი სტალაგმიტების ნახვა.",
+      },
+      cardChip: { en: "Vertical Rope · Rare Stalagmites", ka: "ვერტიკალური თოკი · მურადი" },
+    },
+    title: {
+      en: "Muradi Cave Vertical Speleology Expedition (1 Day)",
+      ka: "მურადის მღვიმე - ტექნიკური სპელეო ექსპედიცია (1 დღე)",
+    },
+    excerpt: {
+      en: "Descend on ropes into Muradi Cave on the Racha-Imereti limestone massif near Nakerala Pass - discovered in 2014 and famed for its world-rare sparkling spherical stalagmites and deep vertical karst shafts.",
+      ka: "ვერტიკალური თოკის დაშვება 2014 წელს აღმოჩენილ მურადის ველურ მღვიმეში (რაჭა-იმერეთის საზღვარი / ნაქერალა) - მსოფლიოში უიშვიათესი ბურთისებრი სტალაგმიტები და სრული ტექნიკური ეკიპირება.",
+    },
+    duration: { en: "1 Day (3.5-4.5 hrs underground)", ka: "1 დღე (3.5-4.5 სთ მღვიმეში)" },
+    difficultyLabel: { en: "Hard - Technical Vertical Caving", ka: "რთული - ტექნიკური სპელეოლოგია" },
+    overview: {
+      en: "Discovered in 2014 on the forested limestone ridge between Racha and Imereti near Nakerala Pass (~1,400 m), Muradi Cave is one of Georgia's rarest wild speleological monuments. Named after local shepherd Murad Tsnobiladze, it remains completely untouched by commercial infrastructure.\n\nMuradi is celebrated by international cavers for its rare sparkling spherical stalagmites, travertine rimstone pools, and dramatic 20-45 m vertical karst shafts. Run strictly in small groups of 2-6 with full vertical rope gear and experienced guides.",
+      ka: "2014 წელს რაჭა-იმერეთის საზღვარზე, ნაქერალას უღელტეხილის ტყიან კირქვულ მასივში (~1,400 მ) აღმოჩენილი მურადის მღვიმე საქართველოს ერთ-ერთი ყველაზე იშვიათი სპელეო ძეგლია. მღვიმე სრულიად ხელუხლებელ, ველურ მდგომარეობაშია.\n\nმურადი გამოირჩევა მსოფლიოში უიშვიათესი ბურთისებრი, მბზინავი სტალაგმიტებით, ტრავერტინის აუზებითა და 20-45 მეტრიანი ვერტიკალური ჭებით. ტური ტარდება მხოლოდ მცირე ჯგუფებში (2-6 ადამიანი) სრული ტექნიკური ეკიპირებით.",
+    },
+    highlights: {
+      en: [
+        "Authentic vertical speleology expedition into one of Georgia's rarest wild karst caves (discovered 2014)",
+        "Witness world-rare spherical, sparkling stalagmites and untouched travertine pools",
+        "Guided vertical rope descent into deep karst shafts with full technical safety backup",
+        "Complete caving & vertical kit included: harness, ropes, helmet, headlamp, waterproof overalls, boots",
+        "Scenic 4x4 approach across Nakerala Pass from Kutaisi, Racha, Batumi, or Tbilisi",
+      ],
+      ka: [
+        "ტექნიკური ვერტიკალური სპელეო ექსპედიცია 2014 წელს აღმოჩენილ ველურ მღვიმეში",
+        "მსოფლიოში უიშვიათესი ბურთისებრი, მბზინავი სტალაგმიტები და ტრავერტინის აუზები",
+        "თოკით ვერტიკალური დაშვება კარსტულ ჭაში გიდების სრული დაზღვევით",
+        "სრული ტექნიკური და სპელეო აღჭურვილობა ფასში (ქამრები, თოკები, კომბინეზონი, ჩაფხუტი, ფანარი)",
+        "4x4 მისასვლელი ნაქერალას უღელტეხილით ქუთაისიდან, რაჭიდან, ბათუმიდან ან თბილისიდან",
+      ],
+    },
+    itinerary: {
+      en: [
+        { label: "08:30 - Departure", title: "Kutaisi / Racha -> Nakerala Pass (1,400 m)", body: "Drive by 4x4 up Nakerala Pass into the forested limestone massif on the Racha-Imereti border." },
+        { label: "10:15 - Rope Briefing", title: "Vertical Harness Fitting & SRT Instruction", body: "Fit waterproof overalls, harnesses, helmets, headlamps, and practice controlled rope descent with your guides." },
+        { label: "11:00 - Vertical Cave", title: "3.5 - 4.5 Hours Inside Muradi Cave", body: "Rappel down the entrance shaft under full guide belay and explore galleries famed for rare spherical stalagmites and crystal pools." },
+        { label: "15:30 - Ascent & Return", title: "Surface Ascent, Warm Tea & Return Drive", body: "Ascend back to the forest, change into dry clothes, enjoy warm tea, and return via Nakerala Pass." },
+      ],
+      ka: [
+        { label: "08:30 - გასვლა", title: "ქუთაისი / რაჭა -> ნაქერალას უღელტეხილი (1,400 მ)", body: "4x4 მგზავრობა ნაქერალას უღელტეხილით რაჭა-იმერეთის საზღვრის კირქვულ მასივამდე." },
+        { label: "10:15 - ინსტრუქტაჟი", title: "ვერტიკალური ეკიპირება და თოკის ტექნიკა", body: "კომბინეზონების, სადაზღვევო ქამრების, ჩაფხუტებისა და ფანრების მორგება, თოკით დაშვების ბრიფინგი." },
+        { label: "11:00 - მღვიმე", title: "3.5 - 4.5 სთ მურადის მღვიმეში", body: "თოკით დაშვება კარსტულ ჭაში და უიშვიათესი ბურთისებრი სტალაგმიტებისა და ტრავერტინის აუზების დათვალიერება." },
+        { label: "15:30 - დაბრუნება", title: "ამოსვლა, ცხელი ჩაი და დაბრუნება", body: "ზედაპირზე ამოსვლა, მშრალი ტანსაცმლის ჩაცმა, ცხელი ჩაი და დაბრუნება." },
+      ],
+    },
+    includes: {
+      en: ["Experienced vertical speleology guides", "Full caving & vertical rope gear (harnesses, ropes, descenders, overalls, helmet, headlamp, boots, gloves)", "Round-trip 4x4 private transport from chosen departure city", "Technical rope briefing and underground safety backup"],
+      ka: ["გამოცდილი ვერტიკალური სპელეო გიდები", "სრული ტექნიკური და სპელეო ეკიპირება (ქამრები, თოკები, კომბინეზონი, ჩაფხუტი, ფანარი, ჩექმა)", "ორმხრივი 4x4 კერძო ტრანსფერი არჩეული ქალაქიდან", "თოკის ტექნიკის ინსტრუქტაჟი და სრული დაზღვევა"],
+    },
+    excludes: {
+      en: ["Personal thermal base layer and dry change of clothes", "Packed lunch & GoPro video (optional add-ons in calculator)", "Personal adventure travel insurance"],
+      ka: ["პირადი თბილი თერმო-ტანსაცმელი და მშრალი გამოსაცვლელი", "ლანჩი და GoPro ვიდეო (სურვილისამებრ კალკულატორში)", "პირადი სათავგადასავლო დაზღვევა"],
+    },
+    gear: {
+      en: ["Warm moisture-wicking thermal base layer (top & trousers) for 10-12C", "2 pairs of warm wool or synthetic socks", "Complete dry change of clothes and comfortable shoes for after the cave"],
+      ka: ["თბილი თერმო-ტანსაცმელი (ზედა და შარვალი) 10-12C-სთვის", "2 წყვილი თბილი წინდა", "მშრალი ტანსაცმლისა და ფეხსაცმლის სრული კომპლექტი გამოსვლის შემდეგ"],
+    },
+    faqs: {
+      en: [
+        { q: "Do I need prior vertical rope / SRT experience?", a: "Good fitness and comfort with heights and dark spaces are essential. Prior rappelling experience is a plus, and our guides provide full belay control and step-by-step instruction before descending." },
+        { q: "Why is Muradi Cave limited to 6 participants?", a: "Muradi has 20-45 m vertical shafts and delicate, rare spherical stalagmites. Small groups of 2-6 ensure both safe vertical rope management and strict conservation." },
+        { q: "What is the best season to visit Muradi Cave?", a: "May through October when the Nakerala Pass forest access road is snow-free and underground moisture levels are stable." },
+      ],
+      ka: [
+        { q: "საჭიროა თუ არა თოკით დაშვების წინასწარი გამოცდილება?", a: "კარგი ფიზიკური ფორმა და სიმაღლის/სიბნელის მიმართ თავდაჯერებულობა აუცილებელია. დაშვებამდე გიდები სრულ ინსტრუქტაჟს ატარებენ და თოკზე სრულად გაზღვევენ." },
+        { q: "რატომ არის ჯგუფი შეზღუდული 6 ადამიანამდე?", a: "მურადის მღვიმეში არის 20-45 მ ვერტიკალური ჭები და ფაქიზი, უიშვიათესი სტალაგმიტები - მცირე ჯგუფი უსაფრთხოებისა და მღვიმის დაცვის გარანტიაა." },
+        { q: "რომელი სეზონია საუკეთესო მურადისთვის?", a: "მაისიდან ოქტომბრამდე, როცა ნაქერალას უღელტეხილის ტყის გზა თოვლისგან თავისუფალია." },
+      ],
+    },
+  },
 
   "melouri-wild-cave-speleology-tour": {
     specs: {

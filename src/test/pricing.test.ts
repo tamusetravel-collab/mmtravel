@@ -16,8 +16,8 @@ describe("trekking & overland pricing", () => {
     expect([guidesFor(6), guidesFor(7), guidesFor(12), guidesFor(13), guidesFor(18)]).toEqual([1, 2, 2, 3, 3]);
   });
 
-  it("covers all 13 trekking + 5 overland + 9 cultural + 3 ski tour + 1 mountaineering + 2 speleology tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
-    expect(Object.keys(tourPricingInputs)).toHaveLength(33);
+  it("covers all 13 trekking + 5 overland + 9 cultural + 3 ski tour + 1 mountaineering + 3 speleology tours, allows booking from 2 guests on every tour, and keeps canyoning/rafting/Racha untouched", () => {
+    expect(Object.keys(tourPricingInputs)).toHaveLength(34);
     for (const input of Object.values(tourPricingInputs)) {
       expect(input.minGroup ?? 2).toBe(2);
     }

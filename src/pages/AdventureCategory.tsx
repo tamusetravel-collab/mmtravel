@@ -69,7 +69,7 @@ const categoryTrustStrips: Record<string, TrustItem[]> = {
     { icon: Flashlight, title: { en: "Wild Karst Caves", ka: "ველური კარსტული მღვიმეები" }, sub: { en: "Imereti, Racha & Samegrelo underground systems", ka: "იმერეთის, რაჭისა და სამეგრელოს მღვიმეები" } },
     { icon: ShieldCheck, title: { en: "Safety & Rope Systems", ka: "უსაფრთხოება და თოკის სისტემები" }, sub: { en: "Helmets, headlamps & vertical caving gear", ka: "ჩაფხუტები, ფანრები და სპელეო ეკიპირება" } },
     { icon: Compass, title: { en: "Small-Group Exploration", ka: "მცირე ჯგუფების ექსპედიციები" }, sub: { en: "Non-tourist subterranean routes", ka: "არატურისტული მიწისქვეშა მარშრუტები" } },
-    { icon: Truck, title: { en: "Kutaisi Base Access", ka: "ქუთაისის ბაზიდან გასვლა" }, sub: { en: "Melouri & Shurubumu wild caves", ka: "მელოურისა და შურუბუმუს მღვიმეები" } },
+    { icon: Truck, title: { en: "Kutaisi Base Access", ka: "ქუთაისის ბაზიდან გასვლა" }, sub: { en: "Melouri, Muradi & Shurubumu caves", ka: "მელოურის, მურადის და შურუბუმუს მღვიმეები" } },
   ],
   "cultural-wine-tours": [
     { icon: Grape, title: { en: "8,000 Years of Wine & UNESCO", ka: "8000-წლიანი ღვინო და იუნესკო" }, sub: { en: "Tbilisi, Kakheti, Kazbegi, Svaneti & Batumi", ka: "თბილისი, კახეთი, ყაზბეგი, სვანეთი, ბათუმი" } },
