@@ -25,7 +25,7 @@ import { mtiralaImages } from "@/data/mtiralaTourImages";
 import { okrotskaliImages } from "@/data/okrotskaliTourImages";
 import { blackRockLakeImages } from "@/data/blackRockLakeTourImages";
 import { mountKazbekImages } from "@/data/mountKazbekTourImages";
-import { melouriCaveCover, muradiCaveCover, shurubumuCaveCover } from "@/data/speleologyTourImages";
+import { melouriCaveCover, melouriCaveImages, muradiCaveCover, shurubumuCaveCover } from "@/data/speleologyTourImages";
 import { georgiaFourByFourImages } from "@/data/georgiaFourByFourTourImages";
 import { svanetiSevenDaySkiImages, svanetiNineDaySkiImages } from "@/data/svanetiSkiTourImages";
 import {
@@ -116,7 +116,7 @@ export const tourImageMap: Record<string, string> = {
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
   "muradi-wild-cave-speleology-tour": [],
-  "melouri-wild-cave-speleology-tour": [],
+  "melouri-wild-cave-speleology-tour": [...melouriCaveImages.slice(1)],
   "shurubumu-wild-cave-colchis-forest-tour": [],
   "mount-kazbek-5054m-climb": [...mountKazbekImages.slice(1)],
   "black-rock-lake-3-day-trek": [...blackRockLakeImages.slice(1)],
