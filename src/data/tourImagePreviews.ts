@@ -19,6 +19,7 @@ import { blackRockLakePreviewMap } from "@/data/blackRockLakeTourImages";
 import { mountKazbekPreviewMap } from "@/data/mountKazbekTourImages";
 import { georgiaFourByFourPreviewMap } from "@/data/georgiaFourByFourTourImages";
 import { svanetiSkiPreviewMap } from "@/data/svanetiSkiTourImages";
+import { speleologyPreviewMap } from "@/data/speleologyTourImages";
 
 const allPreviewMaps: Record<string, string> = {
   ...culturalToursPreviewMap,
@@ -42,6 +43,7 @@ const allPreviewMaps: Record<string, string> = {
   ...mountKazbekPreviewMap,
   ...georgiaFourByFourPreviewMap,
   ...svanetiSkiPreviewMap,
+  ...speleologyPreviewMap,
 };
 
 export const getTourPreview = (src: string) => allPreviewMaps[src] ?? src;

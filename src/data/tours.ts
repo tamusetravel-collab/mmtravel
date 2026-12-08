@@ -56,6 +56,164 @@ export const siteConfig = {
 
 export const tours: Tour[] = [
 {
+  "id": "9412",
+  "slug": "melouri-wild-cave-speleology-tour",
+  "title": "Melouri Wild Cave Speleology Expedition (1 Day)",
+  "badge": {
+    "en": "Wild Karst · 2.7 km System",
+    "ka": "ველური მღვიმე · 2.7 კმ"
+  },
+  "seo": {
+    "en": {
+      "title": "Melouri Wild Cave Speleology Tour from Kutaisi | MM Travel Georgia",
+      "description": "Guided 1-day wild caving and speleology tour in Melouri Cave near Kutaisi & Tskaltubo. Unlit karst halls, underground river, stalactites, full caving gear and certified speleology guide included."
+    },
+    "ka": {
+      "title": "მელოურის ველური მღვიმე - სპელეო ტური ქუთაისიდან | MM Travel Georgia",
+      "description": "1-დღიანი ველური სპელეო ტური მელოურის მღვიმეში (წყალტუბო / ქუთაისი). გაუნათებელი კარსტული დარბაზები, მიწისქვეშა მდინარე, სრული სპელეო ეკიპირება და გამოცდილი გიდი."
+    }
+  },
+  "excerpt": "Step far beyond illuminated tourist walkways into Melouri Cave - a raw, unlit 2.7 km karst system near Kutaisi with underground streams, soaring limestone halls, calcite curtains, and full caving gear included.",
+  "overview": "Just 30 minutes from Kutaisi in the limestone karst belt of Tskaltubo, Melouri Cave Natural Monument offers one of the most authentic wild speleology experiences in the Caucasus. Unlike developed show caves with paved paths and colored spotlights, Melouri is completely raw and unlit - you explore solely by the beam of your headlamp alongside a trained speleology guide.\n\nThe route begins with a scenic forest walk from Kvilishori to the wild karst entrance. Once underground, the temperature stays a crisp 12-14C year-round as you navigate towering stalactite chambers, narrow limestone galleries, calcite cascades, and shallow subterranean riverbeds. Depending on group fitness and water levels, we tailor the underground exploration to 4-6 hours (or an extended full-system traverse) so both adventurous beginners and experienced cavers enjoy a safe, unforgettable subterranean journey.\n\nHighlights\n- Authentic wild speleology inside Georgia's iconic 2,700 m unlit karst cave system\n- Wade through subterranean streams, climb natural rock steps, and explore towering stalactite & stalagmite halls\n- Complete caving kit provided: waterproof caving overalls, helmet, high-lumen headlamp, waterproof boots, and gloves\n- Small private groups (2-8 guests) led by experienced local speleology guides\n- Easy 30-minute transfer from Kutaisi, or optional pickup from Batumi and Tbilisi\n\nWhat to Bring\n- Warm moisture-wicking base layer (long-sleeve thermal or fleece top + comfortable trousers to wear under the caving suit)\n- Warm wool or synthetic socks (2 pairs)\n- Complete set of dry clothes and casual shoes to change into after exiting the cave\n- Small personal water bottle and light energy snacks",
+  "duration": "1 Day",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "8",
+  "destinations": [
+    "Imereti",
+    "Kutaisi"
+  ],
+  "activities": [
+    "Speleology",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Day Tours",
+    "Nature & Adventure",
+    "Private Journeys"
+  ],
+  "difficulty": "Challenging",
+  "tags": [
+    "speleology",
+    "wild caving",
+    "melouri cave",
+    "kutaisi",
+    "imereti",
+    "karst"
+  ],
+  "itinerary": "09:00 - Pickup & Transfer from Kutaisi (or Tskaltubo): Meet your speleology guide in Kutaisi and drive ~30 minutes through the Tskaltubo karst foothills to the trailhead near Kvilishori village.\n\n09:45 - Gear Fitting & Safety Briefing: Fit waterproof caving suits, helmets, dual-beam headlamps, waterproof boots, and protective gloves. Review cave conservation rules, hand signals, and movement techniques.\n\n10:15 - Forest Approach & Cave Entry: Short 20-minute hike through lush Imeretian woodland to the natural limestone sinkhole entrance of Melouri Cave.\n\n10:45 - Subterranean Karst Exploration (4-5 Hours): Descend into complete natural darkness illuminated only by headlamps. Traverse massive cathedral-like chambers, admire untouched stalactites, stalagmites, and flowstone draperies, and follow the underground stream past canyon walls and pools.\n\n15:30 - Exit, Warm Tea & Change of Clothes: Emerge back into daylight, change into dry clothes, enjoy hot tea and snacks, and relax before the return drive.\n\n16:30 - Return to Kutaisi: Drop-off at your hotel or meeting point in Kutaisi (later arrival for Batumi or Tbilisi transfer options).",
+  "costIncludes": [
+    "Experienced local speleology & caving guide",
+    "Full technical caving equipment (waterproof overalls, helmet, headlamp with spare batteries, waterproof boots, gloves)",
+    "Round-trip private transfer from Kutaisi (Batumi / Tbilisi options available in calculator)",
+    "Protected Areas registration and underground safety briefing"
+  ],
+  "costExcludes": [
+    "Personal thermal base layer and dry change of clothes",
+    "Lunch / picnic (optional add-on in calculator)",
+    "Personal travel & adventure insurance"
+  ],
+  "faqs": [
+    {
+      "q": "Do I need previous caving experience for Melouri Cave?",
+      "a": "No prior speleology experience is required, but you should have moderate-to-good fitness, be comfortable in dark and enclosed spaces, and be ready to walk on slippery rock, crouch through low passages, and step through shallow cold water."
+    },
+    {
+      "q": "What is the temperature inside Melouri Cave?",
+      "a": "The cave maintains a constant 12-14C with high humidity all year round. Wear a warm long-sleeve thermal or fleece layer and comfortable pants underneath the waterproof caving suit we provide."
+    },
+    {
+      "q": "Is Melouri Cave open year-round?",
+      "a": "Yes, Melouri can be visited in all seasons, though heavy rainstorms can temporarily raise underground water levels. If water levels are too high for safety, we reschedule or adjust the route."
+    }
+  ],
+  "featuredImage": "/images/tours/melouri-cave/hero.webp",
+  "images": [
+    "/images/tours/melouri-cave/hero.webp"
+  ],
+  "url": "https://mmtravelgeorgia.com/tours/melouri-wild-cave-speleology-tour"
+},
+{
+  "id": "9413",
+  "slug": "shurubumu-wild-cave-colchis-forest-tour",
+  "title": "Shurubumu Cave & Colchis Rainforest Speleology Tour (1 Day)",
+  "badge": {
+    "en": "Colchis Forest · Wild Cave",
+    "ka": "კოლხური ტყე · ველური მღვიმე"
+  },
+  "seo": {
+    "en": {
+      "title": "Shurubumu Cave & Colchis Forest Speleology Tour (Samegrelo) | MM Travel Georgia",
+      "description": "1-day wild speleology and rainforest hike to Shurubumu Cave in Mukhuri, Samegrelo. Moss-covered Colchis boxwood canyon, underground river, stalactites, and full caving gear included."
+    },
+    "ka": {
+      "title": "შურუბუმუს მღვიმე და კოლხური ტყე - სპელეო ტური (სამეგრელო) | MM Travel Georgia",
+      "description": "1-დღიანი სპელეო ტური და ლაშქრობა შურუბუმუს ველურ მღვიმეში (მუხური, სამეგრელო). ხავსით დაფარული კოლხური ტყე, მიწისქვეშა მდინარე, სტალაქტიტები და სრული ეკიპირება."
+    }
+  },
+  "excerpt": "Hike through the moss-draped Colchis rainforest of Mukhuri in Samegrelo to explore Shurubumu - a hidden wild karst cave with underground streams, travertine formations, and untouched stalactite galleries.",
+  "overview": "Hidden in the lush Khobistskali River valley near the village of Mukhuri in Samegrelo, Shurubumu Cave (whose Megrelian name translates roughly to 'breathless' or 'hushed in awe') combines two of Western Georgia's greatest natural wonders in a single day: an ancient, moss-carpeted Colchis rainforest and a wild, unlit limestone cave system.\n\nBefore even stepping underground, the approach trail winds through towering boxwood groves, emerald ferns, mossy limestone boulders, and small forest cascades that feel straight out of a fairy tale. At the hidden karst entrance, you gear up with helmets, headlamps, waterproof boots, and caving overalls to explore Shurubumu's natural chambers - home to glistening stalactites, rare helicites, subterranean pools, and flowing karst streams untouched by tourist lighting or concrete walkways.\n\nHighlights\n- Walk through the fairy-tale moss-covered Colchis rainforest and boxwood gorge of Mukhuri\n- Explore Shurubumu's raw, unlit limestone chambers, underground river passages, and delicate helicites\n- Full caving equipment provided: helmet, headlamp, waterproof overalls, boots, and gloves\n- Ideal blend of scenic forest hiking and authentic wild speleology for active travelers\n- Flexible private departure from Kutaisi, Batumi, Zugdidi, or Tbilisi\n\nWhat to Bring\n- Comfortable hiking clothes + warm fleece or thermal layer for inside the cave (12-14C)\n- Extra pair of warm socks and a full dry change of clothes for after the cave\n- Small daypack, drinking water, and light rain jacket for the Colchis forest trail",
+  "duration": "1 Day",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "8",
+  "destinations": [
+    "Samegrelo",
+    "Kutaisi"
+  ],
+  "activities": [
+    "Speleology",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Day Tours",
+    "Nature & Adventure",
+    "Private Journeys"
+  ],
+  "difficulty": "Moderate",
+  "tags": [
+    "speleology",
+    "shurubumu",
+    "samegrelo",
+    "mukhuri",
+    "wild caving",
+    "colchis forest"
+  ],
+  "itinerary": "08:30 - Departure from Kutaisi (or Batumi / Zugdidi): Scenic drive into the foothills of Samegrelo toward Chkhorotsku and the mountain village of Mukhuri along the turquoise Khobistskali River.\n\n10:30 - Colchis Rainforest Approach Hike (~45 min): Follow a lush, moss-covered trail beneath ancient boxwood trees, ferns, and small forest waterfalls to the hidden karst entrance of Shurubumu Cave.\n\n11:30 - Gear Fitting & Underground Exploration (2.5-3.5 Hours): Put on caving overalls, helmets, headlamps, and waterproof boots. Step into the cool subterranean world of Shurubumu to explore stalactite galleries, delicate helicites, travertine shelves, and clear underground streams.\n\n15:00 - Exit & Optional Megrelian Riverside Lunch: Return to daylight in the mossy forest, change into dry clothes, and optionally enjoy a traditional Megrelian riverside picnic or local lunch in Mukhuri.\n\n16:30 - Return Transfer: Drive back to Kutaisi, Batumi, or Zugdidi with evening drop-off.",
+  "costIncludes": [
+    "Experienced local speleology & nature guide",
+    "Full caving gear (waterproof overalls, helmet, headlamp, waterproof boots, gloves)",
+    "Round-trip private transport from chosen departure city",
+    "Safety briefing and cave route supervision"
+  ],
+  "costExcludes": [
+    "Lunch / Megrelian picnic (optional add-on in calculator)",
+    "Personal thermal base layer and dry change of clothes",
+    "Personal travel insurance"
+  ],
+  "faqs": [
+    {
+      "q": "How difficult is Shurubumu Cave compared to Melouri Cave?",
+      "a": "Shurubumu is slightly more approachable and pairs a gorgeous 45-minute Colchis rainforest walk with 2.5-3.5 hours of wild caving. It is great for active beginners with no claustrophobia, while Melouri offers a longer, deeper underground traverse."
+    },
+    {
+      "q": "When is the best season to visit Shurubumu Cave?",
+      "a": "Late spring through autumn (May to October) offers the best trail and water conditions. Because Shurubumu has an active underground stream, heavy spring snowmelt or intense rain can raise water levels, in which case we adjust the depth of entry for safety."
+    },
+    {
+      "q": "Can we start from Batumi or Zugdidi instead of Kutaisi?",
+      "a": "Yes! Use the departure city selector in the price calculator to choose Kutaisi, Batumi, Zugdidi, or Tbilisi with instant transparent pricing."
+    }
+  ],
+  "featuredImage": "/images/tours/shurubumu-cave/hero.webp",
+  "images": [
+    "/images/tours/shurubumu-cave/hero.webp"
+  ],
+  "url": "https://mmtravelgeorgia.com/tours/shurubumu-wild-cave-colchis-forest-tour"
+},
+{
   "id": "9411",
   "slug": "mount-kazbek-5054m-climb",
   "title": "Mount Kazbek (5,054 m) Guided Climb - Altihut & Bethlemi Hut",

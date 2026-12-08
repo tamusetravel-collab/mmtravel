@@ -17,7 +17,191 @@ const RAFTING_LABELS: [BilingualText, BilingualText, BilingualText, BilingualTex
   { en: "Safety & Gear", ka: "უსაფრთხოება" },
 ];
 
+const SPELEOLOGY_LABELS: [BilingualText, BilingualText, BilingualText, BilingualText, BilingualText] = [
+  { en: "Cave System", ka: "მღვიმის სისტემა" },
+  { en: "Cave Temperature", ka: "ტემპერატურა" },
+  { en: "Time Underground", ka: "დრო მღვიმეში" },
+  { en: "Best Season", ka: "საუკეთესო პერიოდი" },
+  { en: "Gear Provided", ka: "აღჭურვილობა" },
+];
+
 export const waterEditorial: Record<string, TourEditorialContent> = {
+  /* ================================================================== *
+   * SPELEOLOGY & WILD CAVING TOURS (2)
+   * ================================================================== */
+
+  "melouri-wild-cave-speleology-tour": {
+    specs: {
+      sectionHeading: { en: "Cave technical specifications", ka: "მღვიმის ტექნიკური მონაცემები" },
+      labels: SPELEOLOGY_LABELS,
+      distance: { en: "2.7 km wild karst system", ka: "2.7 კმ ველური კარსტი" },
+      maxAltitude: { en: "12-14C year-round", ka: "12-14C მთელი წელი" },
+      elevationGain: { en: "4 - 5 hours underground", ka: "4 - 5 სთ მღვიმეში" },
+      bestWindow: { en: "Year-round (dry weather)", ka: "მთელი წელი" },
+      stayStyle: { en: "Suit, Helmet, Headlamp, Boots", ka: "კომბინეზონი, ჩაფხუტი, ფანარი" },
+      fitnessLevel: 3,
+      whoIsItFor: {
+        en: "Active travelers comfortable in dark, natural underground spaces who want authentic wild caving far beyond illuminated tourist caves.",
+        ka: "აქტიური მოგზაურებისთვის, რომლებსაც სურთ ნამდვილი, გაუნათებელი ველური მღვიმის გამოცდილება ტურისტული ბილიკების მიღმა.",
+      },
+      cardChip: { en: "2.7 km Wild Cave · 12-14C", ka: "2.7 კმ ველური მღვიმე · 12-14C" },
+    },
+    title: {
+      en: "Melouri Wild Cave Speleology Expedition (1 Day)",
+      ka: "მელოურის ველური მღვიმე - სპელეო ტური (1 დღე)",
+    },
+    excerpt: {
+      en: "Step far beyond illuminated tourist walkways into Melouri Cave - a raw, unlit 2.7 km karst system near Kutaisi with underground streams, soaring limestone halls, and full caving gear included.",
+      ka: "გასცდი განათებულ ტურისტულ ბილიკებს და აღმოაჩინე მელოურის 2.7 კმ-იანი ველური კარსტული მღვიმე ქუთაისიდან 30 წუთში - მიწისქვეშა მდინარე, გიგანტური დარბაზები და სრული სპელეო ეკიპირება.",
+    },
+    duration: { en: "1 Day (4-5 hrs underground)", ka: "1 დღე (4-5 სთ მღვიმეში)" },
+    difficultyLabel: { en: "Challenging - Active Beginners Welcome", ka: "მომთხოვნი - აქტიური დამწყებებისთვისაც" },
+    overview: {
+      en: "Just 30 minutes from Kutaisi in the limestone karst belt of Tskaltubo, Melouri Cave Natural Monument offers one of the most authentic wild speleology experiences in the Caucasus. Unlike developed show caves with paved paths and colored spotlights, Melouri is completely raw and unlit - you explore solely by the beam of your headlamp alongside a trained speleology guide.\n\nThe route begins with a scenic forest walk from Kvilishori to the wild karst entrance. Once underground, the temperature stays a crisp 12-14C year-round as you navigate towering stalactite chambers, narrow limestone galleries, calcite cascades, and shallow subterranean riverbeds.",
+      ka: "ქუთაისიდან სულ რაღაც 30 წუთის სავალზე, წყალტუბოს კირქვულ მასივში მდებარე მელოურის მღვიმე კავკასიაში ველური სპელეოლოგიის ერთ-ერთი ყველაზე შთამბეჭდავი ძეგლია. ჩვეულებრივი ტურისტული მღვიმეებისგან განსხვავებით, აქ არ არის არც ბეტონის ბილიკები და არც ხელოვნური განათება - მიწისქვეშა სამყაროს მხოლოდ შუბლის ფანრების შუქზე, გამოცდილ სპელეო გიდთან ერთად გავდივართ.\n\nმარშრუტი იწყება სოფელ ყვილიშორიდან ტყის მოკლე ბილიკით. მიწისქვეშ მუდმივი 12-14C ტემპერატურაა, შიგნით კი გვხვდება მაღალჭერიანი სტალაქტიტური დარბაზები, ვიწრო კარსტული გალერეები, კალციტის ფარდები და მიწისქვეშა მდინარე.",
+    },
+    highlights: {
+      en: [
+        "Authentic wild speleology inside Georgia's iconic 2,700 m unlit karst cave system",
+        "Wade through subterranean streams, climb natural rock steps, and explore towering stalactite halls",
+        "Complete caving kit provided: waterproof overalls, helmet, high-lumen headlamp, boots, and gloves",
+        "Small private groups (2-8 guests) led by experienced local speleology guides",
+        "Easy 30-minute transfer from Kutaisi, or optional pickup from Batumi and Tbilisi",
+      ],
+      ka: [
+        "ნამდვილი ველური სპელეო ექსპედიცია 2,700 მეტრიან გაუნათებელ კარსტულ მღვიმეში",
+        "გადაადგილება მიწისქვეშა მდინარის კალაპოტში, კლდოვანი საფეხურები და სტალაქტიტური დარბაზები",
+        "სრული სპელეო აღჭურვილობა ფასში: წყალგაუმტარი კომბინეზონი, ჩაფხუტი, ფანარი, ჩექმა და ხელთათმანი",
+        "მცირე ინდივიდუალური ჯგუფები (2-8 ადამიანი) გამოცდილ სპელეო გიდთან ერთად",
+        "30-წუთიანი ტრანსფერი ქუთაისიდან (ან ასარჩევი ტრანსფერი ბათუმიდან და თბილისიდან)",
+      ],
+    },
+    itinerary: {
+      en: [
+        { label: "09:00 - Departure", title: "Kutaisi -> Kvilishori / Melouri Trailhead", body: "Meet your speleology guide in Kutaisi and drive ~30 minutes through the Tskaltubo karst foothills to the trailhead." },
+        { label: "09:45 - Gear & Briefing", title: "Caving Kit Fitting & Safety Rules", body: "Fit waterproof caving overalls, helmets, dual-beam headlamps, waterproof boots, and gloves. Review cave safety and conservation rules." },
+        { label: "10:45 - Underground", title: "4-5 Hours Inside Melouri Wild Cave", body: "Explore soaring cathedral-like karst chambers, untouched stalactites and calcite curtains, and follow the underground river canyon by headlamp." },
+        { label: "15:30 - Exit & Return", title: "Change into Dry Clothes, Hot Tea & Return to Kutaisi", body: "Emerge into daylight, change into dry clothes, enjoy warm tea, and transfer back to Kutaisi." },
+      ],
+      ka: [
+        { label: "09:00 - გასვლა", title: "ქუთაისი -> ყვილიშორი / მელოურის ბილიკი", body: "შეხვედრა სპელეო გიდთან ქუთაისში და ~30 წუთიანი მგზავრობა წყალტუბოს კარსტული მთისწინეთისკენ." },
+        { label: "09:45 - ეკიპირება", title: "სპელეო აღჭურვილობა და ინსტრუქტაჟი", body: "წყალგაუმტარი კომბინეზონების, ჩაფხუტების, ფანრების, ჩექმებისა და ხელთათმანების მორგება და უსაფრთხოების ბრიფინგი." },
+        { label: "10:45 - მღვიმე", title: "4-5 სთ მელოურის ველურ მღვიმეში", body: "მაღალჭერიანი დარბაზები, ხელუხლებელი სტალაქტიტები, კალციტის ფარდები და მიწისქვეშა მდინარის კანიონი მხოლოდ ფანრების შუქზე." },
+        { label: "15:30 - დაბრუნება", title: "გამოცვლა, ცხელი ჩაი და დაბრუნება ქუთაისში", body: "დღის შუქზე გამოსვლა, მშრალი ტანსაცმლის ჩაცმა, ცხელი ჩაი და დაბრუნება ქუთაისში." },
+      ],
+    },
+    includes: {
+      en: ["Experienced local speleology guide", "Full caving equipment (waterproof suit, helmet, headlamp with spare batteries, waterproof boots, gloves)", "Round-trip private transfer from Kutaisi (Batumi / Tbilisi options in calculator)", "Protected Areas registration and underground safety briefing"],
+      ka: ["გამოცდილი ადგილობრივი სპელეო გიდი", "სრული სპელეო ეკიპირება (წყალგაუმტარი კომბინეზონი, ჩაფხუტი, ფანარი, ჩექმა, ხელთათმანი)", "ორმხრივი კერძო ტრანსფერი ქუთაისიდან (ბათუმი / თბილისი კალკულატორში)", "დაცული ტერიტორიების რეგისტრაცია და უსაფრთხოების ინსტრუქტაჟი"],
+    },
+    excludes: {
+      en: ["Personal thermal base layer and dry change of clothes", "Packed lunch & GoPro video (optional add-ons in calculator)", "Personal travel insurance"],
+      ka: ["პირადი თბილი შიდა ფენა და მშრალი გამოსაცვლელი ტანსაცმელი", "ლანჩი და GoPro ვიდეო (სურვილისამებრ კალკულატორში)", "პირადი სამოგზაურო დაზღვევა"],
+    },
+    gear: {
+      en: ["Warm moisture-wicking long-sleeve thermal or fleece + comfortable trousers for under the suit", "2 pairs of warm wool or synthetic socks", "Full dry change of clothes and casual shoes for after exiting the cave"],
+      ka: ["თბილი თერმო-მაისური ან ფლისი და მოხერხებული გრძელი შარვალი კომბინეზონის ქვეშ", "2 წყვილი თბილი წინდა", "მშრალი ტანსაცმლისა და ფეხსაცმლის სრული კომპლექტი გამოსვლის შემდეგ"],
+    },
+    faqs: {
+      en: [
+        { q: "Do I need previous caving experience for Melouri Cave?", a: "No prior speleology experience is required, but you should have moderate-to-good fitness, be comfortable in dark enclosed spaces, and be ready to walk on wet rock and step through shallow cold water." },
+        { q: "What is the temperature inside Melouri Cave?", a: "The cave maintains a constant 12-14C with high humidity all year round. Wear a warm long-sleeve thermal or fleece layer under the waterproof caving suit we provide." },
+        { q: "Is Melouri Cave open year-round?", a: "Yes, Melouri can be visited year-round, though heavy rainstorms can temporarily raise underground water levels. If conditions are unsafe, we reschedule or adjust the depth." },
+      ],
+      ka: [
+        { q: "საჭიროა თუ არა სპელეოლოგიის წინასწარი გამოცდილება?", a: "წინასწარი გამოცდილება სავალდებულო არ არის, მაგრამ საჭიროა საშუალოზე კარგი ფიზიკური მომზადება, სიბნელისა და დახურული სივრცის მიმართ სიმშვიდე და სველ კლდეებზე სიარულის მზადყოფნა." },
+        { q: "რა ტემპერატურაა მელოურის მღვიმეში?", a: "მღვიმეში მთელი წლის განმავლობაში მუდმივი 12-14C და მაღალი ტენიანობაა. კომბინეზონის ქვეშ ჩაიცვით თბილი ფლისი ან თერმო-მაისური." },
+        { q: "რომელ სეზონზე ტარდება ტური?", a: "ტური მთელი წლის განმავლობაში ტარდება, თუმცა ძლიერი წვიმების შემდეგ წყლის დონე დროებით იმატებს - უსაფრთხოების გამო ასეთ დროს თარიღს ან სიღრმეს ვაკორექტირებთ." },
+      ],
+    },
+  },
+
+  "shurubumu-wild-cave-colchis-forest-tour": {
+    specs: {
+      sectionHeading: { en: "Cave & rainforest specifications", ka: "მღვიმისა და ტყის მონაცემები" },
+      labels: SPELEOLOGY_LABELS,
+      distance: { en: "Colchis gorge + wild karst cave", ka: "კოლხური ტყე + ველური მღვიმე" },
+      maxAltitude: { en: "12-14C inside cave", ka: "12-14C მღვიმეში" },
+      elevationGain: { en: "2.5 - 3.5 hrs cave + 1.5 hr hike", ka: "2.5 - 3.5 სთ მღვიმე + ლაშქრობა" },
+      bestWindow: { en: "May - Oct", ka: "მაისი - ოქტომბერი" },
+      stayStyle: { en: "Suit, Helmet, Headlamp, Boots", ka: "კომბინეზონი, ჩაფხუტი, ფანარი" },
+      fitnessLevel: 2,
+      whoIsItFor: {
+        en: "Nature lovers and active beginners looking to combine a fairy-tale mossy Colchis boxwood forest hike with authentic wild karst caving.",
+        ka: "ბუნებისა და თავგადასავლების მოყვარულთათვის - ხავსიანი კოლხური ტყის ლაშქრობა და ველური კარსტული მღვიმე ერთ დღეში.",
+      },
+      cardChip: { en: "Colchis Forest · Wild Cave", ka: "კოლხური ტყე · ველური მღვიმე" },
+    },
+    title: {
+      en: "Shurubumu Cave & Colchis Rainforest Speleology Tour (1 Day)",
+      ka: "შურუბუმუს მღვიმე და კოლხური ტყე - სპელეო ტური (1 დღე)",
+    },
+    excerpt: {
+      en: "Hike through the moss-draped Colchis rainforest of Mukhuri in Samegrelo to explore Shurubumu - a hidden wild karst cave with underground streams, travertine formations, and untouched stalactite galleries.",
+      ka: "ლაშქრობა მუხურის ხავსიან კოლხურ ტყეში და ველური სპელეო ექსპედიცია შურუბუმუს მღვიმეში (სამეგრელო) - მიწისქვეშა მდინარე, იშვიათი ჰელიქტიტები და სრული ეკიპირება.",
+    },
+    duration: { en: "1 Day (Cave + Forest Hike)", ka: "1 დღე (მღვიმე + ტყის ბილიკი)" },
+    difficultyLabel: { en: "Moderate - Great First Wild Cave", ka: "საშუალო - იდეალური პირველი სპელეო ტური" },
+    overview: {
+      en: "Hidden in the lush Khobistskali River valley near the village of Mukhuri in Samegrelo, Shurubumu Cave combines two of Western Georgia's greatest natural wonders in a single day: an ancient, moss-carpeted Colchis rainforest and a wild, unlit limestone cave system.\n\nBefore stepping underground, the approach trail winds through towering boxwood groves, emerald ferns, mossy limestone boulders, and small forest cascades. At the hidden karst entrance, you gear up with helmets, headlamps, waterproof boots, and caving overalls to explore Shurubumu's natural chambers, glistening stalactites, rare helicites, and clear underground streams.",
+      ka: "სამეგრელოში, ჩხოროწყუს მუნიციპალიტეტის სოფელ მუხურთან, ხობისწყლის ხეობაში დამალული შურუბუმუს მღვიმე (მეგრულად „სულგანაბული“) ერთ დღეში აერთიანებს უძველეს ხავსიან კოლხურ ტყესა და ველურ, გაუნათებელ კარსტულ მღვიმეს.\n\nმღვიმემდე ბილიკი გადის ზღაპრულ ბზის კორომებში, გვიმრებსა და პატარა ჩანჩქერებთან. შესასვლელთან ვიცვამთ სპელეო ეკიპირებას და შევდივართ შურუბუმუს ბუნებრივ დარბაზებში სტალაქტიტების, იშვიათი ჰელიქტიტებისა და მიწისქვეშა მდინარის სანახავად.",
+    },
+    highlights: {
+      en: [
+        "Walk through the fairy-tale moss-covered Colchis rainforest and boxwood gorge of Mukhuri",
+        "Explore Shurubumu's raw, unlit limestone chambers, underground river passages, and delicate helicites",
+        "Full caving equipment provided: helmet, headlamp, waterproof overalls, boots, and gloves",
+        "Ideal blend of scenic forest hiking and authentic wild speleology for active travelers",
+        "Flexible private departure from Kutaisi, Batumi, or Tbilisi",
+      ],
+      ka: [
+        "გასეირნება მუხურის ზღაპრულ, ხავსიან კოლხურ ტყესა და ბზის ხეობაში",
+        "ველური, გაუნათებელი შურუბუმუს მღვიმის დარბაზები, მიწისქვეშა მდინარე და ჰელიქტიტები",
+        "სრული სპელეო აღჭურვილობა ფასში: ჩაფხუტი, ფანარი, წყალგაუმტარი კომბინეზონი, ჩექმა და ხელთათმანი",
+        "საუკეთესო კომბინაცია ბუნებაში ლაშქრობისა და ავთენტური სპელეოლოგიის მოყვარულებისთვის",
+        "გასვლის არჩევანი კალკულატორში: ქუთაისი, ბათუმი ან თბილისი",
+      ],
+    },
+    itinerary: {
+      en: [
+        { label: "08:30 - Departure", title: "Kutaisi -> Mukhuri Village (Samegrelo)", body: "Scenic drive into the lush foothills of Samegrelo along the turquoise Khobistskali River." },
+        { label: "10:30 - Rainforest Trail", title: "45-Min Colchis Boxwood Forest Hike", body: "Hike beneath ancient mossy boxwood trees, ferns, and small forest cascades to the hidden entrance of Shurubumu Cave." },
+        { label: "11:30 - Wild Caving", title: "2.5 - 3.5 Hours Inside Shurubumu Cave", body: "Suit up in full caving gear and explore untouched stalactite galleries, rare helicites, travertine shelves, and subterranean streams." },
+        { label: "15:00 - Exit & Return", title: "Optional Megrelian Lunch & Return Drive", body: "Change into dry clothes, optionally enjoy traditional Megrelian cuisine in Mukhuri, and return to Kutaisi or Batumi." },
+      ],
+      ka: [
+        { label: "08:30 - გასვლა", title: "ქუთაისი -> სოფელი მუხური (სამეგრელო)", body: "მგზავრობა სამეგრელოში, ჩხოროწყუსა და ფირუზისფერი ხობისწყლის ხეობის გასწვრივ." },
+        { label: "10:30 - ტყის ბილიკი", title: "45-წუთიანი ლაშქრობა კოლხურ ტყეში", body: "ხავსით დაფარული ბილიკი ძველი ბზის კორომებსა და პატარა ჩანჩქერებთან შურუბუმუს შესასვლელამდე." },
+        { label: "11:30 - მღვიმე", title: "2.5 - 3.5 სთ შურუბუმუს ველურ მღვიმეში", body: "სრული სპელეო ეკიპირებით დარბაზების, სტალაქტიტების, ჰელიქტიტებისა და მიწისქვეშა მდინარის დათვალიერება." },
+        { label: "15:00 - დაბრუნება", title: "მეგრული სადილი (სურვილისამებრ) და დაბრუნება", body: "მშრალი ტანსაცმლის ჩაცმა, სურვილისამებრ მეგრული სადილი მუხურში და დაბრუნება არჩეულ ქალაქში." },
+      ],
+    },
+    includes: {
+      en: ["Experienced local speleology & nature guide", "Full caving gear (waterproof overalls, helmet, headlamp, waterproof boots, gloves)", "Round-trip private transport from chosen departure city", "Safety briefing and cave route supervision"],
+      ka: ["გამოცდილი ადგილობრივი სპელეო და ბუნების გიდი", "სრული სპელეო ეკიპირება (კომბინეზონი, ჩაფხუტი, ფანარი, ჩექმა, ხელთათმანი)", "ორმხრივი კერძო ტრანსფერი არჩეული ქალაქიდან", "უსაფრთხოების ინსტრუქტაჟი და მარშრუტის გაძღოლა"],
+    },
+    excludes: {
+      en: ["Traditional Megrelian lunch (optional add-on in calculator)", "Personal thermal base layer and dry change of clothes", "Personal travel insurance"],
+      ka: ["ტრადიციული მეგრული სადილი (სურვილისამებრ კალკულატორში)", "პირადი თბილი შიდა ტანსაცმელი და მშრალი გამოსაცვლელი", "პირადი სამოგზაურო დაზღვევა"],
+    },
+    gear: {
+      en: ["Comfortable hiking clothes + warm fleece or thermal layer for inside the cave (12-14C)", "Extra pair of warm socks and full dry change of clothes", "Small daypack, drinking water, and light rain jacket for the forest trail"],
+      ka: ["კომფორტული სალაშქრო ტანსაცმელი და თბილი ფლისი მღვიმისთვის (12-14C)", "სათადარიგო თბილი წინდები და მშრალი გამოსაცვლელი ტანსაცმელი", "მცირე ზურგჩანთა, წყალი და მსუბუქი საწვიმარი კოლხური ტყის ბილიკისთვის"],
+    },
+    faqs: {
+      en: [
+        { q: "How difficult is Shurubumu Cave compared to Melouri Cave?", a: "Shurubumu is more approachable and pairs a scenic 45-minute Colchis forest hike with 2.5-3.5 hours of wild caving. Melouri is a longer, deeper underground traverse." },
+        { q: "When is the best season to visit Shurubumu Cave?", a: "May through October offers the best trail and water conditions. During heavy rain or spring snowmelt, we check underground stream levels before entering." },
+        { q: "Can we depart from Batumi instead of Kutaisi?", a: "Yes! Select Kutaisi, Batumi, or Tbilisi directly in the live price calculator on this page." },
+      ],
+      ka: [
+        { q: "რით განსხვავდება შურუბუმუ მელოურის მღვიმისგან?", a: "შურუბუმუ შედარებით უფრო მოკლე და ხელმისაწვდომი სპელეო ტურია, რომელსაც წინ უძღვის 45-წუთიანი გასეირნება ხავსიან კოლხურ ტყეში. მელოური კი უფრო ღრმა და სპორტული ტრავერსია." },
+        { q: "რომელი სეზონია საუკეთესო შურუბუმუსთვის?", a: "მაისიდან ოქტომბრამდე საუკეთესო პირობებია. ძლიერი წვიმის ან გაზაფხულის წყალდიდობისას წყლის დონეს ყოველთვის წინასწარ ვამოწმებთ." },
+        { q: "შეიძლება თუ არა გასვლა ბათუმიდან?", a: "დიახ! ფასის კალკულატორში პირდაპირ შეგიძლიათ აირჩიოთ ქუთაისი, ბათუმი ან თბილისი." },
+      ],
+    },
+  },
+
   /* ================================================================== *
    * CANYONING TOURS (3) - Prices untouched, editorial & telemetry upgraded
    * ================================================================== */

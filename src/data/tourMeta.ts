@@ -113,6 +113,8 @@ export const badgeLabels = {
  * ------------------------------------------------------------------ */
 
 const categoryOverrides: Record<string, CategorySlug[]> = {
+  "melouri-wild-cave-speleology-tour": ["speleology"],
+  "shurubumu-wild-cave-colchis-forest-tour": ["speleology"],
   "black-rock-lake-3-day-trek": ["trekking"],
   "okrotskali-lakes-3-day-trek": ["trekking"],
   "mtirala-national-park-2-day-trek": ["trekking"],
@@ -358,6 +360,34 @@ if (kakhisiMeta) {
 }
 
 const trekkingMetaOverrides: Record<string, Partial<TourMeta>> = {
+  "melouri-wild-cave-speleology-tour": {
+    difficulty: "challenging",
+    days: 1,
+    durationKey: "1-day",
+    regions: ["Imereti"],
+    seasons: ["spring", "summer", "autumn", "winter"],
+    tourType: ["private", "group"],
+    groupSize: "2-8",
+    startEnd: "Kutaisi - Kutaisi",
+    familyFriendly: false,
+    gmga: false,
+    ifmga: false,
+    irf: false,
+  },
+  "shurubumu-wild-cave-colchis-forest-tour": {
+    difficulty: "moderate",
+    days: 1,
+    durationKey: "1-day",
+    regions: ["Samegrelo"],
+    seasons: ["spring", "summer", "autumn"],
+    tourType: ["private", "group"],
+    groupSize: "2-8",
+    startEnd: "Kutaisi / Batumi",
+    familyFriendly: false,
+    gmga: false,
+    ifmga: false,
+    irf: false,
+  },
   "mount-kazbek-5054m-climb": {
     difficulty: "hard",
     days: 7,

@@ -87,8 +87,8 @@ export const adventureCategories: AdventureCategory[] = [
     slug: "speleology",
     title: { en: "Speleology", ka: "სპელეო ტურები" },
     description: {
-      en: "Wild karst caves, subterranean rivers, and limestone galleries across Western Georgia - new routes launching soon.",
-      ka: "კარსტული მღვიმეები, მიწისქვეშა მდინარეები და ველური სპელეო მარშრუტები დასავლეთ საქართველოში - მალე დაემატება.",
+      en: "Wild karst caves, subterranean rivers, and unlit limestone galleries across Imereti and Samegrelo with full caving gear.",
+      ka: "ველური კარსტული მღვიმეები, მიწისქვეშა მდინარეები და გაუნათებელი დარბაზები იმერეთსა და სამეგრელოში სრული ეკიპირებით.",
     },
     icon: Flashlight,
     image: images.categorySpeleology,

@@ -1603,6 +1603,114 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     ],
     marketAvgNoteUsd: { group: "$1,500-$2,500", private2: "$2,400-$3,200" },
   },
+
+  /* ---------------- SPELEOLOGY & WILD CAVING ---------------- */
+  "melouri-wild-cave-speleology-tour": {
+    category: "trekking",
+    days: 1,
+    nights: 0,
+    transportDays: 1,
+    driverOvernights: 0,
+    km: 55, // Kutaisi <-> Kvilishori / Melouri Cave round-trip
+    roadType: "mixed",
+    guesthouseNights: 0,
+    meals: 0,
+    campingNights: 0,
+    extraPerPersonGel: 55, // Full caving suit, helmet, headlamp, boots, gloves & park fee
+    minGroup: 2,
+    maxGroup: 8,
+    groupSizes: [2, 3, 4, 6, 8],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "from-kutaisi",
+        label: { en: "From Kutaisi / Tskaltubo", ka: "ქუთაისიდან / წყალტუბოდან" },
+        description: { en: "~30 min drive to Melouri Cave", ka: "~30 წთ მგზავრობა მღვიმემდე" },
+        extraTransferKm: 0,
+        extraRoadType: "mixed",
+      },
+      {
+        id: "from-batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "Round-trip private transfer (+280 km)", ka: "ორმხრივი ტრანსფერი (+280 კმ)" },
+        extraTransferKm: 280,
+        extraRoadType: "highway",
+      },
+      {
+        id: "from-tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "Round-trip private transfer (+460 km)", ka: "ორმხრივი ტრანსფერი (+460 კმ)" },
+        extraTransferKm: 460,
+        extraRoadType: "highway",
+      },
+    ],
+    addons: [
+      {
+        id: "picnic-lunch",
+        label: { en: "Packed lunch & hot tea after cave", ka: "ლანჩ-ბოქსი და ცხელი ჩაი მღვიმის შემდეგ" },
+        perPersonGel: 40,
+      },
+      {
+        id: "gopro-media",
+        label: { en: "Waterproof GoPro photo & video package", ka: "წყალგაუმტარი GoPro ფოტო და ვიდეო" },
+        groupGel: () => 80,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$85-$105", private2: "$130-$170" },
+  },
+
+  "shurubumu-wild-cave-colchis-forest-tour": {
+    category: "trekking",
+    days: 1,
+    nights: 0,
+    transportDays: 1,
+    driverOvernights: 0,
+    km: 185, // Kutaisi <-> Mukhuri (Chkhorotsku) round-trip
+    roadType: "mixed",
+    guesthouseNights: 0,
+    meals: 0,
+    campingNights: 0,
+    extraPerPersonGel: 50, // Full caving overalls, helmet, headlamp, waterproof boots & gloves
+    minGroup: 2,
+    maxGroup: 8,
+    groupSizes: [2, 3, 4, 6, 8],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Departure city", ka: "გასვლის ქალაქი" },
+    variants: [
+      {
+        id: "from-kutaisi",
+        label: { en: "From Kutaisi", ka: "ქუთაისიდან" },
+        description: { en: "~1.5 hr scenic drive to Mukhuri", ka: "~1.5 სთ მგზავრობა მუხურამდე" },
+        extraTransferKm: 0,
+        extraRoadType: "mixed",
+      },
+      {
+        id: "from-batumi",
+        label: { en: "From Batumi", ka: "ბათუმიდან" },
+        description: { en: "Round-trip private transfer (+110 km)", ka: "ორმხრივი ტრანსფერი (+110 კმ)" },
+        extraTransferKm: 110,
+        extraRoadType: "highway",
+      },
+      {
+        id: "from-tbilisi",
+        label: { en: "From Tbilisi", ka: "თბილისიდან" },
+        description: { en: "Full-day round-trip transfer (+540 km)", ka: "ორმხრივი ტრანსფერი (+540 კმ)" },
+        extraTransferKm: 540,
+        extraRoadType: "highway",
+      },
+    ],
+    addons: [
+      {
+        id: "megrelian-lunch",
+        label: { en: "Traditional Megrelian lunch in Mukhuri", ka: "ტრადიციული მეგრული სადილი მუხურში" },
+        perPersonGel: 55,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$90-$120", private2: "$150-$200" },
+  },
 };
 
 export const guidesFor = (n: number): number => {
