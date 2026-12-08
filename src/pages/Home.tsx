@@ -127,7 +127,7 @@ const BOOKING_STEPS = [
 const Home = () => {
   const { lang, t } = useLang();
   const [activeSeason, setActiveSeason] = useState<SeasonKey>("summer");
-  const featured = getFeaturedTours(6);
+  const featured = getFeaturedTours(9);
   const totalTourCount = getTotalAdventureTourCount();
   const latestPosts = [...blogPosts]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))

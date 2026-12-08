@@ -2737,7 +2737,29 @@ export const legacyTourSlugs: Record<string, string> = {
   "everest-base-camp-trek-see-the-majestic-mt-everest": "tusheti-4-day-overland-adventure",
 };
 
+export const FEATURED_TOUR_SLUGS: string[] = [
+  "mount-kazbek-5054m-climb",
+  "mestia-to-ushguli-4-day-classical-trek",
+  "canyoning-shkhmeri-canyon",
+  "vashlovani-2-day-4x4-semi-desert-tour",
+  "melouri-wild-cave-speleology-tour",
+  "rafting-in-racha-lechkhumi",
+  "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure",
+  "tbilisi-kazbegi",
+  "okrotskali-lakes-3-day-trek",
+];
+
 export const getTourBySlug = (slug: string) => tours.find((t) => t.slug === slug);
-export const getFeaturedTours = (count = 6) => tours.slice(0, count);
+export const getFeaturedTours = (count = 9): Tour[] => {
+  const curated = FEATURED_TOUR_SLUGS.map((slug) => getTourBySlug(slug)).filter(
+    (t): t is Tour => Boolean(t),
+  );
+  if (curated.length >= count) {
+    return curated.slice(0, count);
+  }
+  const seen = new Set(curated.map((t) => t.slug));
+  const extras = tours.filter((t) => !seen.has(t.slug));
+  return [...curated, ...extras].slice(0, count);
+};
 export const destinations = Array.from(new Set(tours.flatMap((t) => t.destinations))).sort();
 export const tripTypeFilters = Array.from(new Set(tours.flatMap((t) => t.tripTypes))).sort();
