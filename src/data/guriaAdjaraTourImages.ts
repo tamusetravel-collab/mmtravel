@@ -1,6 +1,6 @@
 export const guriaAdjaraImages = [
-  "/images/tours/guria-adjara/hero.webp",
   "/images/tours/guria-adjara/gallery-02.webp",
+  "/images/tours/guria-adjara/hero.webp",
   "/images/tours/guria-adjara/gallery-03.webp",
   "/images/tours/guria-adjara/gallery-04.webp",
   "/images/tours/guria-adjara/gallery-05.webp",
@@ -18,8 +18,8 @@ export const guriaAdjaraImages = [
 ] as const;
 
 const previews = [
-  "/images/tours/guria-adjara/hero-preview.webp",
   "/images/tours/guria-adjara/gallery-02-preview.webp",
+  "/images/tours/guria-adjara/hero-preview.webp",
   "/images/tours/guria-adjara/gallery-03-preview.webp",
   "/images/tours/guria-adjara/gallery-04-preview.webp",
   "/images/tours/guria-adjara/gallery-05-preview.webp",
