@@ -17,7 +17,14 @@ export const shurubumuCaveImages: string[] = [
 ];
 
 export const shurubumuCaveCover = shurubumuCaveImages[0];
-export const muradiCaveCover = "/images/tours/muradi-cave/hero.webp";
+
+export const muradiCaveImages: string[] = [
+  "/images/tours/muradi-cave/hero.webp",
+  "/images/tours/muradi-cave/gallery-02.webp",
+  "/images/tours/muradi-cave/gallery-03.webp",
+];
+
+export const muradiCaveCover = muradiCaveImages[0];
 
 export const speleologyPreviewMap: Record<string, string> = {
   "/images/tours/melouri-cave/hero.webp": "/images/tours/melouri-cave/hero-preview.webp",
@@ -31,4 +38,6 @@ export const speleologyPreviewMap: Record<string, string> = {
   "/images/tours/shurubumu-cave/gallery-03.webp": "/images/tours/shurubumu-cave/gallery-03-preview.webp",
   "/images/tours/shurubumu-cave/gallery-04.webp": "/images/tours/shurubumu-cave/gallery-04-preview.webp",
   "/images/tours/muradi-cave/hero.webp": "/images/tours/muradi-cave/hero-preview.webp",
+  "/images/tours/muradi-cave/gallery-02.webp": "/images/tours/muradi-cave/gallery-02-preview.webp",
+  "/images/tours/muradi-cave/gallery-03.webp": "/images/tours/muradi-cave/gallery-03-preview.webp",
 };

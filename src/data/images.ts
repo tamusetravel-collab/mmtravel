@@ -29,6 +29,7 @@ import {
   melouriCaveCover,
   melouriCaveImages,
   muradiCaveCover,
+  muradiCaveImages,
   shurubumuCaveCover,
   shurubumuCaveImages,
 } from "@/data/speleologyTourImages";
@@ -121,7 +122,7 @@ export const tourImageMap: Record<string, string> = {
 
 /** Gallery extras per tour (excluding featured) */
 export const tourGalleryMap: Record<string, string[]> = {
-  "muradi-wild-cave-speleology-tour": [],
+  "muradi-wild-cave-speleology-tour": [...muradiCaveImages.slice(1)],
   "melouri-wild-cave-speleology-tour": [...melouriCaveImages.slice(1)],
   "shurubumu-wild-cave-colchis-forest-tour": [...shurubumuCaveImages.slice(1)],
   "mount-kazbek-5054m-climb": [...mountKazbekImages.slice(1)],
