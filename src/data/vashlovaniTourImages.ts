@@ -11,6 +11,9 @@ export const vashlovaniImages = [
   "/images/tours/vashlovani/gallery-10.webp",
   "/images/tours/vashlovani/gallery-11.webp",
   "/images/tours/vashlovani/gallery-12.webp",
+  "/images/tours/vashlovani/gallery-13.webp",
+  "/images/tours/vashlovani/gallery-14.webp",
+  "/images/tours/vashlovani/gallery-15.webp",
 ] as const;
 
 const previews = [
@@ -26,6 +29,9 @@ const previews = [
   "/images/tours/vashlovani/gallery-10-preview.webp",
   "/images/tours/vashlovani/gallery-11-preview.webp",
   "/images/tours/vashlovani/gallery-12-preview.webp",
+  "/images/tours/vashlovani/gallery-13-preview.webp",
+  "/images/tours/vashlovani/gallery-14-preview.webp",
+  "/images/tours/vashlovani/gallery-15-preview.webp",
 ] as const;
 
 export const vashlovaniPreviewMap: Record<string, string> = Object.fromEntries(
