@@ -28,6 +28,8 @@ import { HeroSearch } from "@/components/HeroSearch";
 import { DEPARTURE_CITIES } from "@/components/TourFilters";
 import { Seo } from "@/components/Seo";
 import { HomeReviews } from "@/components/HomeReviews";
+import { GroupDeparturesBlock } from "@/components/GroupDeparturesBlock";
+import { B2BPartnerBlock } from "@/components/B2BPartnerBlock";
 import { BlogCard } from "@/components/BlogCard";
 import { blogPosts } from "@/data/blogPosts";
 
@@ -399,8 +401,11 @@ const Home = () => {
         </div>
       </section>
 
+      {/* LIVE GROUP DEPARTURES CALENDAR (6 FLAGSHIP TOURS) */}
+      <GroupDeparturesBlock />
+
       {/* INTERACTIVE 4-SEASON GUIDE + FLAGSHIP SEASONAL ROUTES */}
-      <section className="bg-background py-10 md:py-16">
+      <section className="bg-secondary py-10 md:py-16">
         <div className="container-luxe">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -621,8 +626,11 @@ const Home = () => {
         </div>
       </section>
 
+      {/* B2B / AGENCIES & GROUP LEADERS */}
+      <B2BPartnerBlock />
+
       {/* FAQ */}
-      <section className="bg-secondary py-10 md:py-16">
+      <section className="bg-background py-10 md:py-16">
         <div className="container-luxe max-w-3xl">
           <div className="mb-7 text-center">
             <p className="eyebrow mb-2">{t(T.faq.eyebrow)}</p>

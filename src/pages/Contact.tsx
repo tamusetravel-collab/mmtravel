@@ -3,6 +3,7 @@ import { Phone, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { translations as T } from "@/i18n/translations";
 import { siteConfig } from "@/data/tours";
+import { B2BPartnerBlock } from "@/components/B2BPartnerBlock";
 import { Seo } from "@/components/Seo";
 import { destinationImages } from "@/data/images";
 import { TourImage } from "@/components/TourImage";
@@ -169,6 +170,10 @@ const Contact = () => {
             </div>
           </form>
         </div>
+      </div>
+
+      <div className="mt-14">
+        <B2BPartnerBlock />
       </div>
     </div>
   );

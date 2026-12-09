@@ -47,12 +47,12 @@ describe("trekking & overland pricing", () => {
     expect(brBatumi.perPersonGel).toBeGreaterThan(brKutaisi.perPersonGel);
   });
 
-  it("applies user base rates for a 1-day local hike (Koruldi foot, 2 pax)", () => {
+  it("applies user base rates for a 1-day local hike (Koruldi foot, 2 pax, 18% retail margin)", () => {
     const row = getTourPriceForPax("koruldi-lakes-trek-adventure-svanetis-majestic-alpine-gem", 2)!;
     expect(row.guides).toBe(1);
-    expect(row.perPersonGel).toBe(220);
-    expect(row.perPersonUsd).toBe(85);
-    expect(row.perPersonEur).toBe(80);
+    expect(row.perPersonGel).toBe(240);
+    expect(row.perPersonUsd).toBe(95);
+    expect(row.perPersonEur).toBe(85);
   });
 
   it("supports without-guide (Self-Guided) toggle and reduces price", () => {
@@ -77,14 +77,14 @@ describe("trekking & overland pricing", () => {
   });
 
   it("aligns Mestia-Ushguli, Chalaadi, and Kakhisi with Georgia market averages", () => {
-    expect(getFromPrice("mestia-to-ushguli-4-day-classical-trek", "USD")).toBeLessThanOrEqual(550);
-    expect(getTourPriceForPax("mestia-to-ushguli-4-day-classical-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(900);
+    expect(getFromPrice("mestia-to-ushguli-4-day-classical-trek", "USD")).toBeLessThanOrEqual(600);
+    expect(getTourPriceForPax("mestia-to-ushguli-4-day-classical-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(980);
 
-    expect(getFromPrice("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek", "USD")).toBeLessThanOrEqual(65);
-    expect(getTourPriceForPax("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(115);
+    expect(getFromPrice("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek", "USD")).toBeLessThanOrEqual(70);
+    expect(getTourPriceForPax("chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(125);
 
-    expect(getFromPrice("kakhisi-lake-trek", "USD")).toBeLessThanOrEqual(120);
-    expect(getTourPriceForPax("kakhisi-lake-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(310);
+    expect(getFromPrice("kakhisi-lake-trek", "USD")).toBeLessThanOrEqual(130);
+    expect(getTourPriceForPax("kakhisi-lake-trek", 2)!.perPersonUsd).toBeLessThanOrEqual(330);
   });
 
   it("scales Overland Delica 4x4 vehicles at 6 guests and Premium 4x4 SUV at 4 guests", () => {
@@ -118,11 +118,11 @@ describe("trekking & overland pricing", () => {
 
   it("keeps all 5 overland tours aligned with Georgia market averages", () => {
     // Tusheti 4-day: 4-6p $450-$650
-    expect(getFromPrice("tusheti-4-day-overland-adventure", "USD")).toBeLessThanOrEqual(520);
-    // Vashlovani 2-day: from Kutaisi <= $230
-    expect(getFromPrice("vashlovani-2-day-4x4-semi-desert-tour", "USD")).toBeLessThanOrEqual(230);
-    // 9-day Georgia 4x4 Premium: 4p <= $2,200 (market $2,000-$3,800)
-    expect(getFromPrice("9-day-georgia-4x4-off-road-tour", "USD")).toBeLessThanOrEqual(2200);
+    expect(getFromPrice("tusheti-4-day-overland-adventure", "USD")).toBeLessThanOrEqual(560);
+    // Vashlovani 2-day: from Kutaisi <= $250
+    expect(getFromPrice("vashlovani-2-day-4x4-semi-desert-tour", "USD")).toBeLessThanOrEqual(250);
+    // 9-day Georgia 4x4 Premium: 4p <= $2,400 (market $2,000-$3,800)
+    expect(getFromPrice("9-day-georgia-4x4-off-road-tour", "USD")).toBeLessThanOrEqual(2400);
   });
 
   it("increases Koruldi price when switching from hike to 4x4 jeep or horseback", () => {
@@ -181,7 +181,21 @@ describe("trekking & overland pricing", () => {
 
     expect(getTourPriceForPax("10-day-georgia-tour", 4)!.transportMode?.en).toBe("Comfort Sedan / Minivan");
     expect(getTourPriceForPax("10-day-georgia-tour", 10)!.transportMode?.en).toBe("A/C Minibus (Sprinter)");
-    expect(getFromPrice("10-day-georgia-tour", "USD")).toBeLessThanOrEqual(820);
+    expect(getFromPrice("10-day-georgia-tour", "USD")).toBeLessThanOrEqual(900);
+  });
+
+  it("keeps all 37 priced tours within or below Georgia market average ceilings at 18% margin", () => {
+    for (const [slug, input] of Object.entries(tourPricingInputs)) {
+      if (!input.marketAvgNoteUsd?.group) continue;
+      const matches = [...input.marketAvgNoteUsd.group.matchAll(/\$([\d,]+)/g)].map((m) =>
+        Number(m[1].replace(/,/g, "")),
+      );
+      const marketHigh = Math.max(...matches);
+      const fromUsd = getFromPrice(slug, "USD")!;
+      expect(fromUsd, `${slug} ($${fromUsd}) vs market ceiling $${marketHigh}`).toBeLessThanOrEqual(
+        marketHigh,
+      );
+    }
   });
 
   it("prices Mount Kazbek 5,054 m climb with strict 1:3 alpine guide ratio and Altihut comfort upgrade", () => {

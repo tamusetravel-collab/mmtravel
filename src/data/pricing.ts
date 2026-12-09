@@ -84,7 +84,7 @@ export const PRICING_CONFIG = {
   otherPerPersonPerDay: 50, // Contingency / miscellaneous per person per day
 
   // 5. Margin, exchange rates & rounding
-  markup: 0.1, // 10% company margin
+  markup: 0.18, // 18% retail margin (leaves room for 8-10% B2B DMC Net rates)
   exchangeRates: {
     GEL: 1,
     USD: 2.6, // 1 USD = 2.60 GEL (NBG)
@@ -754,7 +754,7 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     category: "trekking",
     days: 4,
     nights: 3,
-    meals: 4,
+    meals: 3,
     guesthouseNights: 3,
     guesthouseHalfBoard: true,
     campingNights: 0,
@@ -1650,8 +1650,8 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     nights: 0,
     transportDays: 1,
     driverOvernights: 0,
-    km: 250, // Tbilisi - Gudauri - Tbilisi
-    roadType: "mixed",
+    km: 230, // Tbilisi - Gudauri - Tbilisi (230 km actual road distance)
+    roadType: "highway",
     meals: 0,
     guesthouseNights: 0,
     campingNights: 0,
