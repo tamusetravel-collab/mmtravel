@@ -206,6 +206,14 @@
     letter-spacing: 0.03em;
     text-transform: none;
   }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media print {

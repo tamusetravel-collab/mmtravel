@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Flower2,
   Leaf,
@@ -127,7 +129,47 @@ const BOOKING_STEPS = [
 const Home = () => {
   const { lang, t } = useLang();
   const [activeSeason, setActiveSeason] = useState<SeasonKey>("summer");
-  const featured = getFeaturedTours(9);
+  const featured = getFeaturedTours(8);
+  const featuredRef = useRef<HTMLDivElement>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [activeFeaturedIdx, setActiveFeaturedIdx] = useState(0);
+
+  const updateFeaturedScrollState = () => {
+    const el = featuredRef.current;
+    if (!el) return;
+    setCanScrollPrev(el.scrollLeft > 8);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    if (firstCard && firstCard.offsetWidth > 0) {
+      const gap = 20;
+      const idx = Math.round(el.scrollLeft / (firstCard.offsetWidth + gap));
+      setActiveFeaturedIdx(Math.max(0, Math.min(featured.length - 1, idx)));
+    }
+  };
+
+  useEffect(() => {
+    updateFeaturedScrollState();
+    window.addEventListener("resize", updateFeaturedScrollState);
+    return () => window.removeEventListener("resize", updateFeaturedScrollState);
+  }, []);
+
+  const scrollFeatured = (direction: -1 | 1) => {
+    const el = featuredRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 20 : el.clientWidth * 0.85;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
+  const scrollFeaturedToIndex = (index: number) => {
+    const el = featuredRef.current;
+    if (!el) return;
+    const card = el.children[index] as HTMLElement | undefined;
+    if (!card) return;
+    el.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+  };
+
   const totalTourCount = getTotalAdventureTourCount();
   const latestPosts = [...blogPosts]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
@@ -284,7 +326,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* FEATURED ADVENTURES */}
+      {/* FEATURED ADVENTURES - COMPACT HORIZONTAL CAROUSEL */}
       <section className="bg-secondary py-10 md:py-16">
         <div className="container-luxe">
           <div className="mb-6 md:mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -294,16 +336,64 @@ const Home = () => {
                 {t(T.toursSection.title)}
               </h2>
             </div>
-            <Link
-              to="/tours"
-              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-gold transition-all hover:gap-3"
-            >
-              {t({ en: `All ${totalTourCount} tours`, ka: `ყველა ${totalTourCount} ტური` })} <ArrowRight size={14} />
-            </Link>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollFeatured(-1)}
+                  disabled={!canScrollPrev}
+                  aria-label={t({ en: "Previous tours", ka: "წინა ტურები" })}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollFeatured(1)}
+                  disabled={!canScrollNext}
+                  aria-label={t({ en: "Next tours", ka: "შემდეგი ტურები" })}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+              <Link
+                to="/tours"
+                className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-gold transition-all hover:gap-3"
+              >
+                {t({ en: `All ${totalTourCount} tours`, ka: `ყველა ${totalTourCount} ტური` })} <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+          <div
+            ref={featuredRef}
+            onScroll={updateFeaturedScrollState}
+            className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 scroll-smooth sm:mx-0 sm:gap-5 sm:px-0"
+          >
             {featured.map((tour) => (
-              <TourCard key={tour.slug} tour={tour} className="rounded-2xl" />
+              <div
+                key={tour.slug}
+                className="w-[82vw] max-w-[330px] shrink-0 snap-start sm:w-[calc(50%-10px)] sm:max-w-none lg:w-[calc((100%-40px)/3)]"
+              >
+                <TourCard tour={tour} className="rounded-2xl" />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-1.5">
+            {featured.map((tour, idx) => (
+              <button
+                key={tour.slug}
+                type="button"
+                onClick={() => scrollFeaturedToIndex(idx)}
+                aria-label={`${idx + 1} / ${featured.length}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  activeFeaturedIdx === idx
+                    ? "w-6 bg-gold"
+                    : "w-1.5 bg-foreground/20 hover:bg-foreground/40"
+                }`}
+              />
             ))}
           </div>
         </div>

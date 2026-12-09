@@ -2746,11 +2746,10 @@ export const FEATURED_TOUR_SLUGS: string[] = [
   "rafting-in-racha-lechkhumi",
   "7-day-ski-tour-in-svaneti-ultimate-freeride-backcountry-adventure",
   "tbilisi-kazbegi",
-  "okrotskali-lakes-3-day-trek",
 ];
 
 export const getTourBySlug = (slug: string) => tours.find((t) => t.slug === slug);
-export const getFeaturedTours = (count = 9): Tour[] => {
+export const getFeaturedTours = (count = 8): Tour[] => {
   const curated = FEATURED_TOUR_SLUGS.map((slug) => getTourBySlug(slug)).filter(
     (t): t is Tour => Boolean(t),
   );
