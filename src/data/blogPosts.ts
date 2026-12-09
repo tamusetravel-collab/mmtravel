@@ -87,6 +87,351 @@ export const blogCategories: { id: BlogCategory; label: { en: string; ka: string
  */
 export const blogPosts: BlogPost[] = [
   {
+    slug: "georgia-hiking-trail-markers-and-mountaineering-grades-guide",
+    category: "trekking",
+    publishedAt: "2026-12-09",
+    readingTimeMinutes: 7,
+    author: { ...BLOG_DEFAULT_AUTHOR },
+    coverImage: "/images/tours/mestia-ushguli/hero.webp",
+    coverImageFallback: images.categoryTrekking,
+    coverImageAlt: {
+      en: "Mountain hiking trail winding through the alpine valleys of Upper Svaneti in Georgia",
+      ka: "სალაშქრო ბილიკი ზემო სვანეთის ალპურ ხეობებში, საქართველო",
+    },
+    relatedTourSlugs: [
+      "chalaadi-glacier-hike-svanetis-beginner-friendly-glacier-trek",
+      "mestia-to-ushguli-4-day-classical-trek",
+      "trek-to-kelitsadi-lake",
+      "mount-kazbek-5054m-climb",
+    ],
+    galleryTitle: {
+      en: "Trails, Passes & Glaciers Across the Georgian Caucasus",
+      ka: "ბილიკები, უღელტეხილები და მყინვარები კავკასიონზე",
+    },
+    gallery: [
+      {
+        src: "/images/tours/mestia-ushguli/gallery-06.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Well-defined mountain footpath along green valleys in Svaneti",
+          ka: "მკაფიო სალაშქრო ბილიკი სვანეთის მთებში",
+        },
+        caption: {
+          en: "Classic valley-to-valley trekking routes in Upper Svaneti.",
+          ka: "ზემო სვანეთის კლასიკური სალაშქრო ბილიკები.",
+        },
+      },
+      {
+        src: "/images/tours/mestia-ushguli/gallery-08.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Alpine pass traverse with panoramic views of snow-capped Caucasus peaks",
+          ka: "ალპური უღელტეხილი კავკასიონის თოვლიანი მწვერვალების ფონზე",
+        },
+        caption: {
+          en: "Above the treeline, stone cairns and GPS tracks become essential.",
+          ka: "ტყის ზონის ზემოთ ქვის პირამიდები (ტურები) და ოფლაინ რუკა მთავარი ორიენტირია.",
+        },
+      },
+      {
+        src: "/images/tours/mount-kazbek/gallery-03.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Climbers moving across snowy glacier slopes toward Mount Kazbek",
+          ka: "მთამსვლელები მყინვარწვერის თოვლიან მყინვარზე",
+        },
+        caption: {
+          en: "Mount Kazbek normal route (2A): glacier travel with crampons, ice axe, and rope team.",
+          ka: "მყინვარწვერის კლასიკური მარშრუტი (2A): მყინვარზე გადაადგილება წრიაპებითა და თოკით.",
+        },
+      },
+      {
+        src: "/images/tours/mount-kazbek/gallery-05.webp",
+        orientation: "landscape",
+        alt: {
+          en: "High-altitude alpine ridge in the Georgian Caucasus at sunrise",
+          ka: "მაღალმთიანი ალპური ქედი კავკასიონზე განთიადისას",
+        },
+        caption: {
+          en: "High-altitude mountaineering routes (1A-6B) demand certified IFMGA leadership.",
+          ka: "ალპინისტური მარშრუტები (1A-6B) IFMGA სერტიფიცირებულ გიდსა და სპეც-აღჭურვილობას მოითხოვს.",
+        },
+      },
+    ],
+    en: {
+      title: "Trail Markers & Alpine Grades in Georgia: Yellow, Red, Blue & 1A-6B Explained",
+      excerpt:
+        "Ever wondered what the yellow, red, and blue stripes on Georgian trails mean - or what makes Mount Kazbek a 2A while South Ushba is 5A-5B? Here is your complete guide to reading trails and mountaineering routes in the Caucasus.",
+      seoTitle: "Georgia Hiking Trail Markers (Yellow, Red, Blue) & 1A-6B Alpine Grades | MM Travel",
+      seoDescription:
+        "Complete guide to Georgia's official hiking trail colors (yellow, red, blue), signposts, cairns, and Caucasus mountaineering grades from 1A to 6B.",
+      quickFacts: [
+        { label: "Hiking Trail Colors", value: "Yellow (Easy), Red (Moderate), Blue (Hard)" },
+        { label: "Alpine Grading", value: "1A to 6B (Caucasus scale)" },
+        { label: "Kazbek Normal Route", value: "Grade 2A (5,054 m)" },
+        { label: "Emergency Number", value: "112 (nationwide)" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "If you have ever hiked in Svaneti, Lagodekhi, Kazbegi, or Racha, you have probably noticed painted stripes on pine trunks and boulders - white-yellow-white, white-red-white, or white-blue-white. And if you have looked into climbing peaks like Kazbek, Tetnuldi, or Ushba, you have seen mysterious codes like 2A, 2B, 4A, or 5B.",
+        },
+        {
+          type: "p",
+          text: "Understanding both systems takes five minutes and can save you from accidentally walking onto a technical alpine route you did not sign up for. Let us break down how trail marking and mountaineering grades actually work in Georgia.",
+        },
+        {
+          type: "h2",
+          text: "1. Official Hiking Trail Colors in Georgia (Yellow, Red, Blue)",
+        },
+        {
+          type: "p",
+          text: "Georgia's state technical regulation for hiking trail planning and marking follows a clear three-color difficulty scale inspired by European alpine standards. The painted markers (usually a colored stripe flanked by white bars) and the tips of wooden or metal signposts tell you immediately what terrain lies ahead:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Yellow (Easy): Designed for beginners and casual walkers. Clear, well-defined footpaths with gentle grades, no exposure, and minimal technical demand. Great for families and relaxed day hikes.",
+            "Red (Moderate / Mountain Trail): Requires normal everyday fitness and sturdy hiking boots. Expect longer ascents, steeper forest or alpine switchbacks, uneven rocky ground, and mountain passes.",
+            "Blue (Hard / Alpine Trail): Built for experienced, well-conditioned hikers. Trails may cross loose scree, steep exposed slopes, snow patches early in the season, or unbridged glacial streams where balance and mountain judgment matter.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "Watch out for a common mix-up!",
+          text: "Many visitors from Central Europe assume red means 'longest main trail' and blue means 'easy'. Under Georgia's official difficulty standard, the order from easiest to hardest is Yellow -> Red -> Blue (just like Switzerland's hiking scale). Always check the elevation gain and distance on the signpost, not just the color.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "From clear valley paths in Svaneti to rocky high-mountain passes - trail color and terrain go hand in hand.",
+          images: [
+            {
+              src: "/images/tours/mestia-ushguli/gallery-03.webp",
+              alt: "Marked mountain valley footpath in Upper Svaneti",
+              caption: "Well-trodden mountain footpaths (Yellow & Red grades)",
+            },
+            {
+              src: "/images/tours/okrotskali/gallery-05.webp",
+              alt: "High alpine rocky pass and mountain ridge in Svaneti",
+              caption: "High alpine passes & rugged terrain (Blue grade)",
+            },
+          ],
+        },
+        {
+          type: "h2",
+          text: "2. Signposts, Cairns & Why Paint Alone Is Not Enough",
+        },
+        {
+          type: "p",
+          text: "At major trail junctions across Georgia's national parks and trekking hubs, standardized signposts display the destination name (in Georgian and English), estimated walking time, distance in kilometers, altitude, and the universal Georgian emergency number: 112.",
+        },
+        {
+          type: "p",
+          text: "Above the treeline (around 2,200 m in the Caucasus), there are no trees to paint. Instead, routes rely on painted rocks, tall wooden poles, and stacked stone pyramids called cairns (in Georgian: 'turebi'). However, winter avalanches, grazing cattle, fog, and early-summer snowfields can easily hide markers. Never rely on paint alone - always carry an offline GPS track (OsmAnd, Organic Maps, or Gaia GPS) or hike with a GMGA-certified local guide.",
+        },
+        {
+          type: "h2",
+          text: "3. Caucasus Mountaineering Grades: What 1A to 6B Means",
+        },
+        {
+          type: "p",
+          text: "Once a route leaves hiking trails behind and enters glaciers, steep snow, rock pitches, or 4,000-5,000 m peaks, trail colors stop and the Caucasus (Russian) Alpine Grading System begins. Every route gets a number from 1 to 6 plus a letter A (lower half of the grade) or B (upper, harder half of the grade). Unlike rock-climbing grades that only measure the hardest single move, this scale measures the entire mountain commitment: steepness, altitude, length, objective hazards, and technical gear required.",
+        },
+        {
+          type: "ul",
+          items: [
+            "1A - 1B (Introductory Mountaineering): Easy rocky ridges or gentle glacier/snow peaks with minimal technical difficulty, though altitude and weather still require mountain awareness. Example: Mount Layla (4,008 m) normal route (1B), introductory Chaukhi summits.",
+            "2A - 2B (Classic Glacier & Snow-Ice Routes): True alpine climbs involving roped glacier travel, crampons, ice axes, crevasse awareness, and steady snow/ice slopes up to 35-45 degrees. Examples: Mount Kazbek (5,054 m) normal route from Bethlemi Hut is 2A; Mount Tetnuldi (4,858 m) normal route is 2B.",
+            "3A - 3B (Technical Alpine Ridges): Steeper snow, ice, or rock sections requiring multi-pitch belaying, confident crampon front-pointing, rappelling, and solid prior mountaineering experience. Examples: Technical routes in Chaukhi massif and Svaneti.",
+            "4A - 4B (Serious Alpine Faces & Ridges): Sustained, demanding rock, ice, or mixed climbing at high altitude with high physical and technical commitment. Examples: North Ushba (4,690 m) classic route is 4A; Shkhara (5,193 m) classic route is 4B-5A.",
+            "5A - 5B (High-Commitment Big Walls & Mixed Routes): Long, steep, technically severe routes often requiring bivouacs on the wall and expert alpine teamwork. Examples: South Ushba (4,710 m) classic routes are 5A-5B.",
+            "6A - 6B (Extreme Big-Wall Mountaineering): Multi-day vertical rock and mixed faces at the limit of human endurance - reserved strictly for elite alpinists. Examples: Ushba West Wall and Shkhara South Wall.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/mount-kazbek/gallery-04.webp",
+          alt: "Glaciated slopes of Mount Kazbek 5054m along the classic 2A route",
+          caption: "Mount Kazbek (5,054 m) via the classic 2A route: the ideal first 5,000-meter glacier expedition when led by an IFMGA guide.",
+        },
+        {
+          type: "h2",
+          text: "4. Trekking vs. Mountaineering: Which Guide Certification Matters?",
+        },
+        {
+          type: "p",
+          text: "Knowing the difference between a Blue hiking trail and a 2A alpine climb is also about safety and guide qualifications:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Yellow, Red, and Blue hiking trails: Guided by GMGA-certified trekking guides who know local weather, river crossings, shelters, and trail conditions.",
+            "1A to 6B mountaineering and glaciated peaks (like Kazbek, Tetnuldi, or Ushba): Always climb with an IFMGA-certified mountain guide - the highest international qualification for glacier travel, crevasse rescue, and technical rope systems.",
+          ],
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "When hiking ends and glacier rope travel begins, specialized equipment and IFMGA expertise keep the ascent safe.",
+          images: [
+            {
+              src: "/images/tours/mount-kazbek/gallery-06.webp",
+              alt: "Mountaineers ascending high snowfield above Bethlemi Hut on Mount Kazbek",
+              caption: "Glacier discipline above 3,653 m on Mount Kazbek",
+            },
+            {
+              src: "/images/tours/mount-kazbek/gallery-08.webp",
+              alt: "Caucasus alpine summit panorama in Georgia",
+              caption: "High Caucasus alpine terrain (2A and above)",
+            },
+          ],
+        },
+        {
+          type: "callout",
+          title: "Planning a trek or your first 5,000 m peak in Georgia?",
+          text: "Tell us your experience level on WhatsApp and we will match you with the right route - whether that is a scenic Yellow/Red valley trek with a GMGA guide or a 2A glacier expedition on Mount Kazbek with our IFMGA team.",
+        },
+      ],
+    },
+    ka: {
+      title: "სალაშქრო ბილიკების მარკირება და ალპინისტური კატეგორიები საქართველოში: ყვითელი, წითელი, ლურჯი და 1A-6B",
+      excerpt:
+        "რას ნიშნავს ხეებსა და ქვებზე დახატული ყვითელი, წითელი და ლურჯი ხაზები საქართველოს ბილიკებზე - და რით განსხვავდება ალპინისტური 2A მყინვარწვერი 5A-5B უშბისგან? სრული და გასაგები გზამკვლევი მოლაშქრეებისთვის.",
+      seoTitle: "ბილიკების მარკირება (ყვითელი, წითელი, ლურჯი) და ალპინისტური 1A-6B კატეგორიები | MM Travel",
+      seoDescription:
+        "საქართველოს სალაშქრო ბილიკების ოფიციალური მარკირების ფერები (ყვითელი, წითელი, ლურჯი), ქვის ტურები და კავკასიონის ალპინისტური მარშრუტების კლასიფიკაცია 1A-დან 6B-მდე.",
+      quickFacts: [
+        { label: "სალაშქრო ბილიკები", value: "ყვითელი (მარტივი), წითელი (საშუალო), ლურჯი (რთული)" },
+        { label: "ალპინისტური სკალა", value: "1A-დან 6B-მდე (კავკასიონის სისტემა)" },
+        { label: "მყინვარწვერი (კლასიკა)", value: "კატეგორია 2A (5,054 მ)" },
+        { label: "გადაუდებელი დახმარება", value: "112 (მთელ საქართველოში)" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "თუ ოდესმე გილაშქრია სვანეთში, ლაგოდეხში, ყაზბეგში ან რაჭაში, აუცილებლად შეგინიშნავს ხეებსა და ლოდებზე დახატული ფერადი ზოლები - თეთრ-ყვითელი, თეთრ-წითელი ან თეთრ-ლურჯი. ხოლო თუ მყინვარწვერით, თეთნულდით ან უშბით დაინტერესებულხარ, შეგხვდებოდა ალპინისტური კოდები: 1B, 2A, 4A, 5B.",
+        },
+        {
+          type: "p",
+          text: "ორივე სისტემის წაკითხვა სულ 5 წუთში ისწავლება და მთაში უსაფრთხო გადაწყვეტილების მიღებაში დაგეხმარება. მოდი, მარტივად და ზუსტად გავარჩიოთ, რას ნიშნავს თითოეული ფერი და კატეგორია საქართველოში.",
+        },
+        {
+          type: "h2",
+          text: "1. სალაშქრო ბილიკების მარკირების ფერები საქართველოში",
+        },
+        {
+          type: "p",
+          text: "საქართველოს სახელმწიფო ტექნიკური რეგლამენტის მიხედვით (რომელიც ევროპულ, კერძოდ შვეიცარიულ სტანდარტს ეყრდნობა), ბილიკის ფერადი ზოლები და მიმართულების დაფების წვერები პირდაპირ მარშრუტის სირთულეს გვაჩვენებს:",
+        },
+        {
+          type: "ul",
+          items: [
+            "ყვითელი (მარტივი ბილიკი): განკუთვნილია დამწყები მოგზაურებისთვის და ოჯახებისთვის. ბილიკი კარგად გამოკვეთილია, ტექნიკურად უმარტივესი და არ საჭიროებს განსაკუთრებულ ფიზიკურ მომზადებას.",
+            "წითელი (საშუალო სირთულის მთის ბილიკი): მოითხოვს ნორმალურ ფიზიკურ ფორმას და კარგ სალაშქრო ფეხსაცმელს. გვხვდება შედარებით ციცაბო ან გრძელი აღმართები, ტყისა და ალპური უღელტეხილები.",
+            "ლურჯი (რთული / ალპური ბილიკი): გამოცდილი და ძალიან კარგ ფიზიკურ ფორმაში მყოფი მოლაშქრეებისთვის. შეიძლება მოიცავდეს ნაშალებს, ციცაბო ფერდობებს, მდინარის კვეთას ან სეზონის დასაწყისში თოვლიან მონაკვეთებს, სადაც მაქსიმალური სიფრთხილეა საჭირო.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "ხშირი შეცდომა, რომელსაც ყურადღება უნდა მიაქციო",
+          text: "ბევრს ჰგონია, რომ წითელი ყველაზე რთულია და ლურჯი - მარტივი. საქართველოს ოფიციალურ სტანდარტში პირიქითაა: სირთულე იზრდება თანმიმდევრობით ყვითელი -> წითელი -> ლურჯი. გარდა ფერისა, ყოველთვის შეამოწმე მიმართულების დაფაზე მითითებული მანძილი, დრო და სიმაღლის მატება.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "სვანეთის გამოკვეთილი ხეობის ბილიკებიდან მაღალ კლდოვან უღელტეხილებამდე - ფერი პირდაპირ რელიეფზე მიგანიშნებს.",
+          images: [
+            {
+              src: "/images/tours/mestia-ushguli/gallery-03.webp",
+              alt: "სალაშქრო ბილიკი ზემო სვანეთის ხეობაში",
+              caption: "მკაფიო მთის ბილიკები (ყვითელი და წითელი კატეგორია)",
+            },
+            {
+              src: "/images/tours/okrotskali/gallery-05.webp",
+              alt: "მაღალი ალპური უღელტეხილი სვანეთში",
+              caption: "მაღალი ალპური ქედები და რთული რელიეფი (ლურჯი კატეგორია)",
+            },
+          ],
+        },
+        {
+          type: "h2",
+          text: "2. მიმართულების დაფები, ქვის ტურები და რატომ არ კმარა მარტო საღებავი",
+        },
+        {
+          type: "p",
+          text: "გზაჯვარედინებზე დამონტაჟებულია მიმართულების მაჩვენებელი დაფები, სადაც ქართულად და ინგლისურად წერია დანიშნულების ადგილი, სავარაუდო სავალი დრო, მანძილი, სიმაღლე ზღვის დონიდან და გადაუდებელი დახმარების ნომერი - 112.",
+        },
+        {
+          type: "p",
+          text: "ტყის ზონის ზემოთ (დაახლოებით 2,200 მეტრიდან), სადაც ხეები აღარ არის, ბილიკს აღნიშნავენ ქვებზე დახატული ზოლებით, მაღალი ხის ძელებით და ერთმანეთზე დაწყობილი ქვის პირამიდებით - 'ტურებით' (cairns). თუმცა ნისლში, ზვავის შემდეგ ან ადრეულ ზაფხულში თოვლის ქვეშ ნიშნულები ხშირად იმალება. ამიტომ არასდროს დაეყრდნო მხოლოდ საღებავს - აუცილებლად იქონიე ოფლაინ რუკა (OsmAnd, Organic Maps) ან იარე GMGA გიდთან ერთად.",
+        },
+        {
+          type: "h2",
+          text: "3. ალპინისტური მარშრუტების კლასიფიკაცია კავკასიონზე: 1A-დან 6B-მდე",
+        },
+        {
+          type: "p",
+          text: "იქ, სადაც ჩვეულებრივი სალაშქრო ბილიკი მთავრდება და იწყება მყინვარები, ციცაბო თოვლი, ყინული, კლდე და 4,000-5,000 მეტრიანი მწვერვალები, მოქმედებს კავკასიონის ალპინისტური სკალა - 1-დან 6-მდე ციფრი და ასოები A (შედარებით მარტივი ქვეკატეგორია) ან B (უფრო რთული ქვეკატეგორია). ეს სკალა აფასებს არა ერთ ცალკეულ რთულ მონაკვეთს, არამედ მთლიანი ასვლის სირთულეს, სიგრძეს, სიმაღლესა და ტექნიკურ რისკებს:",
+        },
+        {
+          type: "ul",
+          items: [
+            "1A - 1B (საწყისი ალპინიზმი): მარტივი თოვლიანი ან კლდოვანი მწვერვალები მინიმალური ტექნიკური დაბრკოლებით, სადაც მაინც აუცილებელია მთის გამოცდილება და აკლიმატიზაცია. მაგალითი: ლაილა (4,008 მ) კლასიკური გზით (1B), ჭაუხის მარტივი მწვერვალები.",
+            "2A - 2B (კლასიკური მყინვარული და თოვლ-ყინულოვანი მარშრუტები): ნამდვილი ალპინისტური ასვლები, სადაც საჭიროა წრიაპები, ყინულის ცული, თოკში შეკვრა და ნაპრალების უსაფრთხოება. მაგალითი: მყინვარწვერი (5,054 მ) ბეთლემის ქოხიდან კლასიკური გზით არის 2A; თეთნულდი (4,858 მ) კლასიკური გზით - 2B.",
+            "3A - 3B (ტექნიკური ალპური ქედები): უფრო ციცაბო ყინული, კლდე და ქედები, სადაც საჭიროა მრავალთოკიანი დაზღვევა, თოკით დაშვება (აბსეილი) და წინასწარი ალპინისტური გამოცდილება. მაგალითი: ჭაუხისა და სვანეთის ტექნიკური მარშრუტები.",
+            "4A - 4B (სერიოზული ტექნიკური კედლები და ქედები): გრძელი, მაღალმთიანი კლდოვან-ყინულოვანი და მიქსტ მარშრუტები მაღალი ფიზიკური და ტექნიკური დატვირთვით. მაგალითი: ჩრდილოეთ უშბა (4,690 მ) კლასიკური გზით - 4A; შხარას (5,193 მ) კლასიკური მარშრუტი - 4B-5A.",
+            "5A - 5B (მაღალი სირთულის დიდი კედლები): ხანგრძლივი, ციცაბო და ტექნიკურად ურთულესი მარშრუტები, ხშირად კედელზე ღამისთევით (ბივუაკით). მაგალითი: სამხრეთ უშბის (4,710 მ) კლასიკური გზები - 5A-5B.",
+            "6A - 6B (ექსტრემალური, მსოფლიო დონის ალპინიზმი): მრავალდღიანი ვერტიკალური კედლები ადამიანური შესაძლებლობების ზღვარზე - მხოლოდ პროფესიონალი ალპინისტებისთვის. მაგალითი: უშბის დასავლეთის კედელი და შხარას სამხრეთის კედელი.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/mount-kazbek/gallery-04.webp",
+          alt: "მყინვარწვერის 2A კლასიკური მარშრუტის მყინვარული ფერდობი",
+          caption: "მყინვარწვერი (5,054 მ) კლასიკური 2A მარშრუტით: იდეალური პირველი 5,000-მეტრიანი მწვერვალი IFMGA გიდთან ერთად.",
+        },
+        {
+          type: "h2",
+          text: "4. როდის გჭირდება GMGA და როდის IFMGA გიდი?",
+        },
+        {
+          type: "p",
+          text: "ბილიკებისა და ალპინისტური კატეგორიების ცოდნა პირდაპირ უკავშირდება გიდის კვალიფიკაციასა და შენს უსაფრთხოებას:",
+        },
+        {
+          type: "ul",
+          items: [
+            "ყვითელი, წითელი და ლურჯი სალაშქრო ბილიკები: ტურებს უძღვებიან GMGA სერტიფიცირებული სამთო-სალაშქრო გიდები.",
+            "1A-დან 6B-მდე ალპინისტური და მყინვარული ასვლები (მყინვარწვერი, თეთნულდი, უშბა): აუცილებელია IFMGA სერტიფიცირებული სამთო გიდი - უმაღლესი საერთაშორისო კვალიფიკაცია მყინვარზე, თოკებთან და ტექნიკურ რელიეფზე მუშაობისთვის.",
+          ],
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "სადაც ლაშქრობა მთავრდება და მყინვარზე თოკში შეკვრა იწყება, უსაფრთხოებას IFMGA სტანდარტი უზრუნველყოფს.",
+          images: [
+            {
+              src: "/images/tours/mount-kazbek/gallery-06.webp",
+              alt: "მთამსვლელები ბეთლემის ქოხის ზემოთ თოვლიან ფერდობზე",
+              caption: "მყინვარზე მოძრაობა 3,653 მეტრის ზემოთ, მყინვარწვერზე",
+            },
+            {
+              src: "/images/tours/mount-kazbek/gallery-08.webp",
+              alt: "კავკასიონის მაღალმთიანი მწვერვალების პანორამა",
+              caption: "კავკასიონის ალპური ზონა (2A და ზემოთ კატეგორიები)",
+            },
+          ],
+        },
+        {
+          type: "callout",
+          title: "გეგმავ ლაშქრობას ან პირველ 5,000-მეტრიან მწვერვალს?",
+          text: "მოგვწერე WhatsApp-ზე შენი გამოცდილების შესახებ და ჩვენი გუნდი ზუსტად შეგირჩევს მარშრუტს - იქნება ეს სვანეთის ყვითელი/წითელი ბილიკი GMGA გიდთან, თუ მყინვარწვერის 2A ექსპედიცია IFMGA გიდთან ერთად.",
+        },
+      ],
+    },
+  },
+  {
     slug: "how-to-choose-your-tour-fitness-and-packing-guide-georgia",
     category: "travel-tips",
     publishedAt: "2026-12-09",
