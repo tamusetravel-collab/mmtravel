@@ -204,17 +204,17 @@ export const blogPosts: BlogPost[] = [
         {
           type: "photo-grid",
           aspect: "landscape",
-          caption: "From clear valley paths in Svaneti to rocky high-mountain passes - trail color and terrain go hand in hand.",
+          caption: "How official Georgian trail markers look on the ground: color-coded signpost arrows (Yellow, Red, Blue) with the 112 badge, painted rock blazes, and alpine stone cairns above the treeline.",
           images: [
             {
-              src: "/images/tours/mestia-ushguli/gallery-03.webp",
-              alt: "Marked mountain valley footpath in Upper Svaneti",
-              caption: "Well-trodden mountain footpaths (Yellow & Red grades)",
+              src: "/images/blog/trail-markers/signpost-markers.webp",
+              alt: "Wooden hiking trail signpost with yellow, red, and blue arrow tips, 112 emergency badge, and white-red-white painted rock blaze in the Caucasus",
+              caption: "Color-coded signpost arrows (Yellow / Red / Blue), 112 emergency badge & white-red-white rock blaze",
             },
             {
-              src: "/images/tours/okrotskali/gallery-05.webp",
-              alt: "High alpine rocky pass and mountain ridge in Svaneti",
-              caption: "High alpine passes & rugged terrain (Blue grade)",
+              src: "/images/blog/trail-markers/alpine-cairn-blaze.webp",
+              alt: "Stacked stone cairn beside a boulder painted with a horizontal white-blue-white alpine trail blaze in the Georgian Caucasus",
+              caption: "Above the treeline: stacked stone cairn ('turi') & white-blue-white alpine trail blaze",
             },
           ],
         },
@@ -340,17 +340,17 @@ export const blogPosts: BlogPost[] = [
         {
           type: "photo-grid",
           aspect: "landscape",
-          caption: "სვანეთის გამოკვეთილი ხეობის ბილიკებიდან მაღალ კლდოვან უღელტეხილებამდე - ფერი პირდაპირ რელიეფზე მიგანიშნებს.",
+          caption: "როგორ გამოიყურება სალაშქრო ნიშნულები მთაში: ყვითელ, წითელ და ლურჯწვერიანი მიმართულების დაფა 112-ით, ქვაზე დახატული ზოლები და ალპური ქვის ტური.",
           images: [
             {
-              src: "/images/tours/mestia-ushguli/gallery-03.webp",
-              alt: "სალაშქრო ბილიკი ზემო სვანეთის ხეობაში",
-              caption: "მკაფიო მთის ბილიკები (ყვითელი და წითელი კატეგორია)",
+              src: "/images/blog/trail-markers/signpost-markers.webp",
+              alt: "ხის მიმართულების დაფა ყვითელი, წითელი და ლურჯი წვერებით, 112 ნიშნულით და თეთრ-წითელი ზოლით ქვაზე",
+              caption: "მიმართულების დაფა (ყვითელი / წითელი / ლურჯი), 112 ნიშნული და თეთრ-წითელი ზოლი",
             },
             {
-              src: "/images/tours/okrotskali/gallery-05.webp",
-              alt: "მაღალი ალპური უღელტეხილი სვანეთში",
-              caption: "მაღალი ალპური ქედები და რთული რელიეფი (ლურჯი კატეგორია)",
+              src: "/images/blog/trail-markers/alpine-cairn-blaze.webp",
+              alt: "ქვის ტური (პირამიდა) და თეთრ-ლურჯი ალპური ბილიკის ნიშნული კავკასიონის უღელტეხილზე",
+              caption: "ტყის ზონის ზემოთ: ქვის ტური (პირამიდა) და თეთრ-ლურჯი ალპური ნიშნული",
             },
           ],
         },
