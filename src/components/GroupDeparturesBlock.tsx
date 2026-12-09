@@ -89,7 +89,7 @@ export const GroupDeparturesBlock = () => {
             if (!tour) return null;
             const loc = localizeTour(tour, lang);
             const row = getTourPriceForPax(dep.tourSlug, dep.groupPricePax);
-            const amount = row ? getRowAmount(row, currency) : null;
+            const amount = row ? getRowAmount(row, currency).perPerson : null;
             const spotsLeft = Math.max(0, dep.maxSpots - dep.bookedSpots);
             const isFull = spotsLeft === 0;
             const isGuaranteed = dep.bookedSpots >= dep.minGroup;
@@ -139,7 +139,7 @@ export const GroupDeparturesBlock = () => {
                           ? t({ en: "Full", ka: "შევსებულია" })
                           : isGuaranteed
                             ? t({ en: "Guaranteed", ka: "გარანტირებულია" })
-                            : t({ en: "Open to Join", ka: "გროვდება" })}
+                            : t({ en: "Open to Join", ka: "ჩაწერა ღიაა" })}
                       </span>
                     </div>
                     <Link
@@ -158,11 +158,11 @@ export const GroupDeparturesBlock = () => {
                       <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                         <Users size={13} className="text-gold" />
                         {dep.bookedSpots} / {dep.maxSpots}{" "}
-                        {t({ en: "spots filled", ka: "ადგილი შევსებულია" })}
+                        {t({ en: "registered", ka: "ჩაწერილია" })}
                       </span>
                       <span className="font-medium text-muted-foreground">
                         {spotsLeft}{" "}
-                        {t({ en: spotsLeft === 1 ? "left" : "left", ka: "დარჩა" })}
+                        {t({ en: "open", ka: "თავისუფალია" })}
                       </span>
                     </div>
                     <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-secondary">
@@ -185,10 +185,15 @@ export const GroupDeparturesBlock = () => {
                       ) : (
                         <span className="inline-flex items-center gap-1">
                           <Clock size={12} className="text-gold" />
-                          {t({
-                            en: `${neededToConfirm} more guest${neededToConfirm === 1 ? "" : "s"} needed to guarantee`,
-                            ka: `გარანტიისთვის საჭიროა კიდევ ${neededToConfirm} მონაწილე`,
-                          })}
+                          {dep.bookedSpots === 0
+                            ? t({
+                                en: `Confirmed at min ${dep.minGroup} guests - no prepayment`,
+                                ka: `დასტურდება მინ. ${dep.minGroup} კაცზე - წინასწარი გადახდის გარეშე`,
+                              })
+                            : t({
+                                en: `${neededToConfirm} more guest${neededToConfirm === 1 ? "" : "s"} needed to guarantee`,
+                                ka: `გარანტიისთვის საჭიროა კიდევ ${neededToConfirm} მონაწილე`,
+                              })}
                         </span>
                       )}
                     </p>
