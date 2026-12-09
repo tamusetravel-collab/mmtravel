@@ -87,6 +87,499 @@ export const blogCategories: { id: BlogCategory; label: { en: string; ka: string
  */
 export const blogPosts: BlogPost[] = [
   {
+    slug: "how-to-choose-your-tour-fitness-and-packing-guide-georgia",
+    category: "travel-tips",
+    publishedAt: "2026-12-09",
+    readingTimeMinutes: 7,
+    author: { ...BLOG_DEFAULT_AUTHOR },
+    coverImage: "/images/tours/okrotskali/hero.webp",
+    coverImageFallback: images.categoryTrekking,
+    coverImageAlt: {
+      en: "Hikers admiring turquoise alpine lakes in Svaneti during a guided mountain trek in Georgia",
+      ka: "მოლაშქრეები ალპური ტბების ხედით სვანეთის მთებში, MM Travel-ის ტურზე",
+    },
+    relatedTourSlugs: [
+      "mtirala-national-park-2-day-trek",
+      "mestia-to-ushguli-4-day-classical-trek",
+      "okrotskali-lakes-3-day-trek",
+      "mount-kazbek-5054m-climb",
+    ],
+    galleryTitle: {
+      en: "From Forest Trails to High Passes - Moments from the Field",
+      ka: "ტყის ბილიკებიდან მაღალ უღელტეხილებამდე - კადრები ტურებიდან",
+    },
+    gallery: [
+      {
+        src: "/images/general/category-trekking.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Hiker silhouette reflected in alpine lake water in Upper Svaneti",
+          ka: "მოლაშქრის სილუეტი ალპური ტბის ანარეკლში ზემო სვანეთში",
+        },
+        caption: {
+          en: "When your pace, boots, and layers match the route, you finish the day with energy to spare.",
+          ka: "როცა მარშრუტი, ფეხსაცმელი და ჩაცმულობა სწორად არის შერჩეული, დღის ბოლოსაც ენერგიით სავსე ხარ.",
+        },
+      },
+      {
+        src: "/images/tours/okrotskali/gallery-03.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Trekking group moving steadily along an alpine ridge in Svaneti",
+          ka: "მოლაშქრეების ჯგუფი სვანეთის ალპურ ქედზე",
+        },
+        caption: {
+          en: "Steady rhythm beats speed on multi-day alpine climbs.",
+          ka: "მრავალდღიან მთის მარშრუტზე მთავარი სიჩქარე არაა - მთავარია სწორი ტემპი.",
+        },
+      },
+      {
+        src: "/images/tours/melouri-cave/gallery-06.webp",
+        orientation: "landscape",
+        alt: {
+          en: "Caver in helmet and headlamp exploring limestone stalactites in Melouri Cave",
+          ka: "სპელეო ტურის მონაწილე ჩაფხუტითა და ფანრით მელოურის მღვიმეში",
+        },
+        caption: {
+          en: "Technical gear such as helmets, headlamps, and wetsuits is provided by our team.",
+          ka: "ტექნიკურ აღჭურვილობას - ჩაფხუტებს, ფანრებს, კომბინეზონებს - ჩვენი გუნდი გახვედრებთ.",
+        },
+      },
+      {
+        src: "/images/general/category-overland.webp",
+        orientation: "landscape",
+        alt: {
+          en: "4x4 expedition vehicles parked across the wide steppe of Vashlovani",
+          ka: "4x4 ავტომობილები ვაშლოვნის სტეპებში",
+        },
+        caption: {
+          en: "Want wild Caucasus landscapes with light walking? 4x4 overland routes are built for that.",
+          ka: "გინდა ველური ბუნება დიდი ფიზიკური დატვირთვის გარეშე? 4x4 ტურები სწორედ ამისთვისაა.",
+        },
+      },
+    ],
+    en: {
+      title: "How to Choose the Right Tour in Georgia: Fitness, Layering & Packing Guide",
+      excerpt:
+        "Not sure if you are ready for Mestia-Ushguli, a wild cave, or Mount Kazbek? Here is our guides' honest handbook on matching routes to your fitness, dressing in 3 smart layers, and packing light without forgetting the essentials.",
+      seoTitle: "How to Choose a Tour in Georgia: Fitness & Packing Guide | MM Travel",
+      seoDescription:
+        "Honest guide from Georgian mountain guides on choosing Easy, Moderate, Challenging, or Hard tours, what to wear in the Caucasus, and how to pack smart.",
+      quickFacts: [
+        { label: "Difficulty Levels", value: "4 tiers (Easy to Expedition)" },
+        { label: "Clothing Rule", value: "3-layer system (no cotton!)" },
+        { label: "Footwear", value: "Broken-in grip boots" },
+        { label: "Prep Window", value: "3-4 weeks before departure" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "One of the best things about Georgia is how dramatically the terrain changes in a single afternoon. You can drink morning coffee in a subtropical forest, stand on a windy 2,700-meter pass by lunch, and watch snowfields glow at sunset. That variety is also why choosing the right difficulty level and packing the right layers makes the difference between a trip you remember forever and a day spent counting the kilometers to the finish.",
+        },
+        {
+          type: "p",
+          text: "Over 15+ years of guiding in the Caucasus, we have noticed something simple: most travelers do not struggle because they are out of shape - they struggle because they picked a route whose elevation profile surprised them, wore cotton on a windy ridge, or carried twice as much weight as they needed. Here is how to get it right on your first try.",
+        },
+        {
+          type: "h2",
+          text: "1. Why 10 km in the Mountains Is Not 10 km in the City",
+        },
+        {
+          type: "p",
+          text: "When people look at a tour description and see '12 km', they naturally compare it to a relaxed Saturday walk around town. In the Caucasus, distance is only half the story - elevation gain (how many vertical meters you climb) and trail surface matter far more.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Every +500 m of vertical climb feels roughly like adding another 5 km of flat walking.",
+            "Steep downhills are actually harder on your knees and thighs than the climb up - trekking poles save up to 25% of joint load.",
+            "Above 2,500 m, the air holds noticeably less oxygen, so even fit runners feel their breathing speed up on the first day.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "The 2-minute honest self-check",
+          text: "Ask yourself: Can you walk briskly for 3-4 hours with a 6 kg daypack, or climb 5 flights of stairs without needing to stop and catch your breath? If yes, you are already ready for Easy and Moderate routes. If you hike regularly on weekends or train 3+ times a week, Challenging alpine passes are well within reach.",
+        },
+        {
+          type: "h2",
+          text: "2. Matching Your Fitness to Our 4 Difficulty Levels",
+        },
+        {
+          type: "h3",
+          text: "Easy - Scenery First, Gentle Walking",
+        },
+        {
+          type: "p",
+          text: "Ideal for families, first-time hikers, photographers, and anyone who wants deep nature without steep climbs. Expect short walks of 2 to 6 km on clear paths, or 4x4 overland journeys where vehicles handle the climbs. Great picks: Chalaadi Glacier hike, Vashlovani 4x4 semi-desert, Kutaisi city rafting, or our cultural and wine journeys.",
+        },
+        {
+          type: "h3",
+          text: "Moderate - Active Days, Cozy Evenings",
+        },
+        {
+          type: "p",
+          text: "Built for travelers with normal everyday fitness who enjoy moving for 4 to 6 hours a day with +400 to +700 m of elevation gain. You do not need technical skills - just steady legs and good boots. Great picks: Mtirala National Park (2 days), Mestia to Ushguli (4-day classic with luggage transfer), Kakhisi Lake, or Shurubumu Cave and Colchis Forest.",
+        },
+        {
+          type: "h3",
+          text: "Challenging - High Passes & Wild Terrain",
+        },
+        {
+          type: "p",
+          text: "Longer 6 to 8 hour days, steeper climbs (+800 to +1,200 m), remote camps or shelters, and rougher trails where weather can shift quickly. Best if you already walk or work out regularly. Great picks: Black Rock Lake (Lagodekhi), Okrotskali Lakes, Tobavarchkhili, Melouri Wild Cave, or Bakhmaro winter snowshoeing.",
+        },
+        {
+          type: "h3",
+          text: "Hard / Expedition - Summits & Technical Routes",
+        },
+        {
+          type: "p",
+          text: "Designed for experienced mountain lovers ready for high altitude, glacier travel, crampons, ropes, or demanding multi-day endurance. Great picks: Mount Kazbek (5,054 m) with IFMGA guides, Muradi Cave vertical speleology, or Svaneti backcountry ski touring.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "From lush subtropical trails in Mtirala to glacier camps at 3,653 m on Mount Kazbek - picking the right tier makes every trip enjoyable.",
+          images: [
+            {
+              src: "/images/tours/mtirala/hero.webp",
+              alt: "Cozy wooden cabins surrounded by lush green forest in Mtirala National Park",
+              caption: "Moderate forest trails & cozy overnight stays in Mtirala",
+            },
+            {
+              src: "/images/tours/mount-kazbek/hero.webp",
+              alt: "Mountaineers approaching the glaciated slopes of Mount Kazbek at 5,054m",
+              caption: "Hard / Expedition: Mount Kazbek 5,054 m with IFMGA guides",
+            },
+          ],
+        },
+        {
+          type: "h2",
+          text: "3. What to Wear: The 3-Layer System That Works in Every Season",
+        },
+        {
+          type: "p",
+          text: "Even in July and August, a sunny 26 C morning in the valley can turn into a 7 C windy rain shower on a 2,600 m pass within twenty minutes. Instead of one thick jacket, dress like an onion so you can add or remove a layer in 30 seconds:",
+        },
+        {
+          type: "ol",
+          items: [
+            "Base Layer (next to skin): Breathable synthetic or merino wool T-shirt / long sleeve. Avoid cotton - cotton absorbs sweat, stays wet, and chills you the moment you stop walking.",
+            "Mid Layer (warmth): Lightweight fleece pullover or packable down/synthetic vest. Keeps core warmth during ridge breaks and cool evenings.",
+            "Outer Shell (protection): A true waterproof, windproof jacket with a hood (rain poncho is okay for forest trails, but a fitted shell is much better on windy passes).",
+            "Bottoms: Quick-dry trekking pants or hiking shorts. Leave heavy blue jeans at home - they restrict movement and take forever to dry if caught in rain.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/black-rock-lake/hero.webp",
+          alt: "High mountain ridge above Black Rock Lake in Lagodekhi National Park",
+          caption: "High ridges like Lagodekhi and Svaneti can be sunny at noon and misty an hour later - a light windproof shell in your daypack is non-negotiable.",
+        },
+        {
+          type: "h2",
+          text: "4. Footwear: The One Thing You Should Never Improvise",
+        },
+        {
+          type: "p",
+          text: "If there is a single item that decides how happy you feel on Day 2, it is your shoes. Smooth city sneakers slip on wet grass, mud, and loose limestone scree.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Choose trail-running shoes with deep lugs for Easy/Moderate day hikes, or mid-cut waterproof trekking boots with ankle support for multi-day treks with a heavier pack.",
+            "Never wear brand-new boots straight onto a multi-day trek - walk at least 20-30 km in them beforehand so they mold to your feet.",
+            "Pair them with merino wool or synthetic hiking socks, and pack one spare dry pair in a zip bag inside your backpack.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "5. What to Pack in Your Daypack (and What to Leave Behind)",
+        },
+        {
+          type: "p",
+          text: "For day hikes and guesthouse-to-guesthouse treks (like Mestia-Ushguli where luggage transfers separately), a comfortable 20-30 L daypack is all you need. Aim to keep it under 6-7 kg:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Water: 1.5 to 2 L reusable bottle or hydration bladder (mountain springs are abundant on many routes, and your guide will tell you where to refill).",
+            "Sun protection: SPF 50 sunscreen, lip balm, UV sunglasses, and a cap - UV rays are much stronger above 2,000 m even on cloudy days.",
+            "Light headlamp + power bank: Cold mountain air drains phone batteries faster than usual.",
+            "Snacks & personal meds: Nuts, dried fruit, chocolate, electrolyte sachets, blister plasters (Compeed), and any personal prescriptions.",
+            "Leave behind: Heavy denim, multiple 'just in case' sweaters, laptops, and glass bottles.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "6. Specialized Gear: What MM Travel Provides for You",
+        },
+        {
+          type: "p",
+          text: "You do not need to fly to Georgia with technical equipment. Depending on the tour you book, our team supplies and fits all specialized safety gear:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Speleology & Canyoning: Waterproof caving suits or 5 mm neoprene wetsuits, helmets, dual-beam headlamps, harnesses, and technical ropes.",
+            "Rafting: Life jackets, helmets, paddles, wetsuits, and splash jackets.",
+            "Camping Treks: Mountain tents, sleeping pads, cooking gear, and shared group safety equipment (sleeping bags and trekking poles can also be arranged on request).",
+          ],
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "Different adventures call for different prep - from helmeted wild caves in Imereti to relaxed 4x4 overland routes across Vashlovani.",
+          images: [
+            {
+              src: "/images/tours/melouri-cave/gallery-02.webp",
+              alt: "Cavers wearing helmets and headlamps at the mossy entrance of Melouri Cave",
+              caption: "Wild cave speleology: bring spare dry socks & clothes, we provide the caving kit",
+            },
+            {
+              src: "/images/tours/vashlovani/hero.webp",
+              alt: "4x4 expedition driving through Vashlovani semi-desert canyons in Kakheti",
+              caption: "4x4 Overland: minimal physical strain, ideal for any fitness level",
+            },
+          ],
+        },
+        {
+          type: "h2",
+          text: "7. A Simple 4-Week Prep Routine Before You Fly",
+        },
+        {
+          type: "p",
+          text: "You do not need a gym membership to get mountain-ready. Four weeks of light consistency makes climbs feel twice as easy:",
+        },
+        {
+          type: "ol",
+          items: [
+            "Week 1-2: Walk 45-60 minutes 3 times a week at a brisk pace, choosing stairs or uphill streets whenever possible.",
+            "Week 2-3: Add 2 short sessions of bodyweight squats, lunges, and step-ups - these specifically protect your knees on long mountain descents.",
+            "Week 3-4: Do two 2-3 hour weekend walks wearing the exact boots and a 5-7 kg backpack you plan to bring to Georgia.",
+            "Final 3 days: Rest well, hydrate, and trim your toenails short (a classic mountain guide trick that prevents painful downhill bruising!).",
+          ],
+        },
+        {
+          type: "callout",
+          title: "Still not sure which route fits you best?",
+          text: "Message us on WhatsApp with your travel dates, group size, and how active you like to be. Our local guides know every trail personally and will recommend the exact route - and adjust the pace or luggage transfer so you enjoy every kilometer.",
+        },
+      ],
+    },
+    ka: {
+      title: "როგორ შეარჩიო ტური ფიზიკური მზაობის მიხედვით: ჩაცმისა და ჩალაგების გზამკვლევი",
+      excerpt:
+        "არ ხარ დარწმუნებული, მესტია-უშგული გირჩევნია, ველური მღვიმე თუ მყინვარწვერი? ჩვენი გიდების პრაქტიკული რჩევები: როგორ შეაფასო საკუთარი ძალები, რა ჩაიცვა 3 ფენის პრინციპით და რა ჩაალაგო ზურგჩანთაში ზედმეტი ტვირთის გარეშე.",
+      seoTitle: "როგორ შეარჩიო ტური და რა ჩაიცვა მთაში | MM Travel Georgia",
+      seoDescription:
+        "MM Travel-ის გიდების პრაქტიკული გზამკვლევი: ტურის სირთულის დონეები, ფიზიკური მომზადება, 3 ფენის ჩაცმის წესი, ფეხსაცმელი და ზურგჩანთის სია.",
+      quickFacts: [
+        { label: "სირთულის დონეები", value: "4 საფეხური (მარტივიდან ექსპედიციამდე)" },
+        { label: "ჩაცმის წესი", value: "3 ფენის პრინციპი (ბამბის გარეშე)" },
+        { label: "ფეხსაცმელი", value: "მოჭიდებიანი, წინასწარ მორგებული" },
+        { label: "მოსამზადებელი დრო", value: "ტურამდე 3-4 კვირა" },
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: "საქართველოს მთავარი ხიბლი ისაა, რომ ერთ დღეში შეიძლება სუბტროპიკული ტყიდან 2,700 მეტრზე ქარიან უღელტეხილზე აღმოჩნდე, საღამოს კი თოვლიან მწვერვალებს უყურო. სწორედ ამ მრავალფეროვნების გამო, ტურის სწორად შერჩევა და გამართული ეკიპირება წყვეტს, მოგზაურობა სიამოვნებად დაგამახსოვრდება თუ ფინიშამდე კილომეტრების თვლაში გაატარებ დღეს.",
+        },
+        {
+          type: "p",
+          text: "კავკასიონზე 15 წელზე მეტი გამოცდილებით ერთი რამ ზუსტად ვიცით: მოგზაურებს იშვიათად უჭირთ ფიზიკური ფორმის გამო - ყველაზე ხშირი შეცდომა არასწორად შეფასებული სიმაღლის მატება, ბამბის მაისური ქარიან ქედზე ან ზედმეტად მძიმე ზურგჩანთაა. ეს გზამკვლევი დაგეხმარება ყველაფერი პირველივე ჯერზე სწორად დაგეგმო.",
+        },
+        {
+          type: "h2",
+          text: "1. რატომ არ არის მთაში 10 კმ იგივე, რაც ქალაქში 10 კმ",
+        },
+        {
+          type: "p",
+          text: "ტურის აღწერაში '12 კმ'-ს რომ ვხედავთ, ბუნებრივად ქალაქში სეირნობას ვადარებთ. მთაში კი მხოლოდ მანძილი არაფერს ნიშნავს - მთავარია სიმაღლის მატება (რამდენ მეტრს ავდივართ აღმართზე) და ბილიკის ზედაპირი.",
+        },
+        {
+          type: "ul",
+          items: [
+            "ყოველი +500 მეტრი აღმართი დატვირთვით დაახლოებით 5 კმ სწორ გზაზე სიარულს უდრის.",
+            "ციცაბო დაღმართი მუხლებისთვის ხშირად აღმართზე რთულია - სალაშქრო ჯოხები სახსრებზე დატვირთვას 25%-მდე ამცირებს.",
+            "2,500 მეტრის ზემოთ ჰაერი უფრო გაიშვიათებულია, ამიტომ პირველ დღეს მშვიდი ტემპი ყველასთვის მნიშვნელოვანია.",
+          ],
+        },
+        {
+          type: "callout",
+          title: "2-წუთიანი გულწრფელი თვითშემოწმება",
+          text: "ჰკითხე საკუთარ თავს: შეგიძლია 3-4 საათი ენერგიულად იარო 6 კგ ზურგჩანთით, ან 5 სართულზე შეუსვენებლად ახვიდე? თუ კი - მარტივი და საშუალო ტურებისთვის უკვე მზად ხარ. თუ კვირაში 3-ჯერ მაინც ვარჯიშობ ან შაბათ-კვირას ლაშქრობებში დადიხარ, რთული ალპური უღელტეხილებიც თავისუფლად გამოგივა.",
+        },
+        {
+          type: "h2",
+          text: "2. სირთულის 4 დონე MM Travel-ზე - რომელია შენი?",
+        },
+        {
+          type: "h3",
+          text: "მარტივი (Easy) - მაქსიმალური ხედები, მსუბუქი სიარული",
+        },
+        {
+          type: "p",
+          text: "იდეალურია ოჯახებისთვის, დამწყებებისთვის და მათთვის, ვისაც ველური ბუნება დიდი დაღლის გარეშე უნდა. ფეხით სავალი მოკლეა (2-6 კმ) ან ძირითად აღმართებს 4x4 ავტომობილი გადის. საუკეთესო არჩევანი: ჭალაადის მყინვარი, ვაშლოვნის 4x4 ტური, ქუთაისის რაფტინგი და კულტურული მარშრუტები.",
+        },
+        {
+          type: "h3",
+          text: "საშუალო (Moderate) - აქტიური დღეები, კომფორტული საღამოები",
+        },
+        {
+          type: "p",
+          text: "ჩვეულებრივი ყოველდღიური ფიზიკური ფორმის ადამიანებისთვის, ვისაც დღეში 4-6 საათი სიარული (+400-700 მ აღმართი) სიამოვნებს. ტექნიკური გამოცდილება არ სჭირდება - მხოლოდ კარგი ფეხსაცმელი და სწორი ტემპი. საუკეთესო არჩევანი: მტირალას ეროვნული პარკი (2 დღე), მესტია-უშგული (4 დღე, ბარგის ტრანსფერით), კახისის ტბა, შურუბუმუს მღვიმე.",
+        },
+        {
+          type: "h3",
+          text: "რთული (Challenging) - მაღალი უღელტეხილები და ველური ბილიკები",
+        },
+        {
+          type: "p",
+          text: "უფრო გრძელი, 6-8 საათიანი დღეები, ციცაბო აღმართები (+800-1,200 მ), კარვები ან მთის თავშესაფრები და სწრაფად ცვალებადი ამინდი. რეკომენდებულია, თუ რეგულარულად მოძრაობ და ვარჯიშობ. საუკეთესო არჩევანი: შავი კლდეების ტბა (ლაგოდეხი), ოქროწყლის ტბები, ტობავარჩხილი, მელოურის ველური მღვიმე, ბახმაროს ზამთრის ტური.",
+        },
+        {
+          type: "h3",
+          text: "ექსპედიცია (Hard) - მწვერვალები და ტექნიკური მარშრუტები",
+        },
+        {
+          type: "p",
+          text: "მათთვის, ვინც მზადაა მაღალმთიანი სიმაღლისთვის, მყინვარისთვის, თოკებისა და წრიაპებისთვის ან მრავალდღიანი გამძლეობისთვის. საუკეთესო არჩევანი: მყინვარწვერზე ასვლა (5,054 მ) IFMGA გიდებთან, მურადის მღვიმის ვერტიკალური სპელეო ტური, სვანეთის სკიტური.",
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "მტირალას მწვანე ბილიკებიდან მყინვარწვერის 3,653 მ ბანაკამდე - სწორად შერჩეული დონე ნებისმიერ ტურს სასიამოვნოს ხდის.",
+          images: [
+            {
+              src: "/images/tours/mtirala/hero.webp",
+              alt: "ხის კოტეჯები მტირალას ეროვნული პარკის მწვანე ტყეში",
+              caption: "საშუალო სირთულე: ტყის ბილიკები და მყუდრო ღამისთევა მტირალაზე",
+            },
+            {
+              src: "/images/tours/mount-kazbek/hero.webp",
+              alt: "მთამსვლელები მყინვარწვერის (5,054 მ) მყინვარულ ფერდობზე",
+              caption: "ექსპედიცია: მყინვარწვერი 5,054 მ IFMGA გიდებთან ერთად",
+            },
+          ],
+        },
+        {
+          type: "h2",
+          text: "3. რა ჩაიცვა მთაში: 3 ფენის ოქროს წესი",
+        },
+        {
+          type: "p",
+          text: "ივლისსა და აგვისტოშიც კი, ბარში მზიანი 26 გრადუსი შეიძლება 2,600 მეტრზე 20 წუთში 7-გრადუსიან ქარსა და წვიმად იქცეს. ერთი სქელი ქურთუკის ნაცვლად ჩაიცვი ფენებად, რომ 30 წამში შეძლო ტემპერატურის რეგულირება:",
+        },
+        {
+          type: "ol",
+          items: [
+            "პირველი ფენა (ტანზე): სუნთქვადი სინთეტიკური ან მერინოს მატყლის მაისური. მოერიდე ბამბას - ბამბა ოფლს იწოვს, სველი რჩება და გაჩერებისთანავე გაციებს.",
+            "მეორე ფენა (სითბო): მსუბუქი ფლისი (fleece) ან თხელი ბუმბულის ჟილეტი/ქურთუკი შესვენებებისა და გრილი საღამოებისთვის.",
+            "მესამე ფენა (დაცვა): წყალგაუმტარი და ქარგაუმტარი კაპიუშონიანი ქურთუკი (ტყეში საწვიმარი ლაბადაც გამოდგება, მაგრამ ქარიან ქედზე მემბრანიანი ქურთუკი ბევრად საიმედოა).",
+            "შარვალი: სწრაფად გაშრობადი სალაშქრო შარვალი ან შორტი. ჯინსი სახლში დატოვე - მოძრაობას ზღუდავს და დასველებისას ძალიან ნელა შრება.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/tours/black-rock-lake/hero.webp",
+          alt: "მაღალმთიანი ქედი შავი კლდეების ტბის თავზე ლაგოდეხში",
+          caption: "ლაგოდეხისა და სვანეთის ქედებზე ამინდი საათში რამდენჯერმე იცვლება - მსუბუქი ქარგაუმტარი ქურთუკი ზურგჩანთაში ყოველთვის უნდა გედოს.",
+        },
+        {
+          type: "h2",
+          text: "4. ფეხსაცმელი - მთავარი ინვესტიცია შენს კომფორტში",
+        },
+        {
+          type: "p",
+          text: "თუ ერთი ნივთი არსებობს, რომელიც ტურის მეორე დღეს შენს განწყობას განსაზღვრავს, ეს ფეხსაცმელია. გლუვძირიანი ქალაქის ბოტასი სველ ბალახზე, ტალახზე და კენჭებზე ადვილად სრიალებს.",
+        },
+        {
+          type: "ul",
+          items: [
+            "ერთდღიანი და მსუბუქი ლაშქრობებისთვის საკმარისია კარგი მოჭიდების მქონე თრეილ-ბოტასი (trail runners), ხოლო მრავალდღიან მარშრუტებზე - კოჭის დამცავი წყალგაუმტარი სალაშქრო ბათინკი.",
+            "არასოდეს წახვიდე მრავალდღიან ტურზე სულ ახალი, გაუცვეთელი ბათინკით - წინასწარ გაიარე მასში მინიმუმ 20-30 კმ, რომ ფეხს მოერგოს.",
+            "ჩაიცვი სალაშქრო (მერინოს ან სინთეტიკის) წინდა და ზურგჩანთაში ყოველთვის გქონდეს ერთი სათადარიგო მშრალი წყვილი.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "5. რა ჩაალაგო ზურგჩანთაში (და რა დატოვო სახლში)",
+        },
+        {
+          type: "p",
+          text: "ერთდღიან ტურებზე და საოჯახო სასტუმროებს შორის ლაშქრობებზე (მაგ. მესტია-უშგული, სადაც მთავარი ბარგი მანქანით გადაგვაქვს) 20-30 ლიტრიანი დღის ზურგჩანთა სრულიად საკმარისია. ეცადე წონა 6-7 კგ-ს არ ასცდეს:",
+        },
+        {
+          type: "ul",
+          items: [
+            "წყალი: 1.5-2 ლიტრიანი ბოთლი ან ჰიდრატორი (მთის ბევრ მარშრუტზე წყაროები გვხვდება და გიდი წინასწარ გეტყვის, სად შეავსო).",
+            "მზისგან დაცვა: SPF 50 კრემი, მზის სათვალე და კეპი - 2,000 მეტრის ზემოთ ულტრაიისფერი სხივები ღრუბლიან დღესაც ძლიერია.",
+            "პატარა შუბლის ფანარი და Power Bank: სიცივეში ტელეფონის ელემენტი ჩვეულებრივზე სწრაფად ჯდება.",
+            "წასახემსებელი და მინი-აფთიაქი: თხილეული, ჩირი, შოკოლადი, ელექტროლიტები, კოჟრის პლასტირები და შენი პირადი მედიკამენტები.",
+            "დატოვე სახლში: მძიმე ჯინსები, 3-4 'ყოველი შემთხვევისთვის' სვიტრი, ლეპტოპი და შუშის ბოთლები.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "6. სპეციალური აღჭურვილობა - რას გახვედრებს MM Travel",
+        },
+        {
+          type: "p",
+          text: "ტექნიკური ეკიპირების თრევა საერთოდ არ გჭირდება. ტურის მიხედვით ჩვენი გუნდი ყველა სპეციალურ აღჭურვილობას ადგილზე გაწვდის:",
+        },
+        {
+          type: "ul",
+          items: [
+            "სპელეო და კანიონინგი: წყალგაუმტარი კომბინეზონები ან 5 მმ ნეოპრენის ჰიდროკოსტიუმები, ჩაფხუტები, მძლავრი ფანრები, სისტემები და თოკები.",
+            "რაფტინგი: სამაშველო ჟილეტები, ჩაფხუტები, ნიჩბები და ჰიდრო-ეკიპირება.",
+            "კარვებიანი ლაშქრობები: მთის კარვები, პარალონები, სამზარეულოს აღჭურვილობა და ჯგუფური უსაფრთხოების ინვენტარი (საძილე ტომარა და სალაშქრო ჯოხები მოთხოვნით).",
+          ],
+        },
+        {
+          type: "photo-grid",
+          aspect: "landscape",
+          caption: "სხვადასხვა ტურს სხვადასხვა მომზადება სჭირდება - იმერეთის ველური მღვიმეებიდან ვაშლოვნის 4x4 მოგზაურობამდე.",
+          images: [
+            {
+              src: "/images/tours/melouri-cave/gallery-02.webp",
+              alt: "სპელეო ტურის მონაწილეები ჩაფხუტებით მელოურის მღვიმის შესასვლელთან",
+              caption: "სპელეო ტურები: წამოიღე სათადარიგო მშრალი ტანსაცმელი, სპეც-აღჭურვილობა ჩვენზეა",
+            },
+            {
+              src: "/images/tours/vashlovani/hero.webp",
+              alt: "4x4 ექსპედიცია ვაშლოვნის ნახევარუდაბნოს კანიონებში",
+              caption: "4x4 ავტოტურები: მინიმალური ფიზიკური დატვირთვა, ყველასთვის ხელმისაწვდომი",
+            },
+          ],
+        },
+        {
+          type: "h2",
+          text: "7. მარტივი 4-კვირიანი მომზადება ტურამდე",
+        },
+        {
+          type: "p",
+          text: "მთისთვის მოსამზადებლად სპორტდარბაზი აუცილებელი არ არის. ტურამდე 4 კვირაში მცირე რეგულარული აქტივობა აღმართებს ორჯერ გაგიადვილებს:",
+        },
+        {
+          type: "ol",
+          items: [
+            "1-2 კვირა: კვირაში 3-ჯერ 45-60 წუთი სწრაფი სიარული, შეძლებისდაგვარად აღმართებზე ან კიბეებზე.",
+            "2-3 კვირა: დაამატე კვირაში 2-ჯერ მსუბუქი ჩაჯდომები (squats) და ნაბიჯები (lunges) - ეს საუკეთესოდ იცავს მუხლებს დაღმართზე.",
+            "3-4 კვირა: გააკეთე ორი 2-3 საათიანი გასეირნება ზუსტად იმ ფეხსაცმლით და 5-7 კგ ზურგჩანთით, რომლითაც ტურზე მოდიხარ.",
+            "ბოლო 3 დღე: კარგად გამოიძინე, დალიე საკმარისი წყალი და ფეხის ფრჩხილები მოკლედ დაიჭერი (გიდების გამოცდილი რჩევა, რომელიც დაღმართზე ტკივილს თავიდან აგარიდებს).",
+          ],
+        },
+        {
+          type: "callout",
+          title: "კიდევ ყოყმანობ, რომელი ტური აირჩიო?",
+          text: "მოგვწერე WhatsApp-ზე შენი თარიღები, რამდენი ადამიანი ხართ და რამდენად აქტიური დასვენება გირჩევნია. ჩვენი გიდები ყველა ბილიკს პირადად იცნობენ და ზუსტად შენზე მორგებულ მარშრუტს შეგირჩევენ.",
+        },
+      ],
+    },
+  },
+  {
     slug: "winter-racha-and-sairme-day-trips-from-kutaisi",
     category: "winter",
     publishedAt: "2026-12-05",
