@@ -29,7 +29,6 @@ import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 import { translations as T } from "@/i18n/translations";
 import { getTourBySlug, legacyTourSlugs, siteConfig } from "@/data/tours";
 import { getTourGallery, getTourImage } from "@/data/images";
-import { getTourPreview } from "@/data/tourImagePreviews";
 import { localizeDestination, localizeTripType } from "@/data/toursKa";
 import {
   activityLabels,
@@ -239,7 +238,7 @@ const TourDetail = () => {
       {/* Hero */}
       <section className="relative min-h-[48vh] md:min-h-[60vh] flex items-end overflow-hidden">
         <TourImage
-          src={getTourPreview(heroImage)}
+          src={heroImage}
           alt={C.title}
           className="absolute inset-0 w-full h-full object-cover"
           width={1920}
@@ -461,7 +460,7 @@ const TourDetail = () => {
                     {gallery.slice(1, 7).map((img, i) => (
                       <div key={img} className="group aspect-[4/3] overflow-hidden rounded-2xl">
                         <TourImage
-                          src={getTourPreview(img)}
+                          src={img}
                           alt={`${C.title} - ${t({ en: "photo", ka: "ფოტო" })} ${i + 1}`}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

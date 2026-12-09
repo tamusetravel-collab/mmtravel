@@ -7,7 +7,6 @@ import { getTourEditorial } from "@/data/tourEditorial";
 import { translations as T } from "@/i18n/translations";
 import type { Tour } from "@/data/tours";
 import { getTourImage, images } from "@/data/images";
-import { getTourPreview } from "@/data/tourImagePreviews";
 import { localizeTour, localizeDestination } from "@/data/toursKa";
 import { TourImage } from "@/components/TourImage";
 import { formatTourCardPrice } from "@/lib/formatPrice";
@@ -50,7 +49,7 @@ export const TourCard = ({ tour, className = "" }: TourCardProps) => {
     >
       <div className="aspect-[4/3] relative overflow-hidden">
         <TourImage
-          src={getTourPreview(getTourImage(tour.slug, tour.featuredImage))}
+          src={getTourImage(tour.slug, tour.featuredImage)}
           fallback={images.logo}
           alt={displayTitle}
           loading="lazy"

@@ -4,7 +4,6 @@ import { useLang } from "@/i18n/LanguageProvider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { TourImage } from "@/components/TourImage";
-import { getTourPreview } from "@/data/tourImagePreviews";
 
 interface TourGalleryProps {
   images: string[];
@@ -70,7 +69,7 @@ export const TourGallery = ({ images, title, expanded = false }: TourGalleryProp
               }`}
             >
               <TourImage
-                src={getTourPreview(image)}
+                src={image}
                 alt={`${title} - ${t({ en: "photo", ka: "ფოტო" })} ${index + 1}`}
                 loading={index < 2 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : undefined}

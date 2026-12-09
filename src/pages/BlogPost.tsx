@@ -24,7 +24,6 @@ import { Reveal } from "@/components/Reveal";
 import { TourImage } from "@/components/TourImage";
 import { BlogCard, EDITORIAL_SERIF } from "@/components/BlogCard";
 import { getTourImage, images } from "@/data/images";
-import { getTourPreview } from "@/data/tourImagePreviews";
 import { getTourBySlug, siteConfig, type Tour } from "@/data/tours";
 import { localizeDestination, localizeTour } from "@/data/toursKa";
 import { buildWhatsAppUrl } from "@/lib/booking";
@@ -647,8 +646,9 @@ const BlogPost = () => {
               <div className="rounded-xl border border-[#E7E5E4] bg-white overflow-hidden shadow-[0_14px_38px_-24px_rgba(28,25,23,0.18)]">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#E7E5E4]">
                   {(() => {
-                    const tourImg = getTourPreview(
-                      getTourImage(primaryTour.slug, primaryTour.featuredImage),
+                    const tourImg = getTourImage(
+                      primaryTour.slug,
+                      primaryTour.featuredImage,
                     );
                     return (
                       <TourImage

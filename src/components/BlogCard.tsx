@@ -3,7 +3,6 @@ import { ArrowUpRight, Calendar, Camera, Clock, Compass } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { TourImage } from "@/components/TourImage";
 import { images } from "@/data/images";
-import { getTourPreview } from "@/data/tourImagePreviews";
 import {
   formatBlogDate,
   formatReadingTime,
@@ -51,7 +50,7 @@ export const FeaturedBlogCard = ({ post }: { post: BlogPost }) => {
       {/* Visual side */}
       <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[390px] overflow-hidden bg-[#161412]">
         <TourImage
-          src={getTourPreview(post.coverImage)}
+          src={post.coverImage}
           fallback={post.coverImageFallback ?? images.hero}
           alt={post.coverImageAlt[lang]}
           fetchPriority="high"
@@ -197,7 +196,7 @@ export const BlogCard = ({
         className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#292524]/15 bg-[#161412] min-h-[390px] sm:min-h-[440px] lg:min-h-[490px] shadow-[0_18px_50px_-28px_rgba(20,18,16,0.4)] hover:shadow-[0_28px_70px_-28px_rgba(20,18,16,0.52)] hover:-translate-y-1 transition-all duration-500 h-full ${className}`}
       >
         <TourImage
-          src={getTourPreview(post.coverImage)}
+          src={post.coverImage}
           fallback={post.coverImageFallback ?? images.hero}
           alt={post.coverImageAlt[lang]}
           loading="lazy"
@@ -293,7 +292,7 @@ export const BlogCard = ({
       >
         <div className="md:col-span-6 relative aspect-[16/10] md:aspect-auto md:min-h-[340px] overflow-hidden bg-[#E7E5E4]">
           <TourImage
-            src={getTourPreview(post.coverImage)}
+            src={post.coverImage}
             fallback={post.coverImageFallback ?? images.hero}
             alt={post.coverImageAlt[lang]}
             loading="lazy"
@@ -382,7 +381,7 @@ export const BlogCard = ({
     >
       <div className="aspect-[16/10] relative overflow-hidden bg-[#E7E5E4]">
         <TourImage
-          src={getTourPreview(post.coverImage)}
+          src={post.coverImage}
           fallback={post.coverImageFallback ?? images.hero}
           alt={post.coverImageAlt[lang]}
           loading="lazy"
