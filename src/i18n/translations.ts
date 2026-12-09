@@ -7,7 +7,7 @@ export const translations = {
     tours: { en: "Tours", ka: "ტურები" },
     adventures: { en: "Adventures", ka: "თავგადასავლები" },
     destinations: { en: "Destinations", ka: "მიმართულებები" },
-    checklist: { en: "Hiking Academy", ka: "ლაშქრობის აკადემია" },
+    checklist: { en: "Adventure Academy", ka: "სათავგადასავლო აკადემია" },
     meridian: { en: "Meridian", ka: "მერიდიანი" },
     blog: { en: "Blog", ka: "ბლოგი" },
     contact: { en: "Contact", ka: "კონტაქტი" },

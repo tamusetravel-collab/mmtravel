@@ -1,21 +1,26 @@
 import { useMemo, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import {
-  Lightbulb,
-  Footprints,
-  Shirt,
-  Sun,
-  Utensils,
-  Tent,
-  Backpack,
-  ChefHat,
-  
-  CloudLightning,
-  Mountain,
-  Leaf,
-  ListChecks,
   AlertTriangle,
-  Flame,
+  ArrowRight,
+  Backpack,
+  BookOpen,
+  CheckCircle2,
+  CloudLightning,
+  Compass,
   Droplets,
+  Flame,
+  Footprints,
+  Leaf,
+  Lightbulb,
+  ListChecks,
+  MessageCircle,
+  Mountain,
+  Printer,
+  RotateCcw,
+  ShieldCheck,
+  Sun,
+  Tent,
   Trash2,
   type LucideIcon,
 } from "lucide-react";
@@ -23,233 +28,61 @@ import { useLang } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/Reveal";
 import { Seo } from "@/components/Seo";
 import { destinationImages } from "@/data/images";
+import { siteConfig } from "@/data/tours";
 import { TourImage } from "@/components/TourImage";
-
-type Bi = { en: string; ka: string };
-type Category = { icon: LucideIcon; title: Bi; items: Bi[] };
-type Section = { eyebrow: Bi; title: Bi; intro: Bi; categories: Category[] };
+import {
+  activityChecklists,
+  type ActivityChecklistId,
+  type Bi,
+} from "@/data/academyChecklists";
 
 const page = {
-  eyebrow: { en: "Hiking Academy", ka: "ლაშქრობის აკადემია" },
+  eyebrow: { en: "Adventure Academy", ka: "სათავგადასავლო აკადემია" },
   title: {
-    en: "🎓 Hiking Academy",
-    ka: "🎓 ლაშქრობის აკადემია",
+    en: "Adventure Academy",
+    ka: "სათავგადასავლო აკადემია",
   },
   subtitle: {
-    en: "Everything you need to know for a safe, comfortable and unforgettable adventure.",
-    ka: "ყველაფერი, რაც უნდა იცოდე უსაფრთხო, კომფორტული და დაუვიწყარი თავგადასავლისათვის.",
+    en: "Interactive packing checklists, weather safety, gear selection, and Leave No Trace ethics for every adventure in Georgia - from trekking and 5,000 m climbs to wild caves, canyoning, ski touring, and 4x4 overland routes.",
+    ka: "ინტერაქტიული ჩალაგების სიები, ამინდის უსაფრთხოება, ეკიპირების შერჩევა და ბუნებაში ქცევის წესები საქართველოს ყველა მიმართულებისთვის - ტრეკინგიდან და 5,000მ მწვერვალებიდან სპელეო, კანიონინგის, სკიტურისა და 4x4 ტურებამდე.",
   },
   golden: {
     label: { en: "Guide's Golden Rule", ka: "გიდის ოქროს წესი" },
     text: {
-      en: "Mountain weather is unpredictable. Even if the city is hot and sunny, in the mountains you must always be ready for rain, wind and sudden temperature drops.",
-      ka: "მთაში ამინდი არაპროგნოზირებადია. ქალაქში მზიანი და ცხელი ამინდიც რომ იყოს, მთაში ყოველთვის მზად უნდა ვიყოთ წვიმის, ქარისა და ტემპერატურის მკვეთრი ვარდნისთვის.",
+      en: "Mountain weather is unpredictable. Even if the city is hot and sunny, always be ready for wind, rain, and sudden temperature drops - and pack smart layers instead of heavy cotton.",
+      ka: "მთაში ამინდი წამებში იცვლება. ქალაქში სიცხე და მზეც რომ იყოს, მთაში ყოველთვის მზად უნდა იყო ქარის, წვიმისა და ტემპერატურის მკვეთრი ვარდნისთვის - ბამბის ნაცვლად ჩაიცვი ფენებად.",
     },
   },
-  reset: { en: "Reset checklist", ka: "სიის განულება" },
-  progress: { en: "packed", ka: "შეფუთულია" },
+  reset: { en: "Reset", ka: "განულება" },
+  print: { en: "Print / PDF", ka: "ბეჭდვა / PDF" },
+  progress: { en: "packed", ka: "ჩალაგებულია" },
+  providedTitle: {
+    en: "Provided by MM Travel on this activity",
+    ka: "რას გახვედრებს MM Travel ამ მიმართულებაზე",
+  },
   tabs: {
-    gear: { en: "🎒 Gear Checklist", ka: "🎒 აღჭურვილობის სია" },
-    weather: { en: "🌦️ Weather & Safety", ka: "🌦️ ამინდი და უსაფრთხოება" },
-    equipment: { en: "🥾 Choosing Equipment", ka: "🥾 ეკიპირების შერჩევა" },
-    nature: { en: "🌲 Nature Care", ka: "🌲 ბუნების მოვლა" },
+    gear: { en: "Packing Checklists", ka: "ჩალაგების სიები" },
+    weather: { en: "Weather & Safety", ka: "ამინდი და უსაფრთხოება" },
+    equipment: { en: "Choosing Gear", ka: "ეკიპირების შერჩევა" },
+    nature: { en: "Leave No Trace", ka: "ბუნების მოვლა" },
   },
 };
 
-const sections: Section[] = [
-  {
-    eyebrow: { en: "Part 1", ka: "ნაწილი 1" },
-    title: { en: "One-day hike", ka: "ერთ დღიანი ლაშქრობა" },
-    intro: {
-      en: "For short, single-day routes where no overnight stay is needed.",
-      ka: "ეს სია განკუთვნილია ერთდღიანი ლაშქრობებისთვის, რომლებიც ღამისთევას არ ითვალისწინებს.",
-    },
-    categories: [
-      {
-        icon: Footprints,
-        title: { en: "Footwear & backpack (most important!)", ka: "ფეხსაცმელი და ზურგჩანთა (ყველაზე მნიშვნელოვანი!)" },
-        items: [
-          {
-            en: "Hiking shoes: solid, profiled sole (Vibram or similar) that grips soil, rock and mud. Waterproof (Gore-Tex) preferred. Sneakers or thin-soled trainers are not allowed on the route!",
-            ka: "სალაშქრო ფეხსაცმელი:\nმყარი ძირით (მაგ.: Vibram), რომელიც არ სრიალებს სველ და ტალახიან ზედაპირზე. სასურველია, იყოს წყალგაუმტარი (Gore-Tex). კედებით ან თხელძირიანი სპორტული ფეხსაცმლით ტურზე არ დაიშვებით.",
-          },
-          {
-            en: "Small backpack: 20-30 L capacity to fit your water, food and spare clothing.",
-            ka: "მცირე ზურგჩანთა:\n20-30 ლიტრის ტევადობის, რომელშიც ჩაგეტევათ წყალი, საკვები და სათადარიგო ტანსაცმელი.",
-          },
-        ],
-      },
-      {
-        icon: Shirt,
-        title: { en: "Clothing (layering principle)", ka: "ტანსაცმელი (შრეებად ჩაცმის პრინციპი)" },
-        items: [
-          {
-            en: "Rain / wind jacket: lightweight membrane jacket or quality rain poncho.",
-            ka: "საწვიმარი / ქარსაცავი ქურთუკი:\nმსუბუქი, წყალგაუმტარი ქურთუკი ან ხარისხიანი საწვიმარი (პონჩო).",
-          },
-          {
-            en: "Warm layer: fleece jacket or thin puffer to wear at rest stops or on the summit / pass.",
-            ka: "თბილი შრე:\nთბილი ფლისის (Fleece) ჯემპრი ან თხელი ქურთუკი, რომელსაც შესვენებისას ან სიცივეში ჩაიცვამთ.",
-          },
-          {
-            en: "Hiking trousers: elastic, quick-drying fabric. Avoid jeans - they get heavy when wet, don't dry and restrict movement.",
-            ka: "სალაშქრო შარვალი:\nაუცილებლად უნდა იყოს ელასტიკური და სწრაფადშრობადი მასალის. ჯინსის შარვალი დაუშვებელია - სველდება, მძიმდება, არ შრება და მოძრაობას ზღუდავს.",
-          },
-          {
-            en: "Sun hat: cap or wide-brim hat.",
-            ka: "მზისგან დამცავი ქუდი: კეპი ან ფართოფარფლებიანი ქუდი.",
-          },
-        ],
-      },
-      {
-        icon: Sun,
-        title: { en: "Accessories & protection", ka: "აქსესუარები და თავდაცვა" },
-        items: [
-          {
-            en: "Trekking poles: essential - reduce load on knees and spine by up to 30% on ascents and descents.",
-            ka: "სალაშქრო ჯოხები (Trekking poles): ძალიან მნიშვნელოვანი აღჭურვილობაა. აღმართ-დაღმართზე სიარულისას მუხლებსა და ხერხემალზე დატვირთვას 30%-ით ამცირებს.",
-          },
-          {
-            en: "Sunglasses and sunscreen: UV radiation is much stronger in the mountains (SPF 30 or 50).",
-            ka: "თბილი ქუდი და თხელი ხელთათმანები:\nმაღალ მთაში ტემპერატურა, დღისითაც კი, შეიძლება მკვეთრად დაეცეს.",
-          },
-          {
-            en: "Personal first-aid kit: your individual medication, blister plasters and painkillers.",
-            ka: "პირადი აფთიაქი:\nინდივიდუალური მედიკამენტები, ბაქტერიციდული პლასტირები და ტკივილგამაყუჩებელი.",
-          },
-          {
-            en: "Personal hygiene: wet and dry wipes, pocket hand sanitizer.",
-            ka: "პირადი ჰიგიენის ნივთები:\nსველი და მშრალი ხელსახოცები.",
-          },
-        ],
-      },
-      {
-        icon: Utensils,
-        title: { en: "Food & water", ka: "კვება და წყალი" },
-        items: [
-          {
-            en: "Water: at least 1.5-2 liters (hydration bladder or hard bottle).",
-            ka: "წყალი:\nმინიმუმ 1.5 - 2 ლიტრი (მათარით ან მრავალჯერადი გამოყენების ბოთლით).",
-          },
-          {
-            en: "Lunch: light and nourishing (sandwich, boiled egg, khachapuri or whatever suits you).",
-            ka: "საკვები ლაშქრობისთვის:\nმსუბუქი, ნოყიერი საკვები (მაგ.: სენდვიჩები, მოხარშული კვერცხი, ხაჭაპური).",
-          },
-          {
-            en: "Quick energy snacks: dried fruit, nuts, chocolate or energy bars for the trail.",
-            ka: "წასახემსებელი:\nჩირი, თხილეული, შოკოლადი ან ენერგეტიკული ბარები ენერგიის სწრაფად აღსადგენად.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    eyebrow: { en: "Part 2", ka: "ნაწილი 2" },
-    title: { en: "Multi-day hike (1-5 days)", ka: "მრავალდღიანი ლაშქრობა (1-5 დღე)" },
-    intro: {
-      en: "For longer tours where nights are spent in tents or mountain guesthouses.",
-      ka: "ეს ნაწილი ეხება ხანგრძლივ ტურებს, სადაც ღამეს კარვებში ან საოჯახო სასტუმროებში ვათევთ.",
-    },
-    categories: [
-      {
-        icon: Tent,
-        title: { en: "Camp & core gear", ka: "საბანაკე აღჭურვილობა" },
-        items: [
-          {
-            en: "Large backpack: 65-80 L for men, 50-65 L for women. Always bring a rain cover.",
-            ka: "დიდი სალაშქრო ზურგჩანთა: მამაკაცებისთვის 65-80 ლიტრი, ქალებისთვის 50-65 ლიტრი. აუცილებელია, თან გქონდეთ ჩანთის საწვიმარი შალითაც (Rain cover).",
-          },
-          {
-            en: "Tent: double-wall and waterproof (if the tour is tent-based).",
-            ka: "კარავი:\nორშრიანი და წყალგაუმტარი (თუ ტური კარავში ღამისთევას ითვალისწინებს).",
-          },
-          {
-            en: "Sleeping bag: comfort temperature matching the route and season (rely on Comfort, not Extreme rating).",
-            ka: "საძილე ტომარა (Sleeping Bag): მარშრუტისა და სეზონის შესაბამისი. შეარჩიეთ კომფორტის (Comfort) და არა ექსტრემალური (Extreme) ტემპერატურის მაჩვენებლის მიხედვით.",
-          },
-          {
-            en: "Sleeping mat (foam or inflatable): blocks cold from the ground.",
-            ka: "საგებელი (პარალონი ან გასაბერი ლეიბი):\nაუცილებელია მიწისგან თბოიზოლაციისთვის და კომფორტული ძილისთვის.",
-          },
-          {
-            en: "Headlamp: with fresh spare batteries (for camp movement and emergencies).",
-            ka: "შუბლის ფანარი (Headlamp):\nსათადარიგო, ახალი ელემენტებით (აუცილებელია ბანაკში გადასაადგილებლად და გაუთვალისწინებელი შემთხვევებისთვის).",
-          },
-          {
-            en: "Powerbank: to charge phone and camera (batteries drain fast in the cold).",
-            ka: "Powerbank (გარე დამტენი):\nტელეფონისა და ფოტოაპარატის დასატენად. გაითვალისწინეთ, რომ სიცივეში ელემენტი უფრო სწრაფად ჯდება.",
-          },
-        ],
-      },
-      {
-        icon: Backpack,
-        title: { en: "Footwear & clothing (extra)", ka: "ფეხსაცმელი და ტანსაცმელი" },
-        items: [
-          {
-            en: "Main footwear: high-cut trekking boots that firmly support the ankle and protect from rocks.",
-            ka: "სალაშქრო ფეხსაცმელი:\nმაღალყელიანი სალაშქრო ბუცი (Trekking Boots), რომელიც კოჭს საიმედოდ აფიქსირებს.",
-          },
-          {
-            en: "Change of shoes: light sneakers, sandals or Crocs to rest your feet at camp or the guesthouse.",
-            ka: "გამოსაცვლელი ფეხსაცმელი:\nმსუბუქი კედები, სანდლები ან „კროქსები“ ბანაკში ან საოჯახო სასტუმროში ფეხების მოსასვენებლად.",
-          },
-          {
-            en: "Thermal layers: top and bottom (synthetic or merino wool) - ideal for sleeping and cold days.",
-            ka: "თერმოთეთრეული (Thermal layers):\nზედა და ქვედა (სინთეტიკური ან მერინოს მატყლის). აუცილებელია როგორც ძილისთვის, ისე ცივ ამინდში ლაშქრობისას.",
-          },
-          {
-            en: "Hiking socks: 3-4 pairs (thick, dedicated hiking socks - avoid regular cotton, they get sweaty and cause blisters).",
-            ka: "სალაშქრო წინდები:\n3-4 წყვილი სპეციალური, სქელი სალაშქრო წინდა. ბამბის წინდები არ გამოგადგებათ, რადგან ოფლისგან ადვილად სველდება და კოჟრებს აჩენს.",
-          },
-          {
-            en: "Spare shirts: 2-3 (preferably sport / synthetic that dries quickly).",
-            ka: "გამოსაცვლელი მაისურები:\n2-3 ცალი, სასურველია სინთეტიკური, რომელიც სწრაფად შრება (და არა ბამბის).",
-          },
-          {
-            en: "Warm hat and thin gloves: high in the mountains, night temperatures often drop.",
-            ka: "თბილი ქუდი და თხელი ხელთათმანები:\nაუცილებელია, რადგან მაღალ მთაში, განსაკუთრებით ღამით, ტემპერატურა საგრძნობლად ეცემა.",
-          },
-        ],
-      },
-      {
-        icon: ChefHat,
-        title: { en: "Personal kitchen & hygiene", ka: "პირადი ჭურჭელი და ჰიგიენა" },
-        items: [
-          {
-            en: "Cookware set: lightweight (metal or plastic) bowl, cup and spoon.",
-            ka: "პირადი ჭურჭელი:\nმსუბუქი ჯამი, ჭიქა და კოვზი (ლითონის ან პლასტმასის).",
-          },
-          {
-            en: "Knife: multi-tool or regular pocket knife.",
-            ka: "ჯიბის დანა:\nმრავალფუნქციური ან ჩვეულებრივი დასაკეცი დანა.",
-          },
-          {
-            en: "Full personal hygiene kit: toothpaste, toothbrush, quick-dry microfiber towel, biodegradable soap.",
-            ka: "ჰიგიენის ნივთები:\nკბილის ჯაგრისი და პასტა, სწრაფადშრობადი (მიკროფიბრის) პირსახოცი, ბიოდეგრადირებადი საპონი.",
-          },
-        ],
-      },
-    ],
-  },
-];
-
-const STORAGE_KEY = "mmtravel-checklist";
+const STORAGE_KEY = "mmtravel-academy-checklist-v2";
 
 type TabKey = "gear" | "weather" | "equipment" | "nature";
 
 const Checklist = () => {
   const { t, lang } = useLang();
   const [tab, setTab] = useState<TabKey>("gear");
+  const [activityId, setActivityId] = useState<ActivityChecklistId>("day-hike");
 
-  const allKeys = useMemo(() => {
-    const keys: string[] = [];
-    sections.forEach((s, si) =>
-      s.categories.forEach((c, ci) =>
-        c.items.forEach((_, ii) => keys.push(`${si}-${ci}-${ii}`)),
-      ),
-    );
-    return keys;
-  }, []);
+  const activeActivity = useMemo(
+    () =>
+      activityChecklists.find((a) => a.id === activityId) ??
+      activityChecklists[0],
+    [activityId],
+  );
 
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
     if (typeof window === "undefined") return {};
@@ -270,11 +103,27 @@ const Checklist = () => {
     }
   };
 
-  const toggle = (key: string) => persist({ ...checked, [key]: !checked[key] });
-  const reset = () => persist({});
+  const toggle = (key: string) =>
+    persist({ ...checked, [key]: !checked[key] });
 
-  const packed = allKeys.filter((k) => checked[k]).length;
-  const total = allKeys.length;
+  const activeKeys = useMemo(() => {
+    const keys: string[] = [];
+    activeActivity.categories.forEach((cat, ci) =>
+      cat.items.forEach((_, ii) => keys.push(`${activeActivity.id}-${ci}-${ii}`)),
+    );
+    return keys;
+  }, [activeActivity]);
+
+  const resetActiveActivity = () => {
+    const next = { ...checked };
+    activeKeys.forEach((k) => {
+      delete next[k];
+    });
+    persist(next);
+  };
+
+  const packed = activeKeys.filter((k) => checked[k]).length;
+  const total = activeKeys.length;
   const pct = total ? Math.round((packed / total) * 100) : 0;
 
   const tabs: { key: TabKey; icon: LucideIcon; label: Bi }[] = [
@@ -288,63 +137,94 @@ const Checklist = () => {
     <>
       <Seo
         title={t({
-          en: "Hiking Academy - Packing Guide | MM Travel Georgia",
-          ka: "ლაშქრობის აკადემია - სალაშქრო სია | MM Travel Georgia",
+          en: "Adventure Academy - Packing & Safety Guide | MM Travel Georgia",
+          ka: "სათავგადასავლო აკადემია - ჩალაგებისა და უსაფრთხოების გზამკვლევი | MM Travel Georgia",
         })}
         description={t({
-          en: "Everything you need to know for a safe, comfortable and unforgettable adventure - gear, weather and packing checklists.",
-          ka: "ყველაფერი, რაც უნდა იცოდე უსაფრთხო თავგადასავლისათვის - აღჭურვილობა, ამინდი და სალაშქრო სიები.",
+          en: "Interactive packing checklists for trekking, Kazbek climbs, ski touring, rafting, canyoning, wild caves, and 4x4 overland tours in Georgia.",
+          ka: "ინტერაქტიული ჩალაგების სიები და უსაფრთხოების რჩევები ტრეკინგის, მყინვარწვერის, სკიტურის, რაფტინგის, კანიონინგის, სპელეო და 4x4 ტურებისთვის.",
         })}
         path="/checklist"
         locale={lang === "ka" ? "ka_GE" : "en_US"}
       />
+
       {/* HERO */}
-      <section className="relative pt-28 pb-9 md:pt-32 md:pb-12 bg-secondary overflow-hidden">
+      <section className="relative overflow-hidden bg-secondary pt-28 pb-10 md:pt-32 md:pb-14">
         <TourImage
           src={destinationImages.academy}
           alt={t(page.eyebrow)}
-          className="absolute inset-y-0 right-0 h-full w-full object-cover object-[50%_46%] opacity-20 md:w-[48%] md:opacity-55"
-          width={489}
+          className="absolute inset-y-0 right-0 h-full w-full object-cover object-[50%_46%] opacity-20 md:w-[46%] md:opacity-50"
+          width={960}
           height={1071}
           fetchPriority="high"
         />
         <div
-          className="absolute inset-0 opacity-70"
+          className="absolute inset-0 opacity-75"
           style={{ background: "var(--gradient-hero)" }}
           aria-hidden
         />
         <div className="container-luxe relative">
           <Reveal>
-            <p className="eyebrow mb-3">{t(page.eyebrow)}</p>
-            <h1 className="font-serif text-4xl md:text-5xl text-foreground leading-tight max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-card/85 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-gold backdrop-blur-sm">
+              <ShieldCheck size={13} />
+              {t(page.eyebrow)}
+            </span>
+            <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-foreground md:text-5xl">
               {t(page.title)}
             </h1>
-            <div className="hairline w-16 my-5" />
-            <p className="max-w-2xl text-foreground/75 leading-relaxed text-[15px] md:text-base">
+            <div className="hairline my-5 w-16" />
+            <p className="max-w-2xl text-[15px] leading-relaxed text-foreground/80 md:text-base">
               {t(page.subtitle)}
             </p>
+
+            {/* Quick links to our deep-dive Academy Blog Guides */}
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <Link
+                to="/blog/how-to-choose-your-tour-fitness-and-packing-guide-georgia"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-gold hover:text-gold"
+              >
+                <BookOpen size={14} className="text-gold shrink-0" />
+                {t({
+                  en: "Fitness & Layering Guide",
+                  ka: "ფიზიკური მზაობისა და ჩაცმის გზამკვლევი",
+                })}
+                <ArrowRight size={13} />
+              </Link>
+              <Link
+                to="/blog/georgia-hiking-trail-markers-and-mountaineering-grades-guide"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-gold hover:text-gold"
+              >
+                <Compass size={14} className="text-gold shrink-0" />
+                {t({
+                  en: "Trail Colors & 1A-6B Alpine Grades",
+                  ka: "ბილიკების მარკირება და 1A-6B კატეგორიები",
+                })}
+                <ArrowRight size={13} />
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* TABS */}
-      <section className="sticky top-[64px] z-30 bg-background/90 backdrop-blur-md border-b border-border">
+      {/* MAIN TABS */}
+      <section className="no-print sticky top-[64px] z-30 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="container-luxe">
-          <div className="flex gap-1 md:gap-2 overflow-x-auto no-scrollbar py-3">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto py-3">
             {tabs.map((tb) => {
               const Icon = tb.icon;
               const active = tab === tb.key;
               return (
                 <button
                   key={tb.key}
+                  type="button"
                   onClick={() => setTab(tb.key)}
-                  className={`shrink-0 inline-flex items-center gap-2 px-4 md:px-5 py-2.5 rounded-full text-[11px] md:text-[12px] uppercase tracking-[0.18em] transition-all border ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all md:px-5 ${
                     active
-                      ? "bg-gold text-white border-gold shadow-[0_4px_16px_-6px_hsl(var(--gold)/0.5)]"
-                      : "bg-card text-foreground/70 border-border hover:border-gold/40 hover:text-gold"
+                      ? "border-gold bg-gold text-white shadow-sm"
+                      : "border-border bg-card text-foreground/75 hover:border-gold/40 hover:text-gold"
                   }`}
                 >
-                  <Icon size={14} strokeWidth={1.5} />
+                  <Icon size={14} strokeWidth={1.7} />
                   <span>{t(tb.label)}</span>
                 </button>
               );
@@ -354,166 +234,243 @@ const Checklist = () => {
       </section>
 
       {tab === "gear" && (
-        <GearTab
-          checked={checked}
-          toggle={toggle}
-          reset={reset}
-          packed={packed}
-          total={total}
-          pct={pct}
-          t={t}
-        />
-      )}
-      {tab === "weather" && <WeatherTab lang={lang} />}
-      {tab === "equipment" && <EquipmentTab lang={lang} />}
-      {tab === "nature" && <NatureTab lang={lang} />}
-    </>
-  );
-};
-
-/* -------------------- TAB 1: GEAR -------------------- */
-
-const GearTab = ({
-  checked,
-  toggle,
-  reset,
-  packed,
-  total,
-  pct,
-  t,
-}: {
-  checked: Record<string, boolean>;
-  toggle: (k: string) => void;
-  reset: () => void;
-  packed: number;
-  total: number;
-  pct: number;
-  t: <T,>(v: { en: T; ka: T }) => T;
-}) => {
-  return (
-    <>
-      {/* Golden rule + progress */}
-      <section className="py-12 md:py-16 bg-background">
-        <div className="container-luxe grid md:grid-cols-2 gap-6">
-          <Reveal>
-            <div className="border border-gold/30 bg-card rounded-sm p-6 md:p-8 flex gap-5 h-full">
-              <Lightbulb className="text-gold shrink-0 mt-1" size={28} strokeWidth={1.2} />
-              <div>
-                <p className="eyebrow mb-2">{t(page.golden.label)}</p>
-                <p className="font-serif text-xl md:text-2xl text-foreground leading-snug italic">
-                  {t(page.golden.text)}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="border border-border bg-card rounded-sm p-6 md:p-8 h-full flex flex-col justify-center">
-              <div className="flex items-end justify-between mb-3">
-                <span className="eyebrow">
-                  {packed} / {total} {t(page.progress)}
-                </span>
-                <button
-                  onClick={reset}
-                  className="text-[11px] uppercase tracking-[0.22em] text-gold hover:underline"
-                >
-                  {t(page.reset)}
-                </button>
-              </div>
-              <div className="h-[3px] w-full bg-gold/15 overflow-hidden rounded-full">
-                <div
-                  className="h-full bg-gold transition-all duration-500"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {sections.map((section, si) => (
-        <section
-          key={si}
-          className={`py-16 md:py-24 ${si % 2 === 0 ? "bg-secondary" : "bg-background"}`}
-        >
+        <section className="bg-background py-10 md:py-14">
           <div className="container-luxe">
-            <Reveal>
-              <p className="eyebrow mb-4 text-gold">{t(section.eyebrow)}</p>
-              <h2 className="font-serif text-3xl md:text-5xl text-foreground leading-tight">
-                {t(section.title)}
-              </h2>
-              <div className="hairline w-16 my-6" />
-              <p className="max-w-2xl text-foreground/70 leading-relaxed">
-                {t(section.intro)}
+            {/* Activity Selector Pills */}
+            <div className="no-print mb-7">
+              <p className="eyebrow mb-3">
+                {t({
+                  en: "1. Pick your adventure type",
+                  ka: "1. აირჩიე ტურის ტიპი",
+                })}
               </p>
-            </Reveal>
+              <div className="flex flex-wrap gap-2">
+                {activityChecklists.map((act) => {
+                  const Icon = act.icon;
+                  const active = act.id === activeActivity.id;
+                  return (
+                    <button
+                      key={act.id}
+                      type="button"
+                      onClick={() => setActivityId(act.id)}
+                      className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition-all sm:text-[13px] ${
+                        active
+                          ? "border-gold bg-gold/12 text-foreground shadow-xs ring-1 ring-gold/40"
+                          : "border-border bg-card text-muted-foreground hover:border-gold/45 hover:text-foreground"
+                      }`}
+                    >
+                      <Icon
+                        size={15}
+                        className={active ? "text-gold" : "text-muted-foreground"}
+                      />
+                      <span>{t(act.shortLabel)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            <div className="mt-12 grid md:grid-cols-2 gap-6">
-              {section.categories.map((cat, ci) => {
+            {/* Golden Rule + Active Checklist Progress Card */}
+            <div className="mb-8 grid gap-5 md:grid-cols-12">
+              <div className="flex gap-4 rounded-2xl border border-gold/30 bg-card p-5 sm:p-6 md:col-span-7">
+                <Lightbulb
+                  className="mt-0.5 shrink-0 text-gold"
+                  size={24}
+                  strokeWidth={1.5}
+                />
+                <div>
+                  <p className="eyebrow mb-1.5">{t(page.golden.label)}</p>
+                  <p className="font-serif text-lg leading-snug text-foreground sm:text-xl">
+                    {t(page.golden.text)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 sm:p-6 md:col-span-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-gold">
+                      {t(activeActivity.shortLabel)}
+                    </span>
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {packed} / {total} {t(page.progress)} ({pct}%)
+                    </span>
+                  </div>
+                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-gold/15">
+                    <div
+                      className="h-full rounded-full bg-gold transition-all duration-300"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border/60">
+                  <button
+                    type="button"
+                    onClick={resetActiveActivity}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-gold transition-colors"
+                  >
+                    <RotateCcw size={13} />
+                    {t(page.reset)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-gold hover:bg-gold hover:text-white transition-colors"
+                  >
+                    <Printer size={13} />
+                    {t(page.print)}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Active Activity Heading + What MM Travel Provides */}
+            <div className="mb-7">
+              <h2 className="font-serif text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl">
+                {t(activeActivity.label)}
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                {t(activeActivity.intro)}
+              </p>
+
+              {activeActivity.providedByUs &&
+                activeActivity.providedByUs.length > 0 && (
+                  <div className="mt-5 rounded-2xl border border-emerald-600/25 bg-emerald-600/[0.06] p-4 sm:p-5">
+                    <p className="mb-2.5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400">
+                      <CheckCircle2 size={15} />
+                      {t(page.providedTitle)}
+                    </p>
+                    <ul className="grid gap-2 sm:grid-cols-2">
+                      {activeActivity.providedByUs.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-foreground/85 sm:text-sm"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
+                          <span>{t(item)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+            </div>
+
+            {/* Interactive Checklist Cards */}
+            <div className="grid gap-5 md:grid-cols-2">
+              {activeActivity.categories.map((cat, ci) => {
                 const Icon = cat.icon;
                 return (
-                  <Reveal key={ci} delay={ci * 80}>
-                    <div className="bg-card border border-gold/15 rounded-sm p-7 h-full">
-                      <div className="flex items-center gap-3 mb-6">
-                        <Icon className="text-gold" size={24} strokeWidth={1.2} />
-                        <h3 className="font-serif text-xl text-foreground">
-                          {t(cat.title)}
-                        </h3>
-                      </div>
-                      <ul className="space-y-3">
-                        {cat.items.map((item, ii) => {
-                          const key = `${si}-${ci}-${ii}`;
-                          const isChecked = !!checked[key];
-                          return (
-                            <li key={ii}>
-                              <label className="flex gap-3 cursor-pointer group items-start">
-                                <span
-                                  className={`mt-1 shrink-0 h-4 w-4 border rounded-[2px] flex items-center justify-center transition-all ${
-                                    isChecked
-                                      ? "bg-gold border-gold"
-                                      : "border-gold/40 group-hover:border-gold"
-                                  }`}
-                                  aria-hidden
-                                >
-                                  {isChecked && (
-                                    <svg
-                                      viewBox="0 0 12 12"
-                                      className="h-3 w-3 text-background"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      strokeWidth="2"
-                                    >
-                                      <path d="M2 6.5L5 9.5L10 3" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                  )}
-                                </span>
-                                <input
-                                  type="checkbox"
-                                  className="sr-only"
-                                  checked={isChecked}
-                                  onChange={() => toggle(key)}
-                                />
-                                <span
-                                  className={`text-[14px] leading-relaxed transition-colors ${
-                                    isChecked
-                                      ? "text-muted-foreground line-through"
-                                      : "text-foreground/85"
-                                  }`}
-                                >
-                                  {t(item)}
-                                </span>
-                              </label>
-                            </li>
-                          );
-                        })}
-                      </ul>
+                  <div
+                    key={`${activeActivity.id}-${ci}`}
+                    className="h-full rounded-2xl border border-border bg-card p-6 shadow-xs"
+                  >
+                    <div className="mb-5 flex items-center gap-3 border-b border-border/60 pb-3.5">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/12 text-gold">
+                        <Icon size={18} strokeWidth={1.6} />
+                      </span>
+                      <h3 className="font-serif text-xl font-semibold text-foreground">
+                        {t(cat.title)}
+                      </h3>
                     </div>
-                  </Reveal>
+
+                    <ul className="space-y-3.5">
+                      {cat.items.map((item, ii) => {
+                        const key = `${activeActivity.id}-${ci}-${ii}`;
+                        const isChecked = !!checked[key];
+                        return (
+                          <li key={key}>
+                            <label className="group flex cursor-pointer items-start gap-3">
+                              <span
+                                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all ${
+                                  isChecked
+                                    ? "border-gold bg-gold"
+                                    : "border-gold/40 bg-background group-hover:border-gold"
+                                }`}
+                                aria-hidden
+                              >
+                                {isChecked && (
+                                  <svg
+                                    viewBox="0 0 12 12"
+                                    className="h-3 w-3 text-white"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                  >
+                                    <path
+                                      d="M2 6.5L5 9.5L10 3"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                )}
+                              </span>
+                              <input
+                                type="checkbox"
+                                className="sr-only"
+                                checked={isChecked}
+                                onChange={() => toggle(key)}
+                              />
+                              <span
+                                className={`text-sm leading-relaxed transition-colors ${
+                                  isChecked
+                                    ? "text-muted-foreground line-through"
+                                    : "text-foreground/85"
+                                }`}
+                              >
+                                {t(item)}
+                              </span>
+                            </label>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 );
               })}
             </div>
           </div>
         </section>
-      ))}
+      )}
+
+      {tab === "weather" && <WeatherTab lang={lang} />}
+      {tab === "equipment" && <EquipmentTab lang={lang} />}
+      {tab === "nature" && <NatureTab lang={lang} />}
+
+      {/* BOTTOM CTA STRIP */}
+      <section className="no-print border-t border-border bg-secondary py-10 md:py-12">
+        <div className="container-luxe flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <p className="eyebrow mb-1.5">
+              {t({ en: "Need gear advice?", ka: "გაქვს კითხვა ეკიპირებაზე?" })}
+            </p>
+            <h2 className="font-serif text-2xl text-foreground md:text-3xl">
+              {t({
+                en: "Ask our local guides before you pack",
+                ka: "ჰკითხე ჩვენს გიდებს ჩალაგებამდე",
+              })}
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={siteConfig.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-gold/90"
+            >
+              <MessageCircle size={15} />
+              {t({ en: "Ask on WhatsApp", ka: "მოგვწერე WhatsApp-ზე" })}
+            </a>
+            <Link
+              to="/adventures"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-foreground transition-colors hover:border-gold hover:text-gold"
+            >
+              {t({ en: "Browse All Adventures", ka: "ყველა მიმართულება" })}
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 };
@@ -521,37 +478,50 @@ const GearTab = ({
 /* -------------------- SHARED ARTICLE COMPONENTS -------------------- */
 
 const ArticleShell = ({ children }: { children: ReactNode }) => (
-  <section className="py-14 md:py-20 bg-background">
+  <section className="bg-background py-12 md:py-16">
     <div className="container-luxe max-w-4xl">{children}</div>
   </section>
 );
 
 const H2 = ({ children }: { children: ReactNode }) => (
-  <h2 className="font-serif text-2xl md:text-4xl text-foreground leading-tight mt-2 mb-4">
+  <h2 className="mt-2 mb-4 font-serif text-2xl leading-tight text-foreground md:text-4xl">
     {children}
   </h2>
 );
 
-const H3 = ({ icon: Icon, children }: { icon?: LucideIcon; children: ReactNode }) => (
-  <h3 className="font-serif text-xl md:text-2xl text-foreground leading-snug mt-10 mb-4 flex items-center gap-3">
-    {Icon && <Icon className="text-gold shrink-0" size={22} strokeWidth={1.4} />}
+const H3 = ({
+  icon: Icon,
+  children,
+}: {
+  icon?: LucideIcon;
+  children: ReactNode;
+}) => (
+  <h3 className="mt-9 mb-4 flex items-center gap-3 font-serif text-xl leading-snug text-foreground md:text-2xl">
+    {Icon && (
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold/12 text-gold">
+        <Icon size={17} strokeWidth={1.6} />
+      </span>
+    )}
     <span>{children}</span>
   </h3>
 );
 
 const P = ({ children }: { children: ReactNode }) => (
-  <p className="text-foreground/80 leading-relaxed text-[15px] md:text-base mb-4">
+  <p className="mb-4 text-[15px] leading-relaxed text-foreground/80 md:text-base">
     {children}
   </p>
 );
 
 const UL = ({ children }: { children: ReactNode }) => (
-  <ul className="space-y-2 mb-4 pl-1">{children}</ul>
+  <ul className="mb-4 space-y-2.5 pl-1">{children}</ul>
 );
 
 const LI = ({ children }: { children: ReactNode }) => (
-  <li className="flex gap-3 text-foreground/80 leading-relaxed text-[15px]">
-    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold shrink-0" aria-hidden />
+  <li className="flex gap-3 text-[15px] leading-relaxed text-foreground/80">
+    <span
+      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+      aria-hidden
+    />
     <span>{children}</span>
   </li>
 );
@@ -571,14 +541,14 @@ const Callout = ({
     variant === "danger"
       ? "border-destructive/40 bg-destructive/5"
       : variant === "info"
-      ? "border-gold/30 bg-gold/5"
-      : "border-gold/40 bg-gold/[0.06]";
+        ? "border-gold/30 bg-gold/5"
+        : "border-gold/40 bg-gold/[0.06]";
   return (
-    <div className={`border-l-4 ${styles} rounded-sm p-5 md:p-6 my-6 flex gap-4`}>
-      <Icon className="text-gold shrink-0 mt-0.5" size={22} strokeWidth={1.4} />
+    <div className={`my-6 flex gap-4 rounded-xl border-l-4 ${styles} p-5 md:p-6`}>
+      <Icon className="mt-0.5 shrink-0 text-gold" size={20} strokeWidth={1.6} />
       <div>
         <p className="eyebrow mb-2">{title}</p>
-        <div className="text-foreground/85 text-[15px] leading-relaxed space-y-2">
+        <div className="space-y-2 text-[15px] leading-relaxed text-foreground/85">
           {children}
         </div>
       </div>
@@ -590,170 +560,177 @@ const Eyebrow = ({ children }: { children: ReactNode }) => (
   <p className="eyebrow mb-3">{children}</p>
 );
 
-/* -------------------- TAB 2: WEATHER -------------------- */
+/* -------------------- TAB 2: WEATHER & SAFETY -------------------- */
 
 const WeatherTab = ({ lang }: { lang: "en" | "ka" }) => {
   if (lang === "ka") {
     return (
       <ArticleShell>
         <Reveal>
-          <Eyebrow>ნაწილი 1</Eyebrow>
-          <H2>🌦️ როგორ მოვემზადოთ ამინდისთვის და უსაფრთხოდ ვიმოძრაოთ მთაში</H2>
+          <Eyebrow>უსაფრთხოება მთაში, მღვიმეში და მდინარეზე</Eyebrow>
+          <H2>როგორ მოვემზადოთ ამინდისთვის და ვიმოძრაოთ უსაფრთხოდ</H2>
           <P>
-            მთაში ამინდი წამებში შეიძლება შეიცვალოს. ქალაქის ამინდის პროგნოზი ხშირად არ შეესაბამება მთის პირობებს, რადგან სიმაღლის მატებასთან ერთად ტემპერატურა საშუალოდ ყოველ 100 მეტრზე 0.6°C-ით იკლებს, ხოლო ქარი შეგრძნებად ტემპერატურას კიდევ უფრო ამცირებს.
+            მთაში ამინდი წამებში იცვლება. ქალაქის პროგნოზი ხშირად არ ემთხვევა მთის პირობებს, რადგან სიმაღლის მატებასთან ერთად ტემპერატურა საშუალოდ ყოველ 100 მეტრზე 0.6 C-ით იკლებს, ხოლო ქარი სიცივის შეგრძნებას კიდევ უფრო აძლიერებს.
           </P>
 
-          <H3 icon={CloudLightning}>⚡ როგორ მოვიქცეთ ჭექა-ქუხილისა და ელვის დროს</H3>
+          <H3 icon={CloudLightning}>ჭექა-ქუხილი და ელვა მთაში</H3>
           <UL>
             <LI>
-              <strong>არ დარჩეთ ყველაზე მაღალ წერტილზე.</strong> თუ ქედზე, უღელტეხილზე ან ღია ფერდობზე იმყოფებით, რაც შეიძლება სწრაფად გადაინაცვლეთ შედარებით დაბალ ადგილზე, ღარტაფში ან დაცულ რელიეფზე.
+              <strong>არ დარჩეთ ყველაზე მაღალ წერტილზე.</strong> თუ ქედზე, უღელტეხილზე ან ღია ფერდობზე ხართ, სწრაფად დაეშვით შედარებით დაბალ და დაცულ ადგილზე.
             </LI>
             <LI>
-              <strong>მოერიდეთ განცალკევებით მდგომ ხეებს.</strong> ელვა ყველაზე ხშირად სწორედ ცალკე მდგომ მაღალ ხეებს ეცემა. თუ ტყეში ხართ, დარჩით დაბალი და ერთმანეთთან ახლოს მდგომი ხეების ქვეშ.
+              <strong>მოერიდეთ განცალკევებით მდგომ ხეებს.</strong> ტყეში დარჩით დაბალი, მჭიდროდ მდგომი ხეების ქვეშ.
             </LI>
             <LI>
-              <strong>მოიშორეთ ლითონის ნივთები.</strong> სალაშქრო ჯოხები, ლითონის ჭურჭელი და ზურგჩანთა, თუ მას ლითონის კარკასი აქვს, მოათავსეთ თქვენგან მინიმუმ 10-15 მეტრის მოშორებით.
+              <strong>მოიშორეთ ლითონის ნივთები.</strong> სალაშქრო ჯოხები და ლითონის კარკასიანი ჩანთა დადეთ თქვენგან 10-15 მეტრის მოშორებით.
             </LI>
           </UL>
 
-          <Callout variant="danger" icon={AlertTriangle} title="მიიღეთ „ელვის პოზა“">
+          <Callout variant="danger" icon={AlertTriangle} title="ელვის უსაფრთხო პოზა">
             <p>
-              ჩაიმუხლეთ, ფეხები ერთმანეთთან ახლოს მიიტანეთ, თავი მუხლებში ჩარგეთ და ხელებით ყურები დაიფარეთ. <strong>არასოდეს დაწვეთ მიწაზე სრულად.</strong>
+              ჩაიმუხლეთ, ფეხები ერთად მიიტანეთ, თავი მუხლებში ჩარგეთ და ყურები დაიფარეთ. <strong>არასოდეს დაწვეთ მიწაზე სრულად.</strong>
             </p>
           </Callout>
 
-          <H3 icon={Sun}>☀️ მზის დარტყმა და დეჰიდრატაცია</H3>
+          <H3 icon={Sun}>მზის დარტყმა და წყლის ბალანსი</H3>
           <P>
-            ულტრაიისფერი (UV) გამოსხივება მაღალ მთაში გაცილებით ძლიერია, რადგან ატმოსფერული შრე უფრო თხელია. ამიტომ მზის დამწვრობის რისკი მნიშვნელოვნად იზრდება, განსაკუთრებით თოვლიან და მყინვარულ ზონებში.
-          </P>
-          <p className="text-foreground/85 font-medium mb-2">დაიცავით თავი მზისგან:</p>
-          <UL>
-            <LI>გამოიყენეთ SPF 50+ მზის დამცავი კრემი და განაახლეთ ყოველ 2 საათში.</LI>
-            <LI>ატარეთ UV400 დაცვის მქონე მზის სათვალე.</LI>
-            <LI>გამოიყენეთ ფართოფარფლებიანი ქუდი ან პანამა.</LI>
-          </UL>
-          <P>
-            <strong>შეინარჩუნეთ წყლის ბალანსი.</strong> ნუ დაელოდებით წყურვილის შეგრძნებას, დალიეთ წყალი მცირე ყლუპებით ყოველ 15-20 წუთში. ელექტროლიტებისა და ენერგიის აღსადგენად შეგიძლიათ გამოიყენოთ იზოტონიკური სასმელი, ან წყალს დაუმატოთ თაფლი და ლიმონი.
+            მაღალ მთაში ულტრაიისფერი გამოსხივება ბევრად ძლიერია, განსაკუთრებით მყინვარებსა და თოვლზე. გამოიყენეთ SPF 50+ კრემი (ყოველ 2 საათში), UV400 სათვალე და ქუდი. დალიეთ წყალი მცირე ყლუპებით ყოველ 15-20 წუთში, წყურვილის მოცდის გარეშე.
           </P>
 
-          <Callout variant="warning" icon={AlertTriangle} title="🚫 რატომ არ არის რეკომენდებული ჯინსის შარვალი?">
+          <H3 icon={Droplets}>ცივი წყალი და მღვიმეების სიგრილე</H3>
+          <P>
+            კანიონინგის, რაფტინგის და სპელეო ტურების დროს ჰიპოთერმიის (გადაციების) თავიდან ასაცილებლად ყოველთვის დაიცავით გიდის მითითებები: ჩაიცვით საჭირო სინთეტიკური ან მერინოს შიდა ფენა და ტურის დასრულებისთანავე გამოიცვალეთ სველი ტანსაცმელი.
+          </P>
+
+          <Callout variant="warning" icon={AlertTriangle} title="რატომ არ შეიძლება ჯინსი და ბამბა?">
             <p>
-              ჯინსი (ბამბის ქსოვილი) სწრაფად იწოვს ოფლსა და წვიმის წყალს. დასველების შემდეგ მძიმე ხდება, დიდხანს ინარჩუნებს ტენიანობას და ქარში მნიშვნელოვნად ზრდის ჰიპოთერმიის (გადაციების) რისკს.
-            </p>
-            <p>
-              ლაშქრობისთვის გამოიყენეთ მხოლოდ სინთეტიკური, ელასტიკური და სწრაფად შრობადი სალაშქრო შარვალი.
+              ჯინსი და ბამბა სწრაფად იწოვს ოფლსა და წყალს, მძიმდება, საათობით არ შრება და ქარში მკვეთრად ზრდის გადაციების რისკს. გამოიყენეთ მხოლოდ სინთეტიკური ან მერინოს ტანსაცმელი.
             </p>
           </Callout>
         </Reveal>
       </ArticleShell>
     );
   }
+
   return (
     <ArticleShell>
       <Reveal>
-        <Eyebrow>Part 1</Eyebrow>
-        <H2>🌦️ How to prepare for the weather and move safely in the mountains</H2>
+        <Eyebrow>Mountain, Cave & River Safety</Eyebrow>
+        <H2>How to prepare for changing weather and move safely</H2>
         <P>
-          Mountain weather can change in seconds. City forecasts rarely match mountain conditions - temperature drops about 0.6°C per 100 m of altitude, and wind lowers the felt temperature even further.
+          Mountain weather can change in minutes. City forecasts rarely match alpine conditions - temperature drops about 0.6 C per 100 m of altitude, and wind lowers the perceived temperature even further.
         </P>
-        <H3 icon={CloudLightning}>⚡ What to do during thunder and lightning</H3>
+
+        <H3 icon={CloudLightning}>Thunder and lightning in the mountains</H3>
         <UL>
-          <LI><strong>Don't stay on the highest point.</strong> If you're on a ridge, pass or open slope, move down to sheltered terrain as quickly as possible.</LI>
-          <LI><strong>Avoid isolated trees.</strong> Lightning most often strikes tall, standalone trees. In a forest, stay low and among shorter, densely growing trees.</LI>
-          <LI><strong>Move metal items away.</strong> Trekking poles, metal cookware and framed backpacks should be placed at least 10-15 meters away from you.</LI>
+          <LI>
+            <strong>Leave high ground immediately.</strong> If you are on a ridge, pass, or open slope, descend to sheltered terrain right away.
+          </LI>
+          <LI>
+            <strong>Avoid isolated trees.</strong> Lightning strikes tall standalone trees first. In a forest, stay among shorter, dense trees.
+          </LI>
+          <LI>
+            <strong>Set metal gear aside.</strong> Place trekking poles and framed packs at least 10-15 meters away.
+          </LI>
         </UL>
-        <Callout variant="danger" icon={AlertTriangle} title="Take the lightning position">
-          <p>Kneel down, keep your feet close together, tuck your head between your knees and cover your ears. <strong>Never lie flat on the ground.</strong></p>
+
+        <Callout variant="danger" icon={AlertTriangle} title="The lightning safety position">
+          <p>
+            Crouch down with feet close together, tuck your head toward your knees, and cover your ears. <strong>Never lie flat on the ground.</strong>
+          </p>
         </Callout>
-        <H3 icon={Sun}>☀️ Sunstroke and dehydration</H3>
-        <P>UV radiation is much stronger at altitude because the atmospheric layer is thinner - sunburn risk rises sharply, especially on snow and glaciers.</P>
-        <p className="text-foreground/85 font-medium mb-2">Protect yourself from the sun:</p>
-        <UL>
-          <LI>Use SPF 50+ sunscreen and reapply every 2 hours.</LI>
-          <LI>Wear UV400 sunglasses.</LI>
-          <LI>Use a wide-brimmed hat or panama.</LI>
-        </UL>
-        <P><strong>Stay hydrated.</strong> Don't wait for thirst - sip water every 15-20 minutes. Use isotonic drinks or add honey and lemon to your water for electrolytes and energy.</P>
-        <Callout variant="warning" icon={AlertTriangle} title="🚫 Why jeans are not recommended">
-          <p>Cotton absorbs sweat and rain fast. Once wet, it becomes heavy, stays wet for hours and dramatically increases the risk of hypothermia in wind.</p>
-          <p>For hiking use only synthetic, stretchy, quick-drying trekking trousers.</p>
+
+        <H3 icon={Sun}>UV protection and hydration</H3>
+        <P>
+          UV radiation intensifies dramatically at altitude, especially on snow and glaciers. Apply SPF 50+ sunscreen every 2 hours, wear UV400 sunglasses and a sun hat, and sip water every 15-20 minutes before feeling thirsty.
+        </P>
+
+        <H3 icon={Droplets}>Cold water and wild caves</H3>
+        <P>
+          Canyons, mountain rivers, and wild caves (8-12 C year-round) pull heat from the body fast. Always wear synthetic or merino layers under provided wetsuits or caving suits, and change into warm dry clothes immediately after exiting.
+        </P>
+
+        <Callout variant="warning" icon={AlertTriangle} title="Why cotton and jeans do not belong in the mountains">
+          <p>
+            Cotton and denim absorb sweat and rain, become heavy, stay wet for hours, and sharply increase hypothermia risk in wind. Stick to synthetic or merino wool layers.
+          </p>
         </Callout>
       </Reveal>
     </ArticleShell>
   );
 };
 
-/* -------------------- TAB 3: EQUIPMENT -------------------- */
+/* -------------------- TAB 3: CHOOSING GEAR -------------------- */
 
 const EquipmentTab = ({ lang }: { lang: "en" | "ka" }) => {
   if (lang === "ka") {
     return (
       <ArticleShell>
         <Reveal>
-          <Eyebrow>ნაწილი 2</Eyebrow>
-          <H2>🥾 როგორ შევარჩიოთ სალაშქრო ეკიპირება</H2>
-          <P>სწორად შერჩეული ეკიპირება უსაფრთხოებისა და კომფორტის ერთ-ერთი მთავარი პირობაა.</P>
-
-          <H3 icon={Footprints}>👢 სალაშქრო ფეხსაცმელი</H3>
-          <p className="text-foreground/85 font-medium mb-2">რით განსხვავდება ჩვეულებრივი სპორტული ფეხსაცმლისგან?</p>
+          <Eyebrow>ეკიპირების გზამკვლევი</Eyebrow>
+          <H2>როგორ შევარჩიოთ ფეხსაცმელი, ზურგჩანთა და საძილე ტომარა</H2>
           <P>
-            სალაშქრო ფეხსაცმელს აქვს მყარი, ღრმა პროტექტორის მქონე ძირი (მაგალითად: Vibram), რომელიც უზრუნველყოფს საიმედო მოჭიდებას ტალახზე, ქვაზე, სველ ბალახსა და სხვა რთულ ზედაპირებზე.
+            სწორად შერჩეული ეკიპირება უსაფრთხოებისა და კომფორტის მთავარი საფუძველია.
           </P>
-          <p className="text-foreground/85 font-medium mb-2">კოჭის დაცვა</p>
+
+          <H3 icon={Footprints}>სალაშქრო ფეხსაცმელი</H3>
           <P>
-            მაღალყელიანი (საშუალო ან მაღალი) სალაშქრო ჩექმა უკეთ აფიქსირებს კოჭს და ამცირებს მისი გადაბრუნების რისკს, განსაკუთრებით მაშინ, როცა მძიმე ზურგჩანთა გიკეთიათ.
+            სალაშქრო ფეხსაცმელს აქვს მყარი, ღრმა პროტექტორის მქონე ძირი (მაგ. Vibram), რომელიც საიმედოდ ეჭიდება ტალახს, სველ ბალახს და ქვას. მრავალდღიან ტურებზე მაღალყელიანი ბათინკი იცავს კოჭს გადაბრუნებისგან.
           </P>
           <Callout variant="info" icon={Lightbulb} title="სწორი ზომის შერჩევა">
-            <p>*სალაშქრო ფეხსაცმელი სასურველია შეიძინოთ 0.5-1 ზომით დიდი, ვიდრე ყოველდღიურად ატარებთ.</p>
-            <p>*დაღმართზე სიარულისას ფეხის თითები არ უნდა ეხებოდეს ფეხსაცმლის წვერს, რადგან ამან შეიძლება ფრჩხილების დაზიანება გამოიწვიოს.</p>
+            <p>
+              შეიძინეთ სალაშქრო ფეხსაცმელი 0.5-1 ზომით დიდი, ვიდრე ყოველდღიურად ატარებთ - დაღმართზე სიარულისას თითები არ უნდა ეხებოდეს წვერს. ტურამდე აუცილებლად გაიარეთ მასში მინიმუმ 20 კმ.
+            </p>
           </Callout>
 
-          <H3 icon={Backpack}>🎒 ზურგჩანთის სწორად ჩალაგება</H3>
-          <P>ზურგჩანთის წონის დაახლოებით 70-80% უნდა გადანაწილდეს მენჯზე (წელის ქამარზე) და არა მხრებზე.</P>
-
-          <p className="text-foreground/85 font-medium mb-2">ქვედა ნაწილი:</p>
-          <UL>
-            <LI>საძილე ტომარა</LI>
-            <LI>სათადარიგო ტანსაცმელი</LI>
-            <LI>სხვა მსუბუქი და მოცულობითი ნივთები</LI>
-          </UL>
-          <p className="text-foreground/85 font-medium mb-2">შუა ნაწილი (ზურგთან ახლოს):</p>
-          <UL>
-            <LI>კარავი</LI>
-            <LI>საკვები</LI>
-            <LI>წყალი</LI>
-            <LI>გაზის ქურა</LI>
-            <LI>სხვა მძიმე აღჭურვილობა</LI>
-          </UL>
-          <p className="text-foreground/85 font-medium mb-2">ზედა ნაწილი და გარე ჯიბეები:</p>
-          <UL>
-            <LI>საწვიმარი</LI>
-            <LI>აფთიაქი</LI>
-            <LI>ფანარი</LI>
-            <LI>სათვალე</LI>
-            <LI>სასუსნავები</LI>
-            <LI>სხვა ხშირად გამოსაყენებელი ნივთები</LI>
-          </UL>
-
-          <H3 icon={Tent}>⛺ საძილე ტომრის ტემპერატურული მაჩვენებლები</H3>
-          <P>საძილე ტომარაზე, როგორც წესი, სამი ძირითადი ტემპერატურული მაჩვენებელია მითითებული.</P>
-          <div className="grid md:grid-cols-3 gap-4 mt-4">
-            <div className="border border-gold/25 bg-card rounded-sm p-5">
-              <p className="eyebrow mb-2">Comfort</p>
-              <p className="text-[14px] text-foreground/80 leading-relaxed">
-                ტემპერატურა, რომელზეც&nbsp; ადამიანი კომფორტულად და თბილად იძინებს. არჩევისას სწორედ ამ მაჩვენებელს უნდა მიაქციოთ მთავარი ყურადღება.
+          <H3 icon={Backpack}>ზურგჩანთის სწორად ჩალაგება</H3>
+          <P>
+            წონის 70-80% უნდა განაწილდეს წელის ქამარზე (მენჯზე) და არა მხრებზე:
+          </P>
+          <div className="my-5 grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-border bg-card p-5">
+              <p className="eyebrow mb-2">ქვედა ნაწილი</p>
+              <p className="text-sm leading-relaxed text-foreground/80">
+                საძილე ტომარა, სათადარიგო ტანსაცმელი და სხვა მსუბუქი, მოცულობითი ნივთები.
               </p>
             </div>
-            <div className="border border-gold/25 bg-card rounded-sm p-5">
+            <div className="rounded-xl border border-gold/30 bg-card p-5">
+              <p className="eyebrow mb-2">შუა ნაწილი (ზურგთან)</p>
+              <p className="text-sm leading-relaxed text-foreground/80">
+                ყველაზე მძიმე ნივთები: კარავი, წყალი, საკვები, გაზის ქურა - წონასწორობისთვის.
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-5">
+              <p className="eyebrow mb-2">ზედა და გარე ჯიბეები</p>
+              <p className="text-sm leading-relaxed text-foreground/80">
+                საწვიმარი, აფთიაქი, ფანარი, სათვალე, წასახემსებელი - სწრაფი წვდომისთვის.
+              </p>
+            </div>
+          </div>
+
+          <H3 icon={Tent}>საძილე ტომრის ტემპერატურული ნიშნულები</H3>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-gold/25 bg-card p-5">
+              <p className="eyebrow mb-2">Comfort</p>
+              <p className="text-sm leading-relaxed text-foreground/80">
+                ტემპერატურა, რომელზეც თბილად და კომფორტულად იძინებთ. არჩევისას სწორედ ამ ციფრს დაეყრდენით.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gold/25 bg-card p-5">
               <p className="eyebrow mb-2">Limit</p>
-              <p className="text-[14px] text-foreground/80 leading-relaxed">
+              <p className="text-sm leading-relaxed text-foreground/80">
                 ტემპერატურა, რომელზეც მოკეცილ მდგომარეობაში შეგიძლიათ ღამის გათევა ძლიერი სიცივის გარეშე.
               </p>
             </div>
-            <div className="border border-destructive/30 bg-destructive/5 rounded-sm p-5">
-              <p className="eyebrow mb-2" style={{ color: "hsl(var(--destructive))" }}>Extreme</p>
-              <p className="text-[14px] text-foreground/80 leading-relaxed">
-                გადარჩენის ზღვარი. ეს არ ნიშნავს კომფორტულ ძილს - მხოლოდ იმას, რომ სიცოცხლისთვის კრიტიკულ საფრთხეს შედარებით ნაკლებად ემუქრებით.
+            <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-5">
+              <p
+                className="eyebrow mb-2"
+                style={{ color: "hsl(var(--destructive))" }}
+              >
+                Extreme
+              </p>
+              <p className="text-sm leading-relaxed text-foreground/80">
+                მხოლოდ გადარჩენის ზღვარი - არ ნიშნავს კომფორტულ ძილს. ამ მაჩვენებლით საძილეს ნუ აარჩევთ.
               </p>
             </div>
           </div>
@@ -761,40 +738,75 @@ const EquipmentTab = ({ lang }: { lang: "en" | "ka" }) => {
       </ArticleShell>
     );
   }
+
   return (
     <ArticleShell>
       <Reveal>
-        <Eyebrow>Part 2</Eyebrow>
-        <H2>🥾 How to choose hiking equipment</H2>
-        <P>The right equipment is one of the main foundations of safety and comfort.</P>
-        <H3 icon={Footprints}>👢 Trekking boots</H3>
-        <P>Trekking boots have a stiff, deep-lugged sole (like Vibram) that grips mud, rock, wet grass and other tough surfaces reliably.</P>
-        <P>Mid- or high-cut boots support the ankle and reduce the risk of rolling it, especially under a heavy pack.</P>
+        <Eyebrow>Gear Selection Guide</Eyebrow>
+        <H2>How to choose boots, packs, and sleeping bags</H2>
+        <P>
+          Well-chosen gear is the foundation of safety and comfort on every mountain route.
+        </P>
+
+        <H3 icon={Footprints}>Trekking boots</H3>
+        <P>
+          Quality hiking boots use a stiff, deep-lugged sole (such as Vibram) that grips mud, rock, and wet grass reliably. Mid- or high-cut boots protect your ankle on uneven trails and under a heavier pack.
+        </P>
         <Callout variant="info" icon={Lightbulb} title="Choosing the right size">
-          <p>Buy trekking boots 0.5-1 size larger than your everyday shoes.</p>
-          <p>On descents, your toes should not touch the front of the boot - otherwise you'll damage your toenails.</p>
+          <p>
+            Buy trekking boots 0.5-1 size larger than everyday shoes so your toes never hit the front on steep descents. Always break them in for at least 20 km before a multi-day trek.
+          </p>
         </Callout>
-        <H3 icon={Backpack}>🎒 How to pack a backpack</H3>
-        <P>About 70-80% of the pack's weight should sit on your hips (waist belt), not your shoulders.</P>
-        <p className="text-foreground/85 font-medium mb-2">Bottom:</p>
-        <UL><LI>Sleeping bag</LI><LI>Spare clothing</LI><LI>Light, bulky items</LI></UL>
-        <p className="text-foreground/85 font-medium mb-2">Middle (close to your back):</p>
-        <UL><LI>Tent</LI><LI>Food</LI><LI>Water</LI><LI>Gas stove</LI><LI>Other heavy gear</LI></UL>
-        <p className="text-foreground/85 font-medium mb-2">Top and outer pockets:</p>
-        <UL><LI>Rain gear</LI><LI>First-aid kit</LI><LI>Headlamp</LI><LI>Sunglasses</LI><LI>Snacks</LI><LI>Frequently used items</LI></UL>
-        <H3 icon={Tent}>⛺ Sleeping bag temperature ratings</H3>
-        <div className="grid md:grid-cols-3 gap-4 mt-4">
-          <div className="border border-gold/25 bg-card rounded-sm p-5">
+
+        <H3 icon={Backpack}>How to load a backpack</H3>
+        <P>
+          About 70-80% of the weight should rest on your hips (waist belt), not your shoulders:
+        </P>
+        <div className="my-5 grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-border bg-card p-5">
+            <p className="eyebrow mb-2">Bottom</p>
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Sleeping bag, spare clothing, and light bulky items.
+            </p>
+          </div>
+          <div className="rounded-xl border border-gold/30 bg-card p-5">
+            <p className="eyebrow mb-2">Middle (close to back)</p>
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Heaviest gear: tent, water, food, and stove for steady balance.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-5">
+            <p className="eyebrow mb-2">Top & outer pockets</p>
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Rain jacket, first-aid kit, headlamp, sunglasses, and snacks for instant access.
+            </p>
+          </div>
+        </div>
+
+        <H3 icon={Tent}>Sleeping bag temperature ratings</H3>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-gold/25 bg-card p-5">
             <p className="eyebrow mb-2">Comfort</p>
-            <p className="text-[14px] text-foreground/80 leading-relaxed">Temperature at which an average person sleeps warm and comfortably. This is the rating to focus on.</p>
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Temperature for warm, comfortable sleep. Always choose your sleeping bag by this number.
+            </p>
           </div>
-          <div className="border border-gold/25 bg-card rounded-sm p-5">
+          <div className="rounded-xl border border-gold/25 bg-card p-5">
             <p className="eyebrow mb-2">Limit</p>
-            <p className="text-[14px] text-foreground/80 leading-relaxed">Temperature at which you can still spend the night curled up, without severe cold.</p>
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Lowest temperature where you can still sleep curled up without severe cold.
+            </p>
           </div>
-          <div className="border border-destructive/30 bg-destructive/5 rounded-sm p-5">
-            <p className="eyebrow mb-2" style={{ color: "hsl(var(--destructive))" }}>Extreme</p>
-            <p className="text-[14px] text-foreground/80 leading-relaxed">Survival threshold - not comfortable sleep, just less immediate risk to life.</p>
+          <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-5">
+            <p
+              className="eyebrow mb-2"
+              style={{ color: "hsl(var(--destructive))" }}
+            >
+              Extreme
+            </p>
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Survival threshold only - not comfortable sleep. Never buy a bag based on Extreme rating.
+            </p>
           </div>
         </div>
       </Reveal>
@@ -802,84 +814,86 @@ const EquipmentTab = ({ lang }: { lang: "en" | "ka" }) => {
   );
 };
 
-/* -------------------- TAB 4: NATURE -------------------- */
+/* -------------------- TAB 4: LEAVE NO TRACE -------------------- */
 
 const NatureTab = ({ lang }: { lang: "en" | "ka" }) => {
   if (lang === "ka") {
     return (
       <ArticleShell>
         <Reveal>
-          <Eyebrow>ნაწილი 3</Eyebrow>
-          <H2>🌲 ეთიკა და ქცევის წესები ბუნებაში</H2>
-          <P>მთაში სტუმრები ვართ.</P>
+          <Eyebrow>ბუნებაში ქცევის ეთიკა</Eyebrow>
+          <H2>დატოვე მხოლოდ ნაკვალევი (Leave No Trace)</H2>
+          <P>
+            საქართველოს მთებში, ტყეებში, კანიონებსა და ველურ მღვიმეებში სტუმრები ვართ.
+          </P>
 
-          <Callout variant="info" icon={Leaf} title="დაიმახსოვრეთ მთავარი წესი">
-            <p className="font-serif text-lg md:text-xl italic text-foreground">
+          <Callout variant="info" icon={Leaf} title="მთავარი პრინციპი">
+            <p className="font-serif text-lg italic text-foreground md:text-xl">
               „დატოვე მხოლოდ ნაკვალევი, წამოიღე მხოლოდ მოგონებები და ფოტოები.“
             </p>
           </Callout>
 
-          <H3 icon={Trash2}>🗑️ ნარჩენების მართვა</H3>
-          <p className="text-foreground/85 font-medium mb-2">ყველა ნარჩენი უკან ჩამოიტანეთ:</p>
-          <UL>
-            <LI>პლასტმასი</LI>
-            <LI>მინა</LI>
-            <LI>ლითონის ქილები</LI>
-            <LI>საკვების ნარჩენები</LI>
-          </UL>
-          <P>გაითვალისწინეთ, რომ ხილის ნარჩენებიც კი მაღალ მთაში შესაძლოა თვეების განმავლობაში არ დაიშალოს და ეკოსისტემა დააზიანოს.</P>
-
-          <Callout variant="warning" icon={AlertTriangle} title="სიგარეტის ნამწვავები">
-            <p>ფილტრი პლასტმასას შეიცავს და მის სრულ დაშლას 10-15 წელი სჭირდება. თან იქონიეთ პატარა კონტეინერი ან პარკი ნამწვავებისთვის.</p>
-          </Callout>
-
-          <H3 icon={Flame}>🔥 ცეცხლის დანთების უსაფრთხოება</H3>
-          <UL>
-            <LI>ცეცხლი დაანთეთ მხოლოდ უკვე არსებულ ნაცეცხლარზე.</LI>
-            <LI>არ დაწვათ ახალი ბალახი და ნიადაგი.</LI>
-            <LI>გამოიყენეთ მხოლოდ ხმელი, ჩამოცვენილი ტოტები.</LI>
-            <LI>არ მოჭრათ და არ მოტეხოთ ცოცხალი ხეების ტოტები.</LI>
-            <LI>ბანაკის დატოვებამდე დარწმუნდით, რომ ცეცხლი სრულიად ჩაქრა. დაასხით წყალი, შემდეგ დააყარეთ მიწა ან ქვიშა და ხელით შეამოწმეთ, რომ ნაცარი აღარ იყოს ცხელი.</LI>
-          </UL>
-
-          <H3 icon={Droplets}>💧 ჰიგიენა წყაროებთან</H3>
-          <P>ნუ დაიბანთ სხეულს და ნუ გარეცხავთ ჭურჭელს უშუალოდ მდინარეში, ტბაში ან წყაროსთან.</P>
+          <H3 icon={Trash2}>ნარჩენების მართვა</H3>
           <P>
-            საპნის ან ჭურჭლის სარეცხი საშუალების გამოყენებისას (თუნდაც ბიოდეგრადირებადი იყოს), წყალი ჭურჭლით ამოიღეთ და ჰიგიენური პროცედურები წყაროდან მინიმუმ 50 მეტრის დაშორებით ჩაატარეთ, რათა გამოყენებული წყალი ბუნებრივად გაიფილტროს ნიადაგში და არ დააბინძუროს წყარო.
+            უკან ჩამოიტანეთ აბსოლუტურად ყველა ნარჩენი - პლასტმასი, მინა, ქილები და საკვების ნარჩენები. მაღალ მთაში ხილის ქერქიც კი თვეების განმავლობაში არ იშლება. სიგარეტის ფილტრის დაშლას 10-15 წელი სჭირდება - თან იქონიეთ პატარა პარკი ნამწვავებისთვის.
           </P>
+
+          <H3 icon={Flame}>ცეცხლის უსაფრთხოება</H3>
+          <UL>
+            <LI>ცეცხლი დაანთეთ მხოლოდ უკვე არსებულ ნაცეცხლარზე და მხოლოდ ხმელი, ჩამოცვენილი ტოტებით.</LI>
+            <LI>არ მოტეხოთ ცოცხალი ხეების ტოტები და არ დაწვათ მწვანე ბალახი.</LI>
+            <LI>წასვლამდე დაასხით წყალი, დააყარეთ მიწა და ხელით დარწმუნდით, რომ ნაცარი სრულად გაცივდა.</LI>
+          </UL>
+
+          <H3 icon={Droplets}>წყაროებისა და მღვიმეების დაცვა</H3>
+          <UL>
+            <LI>
+              <strong>წყაროები და მდინარეები:</strong> საპნით ან ჭურჭლის სარეცხით (თუნდაც ბიოდეგრადირებადი იყოს) წყალი აიღეთ ჭურჭლით და პროცედურა ჩაატარეთ წყაროდან მინიმუმ 50 მეტრის დაშორებით.
+            </LI>
+            <LI>
+              <strong>ველური მღვიმეები:</strong> არასდროს შეეხოთ სტალაქტიტებსა და სტალაგმიტებს შიშველი ხელით - ადამიანის კანის ცხიმი აჩერებს კალციტის ზრდას, რომელიც ათასობით წელი მიმდინარეობს.
+            </LI>
+          </UL>
         </Reveal>
       </ArticleShell>
     );
   }
+
   return (
     <ArticleShell>
       <Reveal>
-        <Eyebrow>Part 3</Eyebrow>
-        <H2>🌲 Ethics and behavior in nature (Leave No Trace)</H2>
-        <P>We are guests in the mountains.</P>
-        <Callout variant="info" icon={Leaf} title="Remember the main rule">
-          <p className="font-serif text-lg md:text-xl italic text-foreground">
+        <Eyebrow>Outdoor Ethics</Eyebrow>
+        <H2>Leave No Trace in Georgia's mountains, canyons, and caves</H2>
+        <P>
+          We are guests in Georgia's alpine valleys, rivers, and underground caves.
+        </P>
+
+        <Callout variant="info" icon={Leaf} title="The core rule">
+          <p className="font-serif text-lg italic text-foreground md:text-xl">
             "Leave only footprints, take only memories and photos."
           </p>
         </Callout>
-        <H3 icon={Trash2}>🗑️ Waste management</H3>
-        <p className="text-foreground/85 font-medium mb-2">Carry every kind of waste back down:</p>
-        <UL><LI>Plastic</LI><LI>Glass</LI><LI>Metal cans</LI><LI>Food scraps</LI></UL>
-        <P>Even fruit scraps may take months to decompose at altitude and can harm the ecosystem.</P>
-        <Callout variant="warning" icon={AlertTriangle} title="Cigarette butts">
-          <p>Filters contain plastic and take 10-15 years to fully break down. Carry a small container or bag for butts.</p>
-        </Callout>
-        <H3 icon={Flame}>🔥 Fire safety</H3>
+
+        <H3 icon={Trash2}>Pack out all waste</H3>
+        <P>
+          Carry every item back down - plastic, glass, cans, and food scraps. Even fruit peels take months to decompose in cold alpine zones, and cigarette filters take 10-15 years.
+        </P>
+
+        <H3 icon={Flame}>Campfire safety</H3>
         <UL>
-          <LI>Only light fires in existing fire rings.</LI>
-          <LI>Do not burn fresh grass or soil.</LI>
-          <LI>Use only dry, fallen branches.</LI>
-          <LI>Never cut or break branches from living trees.</LI>
-          <LI>Before leaving camp, make sure the fire is fully out - pour water, add dirt or sand, and check with your hand that no ash is still hot.</LI>
+          <LI>Use only existing fire rings and dry fallen wood - never cut live branches.</LI>
+          <LI>Before leaving camp, douse with water, cover with dirt, and verify with your hand that ashes are cold.</LI>
         </UL>
-        <H3 icon={Droplets}>💧 Hygiene near water sources</H3>
-        <P>Don't bathe or wash dishes directly in a river, lake or spring.</P>
-        <P>When using soap or dish detergent (even biodegradable), scoop water into a container and do your washing at least 50 meters away from the water source so used water filters through the soil naturally instead of polluting it.</P>
+
+        <H3 icon={Droplets}>Water sources and wild caves</H3>
+        <UL>
+          <LI>
+            <strong>Rivers & springs:</strong> Never wash directly in a stream or lake. Carry water at least 50 meters away before using any soap (even biodegradable).
+          </LI>
+          <LI>
+            <strong>Wild caves:</strong> Never touch stalactites or stalagmites with bare hands - natural skin oils permanently halt mineral formations that took thousands of years to grow.
+          </LI>
+        </UL>
       </Reveal>
     </ArticleShell>
   );
