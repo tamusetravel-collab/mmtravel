@@ -29,6 +29,8 @@ export const TrekkingSpecsCard = ({ specs }: { specs: TourSpecs }) => {
     { icon: Tent, label: t(labels[4]), value: t(specs.stayStyle) },
   ];
 
+  const clampedFitness = Math.min(4, Math.max(1, specs.fitnessLevel || 1)) as 1 | 2 | 3 | 4;
+
   return (
     <section>
       <p className="eyebrow mb-4">
@@ -60,7 +62,7 @@ export const TrekkingSpecsCard = ({ specs }: { specs: TourSpecs }) => {
               <Compass size={15} className="text-gold shrink-0" />
               <p className="text-xs font-semibold text-foreground">
                 {t({ en: "Intensity & terrain level:", ka: "სირთულის დონე:" })}{" "}
-                <span className="text-gold">{t(FITNESS_LABELS[specs.fitnessLevel])}</span>
+                <span className="text-gold">{t(FITNESS_LABELS[clampedFitness])}</span>
               </p>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -70,13 +72,13 @@ export const TrekkingSpecsCard = ({ specs }: { specs: TourSpecs }) => {
 
           <div
             className="flex items-center gap-1.5 shrink-0"
-            aria-label={`${specs.fitnessLevel} / 4`}
+            aria-label={`${clampedFitness} / 4`}
           >
             {[1, 2, 3, 4].map((level) => (
               <span
                 key={level}
                 className={`h-2.5 w-7 rounded-full transition-colors ${
-                  level <= specs.fitnessLevel ? "bg-gold" : "bg-border"
+                  level <= clampedFitness ? "bg-gold" : "bg-border"
                 }`}
               />
             ))}

@@ -11,6 +11,7 @@ describe("All 44 tours editorial content & metadata", () => {
     for (const tour of tours) {
       const editorial = getTourEditorial(tour.slug);
       expect(editorial, `Missing editorial for ${tour.slug}`).not.toBeNull();
+      expect([1, 2, 3, 4], `Invalid fitnessLevel for ${tour.slug}`).toContain(editorial!.specs.fitnessLevel);
 
       for (const lang of ["en", "ka"] as const) {
         const parsed = parseTourContent(tour, lang);

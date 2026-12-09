@@ -1211,7 +1211,7 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       elevationGain: { en: "IFMGA 1:3", ka: "IFMGA 1:3" },
       bestWindow: { en: "Jun - Sep", ka: "ივნისი - სექტემბერი" },
       stayStyle: { en: "6 Days / 5 Nights (+1 Reserve)", ka: "6 დღე / 5 ღამე (+1 სარეზერვო)" },
-      fitnessLevel: 5,
+      fitnessLevel: 4,
       whoIsItFor: {
         en: "Experienced endurance hikers and climbers with prior crampon/glacier experience (or Mount Kazbek) ready for steeper 35-45 degree alpine snow-and-ice slopes and high-altitude tent camping.",
         ka: "გამოცდილი მოლაშქრეებისა და მთამსვლელებისთვის, ვისაც უკვე აქვს წრიაპებით სიარულის ან მყინვარწვერის გამოცდილება და მზადაა 35-45 გრადუსიანი თოვლ-ყინულის ფერდობისა და 3,800 მ-ზე კარვებში ღამისთევისთვის.",
