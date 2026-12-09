@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, X, Send, RotateCcw } from "lucide-react";
+import { X, Send, RotateCcw } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { translations as T } from "@/i18n/translations";
 import { toast } from "sonner";
@@ -245,6 +245,23 @@ export const ConciergeChat = () => {
   const location = useLocation();
   const meridian = location.pathname === "/meridian";
   const [open, setOpen] = useState(false);
+  const [bubbleDismissed, setBubbleDismissed] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return sessionStorage.getItem("mmtravel-tamari-bubble-closed") === "1";
+    } catch {
+      return false;
+    }
+  });
+
+  const dismissBubble = () => {
+    setBubbleDismissed(true);
+    try {
+      sessionStorage.setItem("mmtravel-tamari-bubble-closed", "1");
+    } catch {
+      /* ignore */
+    }
+  };
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -416,18 +433,69 @@ export const ConciergeChat = () => {
     }
   };
 
+  const tamariName = lang === "ka" ? "თამარი" : "Tamari";
+  const tamariRole = lang === "ka" ? "AI გიდი" : "AI Guide";
+  const tamariQuestion =
+    lang === "ka" ? "დაგეხმარო ტურის შერჩევაში?" : "Need help choosing a trip?";
+
   return (
     <>
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={() => setOpen(true)}
-        aria-label={t(T.chat.open)}
-        className={`no-print hidden md:grid fixed z-40 rounded-full place-items-center p-0 transition-all hover:bg-gold bottom-6 right-6 h-14 w-14 ${open ? "scale-0" : "scale-100"}`}
-        style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
+      {/* Floating Tamari Avatar Launcher + Question Bubble */}
+      <div
+        className={`no-print fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-end gap-3 transition-all duration-300 ${
+          open ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100"
+        }`}
       >
-        <MessageSquare className="text-primary-foreground" size={20} />
-      </Button>
+        {!bubbleDismissed && (
+          <div className="relative hidden md:flex flex-col max-w-[240px] rounded-2xl rounded-br-sm border border-gold/30 bg-card/95 px-4 py-3 shadow-xl backdrop-blur-md">
+            <button
+              type="button"
+              onClick={dismissBubble}
+              aria-label={lang === "ka" ? "დახურვა" : "Dismiss"}
+              className="absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-xs hover:border-gold hover:text-gold transition-colors"
+            >
+              <X size={11} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="text-left group"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gold">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                {tamariName} · {tamariRole}
+              </span>
+              <p className="mt-0.5 text-xs font-medium leading-snug text-foreground group-hover:text-gold transition-colors">
+                {tamariQuestion}
+              </p>
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`${tamariName} - ${tamariQuestion}`}
+          className="group relative flex flex-col items-center focus:outline-none"
+        >
+          <span
+            className="relative block h-14 w-14 md:h-16 md:w-16 overflow-hidden rounded-full border-2 border-gold bg-secondary transition-transform duration-300 group-hover:scale-105"
+            style={{ boxShadow: "var(--shadow-gold)" }}
+          >
+            <img
+              src="/images/general/tamari-avatar.webp"
+              alt={tamariName}
+              width={64}
+              height={64}
+              className="h-full w-full object-cover"
+            />
+          </span>
+          <span className="absolute right-0.5 bottom-5 md:bottom-5 h-3.5 w-3.5 rounded-full border-2 border-background bg-emerald-500" />
+          <span className="mt-1 rounded-full border border-gold/35 bg-card/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-foreground shadow-sm backdrop-blur-sm">
+            {tamariName}
+          </span>
+        </button>
+      </div>
 
       <div
         className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[min(calc(100vw-32px),410px)] h-[min(80vh,630px)] rounded-2xl bg-card border border-gold/25 shadow-2xl flex flex-col overflow-hidden transition-all origin-bottom-right ${
@@ -435,12 +503,26 @@ export const ConciergeChat = () => {
         }`}
         style={{ boxShadow: "var(--shadow-luxe)" }}
       >
-        <div className="px-5 py-4 border-b border-border flex items-center justify-between bg-secondary">
-          <div>
-            <p className="font-serif text-lg text-foreground leading-none">{t(T.chat.title)}</p>
-            <p className="text-[10px] tracking-[0.24em] uppercase text-gold mt-1">
-              {t(T.chat.subtitle)}
-            </p>
+        <div className="px-4 py-3.5 border-b border-border flex items-center justify-between bg-secondary">
+          <div className="flex items-center gap-3">
+            <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-background">
+              <img
+                src="/images/general/tamari-avatar.webp"
+                alt={tamariName}
+                width={40}
+                height={40}
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-secondary bg-emerald-500" />
+            </span>
+            <div>
+              <p className="font-serif text-lg text-foreground leading-none">
+                {tamariName} · {t(T.chat.title)}
+              </p>
+              <p className="text-[10px] tracking-[0.2em] uppercase text-gold mt-1">
+                {t(T.chat.subtitle)}
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-1">
             {hasUserMessages && (
