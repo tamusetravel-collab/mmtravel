@@ -201,10 +201,10 @@ const Home = () => {
       <section className="relative flex min-h-[70vh] items-end overflow-hidden md:min-h-[82vh]">
         <TourImage
           src={images.generalHero}
-          alt={t({ en: "Georgian Caucasus mountains - MM Travel Georgia", ka: "კავკასიონის მთები - MM Travel Georgia" })}
+          alt={t({ en: "Ushguli Svan towers and Mount Shkhara in Upper Svaneti - MM Travel Georgia", ka: "უშგულის სვანური კოშკები და მწვერვალი შხარა - MM Travel Georgia" })}
           className="absolute inset-0 h-full w-full object-cover object-center"
-          width={965}
-          height={543}
+          width={1344}
+          height={756}
           fetchPriority="high"
           loading="eager"
         />
