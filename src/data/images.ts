@@ -25,6 +25,7 @@ import { mtiralaImages } from "@/data/mtiralaTourImages";
 import { okrotskaliImages } from "@/data/okrotskaliTourImages";
 import { blackRockLakeImages } from "@/data/blackRockLakeTourImages";
 import { mountKazbekImages } from "@/data/mountKazbekTourImages";
+import { chaukhiPeaksImages, mountLailaImages, mountTetnuldiImages } from "@/data/alpineExpeditionsImages";
 import {
   melouriCaveCover,
   melouriCaveImages,
@@ -81,6 +82,9 @@ export const tourImageMap: Record<string, string> = {
   "melouri-wild-cave-speleology-tour": melouriCaveCover,
   "shurubumu-wild-cave-colchis-forest-tour": shurubumuCaveCover,
   "mount-kazbek-5054m-climb": mountKazbekImages[0],
+  "mount-tetnuldi-4858m-climb": mountTetnuldiImages[0],
+  "mount-laila-4008m-climb": mountLailaImages[0],
+  "chaukhi-massif-juta-climbing": chaukhiPeaksImages[0],
   "black-rock-lake-3-day-trek": blackRockLakeImages[0],
   "okrotskali-lakes-3-day-trek": okrotskaliImages[0],
   "mtirala-national-park-2-day-trek": mtiralaImages[0],
@@ -126,6 +130,9 @@ export const tourGalleryMap: Record<string, string[]> = {
   "melouri-wild-cave-speleology-tour": [...melouriCaveImages.slice(1)],
   "shurubumu-wild-cave-colchis-forest-tour": [...shurubumuCaveImages.slice(1)],
   "mount-kazbek-5054m-climb": [...mountKazbekImages.slice(1)],
+  "mount-tetnuldi-4858m-climb": [...mountTetnuldiImages.slice(1)],
+  "mount-laila-4008m-climb": [...mountLailaImages.slice(1)],
+  "chaukhi-massif-juta-climbing": [...chaukhiPeaksImages.slice(1)],
   "black-rock-lake-3-day-trek": [...blackRockLakeImages.slice(1)],
   "okrotskali-lakes-3-day-trek": [...okrotskaliImages.slice(1)],
   "mtirala-national-park-2-day-trek": [...mtiralaImages.slice(1)],

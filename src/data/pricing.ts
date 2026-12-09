@@ -1451,6 +1451,192 @@ export const tourPricingInputs: Record<string, TourPricingInput> = {
     marketAvgNoteUsd: { group: "$1,150-$1,450", private2: "$1,500-$1,900" },
   },
 
+  "mount-tetnuldi-4858m-climb": {
+    category: "expedition",
+    days: 6,
+    nights: 5,
+    skiDays: 6, // 6 active IFMGA alpine guide days
+    guideMaxPax: 3, // Strict IFMGA 1:3 glacier & summit rope safety ratio
+    meals: 0,
+    guesthouseNights: 2, // 2 nights Mestia guesthouse (Days 1 & 5, half-board)
+    guesthouseHalfBoard: true,
+    campingNights: 3, // 3 nights high-altitude tents (Camp 1 & High Camp 3,800 m)
+    transportDays: 2, // Local Mestia <-> Tetnuldi upper 4x4 trailhead (2 trips)
+    driverOvernights: 0,
+    km: 60,
+    roadType: "mountain",
+    minGroup: 2,
+    maxGroup: 6,
+    groupSizes: [2, 3, 4, 6],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Starting point", ka: "დაწყების წერტილი" },
+    variants: [
+      {
+        id: "mestia",
+        label: { en: "Meet in Mestia (Base)", ka: "შეხვედრა მესტიაში (საბაზისო)" },
+        description: { en: "Includes local Tetnuldi 4x4 transfers", ka: "შედის ადგილობრივი 4x4 თეთნულდამდე" },
+      },
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi (+460 km)", ka: "ქუთაისიდან (+460 კმ)" },
+        description: { en: "Round-trip private transfer Kutaisi - Mestia", ka: "ორმხრივი ტრანსფერი ქუთაისი - მესტია" },
+        extraTransferKm: 460,
+        extraTransferDays: 2,
+        extraRoadType: "mixed",
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (+920 km)", ka: "თბილისიდან (+920 კმ)" },
+        description: { en: "Round-trip private transfer Tbilisi - Mestia", ka: "ორმხრივი ტრანსფერი თბილისი - მესტია" },
+        extraTransferKm: 920,
+        extraTransferDays: 2,
+        extraRoadType: "mixed",
+      },
+    ],
+    addons: [
+      {
+        id: "climbing-gear",
+        label: { en: "Technical climbing kit (crampons, ice axe, harness, helmet)", ka: "ტექნიკური ეკიპირება (წრიაპები, წერაყინი, ქამარი, ჩაფხუტი)" },
+        perPersonGel: 320,
+      },
+      {
+        id: "mountain-boots",
+        label: { en: "Mountaineering boots rental (B2/B3)", ka: "სამთო ბათინკების ქირაობა (B2/B3)" },
+        perPersonGel: 220,
+      },
+      {
+        id: "mountain-meals",
+        label: { en: "High-altitude mountain meals (Days 2-5)", ka: "კვების პაკეტი მთაში (დღეები 2-5)" },
+        perPersonGel: 420,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$950-$1,250", private2: "$1,350-$1,700" },
+  },
+
+  "mount-laila-4008m-climb": {
+    category: "expedition",
+    days: 4,
+    nights: 3,
+    skiDays: 4, // 4 active IFMGA alpine guide days
+    guideMaxPax: 3, // Strict IFMGA 1:3 glacier safety ratio
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 3, // 3 nights alpine tent camp (Chizdi Pass & Laila Base Camp)
+    transportDays: 2, // Local 4x4 Mestia <-> Tskhumari drop-off & pick-up
+    driverOvernights: 0,
+    km: 70,
+    roadType: "mountain",
+    minGroup: 2,
+    maxGroup: 6,
+    groupSizes: [2, 3, 4, 6],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Starting point", ka: "დაწყების წერტილი" },
+    variants: [
+      {
+        id: "mestia",
+        label: { en: "Meet in Mestia (Base)", ka: "შეხვედრა მესტიაში (საბაზისო)" },
+        description: { en: "Includes local 4x4 to Tskhumari trailhead", ka: "შედის ადგილობრივი 4x4 ცხუმარამდე" },
+      },
+      {
+        id: "kutaisi",
+        label: { en: "From Kutaisi (+460 km)", ka: "ქუთაისიდან (+460 კმ)" },
+        description: { en: "Round-trip private transfer Kutaisi - Mestia", ka: "ორმხრივი ტრანსფერი ქუთაისი - მესტია" },
+        extraTransferKm: 460,
+        extraTransferDays: 2,
+        extraRoadType: "mixed",
+      },
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (+920 km)", ka: "თბილისიდან (+920 კმ)" },
+        description: { en: "Round-trip private transfer Tbilisi - Mestia", ka: "ორმხრივი ტრანსფერი თბილისი - მესტია" },
+        extraTransferKm: 920,
+        extraTransferDays: 2,
+        extraRoadType: "mixed",
+      },
+    ],
+    addons: [
+      {
+        id: "horse-luggage",
+        label: { en: "Horse luggage support to Chizdi Pass (up to 15 kg)", ka: "ბარგის ცხენით ატანა ჩიზდის უღელტეხილამდე (15 კგ-მდე)" },
+        perPersonGel: 180,
+      },
+      {
+        id: "climbing-gear",
+        label: { en: "Technical climbing kit (crampons, ice axe, harness, helmet)", ka: "ტექნიკური ეკიპირება (წრიაპები, წერაყინი, ქამარი, ჩაფხუტი)" },
+        perPersonGel: 240,
+      },
+      {
+        id: "mountain-meals",
+        label: { en: "Expedition camp meals (Days 1-4)", ka: "სალაშქრო კვების პაკეტი (დღეები 1-4)" },
+        perPersonGel: 320,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$580-$780", private2: "$820-$1,080" },
+  },
+
+  "chaukhi-massif-juta-climbing": {
+    category: "expedition",
+    days: 3,
+    nights: 2,
+    skiDays: 3, // 3 active IFMGA alpine guide days
+    guideMaxPax: 3, // Strict IFMGA 1:3 alpine rock ratio
+    meals: 0,
+    guesthouseNights: 0,
+    campingNights: 2, // 2 nights Chaukhi alpine lake base camp (2,600 m)
+    transportDays: 2, // Tbilisi <-> Juta round-trip 4x4 transfer
+    driverOvernights: 0,
+    km: 370,
+    roadType: "mixed",
+    minGroup: 2,
+    maxGroup: 6,
+    groupSizes: [2, 3, 4, 6],
+    allowWithoutGuide: false,
+    allowsHorse: false,
+    variantLabel: { en: "Starting point", ka: "დაწყების წერტილი" },
+    variants: [
+      {
+        id: "tbilisi",
+        label: { en: "From Tbilisi (Base)", ka: "თბილისიდან (საბაზისო)" },
+        description: { en: "370 km round-trip 4x4 transfer to Juta", ka: "370 კმ ორმხრივი 4x4 ტრანსფერი ჯუთამდე" },
+      },
+      {
+        id: "juta",
+        label: { en: "Meet in Juta / Kazbegi", ka: "შეხვედრა ჯუთაში / ყაზბეგში" },
+        description: { en: "Join directly in Juta (no Tbilisi transfer)", ka: "შეხვედრა ჯუთაში (თბილისის ტრანსფერის გარეშე)" },
+        skipBaseTransfer: true,
+      },
+    ],
+    accommodationOptions: [
+      {
+        id: "alpine-camp",
+        label: { en: "Chaukhi Lake Tent Camp (2,600 m)", ka: "ჭაუხის ტბის ბანაკი კარვებში (2,600 მ)" },
+        description: { en: "2 nights expedition tents beneath the spires", ka: "2 ღამე კარვებში კლდეების ძირში" },
+        perPersonDeltaGel: 0,
+      },
+      {
+        id: "juta-hut",
+        label: { en: "Fifth Season / Zeta Mountain Hut", ka: "მეხუთე სეზონი / ზეტა ქემფის კოტეჯი" },
+        description: { en: "Warm mountain hut bunk & lodge comfort", ka: "კომფორტული ალპური ქოხი ჯუთაში" },
+        perPersonDeltaGel: 280,
+      },
+    ],
+    addons: [
+      {
+        id: "climbing-gear",
+        label: { en: "Alpine rock kit (helmet, harness, belay gear & carabiners)", ka: "კლდის ეკიპირება (ჩაფხუტი, ქამარი, სადაზღვევო სისტემა)" },
+        perPersonGel: 160,
+      },
+      {
+        id: "mountain-meals",
+        label: { en: "Expedition meals (Days 1-3)", ka: "კვების პაკეტი (დღეები 1-3)" },
+        perPersonGel: 240,
+      },
+    ],
+    marketAvgNoteUsd: { group: "$480-$680", private2: "$690-$920" },
+  },
+
   /* ================================================================== *
    * SKI TOUR / BACKCOUNTRY SKIING (3)
    * IFMGA ski guide (550 GEL/ski day, max 1:4 safety ratio), winter 4x4,
@@ -1904,10 +2090,10 @@ export const calcPrice = (input: TourPricingInput, n: number, selection?: PriceS
     const isAlpineClimb = ratio === 3;
     const transportMode: BilingualText | undefined = activeVariant?.skipBaseTransfer
       ? isAlpineClimb
-        ? { en: "Meet in Stepantsminda (guide & huts)", ka: "შეხვედრა სტეფანწმინდაში" }
+        ? { en: "Meet at mountain base (guide & camp)", ka: "შეხვედრა ადგილზე (გიდი და ბანაკი)" }
         : { en: "Meet at resort (ski guide only)", ka: "შეხვედრა კურორტზე (მხოლოდ სქი-გიდი)" }
       : isAlpineClimb
-        ? { en: `${vehicles} × Private Transfer + Gergeti 4x4`, ka: `${vehicles} × კერძო ტრანსფერი + გერგეტის 4x4` }
+        ? { en: `${vehicles} × Private Transfer + Mountain 4x4`, ka: `${vehicles} × კერძო ტრანსფერი + სამთო 4x4` }
         : {
             en: `${vehicles} × Winter 4x4`,
             ka: `${vehicles} × ზამთრის 4x4`,

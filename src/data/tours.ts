@@ -376,6 +376,259 @@ export const tours: Tour[] = [
   "url": "/tour/mount-kazbek-5054m-climb"
 },
 {
+  "id": "9415",
+  "slug": "mount-tetnuldi-4858m-climb",
+  "title": "Mount Tetnuldi (4,858 m) Guided Climb - Grade 2B in Svaneti",
+  "badge": {
+    "en": "4,858 m · 2B · IFMGA 1:3",
+    "ka": "4,858 მ · 2B · IFMGA 1:3"
+  },
+  "seo": {
+    "en": {
+      "title": "Climb Mount Tetnuldi (4,858 m, Grade 2B) in Svaneti | MM Travel Georgia",
+      "description": "6-day guided Mount Tetnuldi (4,858 m) alpine expedition in Upper Svaneti with IFMGA mountain guides (1:3 rope ratio). High camp at 3,800 m, glacier skills, reserve weather day, and views of Ushba and Shkhara."
+    },
+    "ka": {
+      "title": "თეთნულდზე ასვლა (4,858 მ, 2B) სვანეთში | MM Travel Georgia",
+      "description": "6-დღიანი სამთო ექსპედიცია თეთნულდზე (4,858 მ, კატეგორია 2B) IFMGA გიდებთან (1:3 წესი). საბაზო და მაღალი ბანაკი 3,800 მ-ზე, მყინვარის ტრენინგი და სარეზერვო დღე."
+    }
+  },
+  "excerpt": "A 6-day guided ascent of Svaneti's iconic 4,858 m white pyramid (Grade 2B) with IFMGA mountain guides (max 1:3 rope ratio), high camp at 3,800 m, glacier training, and a built-in weather reserve day.",
+  "overview": "Known as the White Bride of Svaneti, Mount Tetnuldi (4,858 m) is one of the most aesthetic glaciated peaks in the Greater Caucasus and Georgia's premier Grade 2B alpine expedition after Mount Kazbek. Rising directly above the medieval tower villages of Upper Svaneti, its classic south-west ridge delivers steep snow-and-ice climbing (35-45 degrees), dramatic crevasse scenery, and unmatched summit views of Ushba, Shkhara, and the Bezengi Wall.\n\nOur 6-day expedition runs from Mestia with IFMGA certified mountain guides at a strict 1:3 rope ratio. Starting via Adishi / Tetnuldi ski ridge (2,800 m) to save approach energy, you establish Camp 1 (3,050 m) and High Camp (3,800 m), review crampon and ice-axe technique on the glacier, and push for the 4,858 m summit at 02:00 AM with a built-in weather reserve day.\n\nHighlights\n- Climb Georgia's signature Grade 2B glaciated pyramid (4,858 m) with IFMGA certified guides (1:3 ratio)\n- High-altitude alpine camping at 3,050 m and 3,800 m beneath dramatic Svaneti seracs\n- Unrivaled summit panorama of Ushba (4,710 m), Shkhara (5,193 m), and Bezengi Wall\n- Built-in weather reserve day for high summit success and safe pacing\n- Optional Mestia <-> Kutaisi/Tbilisi transfers, technical gear rental, and mountain meals in the calculator",
+  "duration": "6 Days / 5 Nights",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "6",
+  "destinations": [
+    "Svaneti"
+  ],
+  "activities": [
+    "Mountain Expeditions",
+    "Highland Expeditions",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Mountain Expeditions",
+    "Highland Expeditions",
+    "Multi Day Tours",
+    "Private Journeys"
+  ],
+  "difficulty": "Hard",
+  "tags": [
+    "Mount Tetnuldi",
+    "4858m",
+    "Grade 2B",
+    "Svaneti",
+    "Mestia",
+    "IFMGA Guide",
+    "Mountain Expeditions Georgia"
+  ],
+  "itinerary": "Day 1: Mestia (1,500 m) - Gear Check & Expedition Briefing: Meet your IFMGA mountain guide in Mestia (optional transfer from Kutaisi or Tbilisi). Inspect boots, crampons, ice axes, tents, and layers, pack group rations, and enjoy a Svan welcome dinner at the guesthouse.\n\nDay 2: Mestia - Tetnuldi Ridge (4x4) - Camp 1 (3,050 m): Morning 4x4 drive up to the Tetnuldi upper access track (~2,600 m), followed by a 3-4 hour alpine approach across rocky moraine to Camp 1 (3,050 m). Pitch high-altitude tents, hydrate, and acclimatize.\n\nDay 3: Camp 1 (3,050 m) - High Camp (3,800 m) & Glacier Training: Steady 4-5 hour climb across moraine and lower snowfields to High Camp on a scenic moraine shelf at 3,800 m. Afternoon crampon, ice-axe, and roped movement review before an early dinner.\n\nDay 4: Summit Day - Mount Tetnuldi (4,858 m) & Return to High Camp (10-12 hrs): Alpine start at 02:00 AM under headlamps. Rope up across the glacier, ascend the sustained 35-45 degree south-west snow-and-ice ridge, and stand on the 4,858 m summit facing Ushba and Shkhara at sunrise. Careful descent back to High Camp.\n\nDay 5: Weather Reserve Day / Descent to Mestia (1,500 m): Held as a backup summit window in case of high wind or storm on Day 4. After summiting, descend to the 4x4 pickup point and transfer back to Mestia for hot showers and celebratory dinner.\n\nDay 6: Mestia Departure: Breakfast in Mestia with views of the Svaneti peaks, followed by onward travel or optional return transfer to Kutaisi or Tbilisi.",
+  "costIncludes": [
+    "IFMGA certified alpine mountain guides (strict max 1:3 rope ratio)",
+    "2 nights Mestia guesthouse (half-board) + 3 nights high-altitude expedition tents & mats",
+    "Local 4x4 transfer between Mestia and Tetnuldi trailhead (both ways)",
+    "Shared dynamic climbing ropes, glacier rescue gear, stoves, gas & group first-aid kit"
+  ],
+  "costExcludes": [
+    "Intercity transfer to/from Mestia (selectable in calculator from Kutaisi or Tbilisi)",
+    "High-altitude mountain meals Days 2-5 (optional in calculator)",
+    "Personal climbing kit & B2/B3 boots (rentable in calculator)",
+    "Mandatory high-altitude mountaineering & helicopter rescue insurance (up to 5,000 m)"
+  ],
+  "faqs": [
+    {
+      "q": "How does Mount Tetnuldi (2B) compare to Mount Kazbek (2A)?",
+      "a": "Tetnuldi is slightly lower (4,858 m vs 5,054 m) but steeper and more technical (Grade 2B, 35-45 degree snow/ice slopes) with alpine tent camping instead of huts. Prior crampon or Kazbek experience is strongly recommended."
+    },
+    {
+      "q": "What is the best season to climb Mount Tetnuldi?",
+      "a": "Late June through early September offers the most stable snow bridges and reliable summit weather windows in Upper Svaneti."
+    },
+    {
+      "q": "Are tents and glacier safety ropes included?",
+      "a": "Yes. High-altitude 4-season expedition tents, stoves, fuel, dynamic ropes, and glacier rescue hardware are provided by our IFMGA team."
+    }
+  ],
+  "featuredImage": "/images/tours/mount-tetnuldi/hero.webp",
+  "images": [
+    "/images/tours/mount-tetnuldi/hero.webp",
+    "/images/tours/mount-tetnuldi/gallery-02.webp",
+    "/images/tours/mount-tetnuldi/gallery-03.webp"
+  ],
+  "url": "/tour/mount-tetnuldi-4858m-climb"
+},
+{
+  "id": "9416",
+  "slug": "mount-laila-4008m-climb",
+  "title": "Mount Laila (4,008 m) Guided Climb - First 4,000 m Peak (Grade 1B)",
+  "badge": {
+    "en": "4,008 m · 1B · IFMGA 1:3",
+    "ka": "4,008 მ · 1B · IFMGA 1:3"
+  },
+  "seo": {
+    "en": {
+      "title": "Climb Mount Laila (4,008 m, Grade 1B) in Svaneti | MM Travel Georgia",
+      "description": "4-day guided Mount Laila (4,008 m) glacier climb on the Svaneti Range with IFMGA mountain guides (1:3 ratio). Georgia's ideal introductory 4,000 m peak with panoramic views of Ushba, Tetnuldi, and Shkhara."
+    },
+    "ka": {
+      "title": "ლაილაზე ასვლა (4,008 მ, 1B) სვანეთში | MM Travel Georgia",
+      "description": "4-დღიანი სამთო ასვლა სვანეთის ქედის უმაღლეს მწვერვალ ლაილაზე (4,008 მ, კატეგორია 1B) IFMGA გიდებთან (1:3). იდეალური პირველი 4,000-მეტრიანი მწვერვალი კავკასიონზე."
+    }
+  },
+  "excerpt": "A 4-day guided ascent of Mount Laila (4,008 m, Grade 1B) on the Svaneti Range with IFMGA mountain guides - Georgia's premier introductory 4,000 m glacier summit facing the entire Greater Caucasus wall.",
+  "overview": "Mount Laila (Lahili, 4,008 m) is the highest summit of the Svaneti Range and the finest introductory 4,000-meter glacier climb in Georgia. Rated Grade 1B on the Caucasus alpine scale, Laila sits directly opposite the main Greater Caucasus wall - meaning from its broad snowy summit ridge you look straight across at Ushba, Shkhara, Tetnuldi, and Bezengi in one uninterrupted panorama.\n\nThis 4-day IFMGA-guided expedition is designed specifically for strong hikers stepping into mountaineering for the first time, or climbers seeking an ideal acclimatization peak before Kazbek or Tetnuldi. Starting from Tskhumari village near Mestia, you hike through green alpine valleys to Chizdi Pass (2,950 m) and Laila Base Camp, learn crampon and roped glacier basics, and reach 4,008 m via the classic glacier ridge.\n\nHighlights\n- Climb Georgia's best introductory 4,000 m glacier summit (Grade 1B) with IFMGA certified guides (1:3 ratio)\n- Hands-on glacier fundamentals: crampons, ice axe, and roped travel taught on the mountain\n- Front-row panorama of the entire Svaneti Caucasus wall (Ushba, Shkhara, Tetnuldi)\n- Compact 4-day schedule ideal as a standalone climb or warm-up before Kazbek / Tetnuldi\n- Optional horse luggage support to base camp, gear rental, and Mestia transfers in the calculator",
+  "duration": "4 Days / 3 Nights",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "6",
+  "destinations": [
+    "Svaneti"
+  ],
+  "activities": [
+    "Mountain Expeditions",
+    "Highland Expeditions",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Mountain Expeditions",
+    "Highland Expeditions",
+    "Multi Day Tours",
+    "Private Journeys"
+  ],
+  "difficulty": "Challenging",
+  "tags": [
+    "Mount Laila",
+    "Lahili",
+    "4008m",
+    "Grade 1B",
+    "Svaneti",
+    "First 4000m Peak",
+    "IFMGA Guide",
+    "Mountain Expeditions Georgia"
+  ],
+  "itinerary": "Day 1: Mestia - Tskhumari - Chizdi Pass Camp (2,900 m) (~10 km, +1,400 m, 5-6 hrs): Meet your IFMGA guide in Mestia, transfer by 4x4 to Tskhumari village (1,480 m), and hike steadily through pine forest and flower-filled alpine meadows to our scenic camp below Chizdi Pass (2,900 m).\n\nDay 2: Chizdi Pass - Laila Glacier Base Camp (3,150 m) & Glacier Training: Cross Chizdi Pass with dramatic views of the Laila massif and descend slightly before climbing to Laila Glacier Base Camp (~3,150 m). Afternoon hands-on training in crampons, ice-axe arrest, and roped glacier movement.\n\nDay 3: Summit Day - Mount Laila (4,008 m) & Return to Base Camp (~10 km, +900 m / -900 m, 7-9 hrs): Early 04:00 AM alpine start. Rope up onto the Laila Glacier, ascend the gentle 25-35 degree snowy ridge to the 4,008 m summit dome, and enjoy jaw-dropping sunrise views across Ushba, Tetnuldi, and Shkhara. Return to Base Camp for celebration.\n\nDay 4: Base Camp - Tskhumari - Mestia: Morning descent through alpine meadows back to Tskhumari village and 4x4 transfer to Mestia (optional transfer onward to Kutaisi or Tbilisi).",
+  "costIncludes": [
+    "IFMGA certified alpine mountain guides (strict max 1:3 rope ratio)",
+    "3 nights expedition tent camp (4-season tents, mats, stoves & gas)",
+    "Round-trip local 4x4 transfer Mestia - Tskhumari trailhead",
+    "Shared climbing ropes, glacier safety hardware & group first-aid kit"
+  ],
+  "costExcludes": [
+    "Intercity transfer to/from Mestia (selectable in calculator)",
+    "Expedition meals Days 1-4 (optional mountain meal package in calculator)",
+    "Personal climbing kit & B2 boots (rentable in calculator)",
+    "Mandatory mountain & helicopter rescue insurance (up to 4,500 m)"
+  ],
+  "faqs": [
+    {
+      "q": "Is Mount Laila suitable for a first glacier climb?",
+      "a": "Yes! Rated Grade 1B, Laila is Georgia's #1 beginner-friendly 4,000 m glacier peak. Good hiking endurance is essential, while crampon and rope technique are taught on Day 2 by your IFMGA guide."
+    },
+    {
+      "q": "When is the best time to climb Mount Laila?",
+      "a": "Mid-June through September, when Chizdi Pass is accessible and the Laila Glacier has firm summer snow conditions."
+    },
+    {
+      "q": "Can I combine Laila with Kazbek or Tetnuldi?",
+      "a": "Absolutely - many climbers use Laila (4,008 m) as an ideal 4-day acclimatization and glacier-skills climb right before attempting Mount Tetnuldi or Mount Kazbek."
+    }
+  ],
+  "featuredImage": "/images/tours/mount-laila/hero.webp",
+  "images": [
+    "/images/tours/mount-laila/hero.webp",
+    "/images/tours/mount-laila/gallery-02.webp",
+    "/images/tours/mount-laila/gallery-03.webp"
+  ],
+  "url": "/tour/mount-laila-4008m-climb"
+},
+{
+  "id": "9417",
+  "slug": "chaukhi-massif-juta-climbing",
+  "title": "Chaukhi Massif Peaks from Juta - Alpine Rock Climbing (Grade 1B-2B)",
+  "badge": {
+    "en": "3,842 m · 1B-2B · IFMGA 1:3",
+    "ka": "3,842 მ · 1B-2B · IFMGA 1:3"
+  },
+  "seo": {
+    "en": {
+      "title": "Chaukhi Massif Alpine Climbing from Juta (1B-2B) | MM Travel Georgia",
+      "description": "3-day guided alpine rock climbing on the jagged Chaukhi Massif peaks (up to 3,842 m, Asatiani & Javakhishvili) from Juta with IFMGA mountain guides (1:3 ratio). Georgia's Dolomites in Kazbegi."
+    },
+    "ka": {
+      "title": "ჭაუხის მწვერვალებზე ასვლა ჯუთიდან (1B-2B) | MM Travel Georgia",
+      "description": "3-დღიანი ალპური კლდოვანი ასვლა ჭაუხის მასივზე (3,842 მ-მდე, ასათიანისა და ჯავახიშვილის მწვერვალები) ჯუთიდან IFMGA გიდებთან (1:3). საქართველოს დოლომიტები ყაზბეგში."
+    }
+  },
+  "excerpt": "A 3-day guided alpine rock climb in the jagged Chaukhi Massif (up to 3,842 m, Grade 1B-2B) above Juta village with IFMGA mountain guides - Georgia's dramatic 'Dolomites' just 3.5 hours from Tbilisi.",
+  "overview": "Often called the Georgian Dolomites, the Chaukhi Massif is a dramatic cathedral of seven jagged grey rock spires rising to 3,842 meters directly above the mountain village of Juta (2,200 m) in the Kazbegi region. Unlike glaciated snow climbs, Chaukhi delivers classic alpine rock ridges, exposed scrambling, and multi-pitch roped climbing on peaks such as Asatiani (3,842 m), Javakhishvili (3,700 m), and Tikaidze.\n\nOur 3-day IFMGA-guided program lets you tailor the objective to your experience - from introductory Grade 1B ridges to steeper Grade 2A-2B multi-pitch alpine rock routes. Starting with a scenic drive from Tbilisi to Juta, you camp beside the turquoise alpine lakes below the spires (2,600 m), review alpine rope and belay skills, and summit your chosen Chaukhi peak on Day 2 under a strict 1:3 IFMGA ratio.\n\nHighlights\n- Climb Georgia's iconic 'Dolomites' - jagged Chaukhi rock spires (up to 3,842 m) from Juta village\n- Flexible Grade 1B to 2B alpine rock objectives matched to your climbing level by an IFMGA guide\n- Camp beneath the dramatic Chaukhi wall beside turquoise alpine lakes at 2,600 m\n- Hands-on alpine rock scrambling, roped ridge travel, and abseil (rappel) skills\n- Compact 3-day weekend-friendly expedition with direct round-trip transfer from Tbilisi",
+  "duration": "3 Days / 2 Nights",
+  "price": null,
+  "currency": "USD",
+  "minPax": "2",
+  "maxPax": "6",
+  "destinations": [
+    "Kazbegi"
+  ],
+  "activities": [
+    "Mountain Expeditions",
+    "Highland Expeditions",
+    "Nature & Adventure"
+  ],
+  "tripTypes": [
+    "Mountain Expeditions",
+    "Highland Expeditions",
+    "Multi Day Tours",
+    "Private Journeys"
+  ],
+  "difficulty": "Hard",
+  "tags": [
+    "Chaukhi Massif",
+    "Juta",
+    "Asatiani Peak",
+    "3842m",
+    "Grade 1B-2B",
+    "Alpine Rock Climbing",
+    "IFMGA Guide",
+    "Kazbegi"
+  ],
+  "itinerary": "Day 1: Tbilisi - Juta (2,200 m) - Chaukhi Base Camp (2,600 m) & Rope Briefing: Morning drive north along the Georgian Military Highway to Juta village (2,200 m). Scenic 2-hour hike (4.5 km) past Fifth Season to our tent camp beside the alpine lake directly beneath the Chaukhi rock walls (2,600 m). Afternoon alpine rock, harness, and rappel refresher.\n\nDay 2: Summit Day - Chaukhi Peak Ascent (Asatiani 3,842 m or Javakhishvili 3,700 m, 8-10 hrs): Early 05:00 AM start from camp. Approach the scree gullies, rope up onto the classic 1B-2B rock ridge, climb exposed pitches with full IFMGA belaying, and stand on top of the Chaukhi spires with sweeping views toward Mount Kazbek and Khevsureti. Rappel and descend carefully back to camp.\n\nDay 3: Chaukhi Base Camp - Juta - Tbilisi: Relaxed sunrise coffee below the spires, easy hike back down to Juta village, and private return transfer to Tbilisi (arriving late afternoon).",
+  "costIncludes": [
+    "IFMGA certified alpine mountain guides (strict max 1:3 climbing ratio)",
+    "Round-trip private transfer Tbilisi - Juta (4x4 final section)",
+    "2 nights alpine base camp (tents, mats, stoves & gas) or optional Juta mountain hut upgrade",
+    "Shared climbing ropes, cams, nuts, quickdraws, belay devices & first-aid kit"
+  ],
+  "costExcludes": [
+    "Base camp meals Days 1-3 (optional mountain meal package in calculator)",
+    "Personal climbing kit: helmet, harness, approach/climbing shoes (rentable in calculator)",
+    "Mandatory alpine climbing & mountain rescue insurance (up to 4,000 m)"
+  ],
+  "faqs": [
+    {
+      "q": "Which Chaukhi peak do we climb?",
+      "a": "Your IFMGA guide selects the best peak for your experience and rock conditions - typically Javakhishvili (3,700 m, 1B-2A) for first-time alpine rock climbers, or Asatiani (3,842 m, 2A-2B) for climbers with prior scrambling or indoor/outdoor climbing experience."
+    },
+    {
+      "q": "Do I need rock climbing shoes or crampons for Chaukhi?",
+      "a": "Stiff approach shoes or snug trekking boots work well for Grade 1B-2A routes; rock shoes are helpful on 2B pitches. Early in the season (June), lightweight crampons may be needed for approach snowfields (rentable in calculator)."
+    },
+    {
+      "q": "What is the best season for Chaukhi climbing?",
+      "a": "July through September, when the rock ridges are dry and Juta road is fully open."
+    }
+  ],
+  "featuredImage": "/images/tours/chaukhi-peaks/hero.webp",
+  "images": [
+    "/images/tours/chaukhi-peaks/hero.webp",
+    "/images/tours/chaukhi-peaks/gallery-02.webp",
+    "/images/tours/chaukhi-peaks/gallery-03.webp"
+  ],
+  "url": "/tour/chaukhi-massif-juta-climbing"
+},
+{
   "id": "9410",
   "slug": "black-rock-lake-3-day-trek",
   "title": "Black Rock Lake 3-Day Shelter Trek (Lagodekhi Protected Areas)",

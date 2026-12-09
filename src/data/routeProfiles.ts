@@ -26,6 +26,40 @@ export const routeProfiles: Record<string, RouteProfile> = {
       { label: { en: "Stepantsminda", ka: "სტეფანწმინდა" }, altitudeM: 1750, day: "D6" },
     ],
   },
+  "mount-tetnuldi-4858m-climb": {
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Mount+Tetnuldi+Svaneti+Georgia",
+    maxAltitudeM: 4858,
+    points: [
+      { label: { en: "Mestia", ka: "მესტია" }, altitudeM: 1500, day: "D1" },
+      { label: { en: "Tetnuldi Ridge", ka: "თეთნულდის ქედი" }, altitudeM: 2600, day: "D2" },
+      { label: { en: "Camp 1", ka: "ბანაკი 1" }, altitudeM: 3050, day: "D2" },
+      { label: { en: "High Camp", ka: "მაღალი ბანაკი" }, altitudeM: 3800, day: "D3" },
+      { label: { en: "Tetnuldi Summit", ka: "თეთნულდი" }, altitudeM: 4858, day: "D4" },
+      { label: { en: "Mestia", ka: "მესტია" }, altitudeM: 1500, day: "D5" },
+    ],
+  },
+  "mount-laila-4008m-climb": {
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Mount+Laila+Svaneti+Georgia",
+    maxAltitudeM: 4008,
+    points: [
+      { label: { en: "Tskhumari", ka: "ცხუმარი" }, altitudeM: 1480, day: "D1" },
+      { label: { en: "Chizdi Pass Camp", ka: "ჩიზდის ბანაკი" }, altitudeM: 2900, day: "D1" },
+      { label: { en: "Laila Base Camp", ka: "ლაილას ბანაკი" }, altitudeM: 3150, day: "D2" },
+      { label: { en: "Mount Laila", ka: "მწვ. ლაილა" }, altitudeM: 4008, day: "D3" },
+      { label: { en: "Tskhumari", ka: "ცხუმარი" }, altitudeM: 1480, day: "D4" },
+    ],
+  },
+  "chaukhi-massif-juta-climbing": {
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Chaukhi+Massif+Juta+Georgia",
+    maxAltitudeM: 3842,
+    points: [
+      { label: { en: "Tbilisi", ka: "თბილისი" }, altitudeM: 450, day: "D1" },
+      { label: { en: "Juta Village", ka: "სოფ. ჯუთა" }, altitudeM: 2200, day: "D1" },
+      { label: { en: "Chaukhi Lake Camp", ka: "ჭაუხის ბანაკი" }, altitudeM: 2600, day: "D1" },
+      { label: { en: "Asatiani Peak", ka: "ასათიანის წვეტი" }, altitudeM: 3842, day: "D2" },
+      { label: { en: "Juta / Tbilisi", ka: "ჯუთა / თბილისი" }, altitudeM: 450, day: "D3" },
+    ],
+  },
   "okrotskali-lakes-3-day-trek": {
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Okrotskali+Lake+Svaneti+Georgia",
     distanceLabel: { en: "32 km total", ka: "32 კმ სულ" },

@@ -1195,4 +1195,370 @@ export const overlandExpeditionEditorial: Record<string, TourEditorialContent> =
       ],
     },
   },
+
+  "mount-tetnuldi-4858m-climb": {
+    specs: {
+      sectionHeading: { en: "Expedition Telemetry & Safety Specs", ka: "ექსპედიციის პარამეტრები და უსაფრთხოება" },
+      labels: [
+        { en: "Summit Altitude", ka: "მწვერვალის სიმაღლე" },
+        { en: "Alpine Grade", ka: "ალპური კატეგორია" },
+        { en: "Guide Ratio", ka: "გიდის თანაფარდობა" },
+        { en: "Best Season", ka: "სეზონი" },
+        { en: "Duration", ka: "ხანგრძლივობა" },
+      ],
+      distance: { en: "4,858 m", ka: "4,858 მ" },
+      maxAltitude: { en: "Grade 2B · High Camp 3,800 m", ka: "კატეგორია 2B · ბანაკი 3,800 მ" },
+      elevationGain: { en: "IFMGA 1:3", ka: "IFMGA 1:3" },
+      bestWindow: { en: "Jun - Sep", ka: "ივნისი - სექტემბერი" },
+      stayStyle: { en: "6 Days / 5 Nights (+1 Reserve)", ka: "6 დღე / 5 ღამე (+1 სარეზერვო)" },
+      fitnessLevel: 5,
+      whoIsItFor: {
+        en: "Experienced endurance hikers and climbers with prior crampon/glacier experience (or Mount Kazbek) ready for steeper 35-45 degree alpine snow-and-ice slopes and high-altitude tent camping.",
+        ka: "გამოცდილი მოლაშქრეებისა და მთამსვლელებისთვის, ვისაც უკვე აქვს წრიაპებით სიარულის ან მყინვარწვერის გამოცდილება და მზადაა 35-45 გრადუსიანი თოვლ-ყინულის ფერდობისა და 3,800 მ-ზე კარვებში ღამისთევისთვის.",
+      },
+      cardChip: { en: "4,858 m · 2B · 6D · 1:3", ka: "4,858 მ · 2B · 6 დღე · 1:3" },
+    },
+    title: {
+      en: "Mount Tetnuldi (4,858 m) Guided Climb - Grade 2B in Svaneti",
+      ka: "თეთნულდზე ასვლა (4,858 მ, 2B) - სვანეთის ალპური ექსპედიცია",
+    },
+    excerpt: {
+      en: "6-day guided ascent of Svaneti's iconic 4,858 m white pyramid (Grade 2B) with IFMGA guides (strict 1:3 ratio), 3,800 m high camp, and built-in weather reserve day.",
+      ka: "6-დღიანი ალპური ექსპედიცია სვანეთის თეთრ პირამიდაზე (4,858 მ, 2B) IFMGA გიდებთან (1:3), მაღალი ბანაკით 3,800 მ-ზე და სარეზერვო დღით.",
+    },
+    duration: { en: "6 Days / 5 Nights", ka: "6 დღე / 5 ღამე" },
+    difficultyLabel: { en: "Hard - Grade 2B Glaciated Peak", ka: "რთული - 2B მყინვარული მწვერვალი" },
+    overview: {
+      en: "Rising 4,858 meters directly above Upper Svaneti, Mount Tetnuldi is Georgia's most aesthetic snow-and-ice pyramid and the natural alpine progression after Mount Kazbek. Rated Grade 2B, its south-west ridge climbs through seracs and 35-45 degree snow-and-ice slopes with front-row summit views of Ushba, Shkhara, and the Bezengi Wall.\n\nLed by IFMGA certified mountain guides at a strict 1:3 safety ratio, this 6-day expedition starts from Mestia with 4x4 ridge access, establishes Camp 1 (3,050 m) and High Camp (3,800 m) in 4-season tents, reviews glacier skills, and builds in a full weather reserve day.",
+      ka: "ზემო სვანეთის თავზე აღმართული თეთნულდი (4,858 მ) კავკასიონის ერთ-ერთი ულამაზესი თოვლ-ყინულოვანი პირამიდაა და მყინვარწვერის შემდეგ საქართველოში ყველაზე მოთხოვნადი 2B კატეგორიის მწვერვალია. მისი სამხრეთ-დასავლეთ ქედი 35-45 გრადუსიან ფერდობებზე ადის და მწვერვალიდან უშბის, შხარისა და ბეზენგის კედლის შეუდარებელ ხედს შლის.\n\n6-დღიანი პროგრამა IFMGA გიდებთან (მკაცრი 1:3 წესი) იწყება მესტიიდან 4x4 ასვლით, მოიცავს ბანაკებს 3,050 მ-სა და 3,800 მ-ზე, მყინვარის ტექნიკის გამეორებას და სარეზერვო ამინდის დღეს.",
+    },
+    highlights: {
+      en: [
+        "Summit Svaneti's iconic 4,858 m Grade 2B pyramid with IFMGA certified guides (max 1:3 ratio)",
+        "4x4 approach from Mestia to 2,600 m to conserve energy for high-altitude climbing",
+        "High-altitude expedition camps at 3,050 m and 3,800 m in 4-season tents",
+        "Unrivaled sunrise summit panorama of Ushba (4,710 m), Shkhara (5,193 m), and Bezengi Wall",
+        "Built-in reserve weather day (Day 5) for safe summit decision-making",
+      ],
+      ka: [
+        "თეთნულდზე (4,858 მ, 2B) ასვლა IFMGA სერტიფიცირებულ გიდებთან (მაქს. 1:3 თოკის წესი)",
+        "4x4 მიყვანა მესტიიდან 2,600 მ-მდე ძალების დასაზოგად",
+        "მაღალმთიანი ბანაკები 3,050 მ-სა და 3,800 მ-ზე 4-სეზონიან კარვებში",
+        "უშბის (4,710 მ), შხარის (5,193 მ) და ბეზენგის კედლის გრანდიოზული პანორამა",
+        "სარეზერვო ამინდის დღე (დღე 5) უსაფრთხო და შედეგიანი ასვლისთვის",
+      ],
+    },
+    itinerary: {
+      en: [
+        { label: "Day 1 - Mestia (1,500 m)", title: "Arrival, Gear Inspection & Expedition Briefing", body: "Meet your IFMGA guide in Mestia (optional transfer from Kutaisi or Tbilisi). Check boots, crampons, ice axes, tents, and cold layers. Welcome dinner and guesthouse overnight." },
+        { label: "Day 2 - +450 m · 3-4 hrs", title: "4x4 to Tetnuldi Ridge - Camp 1 (3,050 m)", body: "Drive by 4x4 up to the 2,600 m access ridge, then hike steadily across alpine moraine to Camp 1 (3,050 m). Pitch expedition tents and hydrate." },
+        { label: "Day 3 - +750 m · 4-5 hrs", title: "Ascent to High Camp (3,800 m) & Glacier Review", body: "Climb across moraine and lower snowfields to High Camp on a dramatic 3,800 m ridge shelf. Afternoon crampon, ice-axe, and roped-travel review." },
+        { label: "Day 4 - Summit · 10-12 hrs", title: "Mount Tetnuldi Summit (4,858 m) & Return to High Camp", body: "02:00 AM alpine start under headlamps. Rope up across the crevassed glacier, climb the 35-45 degree south-west snow-and-ice ridge to 4,858 m at sunrise, and descend safely to High Camp." },
+        { label: "Day 5 - Reserve / Descent", title: "Weather Reserve Window or Descent to Mestia (1,500 m)", body: "Backup summit day in case of storm. After summiting, descend to the 4x4 pickup and return to Mestia for hot showers and celebratory Svan supra." },
+        { label: "Day 6 - Departure", title: "Mestia Departure / Optional Return Transfer", body: "Relaxed breakfast in Mestia followed by onward travel or private return transfer to Kutaisi or Tbilisi." },
+      ],
+      ka: [
+        { label: "დღე 1 - მესტია (1,500 მ)", title: "შეხვედრა, ეკიპირების შემოწმება და ბრიფინგი", body: "შეხვედრა IFMGA გიდთან მესტიაში, ფეხსაცმლის, წრიაპებისა და აღჭურვილობის შემოწმება, სვანური ვახშამი და ღამისთევა სასტუმროში." },
+        { label: "დღე 2 - +450 მ · 3-4 სთ", title: "4x4 თეთნულდის ქედამდე - ბანაკი 1 (3,050 მ)", body: "4x4 ასვლა 2,600 მ-მდე და მორენით ასვლა პირველ ბანაკში (3,050 მ). საექსპედიციო კარვების გაშლა და აკლიმატიზაცია." },
+        { label: "დღე 3 - +750 მ · 4-5 სთ", title: "მაღალი ბანაკი (3,800 მ) და მყინვარის ტრენინგი", body: "ასვლა 3,800 მ სიმაღლის ქედის ბანაკში, წრიაპებისა და წერაყინის პრაქტიკული გამეორება და ადრეული დასვენება." },
+        { label: "დღე 4 - მწვერვალი · 10-12 სთ", title: "თეთნულდის მწვერვალი (4,858 მ) და დაშვება ბანაკში", body: "გასვლა 02:00 სთ-ზე, თოკში ჩაბმული ასვლა 35-45 გრადუსიან თოვლ-ყინულოვან ქედზე 4,858 მ-მდე მზის ამოსვლაზე და დაშვება მაღალ ბანაკში." },
+        { label: "დღე 5 - სარეზერვო / დაშვება", title: "სარეზერვო ამინდის დღე ან დაბრუნება მესტიაში", body: "უამინდობისას მეორე ცდა, ან დაშვება 4x4-მდე და სადღესასწაულო ვახშამი მესტიაში." },
+        { label: "დღე 6 - დაბრუნება", title: "მესტიიდან გამგზავრება", body: "საუზმე მესტიაში და გამგზავრება (სურვილისამებრ კერძო ტრანსფერი ქუთაისში ან თბილისში)." },
+      ],
+    },
+    includes: {
+      en: [
+        "IFMGA certified alpine mountain guides (strict max 1:3 safety ratio)",
+        "2 nights Mestia guesthouse (half-board) + 3 nights 4-season expedition tents & mats",
+        "Round-trip local 4x4 transfer Mestia - Tetnuldi access ridge",
+        "Shared dynamic ropes, glacier rescue gear, stoves, gas & group first-aid kit",
+      ],
+      ka: [
+        "IFMGA სერტიფიცირებული სამთო გიდები (მკაცრი 1:3 უსაფრთხოების წესი)",
+        "2 ღამე მესტიის სასტუმროში (საუზმე + ვახშამი) + 3 ღამე 4-სეზონიან კარვებში",
+        "ადგილობრივი 4x4 ტრანსფერი მესტია - თეთნულდის მისადგომი",
+        "საერთო დინამიური თოკები, სამაშველო სისტემები, გაზქურები და აფთიაქი",
+      ],
+    },
+    excludes: {
+      en: [
+        "Intercity transfer to/from Mestia (addable in calculator from Kutaisi or Tbilisi)",
+        "High-altitude meals Days 2-5 (optional in calculator)",
+        "Personal climbing kit & B2/B3 boots (rentable in calculator)",
+        "Mandatory high-altitude mountaineering & helicopter rescue insurance (up to 5,000 m)",
+      ],
+      ka: [
+        "საქალაქთაშორისო ტრანსფერი მესტიამდე (კალკულატორში ქუთაისიდან ან თბილისიდან)",
+        "კვების პაკეტი მთაში მე-2-მე-5 დღეებში (კალკულატორში)",
+        "პირადი ტექნიკური ეკიპირება და B2/B3 ბათინკები (ქირაობა კალკულატორში)",
+        "სავალდებულო მაღალმთიანი დაზღვევა ვერტმფრენით ევაკუაციით (5,000 მ-მდე)",
+      ],
+    },
+    gear: {
+      en: [
+        "Stiff B2/B3 insulated mountaineering boots, 12-point steel crampons, ice axe, harness & helmet",
+        "-10C comfort sleeping bag, 55-65L alpine backpack, trekking poles & gaiters",
+        "Summit down parka (-15C), 3-layer waterproof shell jacket & pants, thermal base layers & warm mittens",
+        "Category 4 glacier sunglasses + ski goggles, headlamp with spare batteries, 1L thermos & SPF 50+",
+      ],
+      ka: [
+        "B2/B3 თბილი სამთო ბათინკი, 12-კბილიანი წრიაპები, წერაყინი, ქამარი და ჩაფხუტი",
+        "-10C კომფორტის საძილე ტომარა, 55-65ლ ზურგჩანთა, ჯოხები და გამაშები",
+        "თბილი ბუმბულის ქურთუკი (-15C), Gore-Tex ზედა და შარვალი, თერმოტანსაცმელი და თბილი ხელთათმანი",
+        "მე-4 კატეგორიის ალპური სათვალე + ნიღაბი, ფანარი, 1ლ თერმოსი და SPF 50+",
+      ],
+    },
+    faqs: {
+      en: [
+        { q: "How does Tetnuldi (2B) compare to Mount Kazbek (2A)?", a: "Tetnuldi is slightly lower (4,858 m vs 5,054 m) but steeper and more technical (35-45 degree snow/ice, Grade 2B) with tent camping instead of huts. Prior crampon or Kazbek experience is recommended." },
+        { q: "What is the best season to climb Mount Tetnuldi?", a: "Late June through early September offers the most reliable snow bridges and weather windows in Svaneti." },
+        { q: "Can I book transfers from Kutaisi or Tbilisi?", a: "Yes - select Kutaisi or Tbilisi directly in the pricing calculator for seamless private round-trip transfers to Mestia." },
+      ],
+      ka: [
+        { q: "რით განსხვავდება თეთნულდი (2B) მყინვარწვერისგან (2A)?", a: "თეთნულდი უფრო ციცაბო და ტექნიკურია (35-45 გრადუსი თოვლ-ყინული, 2B) და ქოხების ნაცვლად მაღალმთიან კარვებში ღამისთევას მოითხოვს. სასურველია წრიაპების ან მყინვარწვერის გამოცდილება." },
+        { q: "რომელი სეზონია საუკეთესო თეთნულდისთვის?", a: "ივნისის ბოლოდან სექტემბრის დასაწყისამდე." },
+        { q: "შეიძლება ქუთაისიდან ან თბილისიდან ტრანსფერის დამატება?", a: "დიახ, კალკულატორში ერთი კლიკით შეგიძლიათ აირჩიოთ გასვლა ქუთაისიდან ან თბილისიდან." },
+      ],
+    },
+  },
+
+  "mount-laila-4008m-climb": {
+    specs: {
+      sectionHeading: { en: "Expedition Telemetry & Safety Specs", ka: "ექსპედიციის პარამეტრები და უსაფრთხოება" },
+      labels: [
+        { en: "Summit Altitude", ka: "მწვერვალის სიმაღლე" },
+        { en: "Alpine Grade", ka: "ალპური კატეგორია" },
+        { en: "Guide Ratio", ka: "გიდის თანაფარდობა" },
+        { en: "Best Season", ka: "სეზონი" },
+        { en: "Duration", ka: "ხანგრძლივობა" },
+      ],
+      distance: { en: "4,008 m", ka: "4,008 მ" },
+      maxAltitude: { en: "Grade 1B · Base Camp 3,150 m", ka: "კატეგორია 1B · ბანაკი 3,150 მ" },
+      elevationGain: { en: "IFMGA 1:3", ka: "IFMGA 1:3" },
+      bestWindow: { en: "Jun - Sep", ka: "ივნისი - სექტემბერი" },
+      stayStyle: { en: "4 Days / 3 Nights (Alpine Tents)", ka: "4 დღე / 3 ღამე (კარვები)" },
+      fitnessLevel: 4,
+      whoIsItFor: {
+        en: "Fit hikers making their first step into 4,000 m glacier mountaineering, or climbers seeking a scenic 4-day acclimatization summit before Kazbek or Tetnuldi.",
+        ka: "კარგ ფიზიკურ ფორმაში მყოფი მოლაშქრეებისთვის, ვისაც პირველი 4,000-მეტრიანი მყინვარული მწვერვალი სურს, ან აკლიმატიზაცია მყინვარწვერისა და თეთნულდის წინ.",
+      },
+      cardChip: { en: "4,008 m · 1B · 4D · 1:3", ka: "4,008 მ · 1B · 4 დღე · 1:3" },
+    },
+    title: {
+      en: "Mount Laila (4,008 m) Guided Climb - First 4,000 m Peak (Grade 1B)",
+      ka: "ლაილაზე ასვლა (4,008 მ, 1B) - პირველი 4,000-მეტრიანი მწვერვალი",
+    },
+    excerpt: {
+      en: "4-day guided glacier ascent of Mount Laila (4,008 m, Grade 1B) on the Svaneti Range with IFMGA guides - Georgia's best introductory 4,000 m peak facing Ushba and Shkhara.",
+      ka: "4-დღიანი მყინვარული ასვლა ლაილაზე (4,008 მ, 1B) IFMGA გიდებთან (1:3) - იდეალური პირველი 4,000-იანი უშბისა და შხარის პანორამით.",
+    },
+    duration: { en: "4 Days / 3 Nights", ka: "4 დღე / 3 ღამე" },
+    difficultyLabel: { en: "Challenging - Grade 1B First 4,000 m Peak", ka: "რთული - 1B პირველი 4,000-იანი" },
+    overview: {
+      en: "Mount Laila (Lahili, 4,008 m) is the highest peak of the Svaneti Range and Georgia's #1 introductory 4,000-meter glacier climb. Rated Grade 1B, it sits directly across from the Greater Caucasus main crest, rewarding climbers with a jaw-dropping front-row panorama of Ushba, Tetnuldi, and Shkhara.\n\nOur 4-day IFMGA-guided program starts near Mestia in Tskhumari village, ascends through green valleys and Chizdi Pass (2,950 m) to Laila Glacier Base Camp, includes dedicated hands-on crampon and roped-glacier instruction, and summits 4,008 m on Day 3.",
+      ka: "ლაილა (4,008 მ) სვანეთის ქედის უმაღლესი წერტილია და საქართველოში საუკეთესო პირველი 4,000-მეტრიანი მყინვარული მწვერვალია (კატეგორია 1B). მისი მდებარეობის წყალობით, თხემიდან პირდაპირ წინ იშლება უშბის, თეთნულდისა და შხარის სრული პანორამა.\n\n4-დღიანი პროგრამა IFMGA გიდებთან (1:3) იწყება ცხუმარიდან, გადის ჩიზდის უღელტეხილს (2,950 მ), მოიცავს პრაქტიკულ ტრენინგს წრიაპებითა და თოკით სიარულში და მე-3 დღეს ადის 4,008 მ მწვერვალზე.",
+    },
+    highlights: {
+      en: [
+        "Climb Georgia's finest introductory 4,000 m glacier peak (Grade 1B) with IFMGA guides (1:3)",
+        "Hands-on glacier training (crampons, ice axe, roped travel) taught on Day 2",
+        "Unmatched panoramic view straight across to Ushba, Tetnuldi, and Shkhara",
+        "Compact 4-day schedule - ideal standalone climb or acclimatization before Kazbek / Tetnuldi",
+        "Optional horse luggage support to Chizdi Pass and technical gear rental in the calculator",
+      ],
+      ka: [
+        "საქართველოს საუკეთესო პირველი 4,000-იანი მწვერვალი (1B) IFMGA გიდებთან (1:3)",
+        "წრიაპებით, წერაყინითა და თოკით სიარულის პრაქტიკული ტრენინგი მე-2 დღეს",
+        "უშბის, თეთნულდისა და შხარის სრული პანორამა მწვერვალიდან",
+        "კომპაქტური 4-დღიანი გრაფიკი - იდეალურია აკლიმატიზაციისთვისაც",
+        "ბარგის ცხენით ატანა და აღჭურვილობის ქირაობა კალკულატორში",
+      ],
+    },
+    itinerary: {
+      en: [
+        { label: "Day 1 - 10 km · +1,400 m", title: "Mestia - Tskhumari - Chizdi Pass Camp (2,900 m)", body: "4x4 transfer from Mestia to Tskhumari (1,480 m), then steady scenic trek through pine forest and alpine meadows to our camp beneath Chizdi Pass." },
+        { label: "Day 2 - Training & Camp", title: "Chizdi Pass - Laila Base Camp (3,150 m) & Glacier Skills", body: "Cross Chizdi Pass to Laila Glacier Base Camp. Afternoon hands-on training in crampons, ice-axe arrest, and roped glacier movement." },
+        { label: "Day 3 - Summit · 7-9 hrs", title: "Mount Laila Summit (4,008 m) & Return to Base Camp", body: "04:00 AM alpine start. Rope up on Laila Glacier, climb the 25-35 degree snow ridge to 4,008 m at sunrise, and descend back to Base Camp." },
+        { label: "Day 4 - Descent", title: "Base Camp - Tskhumari - Mestia", body: "Morning descent through alpine meadows to Tskhumari village and 4x4 transfer back to Mestia." },
+      ],
+      ka: [
+        { label: "დღე 1 - 10 კმ · +1,400 მ", title: "მესტია - ცხუმარი - ჩიზდის ბანაკი (2,900 მ)", body: "4x4 ტრანსფერი ცხუმარამდე და ასვლა წიწვოვანი ტყითა და ალპური მდელოებით ჩიზდის ბანაკამდე." },
+        { label: "დღე 2 - ბანაკი და ტრენინგი", title: "ჩიზდის უღელტეხილი - ლაილას ბანაკი (3,150 მ)", body: "გადასვლა ლაილას მყინვარის ძირში. შუადღეს პრაქტიკული ტრენინგი წრიაპებითა და თოკით სიარულში." },
+        { label: "დღე 3 - მწვერვალი · 7-9 სთ", title: "ლაილას მწვერვალი (4,008 მ) და დაბრუნება ბანაკში", body: "გასვლა 04:00 სთ-ზე, თოკში ჩაბმული ასვლა მყინვარზე 4,008 მ თხემამდე მზის ამოსვლაზე და დაშვება ბანაკში." },
+        { label: "დღე 4 - დაშვება", title: "საბაზო ბანაკი - ცხუმარი - მესტია", body: "დილის დაშვება სოფელ ცხუმარამდე და 4x4 დაბრუნება მესტიაში." },
+      ],
+    },
+    includes: {
+      en: [
+        "IFMGA certified alpine mountain guides (strict max 1:3 safety ratio)",
+        "3 nights 4-season expedition tents, sleeping mats, stoves & gas",
+        "Round-trip local 4x4 transfer Mestia - Tskhumari trailhead",
+        "Shared dynamic ropes, glacier safety hardware & group first-aid kit",
+      ],
+      ka: [
+        "IFMGA სერტიფიცირებული სამთო გიდები (მკაცრი 1:3 წესი)",
+        "3 ღამე 4-სეზონიან კარვებში (კარვები, პარალონები, გაზქურები)",
+        "ადგილობრივი 4x4 ტრანსფერი მესტია - ცხუმარი (ორივე გზა)",
+        "საერთო თოკები, მყინვარის უსაფრთხოების ინვენტარი და აფთიაქი",
+      ],
+    },
+    excludes: {
+      en: [
+        "Intercity transfer to/from Mestia (selectable in calculator)",
+        "Expedition camp meals Days 1-4 (optional in calculator)",
+        "Personal climbing kit & stiff B2 boots (rentable in calculator)",
+        "Mandatory mountain & helicopter rescue insurance (up to 4,500 m)",
+      ],
+      ka: [
+        "საქალაქთაშორისო ტრანსფერი მესტიამდე (კალკულატორში)",
+        "სალაშქრო კვების პაკეტი (კალკულატორში)",
+        "პირადი წრიაპები, წერაყინი, ქამარი და ჩაფხუტი (ქირაობა კალკულატორში)",
+        "სავალდებულო სამთო დაზღვევა (4,500 მ-მდე)",
+      ],
+    },
+    gear: {
+      en: [
+        "Stiff trekking / B2 boots, 12-point crampons, ice axe, harness & helmet",
+        "0C to -5C comfort sleeping bag, 50-60L backpack, trekking poles & gaiters",
+        "Waterproof shell jacket & pants, warm down jacket, thermal base layers & warm gloves",
+        "Category 3/4 glacier sunglasses, headlamp with spare batteries & SPF 50+ sunblock",
+      ],
+      ka: [
+        "მყარი სალაშქრო / B2 ბათინკი, წრიაპები, წერაყინი, ქამარი და ჩაფხუტი",
+        "0..-5C საძილე ტომარა, 50-60ლ ზურგჩანთა, ჯოხები და გამაშები",
+        "წყალგაუმტარი ქურთუკი და შარვალი, თბილი ბუმბულის ქურთუკი, თერმოტანსაცმელი და ხელთათმანები",
+        "3/4 კატეგორიის ალპური სათვალე, ფანარი და SPF 50+ კრემი",
+      ],
+    },
+    faqs: {
+      en: [
+        { q: "Is Mount Laila suitable for a first glacier climb?", a: "Yes! Rated Grade 1B, Laila is Georgia's best introductory 4,000 m glacier peak. Good hiking endurance is essential, and crampon/rope skills are taught on Day 2." },
+        { q: "When is the best season to climb Laila?", a: "Mid-June through September, when Chizdi Pass and the glacier are in prime summer condition." },
+        { q: "Can horses carry our luggage to Chizdi Pass?", a: "Yes, you can add horse luggage support (up to 15 kg/person) right inside the pricing calculator." },
+      ],
+      ka: [
+        { q: "გამოდგება ლაილა პირველი მყინვარული ასვლისთვის?", a: "დიახ! 1B კატეგორიის ლაილა საუკეთესო პირველი 4,000-იანი მწვერვალია. მთავარია კარგი გამძლეობა, ტექნიკას კი მე-2 დღეს გიდი გასწავლით." },
+        { q: "როდის არის საუკეთესო სეზონი?", a: "ივნისის შუა რიცხვებიდან სექტემბრის ბოლომდე." },
+        { q: "შეიძლება ბარგის ცხენით ატანა?", a: "დიახ, კალკულატორში ერთი კლიკით შეგიძლიათ დაამატოთ ბარგის ცხენი ჩიზდის უღელტეხილამდე." },
+      ],
+    },
+  },
+
+  "chaukhi-massif-juta-climbing": {
+    specs: {
+      sectionHeading: { en: "Expedition Telemetry & Safety Specs", ka: "ექსპედიციის პარამეტრები და უსაფრთხოება" },
+      labels: [
+        { en: "Highest Spire", ka: "უმაღლესი წვეტი" },
+        { en: "Alpine Grade", ka: "ალპური კატეგორია" },
+        { en: "Guide Ratio", ka: "გიდის თანაფარდობა" },
+        { en: "Best Season", ka: "სეზონი" },
+        { en: "Duration", ka: "ხანგრძლივობა" },
+      ],
+      distance: { en: "3,842 m", ka: "3,842 მ" },
+      maxAltitude: { en: "Grade 1B - 2B · Base 2,600 m", ka: "კატეგორია 1B - 2B · ბანაკი 2,600 მ" },
+      elevationGain: { en: "IFMGA 1:3", ka: "IFMGA 1:3" },
+      bestWindow: { en: "Jul - Sep", ka: "ივლისი - სექტემბერი" },
+      stayStyle: { en: "3 Days / 2 Nights (Camp or Hut)", ka: "3 დღე / 2 ღამე (ბანაკი ან ქოხი)" },
+      fitnessLevel: 4,
+      whoIsItFor: {
+        en: "Active hikers and rock climbers wanting an exciting 3-day alpine rock ascent on Georgia's 'Dolomites' from Juta, tailored between Grade 1B and 2B.",
+        ka: "აქტიური მოლაშქრეებისა და მეკლდეურებისთვის, ვისაც ჯუთიდან 3 დღეში „საქართველოს დოლომიტების“ (1B-2B) კლდოვანი მწვერვალების დალაშქვრა სურს.",
+      },
+      cardChip: { en: "3,842 m · 1B-2B · 3D · 1:3", ka: "3,842 მ · 1B-2B · 3 დღე · 1:3" },
+    },
+    title: {
+      en: "Chaukhi Massif Peaks from Juta - Alpine Rock Climbing (Grade 1B-2B)",
+      ka: "ჭაუხის მწვერვალები ჯუთიდან (1B-2B) - ალპური კლდოვანი ასვლა",
+    },
+    excerpt: {
+      en: "3-day guided alpine rock climb on the jagged Chaukhi spires (up to 3,842 m, Grade 1B-2B) above Juta with IFMGA guides - Georgia's dramatic Dolomites 3.5 hours from Tbilisi.",
+      ka: "3-დღიანი ალპური კლდოვანი ასვლა ჭაუხის წვეტებზე (3,842 მ-მდე, 1B-2B) ჯუთიდან IFMGA გიდებთან (1:3) - საქართველოს დოლომიტები.",
+    },
+    duration: { en: "3 Days / 2 Nights", ka: "3 დღე / 2 ღამე" },
+    difficultyLabel: { en: "Hard - Grade 1B-2B Alpine Rock", ka: "რთული - 1B-2B ალპური კლდე" },
+    overview: {
+      en: "Rising like a jagged grey cathedral above Juta village (2,200 m) in Kazbegi, the Chaukhi Massif is Georgia's answer to the Dolomites. Its seven dramatic spires - led by Asatiani (3,842 m) and Javakhishvili (3,700 m) - offer exhilarating alpine rock ridges, exposed scrambling, and clean multi-pitch climbing.\n\nOur 3-day IFMGA-guided program runs directly from Tbilisi to Juta with a base camp beside the turquoise alpine lakes (2,600 m) or optional mountain hut comfort, pairing hands-on rope/rappel practice on Day 1 with a tailored Grade 1B-2B summit climb on Day 2.",
+      ka: "ყაზბეგში, სოფელ ჯუთის (2,200 მ) თავზე აღმართული ჭაუხის მასივი „საქართველოს დოლომიტების“ სახელითაა ცნობილი. მისი შვიდი კლდოვანი წვეტი - ასათიანი (3,842 მ), ჯავახიშვილი (3,700 მ) და თიკანაძე - საუკეთესო ალპურ კლდოვან ქედებს სთავაზობს მთამსვლელებს.\n\n3-დღიანი პროგრამა თბილისიდან ჯუთამდე IFMGA გიდებთან (1:3) მოიცავს ბანაკს ჭაუხის ტბასთან (2,600 მ) ან ალპურ კოტეჯს, თოკისა და დაშვების ინსტრუქტაჟს და მე-2 დღეს თქვენს დონეზე მორგებულ 1B-2B ასვლას.",
+    },
+    highlights: {
+      en: [
+        "Climb Georgia's iconic 'Dolomites' - jagged Chaukhi spires (up to 3,842 m) with IFMGA guides (1:3)",
+        "Route grade tailored from 1B (Javakhishvili) to 2B (Asatiani) to match your climbing level",
+        "Base camp beside the turquoise alpine lake beneath the Chaukhi wall (or mountain hut upgrade)",
+        "Hands-on alpine rock scrambling, roped ridge belaying, and rappel (abseil) skills",
+        "Compact 3-day schedule with direct private 4x4 transfer from Tbilisi",
+      ],
+      ka: [
+        "ჭაუხის კლდოვანი წვეტების (3,842 მ-მდე) დალაშქვრა IFMGA გიდებთან (1:3 წესი)",
+        "მარშრუტის სირთულის შერჩევა 1B-დან (ჯავახიშვილი) 2B-მდე (ასათიანი)",
+        "ბანაკი ჭაუხის ტბასთან 2,600 მ-ზე ან ჯუთის ალპური კოტეჯი კალკულატორში",
+        "კლდოვანი ქედების, დაზღვევისა და თოკით დაშვების (აბსეილი) პრაქტიკა",
+        "კომპაქტური 3-დღიანი პროგრამა თბილისიდან პირდაპირი 4x4 ტრანსფერით",
+      ],
+    },
+    itinerary: {
+      en: [
+        { label: "Day 1 - Transfer & Camp", title: "Tbilisi - Juta (2,200 m) - Chaukhi Lake Camp (2,600 m)", body: "Drive north to Juta village, hike 4.5 km to our alpine lake camp directly beneath the Chaukhi spires, and practice rope, belay, and rappel skills." },
+        { label: "Day 2 - Summit · 8-10 hrs", title: "Chaukhi Peak Ascent (Asatiani 3,842 m or Javakhishvili 3,700 m)", body: "05:00 AM start. Ascend the scree gully and climb the classic 1B-2B alpine rock ridge roped to your IFMGA guide. Panoramic summit views toward Kazbek, followed by rappels back to camp." },
+        { label: "Day 3 - Return", title: "Chaukhi Base Camp - Juta - Tbilisi", body: "Unhurried sunrise breakfast beneath the rock towers, scenic walk down to Juta, and private return transfer to Tbilisi." },
+      ],
+      ka: [
+        { label: "დღე 1 - ტრანსფერი და ბანაკი", title: "თბილისი - ჯუთა (2,200 მ) - ჭაუხის ტბის ბანაკი (2,600 მ)", body: "მგზავრობა ჯუთამდე, 4.5 კმ ლაშქრობა ჭაუხის ტბის ბანაკამდე და კლდის თოკის/დაშვების პრაქტიკა." },
+        { label: "დღე 2 - მწვერვალი · 8-10 სთ", title: "ჭაუხის მწვერვალი (ასათიანი 3,842 მ ან ჯავახიშვილი 3,700 მ)", body: "გასვლა 05:00 სთ-ზე, კლდოვან 1B-2B ქედზე ასვლა IFMGA გიდის სრული დაზღვევით, მწვერვალი და თოკით დაშვება ბანაკში." },
+        { label: "დღე 3 - დაბრუნება", title: "ჭაუხის ბანაკი - ჯუთა - თბილისი", body: "მშვიდი დილა კლდეების ძირში, დაშვება ჯუთაში და კერძო ტრანსფერი უკან თბილისში." },
+      ],
+    },
+    includes: {
+      en: [
+        "IFMGA certified alpine mountain guides (strict max 1:3 climbing ratio)",
+        "Round-trip private 4x4 transfer Tbilisi - Juta",
+        "2 nights Chaukhi Lake expedition tents & mats (or optional Juta hut upgrade)",
+        "Shared climbing ropes, cams, nuts, quickdraws, belay hardware & first-aid kit",
+      ],
+      ka: [
+        "IFMGA სერტიფიცირებული სამთო გიდები (მკაცრი 1:3 წესი)",
+        "ორმხრივი კერძო 4x4 ტრანსფერი თბილისი - ჯუთა",
+        "2 ღამე ჭაუხის ბანაკში (კარვები, პარალონები) ან ჯუთის კოტეჯი კალკულატორში",
+        "საერთო თოკები, კლდის დაზღვევის ინვენტარი და აფთიაქი",
+      ],
+    },
+    excludes: {
+      en: [
+        "Base camp meals Days 1-3 (optional in calculator)",
+        "Personal helmet & climbing harness (rentable in calculator)",
+        "Mandatory alpine climbing & mountain rescue insurance (up to 4,000 m)",
+      ],
+      ka: [
+        "კვება ბანაკში (სურვილისამებრ კალკულატორში)",
+        "პირადი ჩაფხუტი და სადაზღვევო ქამარი (ქირაობა კალკულატორში)",
+        "სავალდებულო სამთო დაზღვევა (4,000 მ-მდე)",
+      ],
+    },
+    gear: {
+      en: [
+        "Grippy approach shoes or snug trekking boots (rock climbing shoes optional for 2B pitches)",
+        "Climbing helmet, harness, belay device & 2 locking carabiners (rentable in calculator)",
+        "30-40L climbing pack, wind/rain shell jacket, warm fleece, thin climbing gloves & headlamp",
+        "0C comfort sleeping bag (for tent camp), sunglasses, SPF 50+ sunblock & 2L water",
+      ],
+      ka: [
+        "მოჭიდებიანი approach ან მყარი სალაშქრო ფეხსაცმელი (2B-ზე სურვილისამებრ კლდის ფეხსაცმელი)",
+        "ჩაფხუტი, სადაზღვევო ქამარი და 2 კარაბინი (ქირაობა კალკულატორში)",
+        "30-40ლ ზურგჩანთა, ქარ-წყალგაუმტარი ქურთუკი, ფლისი, თხელი ხელთათმანი და ფანარი",
+        "0C საძილე ტომარა (კარვისთვის), სათვალე, SPF 50+ კრემი და 2ლ წყალი",
+      ],
+    },
+    faqs: {
+      en: [
+        { q: "Which Chaukhi peak do we climb?", a: "Your IFMGA guide selects the ideal objective for your experience - typically Javakhishvili (3,700 m, 1B-2A) for first-time alpine rock climbers, or Asatiani (3,842 m, 2A-2B) for more experienced scramblers/climbers." },
+        { q: "Can we sleep in a mountain hut instead of tents?", a: "Yes! Select the Fifth Season / Zeta Mountain Hut upgrade right inside the calculator for warm lodge comfort above Juta." },
+        { q: "What is the best season for Chaukhi climbing?", a: "July through September when the rock ridges are dry and Juta road is fully clear." },
+      ],
+      ka: [
+        { q: "ჭაუხის რომელ მწვერვალზე ავდივართ?", a: "IFMGA გიდი თქვენი დონის მიხედვით არჩევს - ჯავახიშვილი (3,700 მ, 1B-2A) ან ასათიანი (3,842 მ, 2A-2B)." },
+        { q: "შეიძლება კარვის ნაცვლად კოტეჯში ღამისთევა?", a: "დიახ, კალკულატორში შეგიძლიათ აირჩიოთ მეხუთე სეზონის / ზეტას ალპური კოტეჯი." },
+        { q: "როდის არის საუკეთესო სეზონი ჭაუხზე?", a: "ივლისიდან სექტემბრის ბოლომდე, როცა კლდეები მშრალია." },
+      ],
+    },
+  },
 };
