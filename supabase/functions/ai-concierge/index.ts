@@ -42,7 +42,7 @@ interface ContactsPayload {
 const DEFAULT_CONTACTS: Required<ContactsPayload> = {
   name: "MM Travel Georgia",
   phone: "+995 593 43 53 83",
-  email: "mmtravelcompany@yahoo.com",
+  email: "info@mmtravelgeorgia.com",
   whatsapp: "https://wa.me/995593435383",
   instagram: "https://www.instagram.com/mmtravelgeorgia/",
   facebook: "https://www.facebook.com/mtanimaghalni",

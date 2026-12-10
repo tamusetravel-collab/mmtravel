@@ -45,7 +45,7 @@ export interface Tour {
 export const siteConfig = {
   name: "MM Travel Georgia",
   tagline: "Private tours across Georgia's mountains, coast & wine country",
-  email: "mmtravelcompany@yahoo.com",
+  email: "info@mmtravelgeorgia.com",
   phone: "+995 593 43 53 83",
   whatsapp: "https://wa.me/995593435383",
   instagram: "https://www.instagram.com/mmtravelgeorgia?igsh=b3Azb2dxbmIyOXBk&utm_source=qr",
